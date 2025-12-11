@@ -178,6 +178,17 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "antapodosis",
+    name: "Antapodosis",
+    pronunciation: "an-tuh-pod-uh-sis",
+    definition: "A simile in which the objects compared correspond in several points.",
+    etymology: "Greek: antapodosis (giving back in return)",
+    example: "As the sun drives away the darkness, so does wisdom drive away folly.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
+  {
     id: "anthimeria",
     name: "Anthimeria",
     pronunciation: "an-thuh-meer-ee-uh",
@@ -288,6 +299,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "ara",
+    name: "Ara",
+    pronunciation: "ahr-uh",
+    definition: "Cursing or invoking evil upon someone or something.",
+    etymology: "Latin: ara (altar/pledge)",
+    example: "A plague o' both your houses!",
+    exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
+  {
     id: "archaism",
     name: "Archaism",
     pronunciation: "ar-kay-iz-um",
@@ -344,6 +366,17 @@ export const figures: Figure[] = [
   },
   // B
   {
+    id: "barbarism",
+    name: "Barbarism",
+    pronunciation: "bar-buh-riz-um",
+    definition: "A mistake in the form of a word, or use of a foreign or non-standard word.",
+    etymology: "Greek: barbarismos (foreign speech)",
+    example: "His speech was full of oddities and strange terms.",
+    exampleSource: "Generic Example",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
     id: "bdelygmia",
     name: "Bdelygmia",
     pronunciation: "del-ig-mee-uh",
@@ -377,6 +410,17 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   // C
+  {
+    id: "cacemphaton",
+    name: "Cacemphaton",
+    pronunciation: "kak-em-fuh-ton",
+    definition: "An expression that is deliberately foul or ill-sounding.",
+    etymology: "Greek: kakos (bad) + emphasis (diction)",
+    example: "A foul-mouthed curse.",
+    exampleSource: "Generic Example",
+    category: "Pathos",
+    difficulty: "Master"
+  },
   {
     id: "cacophony",
     name: "Cacophony",
@@ -431,6 +475,17 @@ export const figures: Figure[] = [
     exampleSource: "Macbeth, Act 1, Scene 1",
     category: "Rhetoric",
     difficulty: "Master"
+  },
+  {
+    id: "chorographia",
+    name: "Chorographia",
+    pronunciation: "kor-uh-graf-ee-uh",
+    definition: "Description of a nation or group of people.",
+    etymology: "Greek: chora (land) + graphein (to write)",
+    example: "A description of the English or the French.",
+    exampleSource: "Henry V",
+    category: "Rhetoric",
+    difficulty: "Scholar"
   },
   {
     id: "chronographia",
@@ -544,6 +599,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "dendrographia",
+    name: "Dendrographia",
+    pronunciation: "den-droh-graf-ee-uh",
+    definition: "Description of a tree.",
+    etymology: "Greek: dendron (tree) + graphein (to write)",
+    example: "Under the greenwood tree...",
+    exampleSource: "As You Like It",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
     id: "diacope",
     name: "Diacope",
     pronunciation: "dy-ak-uh-pee",
@@ -642,6 +708,17 @@ export const figures: Figure[] = [
     exampleSource: "Hamlet, Act 3, Scene 1",
     category: "Pathos",
     difficulty: "Apprentice"
+  },
+  {
+    id: "ecthlipsis",
+    name: "Ecthlipsis",
+    pronunciation: "ek-thlip-sis",
+    definition: "Omission of a final syllable or consonant for the sake of meter.",
+    etymology: "Greek: ekthlipsis (squeezing out)",
+    example: "Th' (for the)",
+    exampleSource: "Poetic Usage",
+    category: "Grammar",
+    difficulty: "Master"
   },
   {
     id: "effictio",
@@ -986,6 +1063,28 @@ export const figures: Figure[] = [
     exampleSource: "Generic Example",
     category: "Rhetoric",
     difficulty: "Master"
+  },
+  {
+    id: "homonymia",
+    name: "Homonymia",
+    pronunciation: "hoh-moh-nim-ee-uh",
+    definition: "Words having the same sound but different meanings (Homonyms).",
+    etymology: "Greek: homos (same) + onoma (name)",
+    example: "Bark (of a tree) / Bark (of a dog)",
+    exampleSource: "Grammar",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "horismos",
+    name: "Horismos",
+    pronunciation: "hoh-riz-mos",
+    definition: "Defining a term by stating what it is not.",
+    etymology: "Greek: horismos (marking out/definition)",
+    example: "It is not a bird, it is not a plane...",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Scholar"
   },
   {
     id: "hypallage",
@@ -1743,6 +1842,17 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "proverb",
+    name: "Proverb",
+    pronunciation: "pro-verb",
+    definition: "A short popular saying, usually of unknown and ancient origin, that expresses effectively some common truth or useful thought.",
+    etymology: "Latin: proverbium (proverb)",
+    example: "All's well that ends well.",
+    exampleSource: "All's Well That Ends Well",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
     id: "pun",
     name: "Pun (Paronomasia)",
     pronunciation: "pun",
@@ -1765,6 +1875,17 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   // R
+  {
+    id: "repetition",
+    name: "Repetition",
+    pronunciation: "rep-i-tish-uh n",
+    definition: "Repeating a word, phrase, or sentence to create emphasis.",
+    etymology: "Latin: repetere (to repeat)",
+    example: "O, villain, villain, smiling, damned villain!",
+    exampleSource: "Hamlet, Act 1, Scene 5",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
   {
     id: "restrictio",
     name: "Restrictio",
@@ -1886,6 +2007,17 @@ export const figures: Figure[] = [
     exampleSource: "Generic Example",
     category: "Grammar",
     difficulty: "Master"
+  },
+  {
+    id: "symbolism",
+    name: "Symbolism",
+    pronunciation: "sim-buh-liz-uhm",
+    definition: "Use of symbols to represent ideas or qualities.",
+    etymology: "Greek: symbolon (token)",
+    example: "Yorick's skull representing death.",
+    exampleSource: "Hamlet, Act 5, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
   },
   {
     id: "symploce",
