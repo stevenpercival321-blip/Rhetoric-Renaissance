@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Crown, BookOpen, Swords, Infinity, LogIn } from "lucide-react";
 
-const MONTHLY_PRICE_ID = "price_1SdF4QBNAw9OtCli1yjUfD1O";
-const LIFETIME_PRICE_ID = "price_1SdF4QBNAw9OtCliUaHPyZck";
+const MONTHLY_PRICE_ID = "price_1SdGLeI35HQSthUbn6XOIYQX";
+const LIFETIME_PRICE_ID = "price_1SdGLeI35HQSthUb3pMtQcdG";
 
 interface CheckoutPayload {
   priceId: string;
