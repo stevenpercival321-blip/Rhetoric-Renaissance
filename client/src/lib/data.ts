@@ -747,8 +747,8 @@ export const figures: Figure[] = [
     pronunciation: "dis-fuh-miz-um",
     definition: "Substitution of a harsh or offensive expression for a neutral one (opposite of Euphemism).",
     etymology: "Greek: dys (bad) + pheme (speech)",
-    example: "Looney bin (for mental hospital)",
-    exampleSource: "Colloquial",
+    example: "Snail mail (for postal service)",
+    exampleSource: "Modern Usage",
     category: "Ethos",
     difficulty: "Apprentice"
   },
