@@ -1,23 +1,77 @@
-import React, { useState } from "react";
-import { figures } from "@/lib/data";
+import React, { useState, useEffect } from "react";
+import { figures, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
+import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll } from "lucide-react";
 import confetti from "canvas-confetti";
+import { cn } from "@/lib/utils";
+
+type GameMode = "solo" | "battle";
+type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
 export default function Quiz() {
+  // Setup State
+  const [gameStarted, setGameStarted] = useState(false);
+  const [gameMode, setGameMode] = useState<GameMode>("solo");
+  const [difficulty, setDifficulty] = useState<Difficulty>("All");
+  const [questionCount, setQuestionCount] = useState(10);
+  const [isMatchmaking, setIsMatchmaking] = useState(false);
+
+  // Quiz State
+  const [quizQuestions, setQuizQuestions] = useState<Figure[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
+  const [opponentScore, setOpponentScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
-  // Simple quiz logic: Show an example, user guesses the figure name
-  const currentFigure = figures[currentQuestionIndex];
+  // Battle Mockup State
+  const [opponentName, setOpponentName] = useState("Unknown Scholar");
+  const [opponentAnswered, setOpponentAnswered] = useState(false);
+
+  // Initialize Quiz
+  const startQuiz = () => {
+    if (gameMode === "battle") {
+      setIsMatchmaking(true);
+      setTimeout(() => {
+        setIsMatchmaking(false);
+        const opponents = ["Sir Francis Bacon", "Erasmus", "Thomas More", "John Donne", "Ben Jonson"];
+        setOpponentName(opponents[Math.floor(Math.random() * opponents.length)]);
+        initializeQuestions();
+        setGameStarted(true);
+      }, 2000);
+    } else {
+      initializeQuestions();
+      setGameStarted(true);
+    }
+  };
+
+  const initializeQuestions = () => {
+    let pool = figures;
+    if (difficulty !== "All") {
+      pool = figures.filter(f => f.difficulty === difficulty);
+    }
+    // Shuffle and slice
+    const shuffled = [...pool].sort(() => 0.5 - Math.random());
+    setQuizQuestions(shuffled.slice(0, Math.min(questionCount, pool.length)));
+    setCurrentQuestionIndex(0);
+    setScore(0);
+    setOpponentScore(0);
+    setShowResult(false);
+    setSelectedAnswer(null);
+    setIsCorrect(null);
+    setOpponentAnswered(false);
+  };
+
+  const currentFigure = quizQuestions[currentQuestionIndex];
   
-  // Generate options: Correct answer + 3 random others
+  // Generate options
   const options = React.useMemo(() => {
+    if (!currentFigure) return [];
     const others = figures
       .filter(f => f.id !== currentFigure.id)
       .sort(() => 0.5 - Math.random())
@@ -25,8 +79,26 @@ export default function Quiz() {
     return [currentFigure, ...others].sort(() => 0.5 - Math.random());
   }, [currentFigure]);
 
+  // Opponent AI Logic (Mockup)
+  useEffect(() => {
+    if (gameMode === "battle" && gameStarted && !showResult && !opponentAnswered) {
+      const delay = Math.random() * 2000 + 1000; // 1-3s delay
+      const timer = setTimeout(() => {
+        // AI difficulty based on selected difficulty
+        const chance = difficulty === "Master" ? 0.8 : difficulty === "Scholar" ? 0.6 : 0.4;
+        const aiCorrect = Math.random() < chance;
+        
+        if (aiCorrect) {
+            setOpponentScore(s => s + 1);
+        }
+        setOpponentAnswered(true);
+      }, delay);
+      return () => clearTimeout(timer);
+    }
+  }, [currentQuestionIndex, gameStarted, showResult, opponentAnswered, gameMode, difficulty]);
+
   const handleAnswer = (answerId: string) => {
-    if (selectedAnswer) return; // Prevent multiple guesses
+    if (selectedAnswer) return; 
 
     const correct = answerId === currentFigure.id;
     setSelectedAnswer(answerId);
@@ -43,13 +115,14 @@ export default function Quiz() {
     }
 
     setTimeout(() => {
-      if (currentQuestionIndex < figures.length - 1) {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
         setCurrentQuestionIndex(prev => prev + 1);
         setSelectedAnswer(null);
         setIsCorrect(null);
+        setOpponentAnswered(false);
       } else {
         setShowResult(true);
-        if (score > figures.length / 2) {
+        if (score > quizQuestions.length / 2 && score >= opponentScore) {
             confetti({
                 particleCount: 100,
                 spread: 70,
@@ -60,94 +133,221 @@ export default function Quiz() {
     }, 1500);
   };
 
-  const restartQuiz = () => {
-    setCurrentQuestionIndex(0);
-    setScore(0);
-    setShowResult(false);
-    setSelectedAnswer(null);
-    setIsCorrect(null);
+  const resetGame = () => {
+    setGameStarted(false);
+    setGameMode("solo");
   };
 
-  if (showResult) {
+  if (!gameStarted) {
+    if (isMatchmaking) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-6 text-center animate-in fade-in duration-500">
+                <div className="relative">
+                    <div className="absolute inset-0 animate-ping rounded-full bg-primary/20"></div>
+                    <Swords className="w-16 h-16 text-primary animate-pulse" />
+                </div>
+                <h2 className="text-3xl font-serif font-bold text-foreground">Seeking a Worthy Adversary...</h2>
+                <p className="text-muted-foreground font-serif italic">Scouring the universities of Oxford and Cambridge...</p>
+            </div>
+        )
+    }
+
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-6 text-center">
-        <Trophy className="w-24 h-24 text-gold mb-4" />
-        <h2 className="text-4xl font-serif font-bold text-primary">Quiz Complete!</h2>
-        <p className="text-xl font-serif text-muted-foreground">
-          You scored <span className="text-foreground font-bold">{score}</span> out of <span className="text-foreground font-bold">{figures.length}</span>
-        </p>
+      <div className="max-w-2xl mx-auto mt-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="text-center space-y-4">
+          <h2 className="text-4xl font-serif font-bold text-primary">Prepare Thy Wit</h2>
+          <p className="text-xl text-muted-foreground font-serif">Configure your rhetorical challenge.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card 
+                className={cn("cursor-pointer transition-all hover:border-primary/50", gameMode === "solo" ? "border-primary bg-primary/5 ring-1 ring-primary" : "")}
+                onClick={() => setGameMode("solo")}
+            >
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 font-serif"><User className="w-5 h-5" /> Solo Practice</CardTitle>
+                    <CardDescription>Hone your skills in private study.</CardDescription>
+                </CardHeader>
+            </Card>
+            <Card 
+                className={cn("cursor-pointer transition-all hover:border-primary/50", gameMode === "battle" ? "border-primary bg-primary/5 ring-1 ring-primary" : "")}
+                onClick={() => setGameMode("battle")}
+            >
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 font-serif"><Swords className="w-5 h-5" /> Head to Head</CardTitle>
+                    <CardDescription>Challenge a rival scholar to a duel.</CardDescription>
+                </CardHeader>
+            </Card>
+        </div>
+
+        <Card className="p-6 space-y-8 bg-card/50 backdrop-blur-sm">
+            <div className="space-y-4">
+                <Label className="text-lg font-serif">Difficulty Level</Label>
+                <div className="flex flex-wrap gap-2">
+                    {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => (
+                        <Button
+                            key={level}
+                            variant={difficulty === level ? "default" : "outline"}
+                            onClick={() => setDifficulty(level)}
+                            className="font-serif min-w-[100px]"
+                        >
+                            {level === "Master" && <Crown className="w-3 h-3 mr-2 text-amber-500" />}
+                            {level === "Apprentice" && <Scroll className="w-3 h-3 mr-2 text-stone-500" />}
+                            {level}
+                        </Button>
+                    ))}
+                </div>
+            </div>
+
+            <div className="space-y-4">
+                <div className="flex justify-between">
+                    <Label className="text-lg font-serif">Number of Questions</Label>
+                    <span className="font-mono text-primary font-bold">{questionCount}</span>
+                </div>
+                <Slider 
+                    value={[questionCount]} 
+                    onValueChange={(v) => setQuestionCount(v[0])} 
+                    max={50} 
+                    min={5} 
+                    step={5}
+                    className="py-4"
+                />
+            </div>
+
+            <Button size="lg" className="w-full text-lg font-serif h-12" onClick={startQuiz}>
+                Commence Challenge
+            </Button>
+        </Card>
+      </div>
+    );
+  }
+
+  if (showResult) {
+    const isWin = gameMode === "battle" ? score > opponentScore : score > quizQuestions.length / 2;
+    
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-6 text-center animate-in zoom-in-95 duration-500">
+        {isWin ? <Trophy className="w-24 h-24 text-gold mb-4 animate-bounce" /> : <Skull className="w-24 h-24 text-stone-400 mb-4" />}
+        
+        <h2 className="text-4xl font-serif font-bold text-primary">
+            {gameMode === "battle" 
+                ? (score > opponentScore ? "Victory!" : score < opponentScore ? "Defeat!" : "A Draw!") 
+                : "Quiz Complete!"}
+        </h2>
+        
+        <div className="flex gap-8 text-xl font-serif">
+            <div className="text-center">
+                <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">You</p>
+                <p className="text-4xl font-bold text-foreground">{score}</p>
+            </div>
+            {gameMode === "battle" && (
+                <div className="text-center">
+                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">{opponentName}</p>
+                    <p className="text-4xl font-bold text-muted-foreground">{opponentScore}</p>
+                </div>
+            )}
+        </div>
+
         <div className="p-4 bg-paper border border-stone-300 rounded-lg max-w-md mx-auto italic text-stone-600">
-          {score === figures.length ? "Truly a Master of Rhetoric!" : 
-           score > figures.length / 2 ? "A Scholar in the making." : 
+           {score === quizQuestions.length ? "Truly a Master of Rhetoric!" : 
+           score > quizQuestions.length / 2 ? "A Scholar in the making." : 
            "An Apprentice with much to learn."}
         </div>
-        <Button onClick={restartQuiz} className="mt-8 bg-primary text-primary-foreground font-serif">
-          <RefreshCw className="w-4 h-4 mr-2" /> Try Again
+        
+        <Button onClick={resetGame} className="mt-8 bg-primary text-primary-foreground font-serif">
+          <RefreshCw className="w-4 h-4 mr-2" /> Return to Menu
         </Button>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto mt-8">
-      <div className="flex justify-between items-center mb-8">
-        <h2 className="text-2xl font-serif font-bold text-primary">Rhetorical Challenge</h2>
-        <span className="font-mono text-sm text-muted-foreground bg-paper px-3 py-1 rounded-full border border-stone-200">
-          Question {currentQuestionIndex + 1} / {figures.length}
-        </span>
+    <div className="max-w-3xl mx-auto mt-4 space-y-6">
+      {/* HUD */}
+      <div className="flex justify-between items-center bg-card/80 backdrop-blur p-4 rounded-lg border border-stone-200 shadow-sm">
+        <div className="flex items-center gap-4">
+            <div className="flex flex-col">
+                <span className="text-xs text-muted-foreground font-mono">YOU</span>
+                <span className="text-2xl font-serif font-bold text-primary">{score}</span>
+            </div>
+        </div>
+
+        <div className="flex flex-col items-center">
+            <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                Question {currentQuestionIndex + 1} of {quizQuestions.length}
+            </span>
+            <div className="w-32 h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div 
+                    className="h-full bg-primary transition-all duration-500" 
+                    style={{ width: `${((currentQuestionIndex) / quizQuestions.length) * 100}%` }}
+                />
+            </div>
+        </div>
+
+        {gameMode === "battle" && (
+            <div className="flex items-center gap-4 text-right">
+                <div className="flex flex-col">
+                    <span className="text-xs text-muted-foreground font-mono truncate max-w-[100px]">{opponentName}</span>
+                    <span className="text-2xl font-serif font-bold text-stone-600">{opponentScore}</span>
+                </div>
+            </div>
+        )}
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div
           key={currentQuestionIndex}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
         >
-          <Card className="border-stone-300 bg-card/60 shadow-lg backdrop-blur-sm overflow-hidden">
-            <div className="h-1 w-full bg-stone-200">
-                <div 
-                    className="h-full bg-primary transition-all duration-500 ease-out" 
-                    style={{ width: `${((currentQuestionIndex) / figures.length) * 100}%` }}
-                />
-            </div>
-            <CardHeader className="text-center py-10 pb-6">
-              <CardTitle className="text-lg font-serif text-muted-foreground mb-4">
-                Identify the figure of speech used in this example:
+          <Card className="border-stone-300 bg-card/60 shadow-lg backdrop-blur-sm overflow-hidden min-h-[400px] flex flex-col">
+            <CardHeader className="text-center py-8 pb-4 flex-grow flex flex-col justify-center">
+              <CardTitle className="text-lg font-serif text-muted-foreground mb-6">
+                Which figure is used here?
               </CardTitle>
-              <blockquote className="text-2xl font-serif italic text-foreground leading-relaxed px-4">
-                "{currentFigure.example}"
+              <blockquote className="text-2xl md:text-3xl font-serif italic text-foreground leading-relaxed px-4 md:px-12">
+                "{currentFigure?.example}"
               </blockquote>
-              <p className="text-sm text-muted-foreground mt-4">— {currentFigure.exampleSource}</p>
+              <p className="text-sm text-muted-foreground mt-6 font-medium">— {currentFigure?.exampleSource}</p>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 pt-2">
+            
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-white/40">
               {options.map((option) => (
                 <Button
                   key={option.id}
                   variant="outline"
-                  className={`h-16 text-lg font-serif transition-all duration-300 justify-between px-6 ${
+                  className={cn(
+                    "h-20 text-lg font-serif transition-all duration-300 justify-between px-6 whitespace-normal leading-tight text-left",
                     selectedAnswer === option.id
-                      ? option.id === currentFigure.id
-                        ? "bg-emerald-100 border-emerald-500 text-emerald-800 hover:bg-emerald-100 hover:text-emerald-800"
-                        : "bg-red-100 border-red-500 text-red-800 hover:bg-red-100 hover:text-red-800"
-                      : "hover:border-primary/50 hover:bg-primary/5"
-                  }`}
+                      ? option.id === currentFigure?.id
+                        ? "bg-emerald-100 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500"
+                        : "bg-red-100 border-red-500 text-red-900 ring-1 ring-red-500"
+                      : "hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+                  )}
                   onClick={() => handleAnswer(option.id)}
                   disabled={selectedAnswer !== null}
                 >
-                  {option.name}
+                  <span className="font-semibold">{option.name}</span>
                   {selectedAnswer === option.id && (
-                    option.id === currentFigure.id ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <XCircle className="w-5 h-5 text-red-600" />
+                    option.id === currentFigure?.id ? <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" /> : <XCircle className="w-6 h-6 text-red-600 shrink-0" />
                   )}
                 </Button>
               ))}
             </CardContent>
-            {selectedAnswer && (
-                <CardFooter className="bg-paper/50 border-t border-stone-200 p-4 justify-center">
-                    <p className="text-sm text-stone-600 font-serif">
-                        <span className="font-bold">{currentFigure.name}:</span> {currentFigure.definition}
-                    </p>
+            
+            {(selectedAnswer || (gameMode === "battle" && opponentAnswered && !selectedAnswer)) && (
+                <CardFooter className="bg-paper/80 border-t border-stone-200 p-4 justify-center animate-in slide-in-from-bottom-2">
+                    {selectedAnswer ? (
+                         <p className="text-stone-700 font-serif text-center">
+                            <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
+                        </p>
+                    ) : (
+                        <p className="text-stone-500 font-serif italic text-sm flex items-center gap-2">
+                            <Bot className="w-4 h-4" /> {opponentName} has answered...
+                        </p>
+                    )}
                 </CardFooter>
             )}
           </Card>
