@@ -3,7 +3,7 @@ import { useAuth } from "../hooks/useAuth";
 import { apiRequest } from "../lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Crown, BookOpen, Swords, Infinity } from "lucide-react";
+import { Check, Crown, BookOpen, Swords, Infinity, LogIn } from "lucide-react";
 
 const MONTHLY_PRICE_ID = "price_1SdF4QBNAw9OtCli1yjUfD1O";
 const LIFETIME_PRICE_ID = "price_1SdF4QBNAw9OtCliUaHPyZck";
@@ -119,23 +119,41 @@ export default function Upgrade() {
               </ul>
 
               <div className="space-y-3">
-                <Button
-                  data-testid="button-upgrade-lifetime"
-                  onClick={() => handleCheckout(LIFETIME_PRICE_ID, false)}
-                  disabled={loading === LIFETIME_PRICE_ID}
-                  className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
-                >
-                  {loading === LIFETIME_PRICE_ID ? "Processing..." : "$6.99 — Lifetime Access"}
-                </Button>
-                <Button
-                  data-testid="button-upgrade-monthly"
-                  onClick={() => handleCheckout(MONTHLY_PRICE_ID, true)}
-                  disabled={loading === MONTHLY_PRICE_ID}
-                  variant="outline"
-                  className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
-                >
-                  {loading === MONTHLY_PRICE_ID ? "Processing..." : "$2.99/month"}
-                </Button>
+                {!user ? (
+                  <>
+                    <Button
+                      data-testid="button-login-to-upgrade"
+                      onClick={() => window.location.href = "/api/login"}
+                      className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
+                    >
+                      <LogIn className="mr-2 h-5 w-5" />
+                      Sign in to Upgrade
+                    </Button>
+                    <p className="text-sm text-amber-600 text-center">
+                      Sign in with your Replit account to purchase
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      data-testid="button-upgrade-lifetime"
+                      onClick={() => handleCheckout(LIFETIME_PRICE_ID, false)}
+                      disabled={loading === LIFETIME_PRICE_ID}
+                      className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
+                    >
+                      {loading === LIFETIME_PRICE_ID ? "Processing..." : "$6.99 — Lifetime Access"}
+                    </Button>
+                    <Button
+                      data-testid="button-upgrade-monthly"
+                      onClick={() => handleCheckout(MONTHLY_PRICE_ID, true)}
+                      disabled={loading === MONTHLY_PRICE_ID}
+                      variant="outline"
+                      className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
+                    >
+                      {loading === MONTHLY_PRICE_ID ? "Processing..." : "$2.99/month"}
+                    </Button>
+                  </>
+                )}
               </div>
             </CardContent>
           </Card>
