@@ -1,0 +1,33 @@
+import React from "react";
+import Navigation from "./Navigation";
+import bgImage from "@assets/generated_images/aged_parchment_paper_texture_with_subtle_ink_stains.png";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen font-body text-foreground relative selection:bg-primary/20 selection:text-primary-foreground">
+      {/* Background Layer */}
+      <div 
+        className="fixed inset-0 z-[-1] opacity-60 pointer-events-none"
+        style={{
+          backgroundImage: `url(${bgImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundBlendMode: 'multiply'
+        }}
+      />
+      
+      {/* Texture Overlay for more grain */}
+      <div className="fixed inset-0 z-[-1] opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
+
+      <Navigation />
+      
+      <main className="container mx-auto px-4 py-8">
+        {children}
+      </main>
+
+      <footer className="py-8 text-center text-muted-foreground text-sm font-serif border-t border-stone-300/50 mt-12">
+        <p>Inspired by Tudor Rhetoric & The Garden of Eloquence (1577)</p>
+      </footer>
+    </div>
+  );
+}
