@@ -233,6 +233,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "antisthecon",
+    name: "Antisthecon",
+    pronunciation: "an-tis-thuh-kon",
+    definition: "Substitution of one sound or syllable for another within a word (related to Metaplasmus).",
+    etymology: "Greek: antistoichon (corresponding)",
+    example: "Or (for ere/before)",
+    exampleSource: "Archaic",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "antithesis",
     name: "Antithesis",
     pronunciation: "an-tith-uh-sis",
@@ -253,6 +264,28 @@ export const figures: Figure[] = [
     exampleSource: "Common Usage",
     category: "Rhetoric",
     difficulty: "Apprentice"
+  },
+  {
+    id: "aphaeresis",
+    name: "Aphaeresis",
+    pronunciation: "uh-feer-uh-sis",
+    definition: "Loss of a sound or syllable at the beginning of a word.",
+    etymology: "Greek: aphairein (to take away)",
+    example: "'Gainst (for Against)",
+    exampleSource: "Poetic",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "apocope",
+    name: "Apocope",
+    pronunciation: "uh-pok-uh-pee",
+    definition: "Loss of a sound or syllable at the end of a word.",
+    etymology: "Greek: apokope (cutting off)",
+    example: "Oft (for Often)",
+    exampleSource: "Poetic",
+    category: "Grammar",
+    difficulty: "Scholar"
   },
   {
     id: "apophasis",
@@ -654,6 +687,17 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "diaeresis",
+    name: "Diaeresis",
+    pronunciation: "dy-air-uh-sis",
+    definition: "Pronouncing two adjacent vowels as separate syllables.",
+    etymology: "Greek: diairesis (division)",
+    example: "Naïve, Zoë",
+    exampleSource: "Linguistic",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
     id: "dicaeologia",
     name: "Dicaeologia",
     pronunciation: "dy-kee-uh-loh-jee-uh",
@@ -696,6 +740,17 @@ export const figures: Figure[] = [
     exampleSource: "Generic Example",
     category: "Logic",
     difficulty: "Scholar"
+  },
+  {
+    id: "dysphemism",
+    name: "Dysphemism",
+    pronunciation: "dis-fuh-miz-um",
+    definition: "Substitution of a harsh or offensive expression for a neutral one (opposite of Euphemism).",
+    etymology: "Greek: dys (bad) + pheme (speech)",
+    example: "Looney bin (for mental hospital)",
+    exampleSource: "Colloquial",
+    category: "Ethos",
+    difficulty: "Apprentice"
   },
   // E
   {
@@ -815,6 +870,17 @@ export const figures: Figure[] = [
     definition: "Returning to the main terms of a subject to explain them in detail.",
     etymology: "Greek: epanodos (return)",
     example: "He saved the state and destroyed the tyrant; the state by his wisdom, the tyrant by his sword.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "epanorthosis",
+    name: "Epanorthosis",
+    pronunciation: "ep-an-or-thoh-sis",
+    definition: "Immediate rephrasing for emphasis or correction.",
+    etymology: "Greek: epanorthosis (correction)",
+    example: "With a few, or rather with many...",
     exampleSource: "Generic Example",
     category: "Logic",
     difficulty: "Master"
@@ -1173,6 +1239,17 @@ export const figures: Figure[] = [
     example: "A psalm beginning and ending with 'Hallelujah'.",
     exampleSource: "Biblical Tradition",
     category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "incrementum",
+    name: "Incrementum",
+    pronunciation: "in-kruh-men-tum",
+    definition: "Argumentative climax; ordering arguments from weakest to strongest.",
+    etymology: "Latin: incrementum (growth)",
+    example: "He stole, he lied, he killed.",
+    exampleSource: "Generic Example",
+    category: "Logic",
     difficulty: "Scholar"
   },
   {
