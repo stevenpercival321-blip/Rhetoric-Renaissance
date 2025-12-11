@@ -1,10 +1,15 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import type { User } from "@shared/schema";
 
 export default function Navigation() {
   const [location] = useLocation();
+  const { isAuthenticated, user } = useAuth();
+  const typedUser = user as User | undefined;
 
   const links = [
     { href: "/", label: "Home", icon: Feather },
@@ -23,7 +28,7 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-4">
-          {links.map((link) => {
+          {isAuthenticated && links.map((link) => {
             const Icon = link.icon;
             const isActive = location === link.href;
             return (
@@ -42,6 +47,29 @@ export default function Navigation() {
               </Link>
             );
           })}
+          
+          {isAuthenticated && typedUser && (
+            <div className="flex items-center gap-3 ml-2 pl-2 border-l border-stone-300">
+              <div className="hidden md:flex items-center gap-2">
+                {typedUser.profileImageUrl && (
+                  <img 
+                    src={typedUser.profileImageUrl} 
+                    alt="Profile" 
+                    className="w-8 h-8 rounded-full object-cover border border-stone-300"
+                  />
+                )}
+                <span className="text-sm font-serif text-muted-foreground">
+                  {typedUser.firstName || typedUser.email}
+                </span>
+              </div>
+              <a href="/api/logout">
+                <Button variant="ghost" size="sm" className="font-serif">
+                  <LogOut className="w-4 h-4 mr-2" />
+                  <span className="hidden sm:inline">Log Out</span>
+                </Button>
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </nav>

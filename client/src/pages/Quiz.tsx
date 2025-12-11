@@ -8,11 +8,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
+import { useMutation } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
 export default function Quiz() {
+  const { isAuthenticated } = useAuth();
+  
   // Setup State
   const [gameStarted, setGameStarted] = useState(false);
   const [gameMode, setGameMode] = useState<GameMode>("solo");
@@ -32,6 +36,27 @@ export default function Quiz() {
   // Battle Mockup State
   const [opponentName, setOpponentName] = useState("Unknown Scholar");
   const [opponentAnswered, setOpponentAnswered] = useState(false);
+
+  // Save quiz results mutation
+  const saveQuizResult = useMutation({
+    mutationFn: async (data: {
+      gameMode: string;
+      difficulty: string;
+      questionCount: number;
+      score: number;
+      opponentScore?: number | null;
+      opponentName?: string | null;
+    }) => {
+      const response = await fetch('/api/quiz-results', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+      if (!response.ok) throw new Error('Failed to save quiz result');
+      return response.json();
+    },
+  });
 
   // Initialize Quiz
   const startQuiz = () => {
@@ -132,6 +157,20 @@ export default function Quiz() {
       }
     }, 1500);
   };
+
+  // Save quiz result when quiz finishes
+  useEffect(() => {
+    if (showResult && isAuthenticated && quizQuestions.length > 0) {
+      saveQuizResult.mutate({
+        gameMode,
+        difficulty,
+        questionCount: quizQuestions.length,
+        score,
+        opponentScore: gameMode === "battle" ? opponentScore : null,
+        opponentName: gameMode === "battle" ? opponentName : null,
+      });
+    }
+  }, [showResult]);
 
   const resetGame = () => {
     setGameStarted(false);
