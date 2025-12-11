@@ -11,6 +11,18 @@ export interface Figure {
 }
 
 export const figures: Figure[] = [
+  // A
+  {
+    id: "abominatio",
+    name: "Abominatio",
+    pronunciation: "uh-bom-uh-nay-she-oh",
+    definition: "A figure of speech expressing detestation or hatred of something or someone.",
+    etymology: "Latin: abominari (to deprecate as an ill omen)",
+    example: "Out, damned spot! out, I say!",
+    exampleSource: "Macbeth, Act 5, Scene 1",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
   {
     id: "accumulation",
     name: "Accumulation (Congeries)",
@@ -20,6 +32,39 @@ export const figures: Figure[] = [
     example: "A snapper-up of unconsidered trifles.",
     exampleSource: "The Winter's Tale, Act 4, Scene 3",
     category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "acyrologia",
+    name: "Acyrologia",
+    pronunciation: "a-si-ruh-loh-jee-uh",
+    definition: "An incorrect or unrefined use of words; malapropism.",
+    etymology: "Greek: a (not) + kyros (authority) + logos (word)",
+    example: "Our watch, sir, have indeed comprehended two auspicious persons.",
+    exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "adynaton",
+    name: "Adynaton",
+    pronunciation: "a-din-uh-ton",
+    definition: "A declaration of impossibility, usually in terms of exaggerated hyperbole.",
+    etymology: "Greek: adynatos (impossible)",
+    example: "I had rather be a toad, / And live upon the vapour of a dungeon...",
+    exampleSource: "Othello, Act 3, Scene 3",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "aetiologia",
+    name: "Aetiologia",
+    pronunciation: "ee-tee-uh-loh-jee-uh",
+    definition: "Assigning a cause or reason for a statement or action.",
+    etymology: "Greek: aitia (cause) + logos (description)",
+    example: "I love thee not, therefore pursue me not.",
+    exampleSource: "A Midsummer Night's Dream, Act 2, Scene 1",
+    category: "Logic",
     difficulty: "Scholar"
   },
   {
@@ -34,6 +79,50 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "allegory",
+    name: "Allegory",
+    pronunciation: "al-uh-gawr-ee",
+    definition: "An extended metaphor in which characters and actions stand for abstract concepts.",
+    etymology: "Greek: allegoria (speaking otherwise)",
+    example: "This royal throne of kings... This nurse, this teeming womb of royal kings...",
+    exampleSource: "Richard II, Act 2, Scene 1 (The State as Mother/Garden)",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "amphibologia",
+    name: "Amphibologia",
+    pronunciation: "am-fi-buh-loh-jee-uh",
+    definition: "Ambiguity arising from grammatical construction.",
+    etymology: "Greek: amphibolos (ambiguous)",
+    example: "The Duke yet lives that Henry shall depose.",
+    exampleSource: "Henry VI Part 2, Act 1, Scene 4",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
+    id: "amplification",
+    name: "Amplification",
+    pronunciation: "am-pluh-fi-kay-shun",
+    definition: "Expanding an idea or statement to increase its rhetorical effect.",
+    etymology: "Latin: amplificare (to enlarge)",
+    example: "Tears, idle tears, I know not what they mean, Tears from the depth of some divine despair...",
+    exampleSource: "Tennyson (Classic Example)",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "anacoenosis",
+    name: "Anacoenosis",
+    pronunciation: "an-uh-see-noh-sis",
+    definition: "Asking the opinion of the audience or judges, often implying a common interest.",
+    etymology: "Greek: ana (up/back) + koinos (common)",
+    example: "Had you been there... what would you have done?",
+    exampleSource: "Generic Rhetorical Example",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
     id: "anadiplosis",
     name: "Anadiplosis",
     pronunciation: "an-uh-di-ploh-sis",
@@ -42,6 +131,17 @@ export const figures: Figure[] = [
     example: "The love of wicked men converts to fear; That fear to hate, and hate turns one or both To extreme danger.",
     exampleSource: "Richard II, Act 5, Scene 1",
     category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "anamnesis",
+    name: "Anamnesis",
+    pronunciation: "an-am-nee-sis",
+    definition: "Calling to memory past matters; citing a past author or event.",
+    etymology: "Greek: ana (back) + mimneskein (to remind)",
+    example: "Remember March, the ides of March remember: Did not great Julius bleed for justice' sake?",
+    exampleSource: "Julius Caesar, Act 4, Scene 3",
+    category: "Logic",
     difficulty: "Scholar"
   },
   {
@@ -56,6 +156,28 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "anastrophe",
+    name: "Anastrophe",
+    pronunciation: "uh-nas-truh-fee",
+    definition: "Inversion of the natural or usual word order.",
+    etymology: "Greek: anastrephein (to turn back)",
+    example: "Plots have I laid, inductions dangerous...",
+    exampleSource: "Richard III, Act 1, Scene 1",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "antanaclasis",
+    name: "Antanaclasis",
+    pronunciation: "an-tuh-nak-luh-sis",
+    definition: "Repetition of a word in two different senses.",
+    etymology: "Greek: anti (against) + anaklasis (reflection)",
+    example: "Put out the light, and then put out the light.",
+    exampleSource: "Othello, Act 5, Scene 2",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
     id: "anthimeria",
     name: "Anthimeria",
     pronunciation: "an-thuh-meer-ee-uh",
@@ -65,6 +187,17 @@ export const figures: Figure[] = [
     exampleSource: "Richard II, Act 2, Scene 3",
     category: "Grammar",
     difficulty: "Master"
+  },
+  {
+    id: "anthropomorphism",
+    name: "Anthropomorphism",
+    pronunciation: "an-thruh-puh-mawr-fiz-um",
+    definition: "Attributing human characteristics to non-human entities (gods, animals).",
+    etymology: "Greek: anthropos (human) + morphe (form)",
+    example: "The very stones prate of my whereabout.",
+    exampleSource: "Macbeth, Act 2, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
   },
   {
     id: "antimetabole",
@@ -78,6 +211,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "antiphrasis",
+    name: "Antiphrasis",
+    pronunciation: "an-tif-ruh-sis",
+    definition: "The use of a word in a sense opposite to its proper meaning; irony of one word.",
+    etymology: "Greek: anti (against) + phrasis (diction)",
+    example: "Here's a knock indeed! (said by the Porter regarding a gentle knock)",
+    exampleSource: "Macbeth, Act 2, Scene 3",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
     id: "antithesis",
     name: "Antithesis",
     pronunciation: "an-tith-uh-sis",
@@ -87,6 +231,28 @@ export const figures: Figure[] = [
     exampleSource: "Hamlet, Act 3, Scene 1",
     category: "Logic",
     difficulty: "Scholar"
+  },
+  {
+    id: "antonomasia",
+    name: "Antonomasia",
+    pronunciation: "an-tuh-no-may-zhuh",
+    definition: "Substitution of a title or epithet for a proper name.",
+    etymology: "Greek: anti (instead of) + onomazein (to name)",
+    example: "The Bard (for Shakespeare)",
+    exampleSource: "Common Usage",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "apophasis",
+    name: "Apophasis",
+    pronunciation: "uh-pof-uh-sis",
+    definition: "Bringing up a subject by pretending to deny it or pass over it.",
+    etymology: "Greek: apophanai (to say no)",
+    example: "I will not mention his many crimes, nor his theft, nor his lies...",
+    exampleSource: "Cicero (Classic Example)",
+    category: "Rhetoric",
+    difficulty: "Master"
   },
   {
     id: "aporia",
@@ -122,6 +288,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "archaism",
+    name: "Archaism",
+    pronunciation: "ar-kay-iz-um",
+    definition: "Use of an obsolete or old-fashioned word or phrase.",
+    etymology: "Greek: archaios (ancient)",
+    example: "Methinks, forsooth, thou art a knave.",
+    exampleSource: "Generic Tudor Example",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
     id: "assonance",
     name: "Assonance",
     pronunciation: "as-uh-nuhns",
@@ -131,6 +308,17 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 5, Scene 3",
     category: "Rhetoric",
     difficulty: "Apprentice"
+  },
+  {
+    id: "asteismus",
+    name: "Asteismus",
+    pronunciation: "as-tee-iz-mus",
+    definition: "Facetious or mocking wit; a polite or genteel irony.",
+    etymology: "Greek: asteios (of the city/witty)",
+    example: "Whatever you may say, I will not believe it.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
   },
   {
     id: "asyndeton",
@@ -154,6 +342,29 @@ export const figures: Figure[] = [
     category: "Rhetoric",
     difficulty: "Master"
   },
+  // B
+  {
+    id: "bdelygmia",
+    name: "Bdelygmia",
+    pronunciation: "del-ig-mee-uh",
+    definition: "Expression of hatred or abhorrence.",
+    etymology: "Greek: bdelygma (abomination)",
+    example: "You common cry of curs! whose breath I hate As reek o' the rotten fens...",
+    exampleSource: "Coriolanus, Act 3, Scene 3",
+    category: "Pathos",
+    difficulty: "Master"
+  },
+  {
+    id: "bomphiologia",
+    name: "Bomphiologia",
+    pronunciation: "bom-fee-oh-loh-jee-uh",
+    definition: "Bombastic, pompous speech; bragging.",
+    etymology: "Greek: bomphios (cocoon/swelling) + logos (word)",
+    example: "I have done the state some service, and they know't.",
+    exampleSource: "Othello, Act 5, Scene 2 (Othello's final defense)",
+    category: "Ethos",
+    difficulty: "Master"
+  },
   {
     id: "brachylogia",
     name: "Brachylogia",
@@ -164,6 +375,18 @@ export const figures: Figure[] = [
     exampleSource: "Troilus and Cressida, Act 3, Scene 3",
     category: "Grammar",
     difficulty: "Master"
+  },
+  // C
+  {
+    id: "cacophony",
+    name: "Cacophony",
+    pronunciation: "kuh-kof-uh-nee",
+    definition: "Harsh, discordant sounds.",
+    etymology: "Greek: kakos (bad) + phone (sound)",
+    example: "I detest / The rascal yelps of such a common herd.",
+    exampleSource: "Coriolanus (Adapted)",
+    category: "Rhetoric",
+    difficulty: "Scholar"
   },
   {
     id: "catachresis",
@@ -177,6 +400,28 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "catacosmesis",
+    name: "Catacosmesis",
+    pronunciation: "kat-uh-koz-mee-sis",
+    definition: "Ordering words from greatest to least in importance or dignity.",
+    etymology: "Greek: kata (down) + kosmesis (ordering)",
+    example: "The King, the Lord, the peasant.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "characterismus",
+    name: "Characterismus",
+    pronunciation: "ka-rak-ter-iz-mus",
+    definition: "Description of the body or mind of a person.",
+    etymology: "Greek: charakterismos (characterization)",
+    example: "She is the fairies' midwife, and she comes In shape no bigger than an agate-stone...",
+    exampleSource: "Romeo and Juliet, Act 1, Scene 4 (Queen Mab speech)",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
     id: "chiasmus",
     name: "Chiasmus",
     pronunciation: "ky-az-muhs",
@@ -188,6 +433,28 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "chronographia",
+    name: "Chronographia",
+    pronunciation: "kron-oh-graf-ee-uh",
+    definition: "Vivid description of a specific time.",
+    etymology: "Greek: chronos (time) + graphein (to write)",
+    example: "The grey-eyed morn smiles on the frowning night...",
+    exampleSource: "Romeo and Juliet, Act 2, Scene 3",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "circumlocution",
+    name: "Circumlocution (Periphrasis)",
+    pronunciation: "sir-kum-loh-kyoo-shun",
+    definition: "Talking around a subject; using more words than necessary.",
+    etymology: "Latin: circum (around) + loqui (to speak)",
+    example: "The moist star upon whose influence Neptune's empire stands.",
+    exampleSource: "Hamlet, Act 1, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
     id: "climax",
     name: "Climax (Gradatio)",
     pronunciation: "kly-maks",
@@ -196,6 +463,84 @@ export const figures: Figure[] = [
     example: "My conscience hath a thousand several tongues, And every tongue brings in a several tale, And every tale condemns me for a villain.",
     exampleSource: "Richard III, Act 5, Scene 3",
     category: "Logic",
+    difficulty: "Scholar"
+  },
+  {
+    id: "commoratio",
+    name: "Commoratio",
+    pronunciation: "kom-uh-rah-she-oh",
+    definition: "Dwelling on a point by repeating it in different words.",
+    etymology: "Latin: commorari (to linger)",
+    example: "He is deceased, he is dead, he is gone.",
+    exampleSource: "Generic Rhetorical Example",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "compar",
+    name: "Compar",
+    pronunciation: "kom-par",
+    definition: "Balanced clauses or sentences of equal length (Isocolon).",
+    etymology: "Latin: compar (equal)",
+    example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
+    exampleSource: "Richard III, Act 1, Scene 2",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "conduplicatio",
+    name: "Conduplicatio",
+    pronunciation: "kon-doo-pluh-kay-she-oh",
+    definition: "Repetition of a key word over successive phrases.",
+    etymology: "Latin: conduplicare (to double)",
+    example: "The strength of the constitution lies in the will of the people; the will of the people is the source of all power.",
+    exampleSource: "Generic Political Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "congeries",
+    name: "Congeries",
+    pronunciation: "kon-jeer-eez",
+    definition: "A heap or pile of words (Accumulation).",
+    etymology: "Latin: congerere (to bring together)",
+    example: "Lies, damned lies, and statistics.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "consociatio",
+    name: "Consociatio",
+    pronunciation: "kon-soh-she-ay-she-oh",
+    definition: "Association of words or ideas.",
+    etymology: "Latin: consociare (to associate)",
+    example: "To think of one is to think of the other.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "consonance",
+    name: "Consonance",
+    pronunciation: "kon-suh-nuhns",
+    definition: "Repetition of consonant sounds within or at the end of words.",
+    etymology: "Latin: consonare (to sound together)",
+    example: "A springful of larks in a rolling cloud...",
+    exampleSource: "Dylan Thomas (Classic Example)",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  // D
+  {
+    id: "dehortatio",
+    name: "Dehortatio",
+    pronunciation: "dee-hor-tay-she-oh",
+    definition: "Dissuasion; advice against doing something.",
+    etymology: "Latin: dehortari (to dissuade)",
+    example: "Neither a borrower nor a lender be.",
+    exampleSource: "Hamlet, Act 1, Scene 3",
+    category: "Ethos",
     difficulty: "Scholar"
   },
   {
@@ -210,6 +555,128 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "dialysis",
+    name: "Dialysis",
+    pronunciation: "dy-al-uh-sis",
+    definition: "Setting out arguments in an 'either/or' fashion.",
+    etymology: "Greek: dialysis (separation)",
+    example: "If you are honest, you will be hated by men; if you are dishonest, you will be hated by the gods.",
+    exampleSource: "Aristotle (Classic Example)",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "diaphora",
+    name: "Diaphora",
+    pronunciation: "dy-af-er-uh",
+    definition: "Repetition of a common name so as to perform two logical functions: to designate an individual and to signify the qualities connoted by that name.",
+    etymology: "Greek: diaphora (difference)",
+    example: "Boys will be boys.",
+    exampleSource: "Common Proverb",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
+  {
+    id: "diatyposis",
+    name: "Diatyposis",
+    pronunciation: "dy-uh-ti-poh-sis",
+    definition: "Vivid description or advice given to someone.",
+    etymology: "Greek: diatyposis (formation/instruction)",
+    example: "Give every man thy ear, but few thy voice...",
+    exampleSource: "Hamlet, Act 1, Scene 3 (Polonius's advice)",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "dicaeologia",
+    name: "Dicaeologia",
+    pronunciation: "dy-kee-uh-loh-jee-uh",
+    definition: "Defending one's words or acts with reasonable excuses.",
+    etymology: "Greek: dikaiologia (plea in defense)",
+    example: "I did not see you, sir, and I was deep in thought.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "dilemma",
+    name: "Dilemma",
+    pronunciation: "di-lem-uh",
+    definition: "Offering two choices, both of which are unfavorable.",
+    etymology: "Greek: di (two) + lemma (premise)",
+    example: "If I speak, I am condemned; if I stay silent, I am damned.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "dirimens_copulatio",
+    name: "Dirimens Copulatio",
+    pronunciation: "di-ri-mens kop-yoo-lay-she-oh",
+    definition: "Mentioning a balancing or opposing fact to prevent the argument from being one-sided.",
+    etymology: "Latin: separating union",
+    example: "The car is beautiful, but it runs poorly.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "distinctio",
+    name: "Distinctio",
+    pronunciation: "dis-tink-she-oh",
+    definition: "Explicit definition of or elaboration upon the meaning or meanings of a particular word.",
+    etymology: "Latin: distinctio (distinction)",
+    example: "By 'virtue', I do not mean the absence of vice, but the presence of active good.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
+  // E
+  {
+    id: "ecphonesis",
+    name: "Ecphonesis",
+    pronunciation: "ek-foh-nee-sis",
+    definition: "An emotional exclamation.",
+    etymology: "Greek: ekphonesis (exclamation)",
+    example: "O, woe is me, To have seen what I have seen, see what I see!",
+    exampleSource: "Hamlet, Act 3, Scene 1",
+    category: "Pathos",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "effictio",
+    name: "Effictio",
+    pronunciation: "ef-fik-she-oh",
+    definition: "A detailed description of a person's physical attributes.",
+    etymology: "Latin: effingere (to fashion)",
+    example: "Her eyes were like stars, her lips like rubies...",
+    exampleSource: "Generic Renaissance Poetry",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "ellipsis",
+    name: "Ellipsis",
+    pronunciation: "ih-lip-sis",
+    definition: "Omission of a word or words readily implied by context.",
+    etymology: "Greek: elleipsis (omission)",
+    example: "I will [go] to Ireland.",
+    exampleSource: "Henry IV Part 1, Act 3, Scene 1",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "enallage",
+    name: "Enallage",
+    pronunciation: "en-al-uh-jee",
+    definition: "Substitution of one grammatical form for another (similar to Anthimeria).",
+    etymology: "Greek: enallage (interchange)",
+    example: "Is there not wars? Is there not employment?",
+    exampleSource: "Henry IV Part 2, Act 1, Scene 2",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "enargia",
     name: "Enargia",
     pronunciation: "en-ar-jee-uh",
@@ -218,6 +685,28 @@ export const figures: Figure[] = [
     example: "The barge she sat in, like a burnish'd throne, Burn'd on the water: the poop was beaten gold...",
     exampleSource: "Antony and Cleopatra, Act 2, Scene 2",
     category: "Pathos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "enthymeme",
+    name: "Enthymeme",
+    pronunciation: "en-thuh-meem",
+    definition: "A syllogism with one premise implied rather than expressed.",
+    etymology: "Greek: enthymema (thought/piece of reasoning)",
+    example: "He is a man, therefore he is mortal. (Implied: All men are mortal)",
+    exampleSource: "Aristotle (Classic Logic)",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "enumeratio",
+    name: "Enumeratio",
+    pronunciation: "ee-noo-muh-ray-she-oh",
+    definition: "Partitioning a subject into its constituent parts.",
+    etymology: "Latin: enumerare (to count out)",
+    example: "Much have I travell'd in the realms of gold, And many goodly states and kingdoms seen...",
+    exampleSource: "Keats (Classic Example)",
+    category: "Logic",
     difficulty: "Scholar"
   },
   {
@@ -232,6 +721,83 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "epanaphora",
+    name: "Epanaphora",
+    pronunciation: "ep-uh-naf-er-uh",
+    definition: "Same as Anaphora: Repetition at the beginning.",
+    etymology: "Greek: epanaphora (recurrence)",
+    example: "Mad world! Mad kings! Mad composition!",
+    exampleSource: "King John, Act 2, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "epanodos",
+    name: "Epanodos",
+    pronunciation: "ep-an-oh-dos",
+    definition: "Returning to the main terms of a subject to explain them in detail.",
+    etymology: "Greek: epanodos (return)",
+    example: "He saved the state and destroyed the tyrant; the state by his wisdom, the tyrant by his sword.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "epanthodos",
+    name: "Epanthodos",
+    pronunciation: "ep-an-thoh-dos",
+    definition: "Return to a previous statement.",
+    etymology: "Greek: variation of epanodos",
+    example: "To return to my point...",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "epicrisis",
+    name: "Epicrisis",
+    pronunciation: "ep-i-kry-sis",
+    definition: "Commenting on a passage just cited.",
+    etymology: "Greek: epikrisis (determination)",
+    example: "He said he would do it, which I very much doubt.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
+  {
+    id: "epiphonema",
+    name: "Epiphonema",
+    pronunciation: "ep-i-foh-nee-muh",
+    definition: "A striking summary or exclamation at the end of a passage.",
+    etymology: "Greek: epiphonema (exclamation)",
+    example: "So much for the first point.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "epiphora",
+    name: "Epiphora",
+    pronunciation: "ih-pif-er-uh",
+    definition: "Same as Epistrophe: Repetition at the end.",
+    etymology: "Greek: epiphora (bringing to)",
+    example: "When I was a child, I spake as a child, I understood as a child...",
+    exampleSource: "1 Corinthians 13:11",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "epiplexis",
+    name: "Epiplexis",
+    pronunciation: "ep-i-plek-sis",
+    definition: "Asking questions to reproach or grieve rather than to elicit information.",
+    etymology: "Greek: epiplexis (rebuke)",
+    example: "Have you no eyes? Have you no shame?",
+    exampleSource: "Hamlet, Act 3, Scene 4",
+    category: "Pathos",
+    difficulty: "Master"
+  },
+  {
     id: "epistrophe",
     name: "Epistrophe",
     pronunciation: "ih-pis-truh-fee",
@@ -241,6 +807,17 @@ export const figures: Figure[] = [
     exampleSource: "The Merchant of Venice, Act 3, Scene 3",
     category: "Rhetoric",
     difficulty: "Scholar"
+  },
+  {
+    id: "epithet",
+    name: "Epithet",
+    pronunciation: "ep-i-thet",
+    definition: "Adjective or descriptive phrase expressing a quality characteristic of the person or thing mentioned.",
+    etymology: "Greek: epithetos (added)",
+    example: "Star-crossed lovers.",
+    exampleSource: "Romeo and Juliet, Prologue",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
   },
   {
     id: "epizeuxis",
@@ -254,6 +831,39 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "erotema",
+    name: "Erotema",
+    pronunciation: "er-oh-tee-muh",
+    definition: "Rhetorical question.",
+    etymology: "Greek: erotema (question)",
+    example: "Shall I compare thee to a summer's day?",
+    exampleSource: "Sonnet 18",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "ethopoeia",
+    name: "Ethopoeia",
+    pronunciation: "eth-oh-pee-uh",
+    definition: "Description and portrayal of a character's natural propensities, manners, and affections.",
+    etymology: "Greek: ethos (character) + poiein (to make)",
+    example: "A portrayal of a miser or a flatterer.",
+    exampleSource: "Theophrastus (Characters)",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "eucharistia",
+    name: "Eucharistia",
+    pronunciation: "yoo-kuh-ris-tee-uh",
+    definition: "Giving thanks.",
+    etymology: "Greek: eucharistia (gratitude)",
+    example: "I thank my God for my humility.",
+    exampleSource: "Richard III, Act 2, Scene 1",
+    category: "Ethos",
+    difficulty: "Apprentice"
+  },
+  {
     id: "euphemism",
     name: "Euphemism",
     pronunciation: "yoo-fuh-miz-uhm",
@@ -265,6 +875,86 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "eustathia",
+    name: "Eustathia",
+    pronunciation: "yoo-stay-thee-uh",
+    definition: "Promise of constancy or resolution.",
+    etymology: "Greek: eustatheia (stability)",
+    example: "I will be true to thee, come what may.",
+    exampleSource: "Generic Vow",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "exergasia",
+    name: "Exergasia",
+    pronunciation: "ek-ser-gay-zhuh",
+    definition: "Repetition of the same idea, changing the words, to explain or elaborate.",
+    etymology: "Greek: exergasia (working out)",
+    example: "He was a man of no virtue, a scoundrel, a knave, a rogue.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "expeditio",
+    name: "Expeditio",
+    pronunciation: "eks-puh-dish-ee-oh",
+    definition: "Listing various possibilities and eliminating all but one.",
+    etymology: "Latin: expeditio (expedition/arrangement)",
+    example: "We could do X, but it's too expensive. We could do Y, but it's too slow. Therefore, we must do Z.",
+    exampleSource: "Generic Logic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "exuscitatio",
+    name: "Exuscitatio",
+    pronunciation: "eks-us-si-tay-she-oh",
+    definition: "Stirring up the audience's emotions.",
+    etymology: "Latin: excitare (to wake up)",
+    example: "Friends, Romans, countrymen, lend me your ears!",
+    exampleSource: "Julius Caesar, Act 3, Scene 2",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
+  // F
+  {
+    id: "fable",
+    name: "Fable",
+    pronunciation: "fay-bul",
+    definition: "A short story, typically with animals as characters, conveying a moral.",
+    etymology: "Latin: fabula (story)",
+    example: "Aesop's Fables",
+    exampleSource: "Classical Tradition",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  // G
+  {
+    id: "gnome",
+    name: "Gnome",
+    pronunciation: "nohm",
+    definition: "A pithy saying or maxim; a proverb.",
+    etymology: "Greek: gnome (opinion/judgment)",
+    example: "All that glisters is not gold.",
+    exampleSource: "The Merchant of Venice, Act 2, Scene 7",
+    category: "Ethos",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "gradatio",
+    name: "Gradatio",
+    pronunciation: "gruh-day-she-oh",
+    definition: "Climax; ascending order.",
+    etymology: "Latin: gradatio (steps)",
+    example: "I saw, I desired, I acquired.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
+  // H
+  {
     id: "hendiadys",
     name: "Hendiadys",
     pronunciation: "hen-dy-uh-dis",
@@ -272,6 +962,39 @@ export const figures: Figure[] = [
     etymology: "Greek: hen dia duoin (one through two)",
     example: "It is a tale... full of sound and fury.",
     exampleSource: "Macbeth, Act 5, Scene 5",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
+    id: "homeoptoton",
+    name: "Homeoptoton",
+    pronunciation: "hoh-mee-op-tuh-ton",
+    definition: "Ending the last parts of words with the same syllable or letter (rhyme in prose).",
+    etymology: "Greek: homoios (like) + ptotos (fallen/case)",
+    example: "In activity commendable, in commonwealth profitable.",
+    exampleSource: "Euphues (John Lyly)",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "homeoteleuton",
+    name: "Homeoteleuton",
+    pronunciation: "hoh-mee-oh-tel-yoo-ton",
+    definition: "A series of words with the same or similar endings.",
+    etymology: "Greek: homoios (like) + teleute (ending)",
+    example: "He is a man of great agility, ability, and stability.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "hypallage",
+    name: "Hypallage",
+    pronunciation: "hy-pal-uh-jee",
+    definition: "Reversal of syntactic relation; transferred epithet.",
+    etymology: "Greek: hypallage (interchange)",
+    example: "The trumpet's loud clangor excites us to arms. (Instead of 'excites arms to us')",
+    exampleSource: "Dryden (Classic Example)",
     category: "Grammar",
     difficulty: "Master"
   },
@@ -309,6 +1032,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "hypozeuxis",
+    name: "Hypozeuxis",
+    pronunciation: "hy-poh-zook-sis",
+    definition: "The use of a separate verb for each subject in a series of clauses (opposite of Zeugma).",
+    etymology: "Greek: hypo (under) + zeugnynai (to yoke)",
+    example: "The King went to the palace, the Queen went to the garden, the Prince went to the stable.",
+    exampleSource: "Generic Example",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "hysteron_proteron",
     name: "Hysteron Proteron",
     pronunciation: "his-ter-on pro-ter-on",
@@ -319,11 +1053,45 @@ export const figures: Figure[] = [
     category: "Logic",
     difficulty: "Master"
   },
+  // I
+  {
+    id: "icon",
+    name: "Icon",
+    pronunciation: "eye-kon",
+    definition: "Painting a resemblance by imagery.",
+    etymology: "Greek: eikon (image)",
+    example: "He looks like a lion in the field.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "inclusio",
+    name: "Inclusio",
+    pronunciation: "in-kloo-zee-oh",
+    definition: "Beginning and ending a passage with the same word (Epanalepsis at a larger scale).",
+    etymology: "Latin: inclusio (enclosure)",
+    example: "A psalm beginning and ending with 'Hallelujah'.",
+    exampleSource: "Biblical Tradition",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "interrogatio",
+    name: "Interrogatio",
+    pronunciation: "in-ter-uh-gah-she-oh",
+    definition: "Rhetorical question aimed at proving a point.",
+    etymology: "Latin: interrogare (to ask)",
+    example: "Who is here so base that would be a bondman?",
+    exampleSource: "Julius Caesar, Act 3, Scene 2",
+    category: "Logic",
+    difficulty: "Scholar"
+  },
   {
     id: "irony",
     name: "Irony",
     pronunciation: "eye-ruh-nee",
-    definition: "Expression of something which is contrary to the intended meaning; the words say one thing but mean another.",
+    definition: "Expression of something which is contrary to the intended meaning.",
     etymology: "Greek: eironeia (dissimulation)",
     example: "And Brutus is an honorable man.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -341,6 +1109,19 @@ export const figures: Figure[] = [
     category: "Rhetoric",
     difficulty: "Scholar"
   },
+  // K
+  {
+    id: "kenning",
+    name: "Kenning",
+    pronunciation: "ken-ing",
+    definition: "A metaphorical compound word or phrase used as a synonym for a common noun.",
+    etymology: "Old Norse: kenna (to know/perceive)",
+    example: "Whale-road (sea); Battle-sweat (blood)",
+    exampleSource: "Beowulf (Old English Tradition)",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  // L
   {
     id: "litotes",
     name: "Litotes",
@@ -352,16 +1133,127 @@ export const figures: Figure[] = [
     category: "Logic",
     difficulty: "Scholar"
   },
+  // M
+  {
+    id: "macrologia",
+    name: "Macrologia",
+    pronunciation: "mak-roh-loh-jee-uh",
+    definition: "Long-winded speech; unnecessary detail.",
+    etymology: "Greek: makros (long) + logos (speech)",
+    example: "Polonius's speeches.",
+    exampleSource: "Hamlet",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "malapropism",
+    name: "Malapropism",
+    pronunciation: "mal-uh-prop-iz-um",
+    definition: "Mistaken use of a word in place of a similar-sounding one.",
+    etymology: "French: mal à propos (inappropriate)",
+    example: "Comparisons are odorous. (odious)",
+    exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "martyria",
+    name: "Martyria",
+    pronunciation: "mar-tir-ee-uh",
+    definition: "Confirming something by one's own experience.",
+    etymology: "Greek: martyria (testimony)",
+    example: "I know this to be true, for I saw it with mine own eyes.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "meiosis",
+    name: "Meiosis",
+    pronunciation: "my-oh-sis",
+    definition: "Understatement to lessen the importance of something.",
+    etymology: "Greek: meiosis (lessening)",
+    example: "A scratch, a scratch; marry, 'tis enough.",
+    exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "membrum",
+    name: "Membrum",
+    pronunciation: "mem-brum",
+    definition: "A clause or sentence that is part of a larger sentence.",
+    etymology: "Latin: membrum (limb)",
+    example: "To be, or not to be...",
+    exampleSource: "Hamlet, Act 3, Scene 1",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "mesarchia",
+    name: "Mesarchia",
+    pronunciation: "mes-ar-kee-uh",
+    definition: "Repetition of the same word at the beginning and middle of a sentence.",
+    etymology: "Greek: mesos (middle) + arche (beginning)",
+    example: "The King is dead, long live the King.",
+    exampleSource: "Traditional Proclamation",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "mesodiplosis",
+    name: "Mesodiplosis",
+    pronunciation: "mes-oh-di-ploh-sis",
+    definition: "Repetition of the same word in the middle of successive sentences.",
+    etymology: "Greek: mesos (middle) + diplosis (doubling)",
+    example: "We are troubled on every side, yet not distressed; we are perplexed, but not in despair.",
+    exampleSource: "2 Corinthians 4:8",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "metalepsis",
+    name: "Metalepsis",
+    pronunciation: "met-uh-lep-sis",
+    definition: "Referencing one thing through another remotely related thing; a double metonymy.",
+    etymology: "Greek: metalepsis (participation)",
+    example: "Was this the face that launched a thousand ships?",
+    exampleSource: "Doctor Faustus (Marlowe)",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
   {
     id: "metaphor",
     name: "Metaphor",
     pronunciation: "met-uh-fawr",
     definition: "Implicit comparison between two unlike things without using 'like' or 'as'.",
     etymology: "Greek: metapherein (to transfer)",
-    example: "All the world's a stage, and all the men and women merely players.",
+    example: "All the world's a stage.",
     exampleSource: "As You Like It, Act 2, Scene 7",
     category: "Rhetoric",
     difficulty: "Apprentice"
+  },
+  {
+    id: "metaplasmus",
+    name: "Metaplasmus",
+    pronunciation: "met-uh-plaz-mus",
+    definition: "Alteration of the spelling of a word.",
+    etymology: "Greek: metaplasmos (remodeling)",
+    example: "'Tis (for It is)",
+    exampleSource: "Common Poetic Usage",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "metastasis",
+    name: "Metastasis",
+    pronunciation: "muh-tas-tuh-sis",
+    definition: "Passing over an issue quickly; or turning back an objection against the one who made it.",
+    etymology: "Greek: metastasis (removal)",
+    example: "You say I am a sinner? You are the greater sinner!",
+    exampleSource: "Generic Argument",
+    category: "Logic",
+    difficulty: "Master"
   },
   {
     id: "metonymy",
@@ -369,10 +1261,122 @@ export const figures: Figure[] = [
     pronunciation: "muh-ton-uh-mee",
     definition: "Substitution of some attributive or suggestive word for what is actually meant.",
     etymology: "Greek: meta (change) + onoma (name)",
-    example: "Doublet and hose ought to show itself courageous to petticoat.",
-    exampleSource: "As You Like It, Act 2, Scene 4",
+    example: "The pen is mightier than the sword.",
+    exampleSource: "Bulwer-Lytton",
     category: "Rhetoric",
     difficulty: "Scholar"
+  },
+  {
+    id: "mimesis",
+    name: "Mimesis",
+    pronunciation: "mi-mee-sis",
+    definition: "Imitation of another person's speech or gestures.",
+    etymology: "Greek: mimesis (imitation)",
+    example: "Falstaff imitating the King.",
+    exampleSource: "Henry IV Part 1",
+    category: "Ethos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "mycterismus",
+    name: "Mycterismus",
+    pronunciation: "mik-ter-iz-mus",
+    definition: "A subtle mock or sneer.",
+    etymology: "Greek: mykterizein (to sneer)",
+    example: "You are a very worthy gentleman... (said sarcastically)",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  // N
+  {
+    id: "neologia",
+    name: "Neologia",
+    pronunciation: "nee-oh-loh-jee-uh",
+    definition: "Coining a new word.",
+    etymology: "Greek: neos (new) + logos (word)",
+    example: "Eyeball, assassination, lonely (all coined by Shakespeare).",
+    exampleSource: "Shakespeare's Works",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "noema",
+    name: "Noema",
+    pronunciation: "noh-ee-muh",
+    definition: "Speech that is obscure or subtle.",
+    etymology: "Greek: noema (thought)",
+    example: "Riddles or dark sayings.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  // O
+  {
+    id: "objurgatio",
+    name: "Objurgatio",
+    pronunciation: "ob-jur-gay-she-oh",
+    definition: "Scolding or rebuking someone.",
+    etymology: "Latin: objurgare (to chide)",
+    example: "Get thee to a nunnery!",
+    exampleSource: "Hamlet, Act 3, Scene 1",
+    category: "Ethos",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "obsecratio",
+    name: "Obsecratio",
+    pronunciation: "ob-seh-kray-she-oh",
+    definition: "Beseeching or imploring.",
+    etymology: "Latin: obsecrare (to beseech)",
+    example: "I do beseech you...",
+    exampleSource: "Othello, Act 3, Scene 3",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "obtestatio",
+    name: "Obtestatio",
+    pronunciation: "ob-tes-tay-she-oh",
+    definition: "Calling upon God or others as witnesses.",
+    etymology: "Latin: obtestari (to call as witness)",
+    example: "As God is my witness!",
+    exampleSource: "Generic Vow",
+    category: "Ethos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "ominasio",
+    name: "Ominasio",
+    pronunciation: "om-i-nay-she-oh",
+    definition: "Predicting a bad outcome to dissuade someone.",
+    etymology: "Latin: ominari (to presage)",
+    example: "If you go, you will surely die.",
+    exampleSource: "Generic Warning",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "omoeoptoton",
+    name: "Omoeoptoton",
+    pronunciation: "oh-mee-op-tuh-ton",
+    definition: "Similar case endings (see Homeoptoton).",
+    etymology: "Greek: homoios (like)",
+    example: "Loving, moving, living.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "onedismus",
+    name: "Onedismus",
+    pronunciation: "on-uh-diz-mus",
+    definition: "Reproaching someone for their ingratitude or impiety.",
+    etymology: "Greek: oneidismos (reproach)",
+    example: "I gave you life, and you give me death.",
+    exampleSource: "King Lear (Thematic)",
+    category: "Pathos",
+    difficulty: "Master"
   },
   {
     id: "onomatopoeia",
@@ -386,6 +1390,17 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "optatio",
+    name: "Optatio",
+    pronunciation: "op-tay-she-oh",
+    definition: "Expressing a wish or desire.",
+    etymology: "Latin: optare (to wish)",
+    example: "O that this too too solid flesh would melt...",
+    exampleSource: "Hamlet, Act 1, Scene 2",
+    category: "Pathos",
+    difficulty: "Scholar"
+  },
+  {
     id: "oxymoron",
     name: "Oxymoron",
     pronunciation: "ok-si-mawr-on",
@@ -395,6 +1410,40 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
     category: "Logic",
     difficulty: "Scholar"
+  },
+  // P
+  {
+    id: "palilogia",
+    name: "Palilogia",
+    pronunciation: "pal-uh-loh-jee-uh",
+    definition: "Repetition of a word for emphasis.",
+    etymology: "Greek: palin (again) + logos (word)",
+    example: "Hamlet, Hamlet! (Ghost calling)",
+    exampleSource: "Hamlet",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "parable",
+    name: "Parable",
+    pronunciation: "par-uh-bul",
+    definition: "A simple story used to illustrate a moral or spiritual lesson.",
+    etymology: "Greek: parabole (comparison)",
+    example: "The Parable of the Sower",
+    exampleSource: "Biblical",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "paradiastole",
+    name: "Paradiastole",
+    pronunciation: "par-uh-dy-as-tuh-lee",
+    definition: "Reframing a vice as a virtue (e.g., calling rashness 'bravery').",
+    etymology: "Greek: paradiastole (distinction)",
+    example: "He is not miserly, he is prudent.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
   },
   {
     id: "paradox",
@@ -408,6 +1457,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "paragoge",
+    name: "Paragoge",
+    pronunciation: "par-uh-goh-jee",
+    definition: "Adding a letter or syllable to the end of a word.",
+    etymology: "Greek: paragoge (leading past)",
+    example: "Withouten (for without)",
+    exampleSource: "Archaic Usage",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "paralipsis",
     name: "Paralipsis",
     pronunciation: "par-uh-lip-sis",
@@ -417,6 +1477,28 @@ export const figures: Figure[] = [
     exampleSource: "Julius Caesar, Act 3, Scene 2",
     category: "Rhetoric",
     difficulty: "Master"
+  },
+  {
+    id: "parallelism",
+    name: "Parallelism",
+    pronunciation: "par-uh-lel-iz-um",
+    definition: "Similarity of structure in a pair or series of related words, phrases, or clauses.",
+    etymology: "Greek: parallelos (beside one another)",
+    example: "She loved me for the dangers I had passed, And I loved her that she did pity them.",
+    exampleSource: "Othello, Act 1, Scene 3",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "paramythia",
+    name: "Paramythia",
+    pronunciation: "par-uh-mith-ee-uh",
+    definition: "Consoling or encouraging someone.",
+    etymology: "Greek: paramythia (consolation)",
+    example: "Be of good cheer...",
+    exampleSource: "Generic Comfort",
+    category: "Pathos",
+    difficulty: "Scholar"
   },
   {
     id: "parenthesis",
@@ -430,6 +1512,17 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "pareuresis",
+    name: "Pareuresis",
+    pronunciation: "par-yoo-ree-sis",
+    definition: "Offering an excuse or pretext.",
+    etymology: "Greek: pareuresis (pretext)",
+    example: "I would have come, but...",
+    exampleSource: "Generic Excuse",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
     id: "parison",
     name: "Parison",
     pronunciation: "par-uh-son",
@@ -439,6 +1532,61 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 1, Scene 5",
     category: "Rhetoric",
     difficulty: "Master"
+  },
+  {
+    id: "paroemion",
+    name: "Paroemion",
+    pronunciation: "puh-ree-mee-on",
+    definition: "Excessive alliteration.",
+    etymology: "Greek: paroimoios (nearly like)",
+    example: "The preyful princess pierced and prick'd a pretty pleasing pricket.",
+    exampleSource: "Love's Labour's Lost, Act 4, Scene 2",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "paromoiosis",
+    name: "Paromoiosis",
+    pronunciation: "par-oh-moy-oh-sis",
+    definition: "Parallelism of sound between the words of adjacent clauses (rhyme or assonance).",
+    etymology: "Greek: paromoiosis (assimilation)",
+    example: "To err is human, to forgive divine.",
+    exampleSource: "Pope (Classic Example)",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "paronomasia",
+    name: "Paronomasia",
+    pronunciation: "par-uh-no-may-zhuh",
+    definition: "Pun or wordplay.",
+    etymology: "Greek: para (beside) + onoma (name)",
+    example: "Ask for me tomorrow, and you shall find me a grave man.",
+    exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "parrhesia",
+    name: "Parrhesia",
+    pronunciation: "par-ree-zhuh",
+    definition: "Frankness of speech; speaking one's mind boldly.",
+    etymology: "Greek: pan (all) + rhesis (speech)",
+    example: "I must be cruel, only to be kind.",
+    exampleSource: "Hamlet, Act 3, Scene 4",
+    category: "Ethos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "pathopoeia",
+    name: "Pathopoeia",
+    pronunciation: "path-oh-pee-uh",
+    definition: "Arousing passion or emotion.",
+    etymology: "Greek: pathos (suffering) + poiein (to make)",
+    example: "A moving speech.",
+    exampleSource: "Generic Example",
+    category: "Pathos",
+    difficulty: "Scholar"
   },
   {
     id: "periphrasis",
@@ -452,6 +1600,17 @@ export const figures: Figure[] = [
     difficulty: "Scholar"
   },
   {
+    id: "perissologia",
+    name: "Perissologia",
+    pronunciation: "puh-ris-uh-loh-jee-uh",
+    definition: "Superfluity of words; pleonasm.",
+    etymology: "Greek: perissos (excessive) + logos (word)",
+    example: "I saw it with my own eyes.",
+    exampleSource: "Generic Example",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "personification",
     name: "Personification",
     pronunciation: "per-son-uh-fi-kay-shun",
@@ -461,6 +1620,28 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
     category: "Pathos",
     difficulty: "Apprentice"
+  },
+  {
+    id: "philophronesis",
+    name: "Philophronesis",
+    pronunciation: "fil-oh-froh-nee-sis",
+    definition: "Pacifying someone with gentle speech.",
+    etymology: "Greek: philophronesis (friendliness)",
+    example: "Good night, sweet prince.",
+    exampleSource: "Hamlet, Act 5, Scene 2",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "pleonasm",
+    name: "Pleonasm",
+    pronunciation: "plee-uh-naz-um",
+    definition: "Use of more words than necessary to convey meaning.",
+    etymology: "Greek: pleonasmos (excess)",
+    example: "This was the most unkindest cut of all.",
+    exampleSource: "Julius Caesar, Act 3, Scene 2",
+    category: "Grammar",
+    difficulty: "Scholar"
   },
   {
     id: "ploce",
@@ -496,6 +1677,72 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "pragmatographia",
+    name: "Pragmatographia",
+    pronunciation: "prag-mat-uh-graf-ee-uh",
+    definition: "Vivid description of an action or event.",
+    etymology: "Greek: pragma (deed) + graphein (to write)",
+    example: "The description of the battle in Henry V.",
+    exampleSource: "Henry V",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "procatalepsis",
+    name: "Procatalepsis",
+    pronunciation: "proh-kat-uh-lep-sis",
+    definition: "Anticipating an objection and answering it.",
+    etymology: "Greek: prokatalepsis (anticipation)",
+    example: "You may say I am a dreamer, but I am not the only one.",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "prolepsis",
+    name: "Prolepsis",
+    pronunciation: "proh-lep-sis",
+    definition: "Speaking of something future as if already done or existing.",
+    etymology: "Greek: prolepsis (anticipation)",
+    example: "I am dead, Horatio.",
+    exampleSource: "Hamlet, Act 5, Scene 2 (before he is actually dead)",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
+    id: "prosopographia",
+    name: "Prosopographia",
+    pronunciation: "pros-uh-poh-graf-ee-uh",
+    definition: "Description of a person's face or looks.",
+    etymology: "Greek: prosopon (face) + graphein (to write)",
+    example: "The description of Cleopatra.",
+    exampleSource: "Antony and Cleopatra",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "prosopopoeia",
+    name: "Prosopopoeia",
+    pronunciation: "pros-uh-poh-pee-uh",
+    definition: "Personification; or introducing an imaginary or absent person as speaking.",
+    etymology: "Greek: prosopon (person) + poiein (to make)",
+    example: "If our country could speak...",
+    exampleSource: "Cicero (Classic Example)",
+    category: "Pathos",
+    difficulty: "Master"
+  },
+  {
+    id: "prosthesis",
+    name: "Prosthesis",
+    pronunciation: "pros-thuh-sis",
+    definition: "Adding a letter or syllable to the beginning of a word.",
+    etymology: "Greek: prosthesis (addition)",
+    example: "Beweep (for weep)",
+    exampleSource: "Sonnet 29",
+    category: "Grammar",
+    difficulty: "Master"
+  },
+  {
     id: "pun",
     name: "Pun (Paronomasia)",
     pronunciation: "pun",
@@ -507,14 +1754,49 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "pysma",
+    name: "Pysma",
+    pronunciation: "piz-muh",
+    definition: "Asking a series of questions requiring diverse answers.",
+    etymology: "Greek: pysma (question)",
+    example: "Wherefore? To what end? By whose motion?",
+    exampleSource: "Generic Interrogation",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  // R
+  {
+    id: "restrictio",
+    name: "Restrictio",
+    pronunciation: "ree-strik-she-oh",
+    definition: "Making an exception to a previously made statement.",
+    etymology: "Latin: restrictio (restriction)",
+    example: "I will do anything for love, but I won't do that.",
+    exampleSource: "Meat Loaf (Modern Classic)",
+    category: "Logic",
+    difficulty: "Apprentice"
+  },
+  {
     id: "rhetorical_question",
     name: "Rhetorical Question",
     pronunciation: "ri-tor-i-kuh l kwes-chuh n",
     definition: "Asking a question, not for the purpose of eliciting an answer but to assert or deny something obliquely.",
     etymology: "Greek: erotema (question)",
-    example: "If you prick us, do we not bleed? If you tickle us, do we not laugh?",
+    example: "If you prick us, do we not bleed?",
     exampleSource: "The Merchant of Venice, Act 3, Scene 1",
     category: "Pathos",
+    difficulty: "Apprentice"
+  },
+  // S
+  {
+    id: "sarcasmus",
+    name: "Sarcasmus",
+    pronunciation: "sar-kaz-mus",
+    definition: "Bitter and mocking irony.",
+    etymology: "Greek: sarkazein (to tear flesh)",
+    example: "Excellent! I smell a rat.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
     difficulty: "Apprentice"
   },
   {
@@ -529,6 +1811,28 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "sententia",
+    name: "Sententia",
+    pronunciation: "sen-ten-she-uh",
+    definition: "Quoting a maxim or wise saying to apply a general truth to the situation.",
+    etymology: "Latin: sententia (opinion)",
+    example: "The quality of mercy is not strain'd.",
+    exampleSource: "The Merchant of Venice, Act 4, Scene 1",
+    category: "Ethos",
+    difficulty: "Scholar"
+  },
+  {
+    id: "sermocinatio",
+    name: "Sermocinatio",
+    pronunciation: "ser-moh-sin-ay-she-oh",
+    definition: "The speaker answers the remarks or questions of a pretended person.",
+    etymology: "Latin: sermocinari (to discourse)",
+    example: "You will ask, 'Why did you do it?' I answer...",
+    exampleSource: "Generic Example",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
     id: "simile",
     name: "Simile",
     pronunciation: "sim-uh-lee",
@@ -540,15 +1844,48 @@ export const figures: Figure[] = [
     difficulty: "Apprentice"
   },
   {
+    id: "solecism",
+    name: "Solecism",
+    pronunciation: "sol-uh-siz-um",
+    definition: "Grammatical mistake or absurdity.",
+    etymology: "Greek: soloikos (speaking incorrectly)",
+    example: "This was the most unkindest cut of all (Double Superlative).",
+    exampleSource: "Julius Caesar, Act 3, Scene 2",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "sorites",
+    name: "Sorites",
+    pronunciation: "suh-ry-teez",
+    definition: "A chain of syllogisms.",
+    etymology: "Greek: soros (heap)",
+    example: "A leads to B, B leads to C, C leads to D, therefore A leads to D.",
+    exampleSource: "Generic Logic",
+    category: "Logic",
+    difficulty: "Master"
+  },
+  {
     id: "stichomythia",
     name: "Stichomythia",
     pronunciation: "stik-uh-mith-ee-uh",
-    definition: "Dialogue in which two characters speak alternate lines of verse, used as a stylistic device in ancient Greek drama.",
+    definition: "Dialogue in which two characters speak alternate lines of verse.",
     etymology: "Greek: stichos (row/line) + mythos (speech)",
     example: "QUEEN: Hamlet, thou hast thy father much offended. / HAMLET: Mother, you have my father much offended.",
     exampleSource: "Hamlet, Act 3, Scene 4",
     category: "Rhetoric",
     difficulty: "Scholar"
+  },
+  {
+    id: "syllepsis",
+    name: "Syllepsis",
+    pronunciation: "si-lep-sis",
+    definition: "A word (usually a verb) is applied to two other words in different senses (a type of Zeugma).",
+    etymology: "Greek: syllepsis (taking together)",
+    example: "He lost his coat and his temper.",
+    exampleSource: "Generic Example",
+    category: "Grammar",
+    difficulty: "Master"
   },
   {
     id: "symploce",
@@ -562,6 +1899,28 @@ export const figures: Figure[] = [
     difficulty: "Master"
   },
   {
+    id: "synathroesmus",
+    name: "Synathroesmus",
+    pronunciation: "sin-ath-reez-mus",
+    definition: "Piling up of adjectives.",
+    etymology: "Greek: synathroismos (collection)",
+    example: "He is a proud, arrogant, haughty, supercilious man.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "synchoresis",
+    name: "Synchoresis",
+    pronunciation: "sin-koh-ree-sis",
+    definition: "The speaker gives the audience or opponent leave to judge him.",
+    etymology: "Greek: synchoresis (concession)",
+    example: "Judge for yourselves.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
     id: "synecdoche",
     name: "Synecdoche",
     pronunciation: "si-nek-duh-kee",
@@ -572,6 +1931,107 @@ export const figures: Figure[] = [
     category: "Rhetoric",
     difficulty: "Master"
   },
+  {
+    id: "synonymia",
+    name: "Synonymia",
+    pronunciation: "sin-uh-nim-ee-uh",
+    definition: "Use of several synonyms together to amplify or explain a given subject or term.",
+    etymology: "Greek: synonymia (synonymy)",
+    example: "He is a tyrant, a despot, an oppressor.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "systrophe",
+    name: "Systrophe",
+    pronunciation: "sis-troh-fee",
+    definition: "The listing of many qualities or descriptions of someone or something, without providing an explicit definition.",
+    etymology: "Greek: systrophe (turning together)",
+    example: "What a piece of work is a man! How noble in reason, how infinite in faculty...",
+    exampleSource: "Hamlet, Act 2, Scene 2",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  // T
+  {
+    id: "tapinosis",
+    name: "Tapinosis",
+    pronunciation: "tap-i-noh-sis",
+    definition: "Undignified language that debases a person or thing.",
+    etymology: "Greek: tapeinosis (humiliation)",
+    example: "Calling a doctor a 'quack'.",
+    exampleSource: "Generic Example",
+    category: "Ethos",
+    difficulty: "Master"
+  },
+  {
+    id: "tasis",
+    name: "Tasis",
+    pronunciation: "tay-sis",
+    definition: "Sustaining the pronunciation of a word or phrase.",
+    etymology: "Greek: tasis (stretching)",
+    example: "Drawled speech.",
+    exampleSource: "Generic Example",
+    category: "Rhetoric",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "tautologia",
+    name: "Tautologia",
+    pronunciation: "taw-toh-loh-jee-uh",
+    definition: "Repetition of the same idea in different words; redundancy.",
+    etymology: "Greek: tauto (same) + logos (word)",
+    example: "I went there personally myself.",
+    exampleSource: "Generic Example",
+    category: "Grammar",
+    difficulty: "Apprentice"
+  },
+  {
+    id: "tmesis",
+    name: "Tmesis",
+    pronunciation: "tuh-mee-sis",
+    definition: "Interjecting a word or phrase between parts of a compound word.",
+    etymology: "Greek: tmesis (cutting)",
+    example: "Un-freaking-believable.",
+    exampleSource: "Modern Colloquialism (Ancient Concept)",
+    category: "Grammar",
+    difficulty: "Scholar"
+  },
+  {
+    id: "topographia",
+    name: "Topographia",
+    pronunciation: "top-uh-graf-ee-uh",
+    definition: "Description of a place.",
+    etymology: "Greek: topos (place) + graphein (to write)",
+    example: "The description of the Forest of Arden.",
+    exampleSource: "As You Like It",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  {
+    id: "traductio",
+    name: "Traductio",
+    pronunciation: "truh-duk-she-oh",
+    definition: "Repeating the same word in different forms or senses (Transplacement).",
+    etymology: "Latin: traducere (to transfer)",
+    example: "The king is not himself, but basely led by flatterers; and what they will inform, merely in hate, 'gainst any of us all, that will the king severely prosecute.",
+    exampleSource: "Richard II, Act 2, Scene 1",
+    category: "Rhetoric",
+    difficulty: "Master"
+  },
+  {
+    id: "tricolon",
+    name: "Tricolon",
+    pronunciation: "try-koh-lon",
+    definition: "Three parallel elements of the same length occurring together in a series.",
+    etymology: "Greek: tri (three) + kolon (member)",
+    example: "Veni, vidi, vici. (I came, I saw, I conquered)",
+    exampleSource: "Julius Caesar (Historical)",
+    category: "Rhetoric",
+    difficulty: "Scholar"
+  },
+  // Z
   {
     id: "zeugma",
     name: "Zeugma",
