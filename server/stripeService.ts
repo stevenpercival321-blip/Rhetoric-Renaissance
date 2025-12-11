@@ -1,0 +1,77 @@
+import { storage } from './storage';
+import { getUncachableStripeClient } from './stripeClient';
+import { db } from './db';
+import { sql } from 'drizzle-orm';
+
+export class StripeService {
+  async createCustomer(email: string, userId: string) {
+    const stripe = await getUncachableStripeClient();
+    return await stripe.customers.create({
+      email,
+      metadata: { userId },
+    });
+  }
+
+  async createCheckoutSession(customerId: string, priceId: string, successUrl: string, cancelUrl: string, isSubscription: boolean = false) {
+    const stripe = await getUncachableStripeClient();
+    return await stripe.checkout.sessions.create({
+      customer: customerId,
+      payment_method_types: ['card'],
+      line_items: [{ price: priceId, quantity: 1 }],
+      mode: isSubscription ? 'subscription' : 'payment',
+      success_url: successUrl,
+      cancel_url: cancelUrl,
+    });
+  }
+
+  async verifyCheckoutSession(sessionId: string) {
+    const stripe = await getUncachableStripeClient();
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    return session.payment_status === 'paid';
+  }
+
+  async getProduct(productId: string) {
+    const result = await db.execute(
+      sql`SELECT * FROM stripe.products WHERE id = ${productId}`
+    );
+    return result.rows[0] || null;
+  }
+
+  async listProducts(active = true) {
+    const result = await db.execute(
+      sql`SELECT * FROM stripe.products WHERE active = ${active}`
+    );
+    return result.rows;
+  }
+
+  async listProductsWithPrices(active = true) {
+    const result = await db.execute(
+      sql`
+        SELECT 
+          p.id as product_id,
+          p.name as product_name,
+          p.description as product_description,
+          p.active as product_active,
+          p.metadata as product_metadata,
+          pr.id as price_id,
+          pr.unit_amount,
+          pr.currency,
+          pr.active as price_active
+        FROM stripe.products p
+        LEFT JOIN stripe.prices pr ON pr.product = p.id AND pr.active = true
+        WHERE p.active = ${active}
+        ORDER BY p.id, pr.unit_amount
+      `
+    );
+    return result.rows;
+  }
+
+  async getPrice(priceId: string) {
+    const result = await db.execute(
+      sql`SELECT * FROM stripe.prices WHERE id = ${priceId}`
+    );
+    return result.rows[0] || null;
+  }
+}
+
+export const stripeService = new StripeService();

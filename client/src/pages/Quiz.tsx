@@ -10,12 +10,17 @@ import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
+import { Link } from "wouter";
+import { Lock } from "lucide-react";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
+const FREE_MAX_QUESTIONS = 10;
+const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
+
 export default function Quiz() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isPremium } = useAuth();
   
   // Setup State
   const [gameStarted, setGameStarted] = useState(false);
@@ -77,12 +82,20 @@ export default function Quiz() {
 
   const initializeQuestions = () => {
     let pool = figures;
-    if (difficulty !== "All") {
+    
+    // Free users can only access Apprentice figures
+    if (!isPremium) {
+      pool = figures.filter(f => f.difficulty === "Apprentice");
+    } else if (difficulty !== "All") {
       pool = figures.filter(f => f.difficulty === difficulty);
     }
+    
+    // Free users limited to FREE_MAX_QUESTIONS
+    const maxQuestions = isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS);
+    
     // Shuffle and slice
     const shuffled = [...pool].sort(() => 0.5 - Math.random());
-    setQuizQuestions(shuffled.slice(0, Math.min(questionCount, pool.length)));
+    setQuizQuestions(shuffled.slice(0, Math.min(maxQuestions, pool.length)));
     setCurrentQuestionIndex(0);
     setScore(0);
     setOpponentScore(0);
@@ -209,12 +222,26 @@ export default function Quiz() {
                 </CardHeader>
             </Card>
             <Card 
-                className={cn("cursor-pointer transition-all hover:border-primary/50", gameMode === "battle" ? "border-primary bg-primary/5 ring-1 ring-primary" : "")}
-                onClick={() => setGameMode("battle")}
+                className={cn(
+                  "transition-all relative",
+                  isPremium 
+                    ? "cursor-pointer hover:border-primary/50" 
+                    : "opacity-75 cursor-not-allowed",
+                  gameMode === "battle" ? "border-primary bg-primary/5 ring-1 ring-primary" : ""
+                )}
+                onClick={() => isPremium && setGameMode("battle")}
             >
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 font-serif"><Swords className="w-5 h-5" /> Head to Head</CardTitle>
-                    <CardDescription>Challenge a rival scholar to a duel.</CardDescription>
+                    <CardTitle className="flex items-center gap-2 font-serif">
+                      <Swords className="w-5 h-5" /> Head to Head
+                      {!isPremium && <Lock className="w-4 h-4 text-amber-600" />}
+                    </CardTitle>
+                    <CardDescription>
+                      {isPremium 
+                        ? "Challenge a rival scholar to a duel."
+                        : <span className="text-amber-600">Upgrade to unlock battle mode</span>
+                      }
+                    </CardDescription>
                 </CardHeader>
             </Card>
         </div>
@@ -223,34 +250,51 @@ export default function Quiz() {
             <div className="space-y-4">
                 <Label className="text-lg font-serif">Difficulty Level</Label>
                 <div className="flex flex-wrap gap-2">
-                    {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => (
-                        <Button
-                            key={level}
-                            variant={difficulty === level ? "default" : "outline"}
-                            onClick={() => setDifficulty(level)}
-                            className="font-serif min-w-[100px]"
-                        >
-                            {level === "Master" && <Crown className="w-3 h-3 mr-2 text-amber-500" />}
-                            {level === "Apprentice" && <Scroll className="w-3 h-3 mr-2 text-stone-500" />}
-                            {level}
-                        </Button>
-                    ))}
+                    {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => {
+                        const isLocked = !isPremium && level !== "Apprentice";
+                        return (
+                            <Button
+                                key={level}
+                                variant={difficulty === level ? "default" : "outline"}
+                                onClick={() => !isLocked && setDifficulty(level)}
+                                className={cn("font-serif min-w-[100px]", isLocked && "opacity-60 cursor-not-allowed")}
+                                disabled={isLocked}
+                            >
+                                {level === "Master" && <Crown className="w-3 h-3 mr-2 text-amber-500" />}
+                                {level === "Apprentice" && <Scroll className="w-3 h-3 mr-2 text-stone-500" />}
+                                {isLocked && <Lock className="w-3 h-3 mr-2" />}
+                                {level}
+                            </Button>
+                        );
+                    })}
                 </div>
+                {!isPremium && (
+                  <p className="text-sm text-amber-600 font-serif">
+                    <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to unlock Scholar & Master difficulties
+                  </p>
+                )}
             </div>
 
             <div className="space-y-4">
                 <div className="flex justify-between">
                     <Label className="text-lg font-serif">Number of Questions</Label>
-                    <span className="font-mono text-primary font-bold">{questionCount}</span>
+                    <span className="font-mono text-primary font-bold">
+                      {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS)}
+                    </span>
                 </div>
                 <Slider 
                     value={[questionCount]} 
                     onValueChange={(v) => setQuestionCount(v[0])} 
-                    max={50} 
+                    max={isPremium ? 50 : FREE_MAX_QUESTIONS} 
                     min={5} 
                     step={5}
                     className="py-4"
                 />
+                {!isPremium && (
+                  <p className="text-sm text-amber-600 font-serif">
+                    Free tier limited to {FREE_MAX_QUESTIONS} questions. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
+                  </p>
+                )}
             </div>
 
             <Button size="lg" className="w-full text-lg font-serif h-12" onClick={startQuiz}>

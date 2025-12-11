@@ -1,7 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 
+interface User {
+  id: string;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  profileImageUrl: string | null;
+  isPremium: number;
+  stripeCustomerId: string | null;
+}
+
 export function useAuth() {
-  const { data: user, isLoading } = useQuery({
+  const { data: user, isLoading, refetch } = useQuery<User | null>({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
@@ -10,5 +20,7 @@ export function useAuth() {
     user,
     isLoading,
     isAuthenticated: !!user,
+    isPremium: !!user?.isPremium,
+    refetch,
   };
 }

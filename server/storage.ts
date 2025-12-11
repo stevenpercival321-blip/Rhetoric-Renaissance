@@ -16,6 +16,8 @@ export interface IStorage {
   // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void>;
+  upgradeToPremium(userId: string): Promise<void>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -47,6 +49,20 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  async updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ stripeCustomerId, updatedAt: new Date() })
+      .where(eq(users.id, userId));
+  }
+
+  async upgradeToPremium(userId: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ isPremium: 1, updatedAt: new Date() })
+      .where(eq(users.id, userId));
   }
 
   // Quiz results operations

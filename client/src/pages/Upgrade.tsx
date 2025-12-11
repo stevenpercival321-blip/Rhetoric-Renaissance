@@ -1,0 +1,150 @@
+import { useState } from "react";
+import { useAuth } from "../hooks/useAuth";
+import { apiRequest } from "../lib/queryClient";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Check, Crown, BookOpen, Swords, Infinity } from "lucide-react";
+
+const MONTHLY_PRICE_ID = "price_1SdF4QBNAw9OtCli1yjUfD1O";
+const LIFETIME_PRICE_ID = "price_1SdF4QBNAw9OtCliUaHPyZck";
+
+interface CheckoutPayload {
+  priceId: string;
+  isSubscription: boolean;
+}
+
+export default function Upgrade() {
+  const { user, isPremium, refetch } = useAuth();
+  const [loading, setLoading] = useState<string | null>(null);
+
+  const handleCheckout = async (priceId: string, isSubscription: boolean) => {
+    setLoading(priceId);
+    try {
+      const payload: CheckoutPayload = { priceId, isSubscription };
+      const response = await apiRequest("POST", "/api/checkout", payload);
+      const data = await response.json();
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+    } finally {
+      setLoading(null);
+    }
+  };
+
+  if (isPremium) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-12 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <Crown className="h-16 w-16 text-amber-600 mx-auto mb-4" />
+          <h1 className="text-3xl font-bold text-amber-900 mb-4 font-serif">
+            Thou Art a Learned Scholar!
+          </h1>
+          <p className="text-amber-700 text-lg">
+            You have full access to all 200+ rhetorical figures in The Garden of Eloquence.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <Crown className="h-12 w-12 text-amber-600 mx-auto mb-4" />
+          <h1 className="text-4xl font-bold text-amber-900 mb-4 font-serif">
+            Scholar's License
+          </h1>
+          <p className="text-amber-700 text-lg max-w-2xl mx-auto">
+            Unlock the complete Garden of Eloquence and master the art of Renaissance rhetoric
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          <Card className="border-2 border-amber-200 bg-white/80">
+            <CardHeader>
+              <CardTitle className="text-xl text-amber-900 font-serif">Free Apprentice</CardTitle>
+              <CardDescription>Your current access</CardDescription>
+              <div className="text-3xl font-bold text-amber-600 mt-4">$0</div>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Check className="h-5 w-5 text-amber-500" />
+                  <span>49 Apprentice figures</span>
+                </li>
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Check className="h-5 w-5 text-amber-500" />
+                  <span>10 quiz questions per session</span>
+                </li>
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Check className="h-5 w-5 text-amber-500" />
+                  <span>Solo practice mode</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card className="border-2 border-amber-500 bg-gradient-to-br from-amber-50 to-orange-50 shadow-lg relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-amber-500 text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
+              Recommended
+            </div>
+            <CardHeader>
+              <CardTitle className="text-xl text-amber-900 font-serif flex items-center gap-2">
+                <Crown className="h-5 w-5" />
+                Scholar's License
+              </CardTitle>
+              <CardDescription>Full access to the garden</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-center gap-2 text-amber-800">
+                  <BookOpen className="h-5 w-5 text-amber-600" />
+                  <span><strong>200+</strong> rhetorical figures</span>
+                </li>
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Infinity className="h-5 w-5 text-amber-600" />
+                  <span>Unlimited quiz questions</span>
+                </li>
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Swords className="h-5 w-5 text-amber-600" />
+                  <span>Battle mode with friends</span>
+                </li>
+                <li className="flex items-center gap-2 text-amber-800">
+                  <Check className="h-5 w-5 text-amber-600" />
+                  <span>Scholar & Master figures</span>
+                </li>
+              </ul>
+
+              <div className="space-y-3">
+                <Button
+                  data-testid="button-upgrade-lifetime"
+                  onClick={() => handleCheckout(LIFETIME_PRICE_ID, false)}
+                  disabled={loading === LIFETIME_PRICE_ID}
+                  className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
+                >
+                  {loading === LIFETIME_PRICE_ID ? "Processing..." : "$6.99 — Lifetime Access"}
+                </Button>
+                <Button
+                  data-testid="button-upgrade-monthly"
+                  onClick={() => handleCheckout(MONTHLY_PRICE_ID, true)}
+                  disabled={loading === MONTHLY_PRICE_ID}
+                  variant="outline"
+                  className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
+                >
+                  {loading === MONTHLY_PRICE_ID ? "Processing..." : "$2.99/month"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="text-center text-amber-600 text-sm">
+          <p>Secure payment powered by Stripe. Cancel anytime.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

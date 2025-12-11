@@ -9,6 +9,9 @@ import Home from "@/pages/Home";
 import Garden from "@/pages/Garden";
 import Quiz from "@/pages/Quiz";
 import Landing from "@/pages/Landing";
+import Upgrade from "@/pages/Upgrade";
+import CheckoutSuccess from "@/pages/CheckoutSuccess";
+import CheckoutCancel from "@/pages/CheckoutCancel";
 import Layout from "@/components/Layout";
 
 function Router() {
@@ -35,6 +38,9 @@ function Router() {
             <Route path="/" component={Home} />
             <Route path="/garden" component={Garden} />
             <Route path="/quiz" component={Quiz} />
+            <Route path="/upgrade" component={Upgrade} />
+            <Route path="/checkout/success" component={CheckoutSuccess} />
+            <Route path="/checkout/cancel" component={CheckoutCancel} />
           </>
         )}
         <Route component={NotFound} />

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import type { User } from "@shared/schema";
 
 export default function Navigation() {
   const [location] = useLocation();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, isPremium } = useAuth();
   const typedUser = user as User | undefined;
 
   const links = [
@@ -47,6 +47,26 @@ export default function Navigation() {
               </Link>
             );
           })}
+          
+          {isAuthenticated && !isPremium && (
+            <Link href="/upgrade">
+              <Button 
+                data-testid="button-nav-upgrade"
+                size="sm" 
+                className="bg-amber-600 hover:bg-amber-700 text-white font-serif"
+              >
+                <Crown className="w-4 h-4 mr-1" />
+                <span className="hidden sm:inline">Upgrade</span>
+              </Button>
+            </Link>
+          )}
+
+          {isAuthenticated && isPremium && (
+            <div className="flex items-center gap-1 px-2 py-1 bg-amber-100 rounded-md border border-amber-300">
+              <Crown className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-serif text-amber-700 hidden sm:inline">Scholar</span>
+            </div>
+          )}
           
           {isAuthenticated && typedUser && (
             <div className="flex items-center gap-3 ml-2 pl-2 border-l border-stone-300">
