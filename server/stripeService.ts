@@ -24,10 +24,20 @@ export class StripeService {
     });
   }
 
-  async verifyCheckoutSession(sessionId: string) {
+  async verifyCheckoutSession(sessionId: string, expectedCustomerId: string) {
     const stripe = await getUncachableStripeClient();
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    return session.payment_status === 'paid';
+    
+    // Verify the session belongs to the requesting user
+    if (session.customer !== expectedCustomerId) {
+      return { valid: false, reason: 'customer_mismatch' };
+    }
+    
+    if (session.payment_status !== 'paid') {
+      return { valid: false, reason: 'not_paid' };
+    }
+    
+    return { valid: true, reason: null };
   }
 
   async getProduct(productId: string) {

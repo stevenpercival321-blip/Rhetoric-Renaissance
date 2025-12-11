@@ -146,13 +146,19 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.status(400).json({ message: "Session ID required" });
       }
 
-      const isPaid = await stripeService.verifyCheckoutSession(sessionId);
+      const user = await storage.getUser(userId);
+      if (!user || !user.stripeCustomerId) {
+        return res.status(400).json({ message: "No Stripe customer found for user" });
+      }
+
+      const result = await stripeService.verifyCheckoutSession(sessionId, user.stripeCustomerId);
       
-      if (isPaid) {
+      if (result.valid) {
         await storage.upgradeToPremium(userId);
         res.json({ success: true, isPremium: true });
       } else {
-        res.json({ success: false, isPremium: false });
+        console.log(`Payment verification failed: ${result.reason}`);
+        res.json({ success: false, isPremium: false, reason: result.reason });
       }
     } catch (error) {
       console.error("Error verifying payment:", error);
