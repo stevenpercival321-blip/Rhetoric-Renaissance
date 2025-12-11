@@ -1,0 +1,80 @@
+# Wit and Word - The Garden of Eloquence
+
+**Domain:** witandword.com (planned)
+
+## Overview
+
+A gamified educational web application for learning rhetorical figures from Tudor England and Renaissance literature. Users explore 200+ rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), take quizzes to test their knowledge, and can upgrade to premium for full access. The app features a parchment-themed aesthetic inspired by Shakespearean manuscripts.
+
+## Monetization
+
+**Freemium Model - Scholar's License:**
+- **Free Tier:** 49 Apprentice figures, 10 questions max, solo mode only
+- **Premium ($6.99 one-time or $2.99/month):** All 200+ figures, unlimited questions, battle mode, Scholar & Master difficulties
+
+**Payment Processing:** Stripe integration with secure session verification
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter (lightweight client-side routing)
+- **State Management**: TanStack React Query for server state, local React state for UI
+- **Styling**: Tailwind CSS v4 with shadcn/ui component library (New York style)
+- **Animations**: Framer Motion for page transitions and UI effects
+- **Build Tool**: Vite with custom plugins for Replit integration
+
+### Backend Architecture
+- **Runtime**: Node.js with Express
+- **Language**: TypeScript with ESM modules
+- **API Pattern**: RESTful endpoints under `/api/*`
+- **Authentication**: Replit OpenID Connect (OIDC) with Passport.js
+- **Session Storage**: PostgreSQL-backed sessions via connect-pg-simple
+
+### Data Storage
+- **Database**: PostgreSQL with Drizzle ORM
+- **Schema Location**: `shared/schema.ts` (shared between client/server)
+- **Tables**: users, sessions, quizResults, userProgress
+- **Migrations**: Drizzle Kit with `db:push` command
+
+### Authentication & Authorization
+- **Method**: Replit Auth via OpenID Connect
+- **Session**: Express sessions stored in PostgreSQL
+- **Premium Access**: Boolean flag on user record, gated features in frontend
+
+### Payment Integration
+- **Provider**: Stripe (via Replit connector)
+- **Products**: Scholar's License with one-time ($6.99) and monthly ($2.99) options
+- **Webhooks**: Managed webhook processing via stripe-replit-sync
+- **Schema**: Stripe data synced to separate `stripe` schema in PostgreSQL
+
+### Key Design Patterns
+- **Monorepo Structure**: Client (`client/`), server (`server/`), shared types (`shared/`)
+- **Path Aliases**: `@/` for client src, `@shared/` for shared code
+- **API Client**: Custom fetch wrapper with React Query integration
+- **Type Safety**: Zod schemas for validation, Drizzle-Zod for DB types
+
+## External Dependencies
+
+### Third-Party Services
+- **Stripe**: Payment processing for premium subscriptions
+- **Replit Auth**: User authentication via OIDC
+- **PostgreSQL**: Primary database (provisioned via Replit)
+
+### Key NPM Packages
+- **Database**: drizzle-orm, pg, connect-pg-simple
+- **Auth**: passport, openid-client, express-session
+- **Payments**: stripe, stripe-replit-sync
+- **UI**: @radix-ui/* components, framer-motion, canvas-confetti
+- **Validation**: zod, @hookform/resolvers
+
+### Environment Variables Required
+- `DATABASE_URL`: PostgreSQL connection string
+- `SESSION_SECRET`: Express session encryption key
+- `ISSUER_URL`: Replit OIDC issuer (defaults to https://replit.com/oidc)
+- `REPL_ID`: Replit environment identifier
+- Stripe credentials via Replit connector
