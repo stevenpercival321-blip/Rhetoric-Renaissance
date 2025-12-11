@@ -16,18 +16,23 @@ interface CheckoutPayload {
 export default function Upgrade() {
   const { user, isPremium, refetch } = useAuth();
   const [loading, setLoading] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCheckout = async (priceId: string, isSubscription: boolean) => {
     setLoading(priceId);
+    setError(null);
     try {
       const payload: CheckoutPayload = { priceId, isSubscription };
       const response = await apiRequest("POST", "/api/checkout", payload);
       const data = await response.json();
       if (data.url) {
         window.location.href = data.url;
+      } else {
+        setError("No checkout URL received. Please try again.");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Checkout error:", error);
+      setError(error.message || "Failed to start checkout. Please try again.");
     } finally {
       setLoading(null);
     }
@@ -152,6 +157,9 @@ export default function Upgrade() {
                     >
                       {loading === MONTHLY_PRICE_ID ? "Processing..." : "$2.99/month"}
                     </Button>
+                    {error && (
+                      <p className="text-red-600 text-sm text-center mt-2">{error}</p>
+                    )}
                   </>
                 )}
               </div>
