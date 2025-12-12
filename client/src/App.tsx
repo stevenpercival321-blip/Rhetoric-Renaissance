@@ -13,9 +13,11 @@ import Garden from "@/pages/Garden";
 import Quiz from "@/pages/Quiz";
 import Landing from "@/pages/Landing";
 import Upgrade from "@/pages/Upgrade";
+import Privacy from "@/pages/Privacy";
 import CheckoutSuccess from "@/pages/CheckoutSuccess";
 import CheckoutCancel from "@/pages/CheckoutCancel";
 import Layout from "@/components/Layout";
+import CookieConsent from "@/components/CookieConsent";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -35,6 +37,7 @@ function Router() {
   return (
     <Layout>
       <Switch>
+        <Route path="/privacy" component={Privacy} />
         {!isAuthenticated ? (
           <Route path="/" component={Landing} />
         ) : (
@@ -49,15 +52,25 @@ function Router() {
         )}
         <Route component={NotFound} />
       </Switch>
+      <CookieConsent />
     </Layout>
   );
 }
 
 function App() {
   useEffect(() => {
-    if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
-      initGA();
-    }
+    initGA();
+    
+    const handleConsentChange = (e: CustomEvent) => {
+      if (e.detail === "accepted") {
+        initGA();
+      }
+    };
+    
+    window.addEventListener("cookieConsentChanged", handleConsentChange as EventListener);
+    return () => {
+      window.removeEventListener("cookieConsentChanged", handleConsentChange as EventListener);
+    };
   }, []);
 
   return (

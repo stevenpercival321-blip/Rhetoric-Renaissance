@@ -5,7 +5,18 @@ declare global {
   }
 }
 
+const COOKIE_CONSENT_KEY = "cookie_consent";
+
+export const hasAnalyticsConsent = (): boolean => {
+  return localStorage.getItem(COOKIE_CONSENT_KEY) === "accepted";
+};
+
+let gaInitialized = false;
+
 export const initGA = () => {
+  if (gaInitialized) return;
+  if (!hasAnalyticsConsent()) return;
+
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
 
   if (!measurementId) {
@@ -26,6 +37,8 @@ export const initGA = () => {
     gtag('config', '${measurementId}');
   `;
   document.head.appendChild(script2);
+  
+  gaInitialized = true;
 };
 
 export const trackPageView = (url: string) => {
