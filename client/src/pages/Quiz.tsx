@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
@@ -266,6 +266,7 @@ export default function Quiz() {
                                 disabled={isLocked}
                             >
                                 {level === "Master" && <Crown className="w-3 h-3 mr-2 text-amber-500" />}
+                                {level === "Scholar" && <BookOpen className="w-3 h-3 mr-2 text-blue-500" />}
                                 {level === "Apprentice" && <Scroll className="w-3 h-3 mr-2 text-stone-500" />}
                                 {isLocked && <Lock className="w-3 h-3 mr-2" />}
                                 {level}

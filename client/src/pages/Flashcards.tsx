@@ -171,6 +171,7 @@ export default function Flashcards() {
               data-testid={`button-difficulty-${level.toLowerCase()}`}
             >
               {level === "Master" && <Crown className="w-3 h-3 mr-1 text-amber-500" />}
+              {level === "Scholar" && <BookOpen className="w-3 h-3 mr-1 text-blue-500" />}
               {level === "Apprentice" && <Scroll className="w-3 h-3 mr-1" />}
               {isLocked && <Lock className="w-3 h-3 mr-1" />}
               {level}
