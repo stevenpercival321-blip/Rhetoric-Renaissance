@@ -15,8 +15,6 @@ import Landing from "@/pages/Landing";
 import Upgrade from "@/pages/Upgrade";
 import Privacy from "@/pages/Privacy";
 import Flashcards from "@/pages/Flashcards";
-import Battle from "@/pages/Battle";
-import BattlePlay from "@/pages/BattlePlay";
 import CheckoutSuccess from "@/pages/CheckoutSuccess";
 import CheckoutCancel from "@/pages/CheckoutCancel";
 import Layout from "@/components/Layout";
@@ -49,8 +47,6 @@ function Router() {
             <Route path="/garden" component={Garden} />
             <Route path="/flashcards" component={Flashcards} />
             <Route path="/quiz" component={Quiz} />
-            <Route path="/battle" component={Battle} />
-            <Route path="/battle/:id" component={BattlePlay} />
             <Route path="/upgrade" component={Upgrade} />
             <Route path="/checkout/success" component={CheckoutSuccess} />
             <Route path="/checkout/cancel" component={CheckoutCancel} />

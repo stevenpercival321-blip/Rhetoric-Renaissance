@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Swords } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ export default function Navigation() {
     { href: "/garden", label: "The Garden", icon: Scroll },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
-    { href: "/battle", label: "Battle", icon: Swords },
   ];
 
   return (

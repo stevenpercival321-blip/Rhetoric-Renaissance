@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { figures, categories, Figure } from "@shared/figures";
+import { figures, categories, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";

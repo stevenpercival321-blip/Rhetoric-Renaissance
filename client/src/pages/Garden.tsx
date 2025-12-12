@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { figures, categories } from "@shared/figures";
+import { figures, categories } from "@/lib/data";
 import FigureCard from "@/components/FigureCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
