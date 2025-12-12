@@ -29,6 +29,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <p>Inspired by Tudor Rhetoric & The Garden of Eloquence (1577)</p>
         <p>
           <a href="/privacy" className="underline hover:text-primary transition-colors">Privacy & Cookie Policy</a>
+          <span className="mx-2">|</span>
+          <a href="mailto:steve@witandword.co.uk" className="underline hover:text-primary transition-colors">Contact Us</a>
         </p>
       </footer>
     </div>

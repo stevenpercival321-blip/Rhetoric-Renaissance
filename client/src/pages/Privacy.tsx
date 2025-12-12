@@ -134,7 +134,8 @@ export default function Privacy() {
           <CardTitle className="font-serif text-xl">8. Contact Us</CardTitle>
         </CardHeader>
         <CardContent className="font-serif text-stone-700 space-y-4">
-          <p>For privacy-related enquiries, please contact us through the site or email the site administrator.</p>
+          <p>For privacy-related enquiries or to exercise your data rights, please contact us at:</p>
+          <p><a href="mailto:steve@witandword.co.uk" className="text-primary underline hover:no-underline">steve@witandword.co.uk</a></p>
         </CardContent>
       </Card>
     </div>
