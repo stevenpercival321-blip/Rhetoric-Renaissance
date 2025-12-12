@@ -49,6 +49,18 @@ export default function Home() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+        className="mt-12 p-6 bg-paper/60 border border-stone-300 rounded-lg max-w-2xl mx-auto"
+      >
+        <blockquote className="text-lg font-serif italic text-stone-700">
+          "Speak the speech, I pray you, as I pronounced it to you, trippingly on the tongue."
+        </blockquote>
+        <p className="text-sm text-muted-foreground mt-2 font-serif">— William Shakespeare, Hamlet, Act 3, Scene 2</p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
         className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-left w-full"
       >
