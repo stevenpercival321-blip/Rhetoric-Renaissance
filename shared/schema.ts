@@ -29,6 +29,7 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  username: varchar("username").unique(),
   isPremium: integer("is_premium").default(0),
   stripeCustomerId: varchar("stripe_customer_id"),
   createdAt: timestamp("created_at").defaultNow(),
@@ -76,3 +77,46 @@ export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
 
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
 export type UserProgress = typeof userProgress.$inferSelect;
+
+// Battles table - stores battle challenges between users
+export const battles = pgTable("battles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  challengerId: varchar("challenger_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  opponentId: varchar("opponent_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  status: varchar("status").notNull().default("pending"), // "pending" | "active" | "completed" | "declined" | "expired"
+  difficulty: varchar("difficulty").notNull(), // "Apprentice" | "Scholar" | "Master" | "All"
+  questionCount: integer("question_count").notNull().default(10),
+  challengerScore: integer("challenger_score"),
+  opponentScore: integer("opponent_score"),
+  challengerCompletedAt: timestamp("challenger_completed_at"),
+  opponentCompletedAt: timestamp("opponent_completed_at"),
+  winnerId: varchar("winner_id").references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: timestamp("expires_at"),
+});
+
+export const insertBattleSchema = createInsertSchema(battles).omit({
+  id: true,
+  createdAt: true,
+  challengerScore: true,
+  opponentScore: true,
+  challengerCompletedAt: true,
+  opponentCompletedAt: true,
+  winnerId: true,
+});
+
+export type InsertBattle = z.infer<typeof insertBattleSchema>;
+export type Battle = typeof battles.$inferSelect;
+
+// Battle questions table - stores the questions for each battle so both players get the same ones
+export const battleQuestions = pgTable("battle_questions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  battleId: varchar("battle_id").notNull().references(() => battles.id, { onDelete: "cascade" }),
+  orderIndex: integer("order_index").notNull(),
+  figureId: varchar("figure_id").notNull(),
+  questionType: varchar("question_type").notNull(), // "definition" | "example" | "name"
+  correctAnswer: varchar("correct_answer").notNull(),
+  options: text("options").array().notNull(),
+});
+
+export type BattleQuestion = typeof battleQuestions.$inferSelect;

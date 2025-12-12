@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { figures, Figure } from "@/lib/data";
+import { figures, Figure } from "@shared/figures";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
