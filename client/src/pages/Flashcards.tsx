@@ -1,0 +1,349 @@
+import { useState, useMemo, useCallback } from "react";
+import { figures, categories, Figure } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+  Shuffle, 
+  RotateCcw, 
+  Check, 
+  X,
+  BookOpen,
+  Lock,
+  Crown,
+  Scroll
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
+import { Link } from "wouter";
+
+type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
+
+export default function Flashcards() {
+  const { isPremium } = useAuth();
+  
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>("All");
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [knownCards, setKnownCards] = useState<Set<string>>(new Set());
+  const [learningCards, setLearningCards] = useState<Set<string>>(new Set());
+  const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffledIndices, setShuffledIndices] = useState<number[]>([]);
+
+  const filteredFigures = useMemo(() => {
+    let pool = figures;
+    
+    if (!isPremium) {
+      pool = figures.filter(f => f.difficulty === "Apprentice");
+    } else if (selectedDifficulty !== "All") {
+      pool = figures.filter(f => f.difficulty === selectedDifficulty);
+    }
+    
+    if (selectedCategory !== "All") {
+      pool = pool.filter(f => f.category === selectedCategory);
+    }
+    
+    return pool;
+  }, [isPremium, selectedDifficulty, selectedCategory]);
+
+  const displayFigures = useMemo(() => {
+    if (isShuffled && shuffledIndices.length === filteredFigures.length) {
+      return shuffledIndices.map(i => filteredFigures[i]);
+    }
+    return filteredFigures;
+  }, [filteredFigures, isShuffled, shuffledIndices]);
+
+  const currentFigure = displayFigures[currentIndex];
+
+  const handleShuffle = useCallback(() => {
+    const indices = Array.from({ length: filteredFigures.length }, (_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    setShuffledIndices(indices);
+    setIsShuffled(true);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  }, [filteredFigures.length]);
+
+  const handleNext = () => {
+    if (currentIndex < displayFigures.length - 1) {
+      setCurrentIndex(prev => prev + 1);
+      setIsFlipped(false);
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(prev => prev - 1);
+      setIsFlipped(false);
+    }
+  };
+
+  const handleFlip = () => {
+    setIsFlipped(prev => !prev);
+  };
+
+  const handleKnown = () => {
+    if (currentFigure) {
+      setKnownCards(prev => new Set(Array.from(prev).concat(currentFigure.id)));
+      setLearningCards(prev => {
+        const next = new Set(prev);
+        next.delete(currentFigure.id);
+        return next;
+      });
+    }
+    handleNext();
+  };
+
+  const handleLearning = () => {
+    if (currentFigure) {
+      setLearningCards(prev => new Set(Array.from(prev).concat(currentFigure.id)));
+      setKnownCards(prev => {
+        const next = new Set(prev);
+        next.delete(currentFigure.id);
+        return next;
+      });
+    }
+    handleNext();
+  };
+
+  const handleReset = () => {
+    setCurrentIndex(0);
+    setIsFlipped(false);
+    setKnownCards(new Set());
+    setLearningCards(new Set());
+    setIsShuffled(false);
+    setShuffledIndices([]);
+    setSelectedCategory("All");
+    setSelectedDifficulty("All");
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  };
+
+  const handleDifficultyChange = (difficulty: Difficulty) => {
+    setSelectedDifficulty(difficulty);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  };
+
+  if (displayFigures.length === 0) {
+    return (
+      <div className="max-w-2xl mx-auto mt-8 text-center space-y-6">
+        <BookOpen className="w-16 h-16 mx-auto text-muted-foreground" />
+        <h2 className="text-3xl font-serif font-bold text-primary">No Cards Found</h2>
+        <p className="text-muted-foreground font-serif">
+          Try selecting a different category or difficulty level.
+        </p>
+        <Button onClick={handleReset} className="font-serif">
+          <RotateCcw className="w-4 h-4 mr-2" /> Reset Filters
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto space-y-6">
+      <div className="text-center space-y-2">
+        <h2 className="text-4xl font-serif font-bold text-primary">Flashcards</h2>
+        <p className="text-muted-foreground font-serif">Flip cards to reveal definitions and test your memory.</p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 justify-center">
+        {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => {
+          const isLocked = !isPremium && level !== "Apprentice" && level !== "All";
+          return (
+            <Button
+              key={level}
+              variant={selectedDifficulty === level ? "default" : "outline"}
+              size="sm"
+              onClick={() => !isLocked && handleDifficultyChange(level)}
+              className={cn("font-serif", isLocked && "opacity-60 cursor-not-allowed")}
+              disabled={isLocked}
+              data-testid={`button-difficulty-${level.toLowerCase()}`}
+            >
+              {level === "Master" && <Crown className="w-3 h-3 mr-1 text-amber-500" />}
+              {level === "Apprentice" && <Scroll className="w-3 h-3 mr-1" />}
+              {isLocked && <Lock className="w-3 h-3 mr-1" />}
+              {level}
+            </Button>
+          );
+        })}
+      </div>
+
+      {!isPremium && (
+        <p className="text-sm text-amber-600 font-serif text-center">
+          <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to access Scholar & Master cards
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-2 justify-center">
+        {categories.map((category) => (
+          <Button
+            key={category}
+            variant={selectedCategory === category ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleCategoryChange(category)}
+            className="font-serif text-xs"
+            data-testid={`button-category-${category.toLowerCase()}`}
+          >
+            {category}
+          </Button>
+        ))}
+      </div>
+
+      <div className="flex justify-between items-center text-sm text-muted-foreground font-serif px-2">
+        <span>Card {currentIndex + 1} of {displayFigures.length}</span>
+        <div className="flex gap-4">
+          <span className="text-emerald-600">Known: {knownCards.size}</span>
+          <span className="text-amber-600">Learning: {learningCards.size}</span>
+        </div>
+      </div>
+
+      <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+        <div 
+          className="h-full bg-primary transition-all duration-300"
+          style={{ width: `${((currentIndex + 1) / displayFigures.length) * 100}%` }}
+        />
+      </div>
+
+      <div className="relative perspective-1000" style={{ perspective: "1000px" }}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${currentFigure?.id}-${currentIndex}`}
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -50 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div
+              className="relative cursor-pointer"
+              onClick={handleFlip}
+              style={{ 
+                transformStyle: "preserve-3d",
+                transition: "transform 0.6s",
+                transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
+              }}
+              data-testid="flashcard"
+            >
+              <Card 
+                className={cn(
+                  "min-h-[350px] flex flex-col justify-center border-2 transition-colors",
+                  knownCards.has(currentFigure?.id || "") && "border-emerald-300 bg-emerald-50/50",
+                  learningCards.has(currentFigure?.id || "") && "border-amber-300 bg-amber-50/50",
+                  !knownCards.has(currentFigure?.id || "") && !learningCards.has(currentFigure?.id || "") && "border-stone-300 bg-card/80"
+                )}
+                style={{ backfaceVisibility: "hidden" }}
+              >
+                <CardContent className="p-8 text-center">
+                  {!isFlipped ? (
+                    <div className="space-y-4">
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
+                        {currentFigure?.category} • {currentFigure?.difficulty}
+                      </p>
+                      <h3 className="text-3xl md:text-4xl font-serif font-bold text-primary">
+                        {currentFigure?.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground font-serif italic">
+                        ({currentFigure?.pronunciation})
+                      </p>
+                      <p className="text-sm text-muted-foreground font-serif mt-8">
+                        Click to reveal definition
+                      </p>
+                    </div>
+                  ) : (
+                    <div 
+                      className="space-y-4"
+                      style={{ transform: "rotateY(180deg)" }}
+                    >
+                      <h3 className="text-xl font-serif font-bold text-primary">
+                        {currentFigure?.name}
+                      </h3>
+                      <p className="text-lg font-serif text-foreground leading-relaxed">
+                        {currentFigure?.definition}
+                      </p>
+                      <div className="pt-4 border-t border-stone-200">
+                        <blockquote className="text-base font-serif italic text-stone-600">
+                          "{currentFigure?.example}"
+                        </blockquote>
+                        <p className="text-xs text-muted-foreground mt-2">
+                          — {currentFigure?.exampleSource}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="flex justify-center gap-2">
+        <Button
+          variant="outline"
+          size="lg"
+          onClick={handleLearning}
+          className="font-serif text-amber-700 border-amber-300 hover:bg-amber-50"
+          data-testid="button-still-learning"
+        >
+          <X className="w-4 h-4 mr-2" /> Still Learning
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          onClick={handleKnown}
+          className="font-serif text-emerald-700 border-emerald-300 hover:bg-emerald-50"
+          data-testid="button-know-it"
+        >
+          <Check className="w-4 h-4 mr-2" /> Know It
+        </Button>
+      </div>
+
+      <div className="flex justify-center gap-2">
+        <Button
+          variant="ghost"
+          onClick={handlePrevious}
+          disabled={currentIndex === 0}
+          className="font-serif"
+          data-testid="button-previous-card"
+        >
+          <ChevronLeft className="w-5 h-5" /> Previous
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={handleShuffle}
+          className="font-serif"
+          data-testid="button-shuffle"
+        >
+          <Shuffle className="w-4 h-4 mr-2" /> Shuffle
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={handleReset}
+          className="font-serif"
+          data-testid="button-reset-flashcards"
+        >
+          <RotateCcw className="w-4 h-4 mr-2" /> Reset
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={handleNext}
+          disabled={currentIndex === displayFigures.length - 1}
+          className="font-serif"
+          data-testid="button-next-card"
+        >
+          Next <ChevronRight className="w-5 h-5" />
+        </Button>
+      </div>
+    </div>
+  );
+}
