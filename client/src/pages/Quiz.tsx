@@ -150,25 +150,30 @@ export default function Quiz() {
         origin: { y: 0.7 },
         colors: ['#8a0000', '#d4af37', '#f4e4bc']
       });
+      // Auto-advance after 1.5s only if correct
+      setTimeout(() => {
+        goToNextQuestion();
+      }, 1500);
     }
+    // If incorrect, wait for user to click "Next Question" button
+  };
 
-    setTimeout(() => {
-      if (currentQuestionIndex < quizQuestions.length - 1) {
-        setCurrentQuestionIndex(prev => prev + 1);
-        setSelectedAnswer(null);
-        setIsCorrect(null);
-        setOpponentAnswered(false);
-      } else {
-        setShowResult(true);
-        if (score > quizQuestions.length / 2 && score >= opponentScore) {
-            confetti({
-                particleCount: 100,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
-        }
+  const goToNextQuestion = () => {
+    if (currentQuestionIndex < quizQuestions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+      setSelectedAnswer(null);
+      setIsCorrect(null);
+      setOpponentAnswered(false);
+    } else {
+      setShowResult(true);
+      if (score > quizQuestions.length / 2 && score >= opponentScore) {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
       }
-    }, 1500);
+    }
   };
 
   // Save quiz result when quiz finishes
@@ -421,11 +426,22 @@ export default function Quiz() {
             </CardContent>
             
             {(selectedAnswer || (gameMode === "battle" && opponentAnswered && !selectedAnswer)) && (
-                <CardFooter className="bg-paper/80 border-t border-stone-200 p-4 justify-center animate-in slide-in-from-bottom-2">
+                <CardFooter className="bg-paper/80 border-t border-stone-200 p-4 flex-col gap-4 animate-in slide-in-from-bottom-2">
                     {selectedAnswer ? (
-                         <p className="text-stone-700 font-serif text-center">
+                        <div className="text-center space-y-4 w-full">
+                          <p className="text-stone-700 font-serif">
                             <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
-                        </p>
+                          </p>
+                          {isCorrect === false && (
+                            <Button 
+                              onClick={goToNextQuestion}
+                              className="font-serif"
+                              data-testid="button-next-question"
+                            >
+                              {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
+                            </Button>
+                          )}
+                        </div>
                     ) : (
                         <p className="text-stone-500 font-serif italic text-sm flex items-center gap-2">
                             <Bot className="w-4 h-4" /> {opponentName} has answered...
