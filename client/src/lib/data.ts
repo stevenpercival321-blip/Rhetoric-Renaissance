@@ -1,3 +1,8 @@
+export interface AdditionalExample {
+  text: string;
+  source: string;
+}
+
 export interface Figure {
   id: string;
   name: string;
@@ -6,6 +11,7 @@ export interface Figure {
   etymology: string;
   example: string;
   exampleSource: string;
+  additionalExamples?: AdditionalExample[];
   category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
 }
