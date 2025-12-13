@@ -26,6 +26,12 @@ export const figures: Figure[] = [
     etymology: "Latin: abominari (to deprecate as an ill omen)",
     example: "Out, damned spot! out, I say!",
     exampleSource: "Macbeth, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "O villain, villain, smiling, damned villain!", source: "Hamlet, Act 1, Scene 5" },
+      { text: "Abhorred slave, Which any print of goodness wilt not take!", source: "The Tempest, Act 1, Scene 2" },
+      { text: "Hence, horrible shadow! Unreal mockery, hence!", source: "Macbeth, Act 3, Scene 4" },
+      { text: "You blocks, you stones, you worse than senseless things!", source: "Julius Caesar, Act 1, Scene 1" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -37,6 +43,12 @@ export const figures: Figure[] = [
     etymology: "Latin: accumulare (to heap up)",
     example: "A snapper-up of unconsidered trifles.",
     exampleSource: "The Winter's Tale, Act 4, Scene 3",
+    additionalExamples: [
+      { text: "He's a disease that must be cut away... He's a limb that has but a disease; Mortal, to cut it off.", source: "Coriolanus, Act 3, Scene 1" },
+      { text: "Age, ache, want and imprisonment... Cold, hunger, prison, age.", source: "Measure for Measure, Act 3, Scene 1" },
+      { text: "Thane of Glamis, Thane of Cawdor, King hereafter!", source: "Macbeth, Act 1, Scene 3" },
+      { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },

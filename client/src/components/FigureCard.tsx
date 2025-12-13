@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 import { Figure } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, Quote } from "lucide-react";
+import { Quote, Lock, Crown } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { Link } from "wouter";
 
 interface FigureCardProps {
   figure: Figure;
@@ -11,6 +13,9 @@ interface FigureCardProps {
 }
 
 export default function FigureCard({ figure, index }: FigureCardProps) {
+  const { isPremium } = useAuth();
+  const hasAdditionalExamples = figure.additionalExamples && figure.additionalExamples.length > 0;
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -58,6 +63,38 @@ export default function FigureCard({ figure, index }: FigureCardProps) {
               — {figure.exampleSource}
             </p>
           </div>
+          
+          {hasAdditionalExamples && isPremium && (
+            <div className="space-y-3 mt-4 pt-4 border-t border-stone-200/50">
+              <p className="text-xs font-medium text-primary/70 uppercase tracking-wide flex items-center gap-1">
+                <Crown className="w-3 h-3" /> Additional Examples
+              </p>
+              {figure.additionalExamples!.map((ex, i) => (
+                <div key={i} className="relative pl-4 border-l-2 border-primary/20">
+                  <blockquote className="italic font-serif text-sm text-stone-600">
+                    "{ex.text}"
+                  </blockquote>
+                  <p className="text-right text-xs text-muted-foreground mt-1">
+                    — {ex.source}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+          
+          {hasAdditionalExamples && !isPremium && (
+            <div className="mt-4 pt-4 border-t border-stone-200/50">
+              <Link href="/upgrade">
+                <div className="flex items-center gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg cursor-pointer hover:bg-amber-100 transition-colors" data-testid="link-unlock-examples">
+                  <Lock className="w-4 h-4 text-amber-600" />
+                  <span className="text-sm text-amber-800">
+                    <span className="font-medium">+{figure.additionalExamples!.length} more examples</span>
+                    <span className="text-amber-600"> — Unlock with Scholar's License</span>
+                  </span>
+                </div>
+              </Link>
+            </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>
