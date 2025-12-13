@@ -53,9 +53,9 @@ export default function Home() {
         className="mt-12 p-6 bg-paper/60 border border-stone-300 rounded-lg max-w-2xl mx-auto"
       >
         <blockquote className="text-lg font-serif italic text-stone-700">
-          "Speak the speech, I pray you, as I pronounced it to you, trippingly on the tongue."
+          "Balk logic with acquaintance that you have, And practice rhetoric in your common talk."
         </blockquote>
-        <p className="text-sm text-muted-foreground mt-2 font-serif">— William Shakespeare, Hamlet, Act 3, Scene 2</p>
+        <p className="text-sm text-muted-foreground mt-2 font-serif">— William Shakespeare, The Taming of the Shrew, Act 1, Scene 1</p>
       </motion.div>
 
       <motion.div
