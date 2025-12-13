@@ -39,19 +39,14 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/privacy" component={Privacy} />
-        {!isAuthenticated ? (
-          <Route path="/" component={Landing} />
-        ) : (
-          <>
-            <Route path="/" component={Home} />
-            <Route path="/garden" component={Garden} />
-            <Route path="/flashcards" component={Flashcards} />
-            <Route path="/quiz" component={Quiz} />
-            <Route path="/upgrade" component={Upgrade} />
-            <Route path="/checkout/success" component={CheckoutSuccess} />
-            <Route path="/checkout/cancel" component={CheckoutCancel} />
-          </>
-        )}
+        {!isAuthenticated && <Route path="/" component={Landing} />}
+        {isAuthenticated && <Route path="/" component={Home} />}
+        {isAuthenticated && <Route path="/garden" component={Garden} />}
+        {isAuthenticated && <Route path="/flashcards" component={Flashcards} />}
+        {isAuthenticated && <Route path="/quiz" component={Quiz} />}
+        {isAuthenticated && <Route path="/upgrade" component={Upgrade} />}
+        {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
+        {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
         <Route component={NotFound} />
       </Switch>
       <CookieConsent />
