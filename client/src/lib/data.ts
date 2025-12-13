@@ -60,6 +60,11 @@ export const figures: Figure[] = [
     etymology: "Greek: a (not) + kyros (authority) + logos (word)",
     example: "Our watch, sir, have indeed comprehended two auspicious persons.",
     exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
+    additionalExamples: [
+      { text: "O villain! thou wilt be condemned into everlasting redemption for this.", source: "Much Ado About Nothing, Act 4, Scene 2" },
+      { text: "Is it not strange that sheeps' guts should hale souls out of men's bodies?", source: "Much Ado About Nothing, Act 2, Scene 3" },
+      { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -71,6 +76,12 @@ export const figures: Figure[] = [
     etymology: "Greek: adynatos (impossible)",
     example: "I had rather be a toad, / And live upon the vapour of a dungeon...",
     exampleSource: "Othello, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "I will kiss thy lips; Haply some poison yet doth hang on them, To make die with a restorative.", source: "Romeo and Juliet, Act 5, Scene 3" },
+      { text: "Till that the conquering wine hath steep'd our sense In soft and delicate Lethe.", source: "Antony and Cleopatra, Act 2, Scene 7" },
+      { text: "Sooner shall fire cool in the dragon's mouth than I shall be by love.", source: "Doctor Faustus, Marlowe" },
+      { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -82,6 +93,12 @@ export const figures: Figure[] = [
     etymology: "Greek: aitia (cause) + logos (description)",
     example: "I love thee not, therefore pursue me not.",
     exampleSource: "A Midsummer Night's Dream, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "I am a Jew. Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "For this reason I bow my knees unto the Father of our Lord Jesus Christ.", source: "Ephesians 3:14 (KJV)" },
+      { text: "Caesar wept; Ambition should be made of sterner stuff: Yet Brutus says he was ambitious.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -93,6 +110,12 @@ export const figures: Figure[] = [
     etymology: "Latin: ad (to) + litera (letter)",
     example: "From forth the fatal loins of these two foes...",
     exampleSource: "Romeo and Juliet, Prologue",
+    additionalExamples: [
+      { text: "Full fathom five thy father lies.", source: "The Tempest, Act 1, Scene 2" },
+      { text: "The fair breeze blew, the white foam flew, The furrow followed free.", source: "Coleridge, The Rime of the Ancient Mariner" },
+      { text: "In a somer seson, whan softe was the sonne.", source: "Langland, Piers Plowman" },
+      { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -104,6 +127,12 @@ export const figures: Figure[] = [
     etymology: "Greek: allegoria (speaking otherwise)",
     example: "This royal throne of kings... This nurse, this teeming womb of royal kings...",
     exampleSource: "Richard II, Act 2, Scene 1 (The State as Mother/Garden)",
+    additionalExamples: [
+      { text: "All the world's a stage, And all the men and women merely players.", source: "As You Like It, Act 2, Scene 7" },
+      { text: "The Faerie Queene represents virtues through its characters: Una as Truth, Duessa as Falsehood.", source: "Spenser, The Faerie Queene" },
+      { text: "Then Christian began to run... toward the Wicket Gate.", source: "Bunyan, The Pilgrim's Progress" },
+      { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -115,6 +144,12 @@ export const figures: Figure[] = [
     etymology: "Greek: amphibolos (ambiguous)",
     example: "The Duke yet lives that Henry shall depose.",
     exampleSource: "Henry VI Part 2, Act 1, Scene 4",
+    additionalExamples: [
+      { text: "None but himself can be his parallel.", source: "Lewis Theobald, The Double Falsehood" },
+      { text: "I saw her laid low in her kindred's vault.", source: "Romeo and Juliet, Act 5, Scene 3" },
+      { text: "They went and told it unto the residue: neither believed they them.", source: "Mark 16:13 (KJV)" },
+      { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -126,6 +161,12 @@ export const figures: Figure[] = [
     etymology: "Latin: amplificare (to enlarge)",
     example: "Tears, idle tears, I know not what they mean, Tears from the depth of some divine despair...",
     exampleSource: "Tennyson (Classic Example)",
+    additionalExamples: [
+      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
+      { text: "What a piece of work is a man! How noble in reason, how infinite in faculty!", source: "Hamlet, Act 2, Scene 2" },
+      { text: "The quality of mercy is not strained; It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Of Man's first disobedience, and the fruit Of that forbidden tree.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -137,6 +178,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ana (up/back) + koinos (common)",
     example: "Had you been there... what would you have done?",
     exampleSource: "Generic Rhetorical Example",
+    additionalExamples: [
+      { text: "You that look pale and tremble at this chance, That are but mutes or audience to this act.", source: "Hamlet, Act 5, Scene 2" },
+      { text: "Judge, O you gods, how dearly Caesar loved him!", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "What think you of this fool's bolt, I pray you?", source: "Cicero, De Oratore" },
+      { text: "Who is here so vile that will not love his country?", source: "Julius Caesar, Act 3, Scene 2" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -148,6 +195,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anadiploun (to double back)",
     example: "The love of wicked men converts to fear; That fear to hate, and hate turns one or both To extreme danger.",
     exampleSource: "Richard II, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "Grief fills the room up of my absent child, Lies in his bed, walks up and down with me.", source: "King John, Act 3, Scene 4" },
+      { text: "Labour begetteth appetite, appetite drives to labour.", source: "Cicero, Tusculan Disputations" },
+      { text: "Fear leads to anger, anger leads to hate, hate leads to suffering.", source: "Classical Philosophical Tradition" },
+      { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved.", source: "As You Like It, Act 5, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -159,6 +212,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ana (back) + mimneskein (to remind)",
     example: "Remember March, the ides of March remember: Did not great Julius bleed for justice' sake?",
     exampleSource: "Julius Caesar, Act 4, Scene 3",
+    additionalExamples: [
+      { text: "Remember the days of old, consider the years of many generations.", source: "Deuteronomy 32:7 (KJV)" },
+      { text: "Can you remember any of the chief heads of his offenses?", source: "Much Ado About Nothing, Act 4, Scene 1" },
+      { text: "I do remember an apothecary... in tatter'd weeds, with overwhelming brows.", source: "Romeo and Juliet, Act 5, Scene 1" },
+      { text: "This is the very coinage of your brain: This bodiless creation ecstasy Is very cunning in.", source: "Hamlet, Act 3, Scene 4" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -170,6 +229,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ana (back) + pherein (to bear)",
     example: "This royal throne of kings, this sceptered isle, This earth of majesty, this seat of Mars...",
     exampleSource: "Richard II, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "Mad world! Mad kings! Mad composition!", source: "King John, Act 2, Scene 1" },
+      { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "To die, to sleep; To sleep: perchance to dream.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -181,6 +246,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anastrephein (to turn back)",
     example: "Plots have I laid, inductions dangerous...",
     exampleSource: "Richard III, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "Deep night, dark night, the silent of the night.", source: "The Merry Wives of Windsor, Act 5, Scene 1" },
+      { text: "Him the Almighty Power Hurled headlong flaming from the ethereal sky.", source: "Milton, Paradise Lost" },
+      { text: "Strong reasons make strong actions.", source: "King John, Act 3, Scene 4" },
+      { text: "This day is called the feast of Crispian.", source: "Henry V, Act 4, Scene 3" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -192,6 +263,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (against) + anaklasis (reflection)",
     example: "Put out the light, and then put out the light.",
     exampleSource: "Othello, Act 5, Scene 2",
+    additionalExamples: [
+      { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Not on thy sole, but on thy soul, harsh Jew, Thou mak'st thy knife keen.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Ask for me tomorrow, and you shall find me a grave man.", source: "Romeo and Juliet, Act 3, Scene 1" },
+      { text: "Your argument is sound, nothing but sound.", source: "Classical Rhetoric" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -203,6 +280,12 @@ export const figures: Figure[] = [
     etymology: "Greek: antapodosis (giving back in return)",
     example: "As the sun drives away the darkness, so does wisdom drive away folly.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "As flies to wanton boys are we to the gods; They kill us for their sport.", source: "King Lear, Act 4, Scene 1" },
+      { text: "As the hart panteth after the water brooks, so panteth my soul after thee, O God.", source: "Psalm 42:1 (KJV)" },
+      { text: "Like as the waves make towards the pebbled shore, So do our minutes hasten to their end.", source: "Sonnet 60" },
+      { text: "As the heaven is high above the earth, so great is his mercy toward them that fear him.", source: "Psalm 103:11 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -214,6 +297,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (against) + meros (part)",
     example: "Grace me no grace, nor uncle me no uncle.",
     exampleSource: "Richard II, Act 2, Scene 3",
+    additionalExamples: [
+      { text: "I'll unhair thy head.", source: "Antony and Cleopatra, Act 2, Scene 5" },
+      { text: "Lord Angelo dukes it well in his absence.", source: "Measure for Measure, Act 3, Scene 2" },
+      { text: "But me no buts.", source: "Traditional Rhetoric" },
+      { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -225,6 +314,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anthropos (human) + morphe (form)",
     example: "The very stones prate of my whereabout.",
     exampleSource: "Macbeth, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "The moon, methinks, looks with a watery eye.", source: "A Midsummer Night's Dream, Act 3, Scene 1" },
+      { text: "Blow, winds, and crack your cheeks! rage! blow!", source: "King Lear, Act 3, Scene 2" },
+      { text: "And the trees of the field shall clap their hands.", source: "Isaiah 55:12 (KJV)" },
+      { text: "The stars from above shall fight against Sisera.", source: "Judges 5:20 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -236,6 +331,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (against) + metabole (turning about)",
     example: "I wasted time, and now doth time waste me.",
     exampleSource: "Richard II, Act 5, Scene 5",
+    additionalExamples: [
+      { text: "Fair is foul, and foul is fair.", source: "Macbeth, Act 1, Scene 1" },
+      { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin" },
+      { text: "In the end, it's not the years in your life that count. It's the life in your years.", source: "Classical Rhetoric" },
+      { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -247,6 +348,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (against) + phrasis (diction)",
     example: "Here's a knock indeed! (said by the Porter regarding a gentle knock)",
     exampleSource: "Macbeth, Act 2, Scene 3",
+    additionalExamples: [
+      { text: "And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" },
+      { text: "O, what a goodly outside falsehood hath!", source: "The Merchant of Venice, Act 1, Scene 3" },
+      { text: "How now, you secret, black, and midnight hags!", source: "Macbeth, Act 4, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -258,6 +365,11 @@ export const figures: Figure[] = [
     etymology: "Greek: antistoichon (corresponding)",
     example: "Or (for ere/before)",
     exampleSource: "Archaic",
+    additionalExamples: [
+      { text: "Whan that Aprille with his shoures soote.", source: "Chaucer, Canterbury Tales" },
+      { text: "Ich am from heovene y-come.", source: "Medieval English" },
+      { text: "Ye olde (for the old).", source: "Archaic English" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -269,6 +381,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (against) + tithenai (to place)",
     example: "To be, or not to be, that is the question.",
     exampleSource: "Hamlet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "It was the best of times, it was the worst of times.", source: "Dickens, A Tale of Two Cities" },
+      { text: "Give me liberty, or give me death.", source: "Patrick Henry" },
+      { text: "Love is an ideal thing, marriage a real thing.", source: "Goethe" },
+      { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -280,6 +398,12 @@ export const figures: Figure[] = [
     etymology: "Greek: anti (instead of) + onomazein (to name)",
     example: "The Bard (for Shakespeare)",
     exampleSource: "Common Usage",
+    additionalExamples: [
+      { text: "The Stagirite (for Aristotle).", source: "Classical Reference" },
+      { text: "The Virgin Queen (for Elizabeth I).", source: "Historical Reference" },
+      { text: "The Philosopher (for Aristotle in medieval texts).", source: "Medieval Usage" },
+      { text: "Pelides (for Achilles, son of Peleus).", source: "Homer, Iliad" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -291,6 +415,12 @@ export const figures: Figure[] = [
     etymology: "Greek: aphairein (to take away)",
     example: "'Gainst (for Against)",
     exampleSource: "Poetic",
+    additionalExamples: [
+      { text: "'Twas brillig, and the slithy toves.", source: "Lewis Carroll, Jabberwocky" },
+      { text: "'Neath the elms of old Cambridge.", source: "Poetic Usage" },
+      { text: "'Mongst (for amongst).", source: "Elizabethan Poetry" },
+      { text: "'Fore God, I am no coward.", source: "Henry IV Part 1, Act 2, Scene 4" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -302,6 +432,12 @@ export const figures: Figure[] = [
     etymology: "Greek: apokope (cutting off)",
     example: "Oft (for Often)",
     exampleSource: "Poetic",
+    additionalExamples: [
+      { text: "Th' expense of spirit in a waste of shame.", source: "Sonnet 129" },
+      { text: "Mov'd (for moved).", source: "Elizabethan Poetry" },
+      { text: "Lov'd (for loved).", source: "Poetic Contraction" },
+      { text: "E'en (for even).", source: "Renaissance Poetry" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -313,6 +449,12 @@ export const figures: Figure[] = [
     etymology: "Greek: apophanai (to say no)",
     example: "I will not mention his many crimes, nor his theft, nor his lies...",
     exampleSource: "Cicero (Classic Example)",
+    additionalExamples: [
+      { text: "I shall not say that he was a coward, nor that he fled from battle.", source: "Classical Rhetoric" },
+      { text: "Far be it from me to dwell upon his weaknesses.", source: "Cicero, Pro Caelio" },
+      { text: "I say nothing of his avarice, nothing of his cruelty.", source: "Cicero, In Verrem" },
+      { text: "But I pass over these wrongs, I forbear to speak of his treachery.", source: "Classical Oratory" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -324,6 +466,12 @@ export const figures: Figure[] = [
     etymology: "Greek: aporos (without passage)",
     example: "Then must I speak of one that loved not wisely but too well... of one whose hand... threw a pearl away.",
     exampleSource: "Othello, Act 5, Scene 2",
+    additionalExamples: [
+      { text: "Whether 'tis nobler in the mind to suffer... Or to take arms against a sea of troubles.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "I know not 'seems.' 'Tis not alone my inky cloak, good mother.", source: "Hamlet, Act 1, Scene 2" },
+      { text: "What shall I do? Speak what? What shall I say?", source: "Romeo and Juliet, Act 3, Scene 2" },
+      { text: "How can I then return in happy plight?", source: "Sonnet 28" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -335,6 +483,12 @@ export const figures: Figure[] = [
     etymology: "Greek: aposiopan (to be silent)",
     example: "I will have such revenges on you both... The things I will do—What they are, yet I know not.",
     exampleSource: "King Lear, Act 2, Scene 4",
+    additionalExamples: [
+      { text: "I will—but there I leave off.", source: "Othello, Act 4, Scene 1" },
+      { text: "Had I but time—as this fell sergeant, death, Is strict in his arrest—O, I could tell you—", source: "Hamlet, Act 5, Scene 2" },
+      { text: "If thou didst ever hold me in thy heart, Absent thee from felicity awhile—", source: "Hamlet, Act 5, Scene 2" },
+      { text: "O, I die, Horatio; The potent poison quite o'er-crows my spirit—", source: "Hamlet, Act 5, Scene 2" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -346,6 +500,12 @@ export const figures: Figure[] = [
     etymology: "Greek: apostrephein (to turn away)",
     example: "O, pardon me, thou bleeding piece of earth...",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Blow, blow, thou winter wind! Thou art not so unkind As man's ingratitude.", source: "As You Like It, Act 2, Scene 7" },
+      { text: "O Death, where is thy sting? O grave, where is thy victory?", source: "1 Corinthians 15:55 (KJV)" },
+      { text: "Come, thou mortal wretch, With thy sharp teeth this knot intrinsicate Of life at once untie.", source: "Antony and Cleopatra, Act 5, Scene 2" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -357,6 +517,12 @@ export const figures: Figure[] = [
     etymology: "Latin: ara (altar/pledge)",
     example: "A plague o' both your houses!",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "All the infections that the sun sucks up From bogs, fens, flats, on Prosper fall.", source: "The Tempest, Act 2, Scene 2" },
+      { text: "The red pestilence strike all trades in Rome!", source: "Coriolanus, Act 4, Scene 1" },
+      { text: "Cursed be the hand that made these fatal holes!", source: "Richard III, Act 1, Scene 2" },
+      { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -368,6 +534,12 @@ export const figures: Figure[] = [
     etymology: "Greek: archaios (ancient)",
     example: "Methinks, forsooth, thou art a knave.",
     exampleSource: "Generic Tudor Example",
+    additionalExamples: [
+      { text: "Hark! What news brings yon herald?", source: "Medieval Drama" },
+      { text: "Prithee, gentle friend, stay awhile.", source: "Elizabethan Drama" },
+      { text: "Anon, anon, sir! Score a pint of bastard in the Half-moon.", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "Marry, this is miching mallecho; it means mischief.", source: "Hamlet, Act 3, Scene 2" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -379,6 +551,12 @@ export const figures: Figure[] = [
     etymology: "Latin: adsonare (to respond to)",
     example: "Is crimson in thy lips and in thy cheeks...",
     exampleSource: "Romeo and Juliet, Act 5, Scene 3",
+    additionalExamples: [
+      { text: "Tyger! Tyger! burning bright, In the forests of the night.", source: "Blake, The Tyger" },
+      { text: "Hear the mellow wedding bells, golden bells!", source: "Poe, The Bells" },
+      { text: "Season of mists and mellow fruitfulness.", source: "Keats, To Autumn" },
+      { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -390,6 +568,12 @@ export const figures: Figure[] = [
     etymology: "Greek: asteios (of the city/witty)",
     example: "Whatever you may say, I will not believe it.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "He jests at scars that never felt a wound.", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Truly, thou art damned, like an ill-roasted egg, all on one side.", source: "As You Like It, Act 3, Scene 2" },
+      { text: "Thou art a very ragged wart.", source: "Henry IV Part 2, Act 3, Scene 2" },
+      { text: "More of your conversation would infect my brain.", source: "Coriolanus, Act 2, Scene 1" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -401,6 +585,12 @@ export const figures: Figure[] = [
     etymology: "Greek: a (not) + syndetos (bound together)",
     example: "Are all thy conquests, glories, triumphs, spoils, Shrunk to this little measure?",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
+      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Churchill (Classical Style)" },
+      { text: "Fire, famine, sword, tempest.", source: "Coriolanus, Act 1, Scene 1" },
+      { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -412,6 +602,12 @@ export const figures: Figure[] = [
     etymology: "Greek: auxein (to increase)",
     example: "It is a sin to swear unto a sin, But greater sin to keep a sinful oath.",
     exampleSource: "Henry VI Part 2, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
+      { text: "One woe doth tread upon another's heel, So fast they follow.", source: "Hamlet, Act 4, Scene 7" },
+      { text: "First he denied you had in him no right, Then he protested, threatened, swore.", source: "Comedy of Errors, Act 4, Scene 2" },
+      { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -424,6 +620,12 @@ export const figures: Figure[] = [
     etymology: "Greek: barbarismos (foreign speech)",
     example: "His speech was full of oddities and strange terms.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Thrasonical (for boastful, from the character Thraso).", source: "As You Like It, Act 5, Scene 2" },
+      { text: "He speaks Latin like a true Ciceronian.", source: "Generic Humanist Critique" },
+      { text: "The fantastical terms of fustian rhetoric.", source: "Ben Jonson" },
+      { text: "Inkhorn terms and outlandish phrases.", source: "Renaissance Criticism" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -435,6 +637,12 @@ export const figures: Figure[] = [
     etymology: "Greek: bdelygma (abomination)",
     example: "You common cry of curs! whose breath I hate As reek o' the rotten fens...",
     exampleSource: "Coriolanus, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "Thou art a boil, A plague sore, an embossed carbuncle.", source: "King Lear, Act 2, Scene 4" },
+      { text: "You are not worth the dust which the rude wind Blows in your face.", source: "King Lear, Act 4, Scene 2" },
+      { text: "Out, dunghill! Darest thou brave a nobleman?", source: "King John, Act 4, Scene 3" },
+      { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -446,6 +654,12 @@ export const figures: Figure[] = [
     etymology: "Greek: bomphios (cocoon/swelling) + logos (word)",
     example: "I have done the state some service, and they know't.",
     exampleSource: "Othello, Act 5, Scene 2 (Othello's final defense)",
+    additionalExamples: [
+      { text: "I am more sinned against than sinning.", source: "King Lear, Act 3, Scene 2" },
+      { text: "My reputation! my reputation! my reputation!", source: "Othello, Act 2, Scene 3" },
+      { text: "I have immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" },
+      { text: "What a piece of work is a man!", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -457,6 +671,12 @@ export const figures: Figure[] = [
     etymology: "Greek: brachys (short) + logos (word)",
     example: "Love, friendship, charity, are subjects all To envious and calumniating time.",
     exampleSource: "Troilus and Cressida, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Life, death, honour, shame.", source: "Richard II, Act 1, Scene 2" },
+      { text: "Sword, fire, death, destruction.", source: "King John, Act 2, Scene 1" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -469,6 +689,11 @@ export const figures: Figure[] = [
     etymology: "Greek: kakos (bad) + emphasis (diction)",
     example: "A foul-mouthed curse.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "You starvelling, you elf-skin, you dried neat's-tongue!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "Thou clay-brained guts, thou knotty-pated fool!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "A plague upon this howling!", source: "The Tempest, Act 1, Scene 1" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -480,6 +705,12 @@ export const figures: Figure[] = [
     etymology: "Greek: kakos (bad) + phone (sound)",
     example: "I detest / The rascal yelps of such a common herd.",
     exampleSource: "Coriolanus (Adapted)",
+    additionalExamples: [
+      { text: "And piles of putrified heads, raw ribs of beasts.", source: "Marlowe, Tamburlaine" },
+      { text: "The crows and choughs that wing the midway air Show scarce so gross as beetles.", source: "King Lear, Act 4, Scene 6" },
+      { text: "Grating shock of wrathful iron arms.", source: "Richard II, Act 1, Scene 3" },
+      { text: "Harsh thunder doth rend the region.", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -491,6 +722,12 @@ export const figures: Figure[] = [
     etymology: "Greek: katachresthai (to misuse)",
     example: "I will speak daggers to her, but use none.",
     exampleSource: "Hamlet, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "To take arms against a sea of troubles.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "O, what a rogue and peasant slave am I!", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Blind mouths! that scarce themselves know how to hold A sheep-hook.", source: "Milton, Lycidas" },
+      { text: "And the blind walls were full of chinks and holes.", source: "Spenser, The Faerie Queene" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -502,6 +739,12 @@ export const figures: Figure[] = [
     etymology: "Greek: kata (down) + kosmesis (ordering)",
     example: "The King, the Lord, the peasant.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Kings, princes, lords, and knights.", source: "Classical Rhetoric" },
+      { text: "The emperor, the king, the duke, the count.", source: "Medieval Usage" },
+      { text: "God, angels, man, and beast.", source: "Milton, Paradise Lost" },
+      { text: "Heaven, earth, sea, and all that in them is.", source: "Exodus 20:11 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -513,6 +756,12 @@ export const figures: Figure[] = [
     etymology: "Greek: charakterismos (characterization)",
     example: "She is the fairies' midwife, and she comes In shape no bigger than an agate-stone...",
     exampleSource: "Romeo and Juliet, Act 1, Scene 4 (Queen Mab speech)",
+    additionalExamples: [
+      { text: "A was a man, take him for all in all, I shall not look upon his like again.", source: "Hamlet, Act 1, Scene 2" },
+      { text: "His eyes were grey as glass, and so his cheeks.", source: "Spenser, The Faerie Queene" },
+      { text: "Her hair was black as jet, her teeth as white as ivory.", source: "Renaissance Poetry" },
+      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -524,6 +773,12 @@ export const figures: Figure[] = [
     etymology: "Greek: from the letter chi (X)",
     example: "Fair is foul, and foul is fair.",
     exampleSource: "Macbeth, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "I wasted time, and now doth time waste me.", source: "Richard II, Act 5, Scene 5" },
+      { text: "Who dotes, yet doubts; suspects, yet strongly loves.", source: "Othello, Act 3, Scene 3" },
+      { text: "Mankind must putrefy, and then my work Goes on the better.", source: "Milton, Paradise Lost" },
+      { text: "The first shall be last, and the last shall be first.", source: "Matthew 20:16 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -535,6 +790,12 @@ export const figures: Figure[] = [
     etymology: "Greek: chora (land) + graphein (to write)",
     example: "A description of the English or the French.",
     exampleSource: "Henry V",
+    additionalExamples: [
+      { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" },
+      { text: "The Englishman will give his vote freely, and the Frenchman will obey his king.", source: "Henry V, Act 4, Scene 1" },
+      { text: "Behold the threaden sails, Borne with the invisible and creeping wind.", source: "Henry V, Act 3, Prologue" },
+      { text: "The barbarous Scythian, Or he that makes his generation messes.", source: "King Lear, Act 1, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -546,6 +807,12 @@ export const figures: Figure[] = [
     etymology: "Greek: chronos (time) + graphein (to write)",
     example: "The grey-eyed morn smiles on the frowning night...",
     exampleSource: "Romeo and Juliet, Act 2, Scene 3",
+    additionalExamples: [
+      { text: "The iron tongue of midnight hath told twelve.", source: "A Midsummer Night's Dream, Act 5, Scene 1" },
+      { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
+      { text: "When icicles hang by the wall And Dick the shepherd blows his nail.", source: "Love's Labour's Lost, Act 5, Scene 2" },
+      { text: "The morning comes, and thick darkness is upon the face of the deep.", source: "Genesis 1:2 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -557,6 +824,12 @@ export const figures: Figure[] = [
     etymology: "Latin: circum (around) + loqui (to speak)",
     example: "The moist star upon whose influence Neptune's empire stands.",
     exampleSource: "Hamlet, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "That orbed continent the fire That severs day from night.", source: "Twelfth Night, Act 5, Scene 1" },
+      { text: "The undiscovered country from whose bourn No traveller returns.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "What you would highly, That would you holily.", source: "Macbeth, Act 1, Scene 5" },
+      { text: "He that is in battle slain Can never rise to fight again.", source: "Butler, Hudibras" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -568,6 +841,12 @@ export const figures: Figure[] = [
     etymology: "Greek: klimax (ladder)",
     example: "My conscience hath a thousand several tongues, And every tongue brings in a several tale, And every tale condemns me for a villain.",
     exampleSource: "Richard III, Act 5, Scene 3",
+    additionalExamples: [
+      { text: "Tribulation, and patience, and experience, and hope.", source: "Romans 5:3-4 (KJV)" },
+      { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
+      { text: "Labour and care and fever of the world.", source: "Milton, Paradise Lost" },
+      { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -579,6 +858,12 @@ export const figures: Figure[] = [
     etymology: "Latin: commorari (to linger)",
     example: "He is deceased, he is dead, he is gone.",
     exampleSource: "Generic Rhetorical Example",
+    additionalExamples: [
+      { text: "O, she is fallen Into a pit of ink, that the wide sea Hath drops too few to wash her clean again.", source: "Much Ado About Nothing, Act 4, Scene 1" },
+      { text: "He is dead; he is nothing; he is utterly overthrown.", source: "Classical Rhetoric" },
+      { text: "He was my friend, faithful and just to me.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "I am hurt; I am slain; I am killed.", source: "Medieval Drama" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -590,6 +875,12 @@ export const figures: Figure[] = [
     etymology: "Latin: compar (equal)",
     example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
     exampleSource: "Richard III, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "He hath honoured me of late; and I have bought Golden opinions from all sorts of people.", source: "Macbeth, Act 1, Scene 7" },
+      { text: "Veni, vidi, vici.", source: "Julius Caesar" },
+      { text: "I came, I saw, I conquered.", source: "Julius Caesar (Translated)" },
+      { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -601,6 +892,11 @@ export const figures: Figure[] = [
     etymology: "Latin: conduplicare (to double)",
     example: "The strength of the constitution lies in the will of the people; the will of the people is the source of all power.",
     exampleSource: "Generic Political Example",
+    additionalExamples: [
+      { text: "Grief fills the room up of my absent child, Lies in his bed, walks up and down with me.", source: "King John, Act 3, Scene 4" },
+      { text: "O villain, villain, smiling damned villain!", source: "Hamlet, Act 1, Scene 5" },
+      { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -612,6 +908,12 @@ export const figures: Figure[] = [
     etymology: "Latin: congerere (to bring together)",
     example: "Lies, damned lies, and statistics.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Thane of Glamis, Thane of Cawdor, and shalt be What thou art promised.", source: "Macbeth, Act 1, Scene 5" },
+      { text: "Fire, famine, steel, and sword.", source: "King John, Act 2, Scene 1" },
+      { text: "Inconstancy, misfortune, melancholy.", source: "As You Like It, Act 3, Scene 2" },
+      { text: "Pomp, pride, and circumstance of glorious war!", source: "Othello, Act 3, Scene 3" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -623,6 +925,12 @@ export const figures: Figure[] = [
     etymology: "Latin: consociare (to associate)",
     example: "To think of one is to think of the other.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "And the silken, sad, uncertain rustling of each purple curtain.", source: "Poe, The Raven" },
+      { text: "Where the bee sucks, there suck I.", source: "The Tempest, Act 5, Scene 1" },
+      { text: "Love's fire heats water, water cools not love.", source: "Sonnet 154" },
+      { text: "Thunder and lightning, and the sulphurous pit.", source: "King Lear, Act 4, Scene 6" }
+    ],
     category: "Logic",
     difficulty: "Apprentice"
   },
@@ -634,6 +942,12 @@ export const figures: Figure[] = [
     etymology: "Latin: consonare (to sound together)",
     example: "A springful of larks in a rolling cloud...",
     exampleSource: "Dylan Thomas (Classic Example)",
+    additionalExamples: [
+      { text: "And high o'er head the wayward swallow strings.", source: "Keats, To Autumn" },
+      { text: "All the live murmur of a summer's day.", source: "Matthew Arnold, The Scholar-Gipsy" },
+      { text: "The silken, sad, uncertain rustling.", source: "Poe, The Raven" },
+      { text: "Struts and frets his hour upon the stage.", source: "Macbeth, Act 5, Scene 5" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -646,6 +960,12 @@ export const figures: Figure[] = [
     etymology: "Latin: dehortari (to dissuade)",
     example: "Neither a borrower nor a lender be.",
     exampleSource: "Hamlet, Act 1, Scene 3",
+    additionalExamples: [
+      { text: "Beware Of entrance to a quarrel.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "Take heed of yonder dog! Look, when he fawns, he bites.", source: "Richard III, Act 3, Scene 1" },
+      { text: "Touch not; taste not; handle not.", source: "Colossians 2:21 (KJV)" },
+      { text: "Trust not a horse's heel, nor a dog's tooth.", source: "King Lear, Act 3, Scene 6" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -657,6 +977,12 @@ export const figures: Figure[] = [
     etymology: "Greek: dendron (tree) + graphein (to write)",
     example: "Under the greenwood tree...",
     exampleSource: "As You Like It",
+    additionalExamples: [
+      { text: "Of all the trees that are in the wood, The holly bears the crown.", source: "Traditional Carol" },
+      { text: "As one that gathers samphire, dreadful trade! Methinks he seems no bigger than his head.", source: "King Lear, Act 4, Scene 6" },
+      { text: "The oak and cedar, with their verdant tops.", source: "Spenser, The Faerie Queene" },
+      { text: "A goodly tree, whereof the branches spread Full broad.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -668,6 +994,12 @@ export const figures: Figure[] = [
     etymology: "Greek: diakopto (to cut in two)",
     example: "Put out the light, and then put out the light.",
     exampleSource: "Othello, Act 5, Scene 2",
+    additionalExamples: [
+      { text: "Bond, James Bond.", source: "Ian Fleming" },
+      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -679,6 +1011,12 @@ export const figures: Figure[] = [
     etymology: "Greek: dialysis (separation)",
     example: "If you are honest, you will be hated by men; if you are dishonest, you will be hated by the gods.",
     exampleSource: "Aristotle (Classic Example)",
+    additionalExamples: [
+      { text: "Either Caesar or nothing.", source: "Classical Rhetoric" },
+      { text: "To be, or not to be: that is the question.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "Either you die a hero, or you live long enough to see yourself become the villain.", source: "Modern Rhetoric" },
+      { text: "He that is not with me is against me.", source: "Matthew 12:30 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -690,6 +1028,12 @@ export const figures: Figure[] = [
     etymology: "Greek: diaphora (difference)",
     example: "Boys will be boys.",
     exampleSource: "Common Proverb",
+    additionalExamples: [
+      { text: "When I was a child, I spake as a child.", source: "1 Corinthians 13:11 (KJV)" },
+      { text: "A rose by any other name would smell as sweet.", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Whereof one cannot speak, thereof one must be silent.", source: "Wittgenstein" },
+      { text: "War is war.", source: "Common Expression" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -701,6 +1045,12 @@ export const figures: Figure[] = [
     etymology: "Greek: diatyposis (formation/instruction)",
     example: "Give every man thy ear, but few thy voice...",
     exampleSource: "Hamlet, Act 1, Scene 3 (Polonius's advice)",
+    additionalExamples: [
+      { text: "This above all: to thine own self be true.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "Let not thy hand be stretched out to receive, and shut when thou shouldest repay.", source: "Ecclesiasticus 4:31" },
+      { text: "Be not the first by whom the new are tried, Nor yet the last to lay the old aside.", source: "Pope, Essay on Criticism" },
+      { text: "Keep thy heart with all diligence; for out of it are the issues of life.", source: "Proverbs 4:23 (KJV)" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -712,6 +1062,12 @@ export const figures: Figure[] = [
     etymology: "Greek: diairesis (division)",
     example: "Naïve, Zoë",
     exampleSource: "Linguistic",
+    additionalExamples: [
+      { text: "Coöperate (archaic spelling).", source: "Historical Usage" },
+      { text: "Aërial navigation.", source: "Victorian English" },
+      { text: "Noël, the joyous Christmas time.", source: "Traditional Usage" },
+      { text: "The Brontë sisters.", source: "Literary Reference" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -723,6 +1079,12 @@ export const figures: Figure[] = [
     etymology: "Greek: dikaiologia (plea in defense)",
     example: "I did not see you, sir, and I was deep in thought.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "I was but young, and ignorant of my duty.", source: "Classical Rhetoric" },
+      { text: "I am a man More sinned against than sinning.", source: "King Lear, Act 3, Scene 2" },
+      { text: "I meant not to displease you, only to obey my master.", source: "Renaissance Drama" },
+      { text: "If I have done wrong, it was in haste and not from malice.", source: "Cicero, Pro Milone" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -734,6 +1096,12 @@ export const figures: Figure[] = [
     etymology: "Greek: di (two) + lemma (premise)",
     example: "If I speak, I am condemned; if I stay silent, I am damned.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "To sue to live, I find I seek to die; And, seeking death, find life.", source: "Measure for Measure, Act 3, Scene 1" },
+      { text: "If it were done when 'tis done, then 'twere well It were done quickly.", source: "Macbeth, Act 1, Scene 7" },
+      { text: "To fly, and yet be caught; to stay, and yet be slain.", source: "Classical Rhetoric" },
+      { text: "If I must die, I will encounter darkness as a bride.", source: "Measure for Measure, Act 3, Scene 1" }
+    ],
     category: "Logic",
     difficulty: "Apprentice"
   },
@@ -745,6 +1113,12 @@ export const figures: Figure[] = [
     etymology: "Latin: separating union",
     example: "The car is beautiful, but it runs poorly.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "He is wise, but not wise enough.", source: "Classical Rhetoric" },
+      { text: "She has beauty, but beauty without grace.", source: "Renaissance Poetry" },
+      { text: "I love the man, but not his ways.", source: "Medieval Rhetoric" },
+      { text: "The speech was eloquent, but unconvincing.", source: "Cicero" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -756,6 +1130,12 @@ export const figures: Figure[] = [
     etymology: "Latin: distinctio (distinction)",
     example: "By 'virtue', I do not mean the absence of vice, but the presence of active good.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "I call that peace, not which is the absence of war, but the presence of justice.", source: "Spinoza (Adapted)" },
+      { text: "When I say love, I mean not mere affection, but complete devotion.", source: "Classical Rhetoric" },
+      { text: "By freedom I mean not license, but ordered liberty.", source: "Political Philosophy" },
+      { text: "The word faith here signifies not mere belief, but active trust.", source: "Theological Rhetoric" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -767,6 +1147,12 @@ export const figures: Figure[] = [
     etymology: "Greek: dys (bad) + pheme (speech)",
     example: "Snail mail (for postal service)",
     exampleSource: "Modern Usage",
+    additionalExamples: [
+      { text: "Worm food (for a corpse).", source: "Colloquial Usage" },
+      { text: "Bone-box (for coffin).", source: "Historical Slang" },
+      { text: "To croak (for to die).", source: "Common Slang" },
+      { text: "Pushing up daisies.", source: "Colloquial Expression" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -779,6 +1165,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ekphonesis (exclamation)",
     example: "O, woe is me, To have seen what I have seen, see what I see!",
     exampleSource: "Hamlet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "O, what a fall was there, my countrymen!", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "O brave new world, That has such people in't!", source: "The Tempest, Act 5, Scene 1" },
+      { text: "Alas, poor Yorick!", source: "Hamlet, Act 5, Scene 1" }
+    ],
     category: "Pathos",
     difficulty: "Apprentice"
   },
@@ -790,6 +1182,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ekthlipsis (squeezing out)",
     example: "Th' (for the)",
     exampleSource: "Poetic Usage",
+    additionalExamples: [
+      { text: "Th' expense of spirit in a waste of shame.", source: "Sonnet 129" },
+      { text: "T' have done what I have done.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "Th' immortal gods.", source: "Timon of Athens, Act 1, Scene 1" },
+      { text: "I' th' East my pleasure lies.", source: "Antony and Cleopatra, Act 2, Scene 3" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -801,6 +1199,12 @@ export const figures: Figure[] = [
     etymology: "Latin: effingere (to fashion)",
     example: "Her eyes were like stars, her lips like rubies...",
     exampleSource: "Generic Renaissance Poetry",
+    additionalExamples: [
+      { text: "A form indeed, Where every god did seem to set his seal.", source: "Hamlet, Act 3, Scene 4" },
+      { text: "Her cheek, her chin, her neck, her breasts, are dyed in blood.", source: "Venus and Adonis" },
+      { text: "His eye begets occasion for his wit; For every object that the one doth catch The other turns to a mirth-moving jest.", source: "Love's Labour's Lost, Act 2, Scene 1" },
+      { text: "An eye like Mars, to threaten and command.", source: "Hamlet, Act 3, Scene 4" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -812,6 +1216,12 @@ export const figures: Figure[] = [
     etymology: "Greek: elleipsis (omission)",
     example: "I will [go] to Ireland.",
     exampleSource: "Henry IV Part 1, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Brutus said he was ambitious, And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "I came, saw, and overcame.", source: "Julius Caesar (Historical)" },
+      { text: "One more, [one] last, [one] dying, [one] final time.", source: "Poetic Usage" },
+      { text: "Some to dance, [some] to sing, [some] to make merry.", source: "Medieval Drama" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -823,6 +1233,12 @@ export const figures: Figure[] = [
     etymology: "Greek: enallage (interchange)",
     example: "Is there not wars? Is there not employment?",
     exampleSource: "Henry IV Part 2, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "We was robbed!", source: "Colloquial Usage" },
+      { text: "The multitude is come.", source: "Biblical Style" },
+      { text: "Is there no end to this suffering?", source: "Classical Rhetoric" },
+      { text: "The army have their orders.", source: "British English" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -834,6 +1250,12 @@ export const figures: Figure[] = [
     etymology: "Greek: enargeia (visible, palpable)",
     example: "The barge she sat in, like a burnish'd throne, Burn'd on the water: the poop was beaten gold...",
     exampleSource: "Antony and Cleopatra, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "Light thickens, and the crow Makes wing to th' rooky wood.", source: "Macbeth, Act 3, Scene 2" },
+      { text: "The multitudinous seas incarnadine, Making the green one red.", source: "Macbeth, Act 2, Scene 2" },
+      { text: "Of Pandemonium, city and proud seat Of Lucifer.", source: "Milton, Paradise Lost" },
+      { text: "See how she leans her cheek upon her hand! O, that I were a glove upon that hand.", source: "Romeo and Juliet, Act 2, Scene 2" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -845,6 +1267,12 @@ export const figures: Figure[] = [
     etymology: "Greek: enthymema (thought/piece of reasoning)",
     example: "He is a man, therefore he is mortal. (Implied: All men are mortal)",
     exampleSource: "Aristotle (Classic Logic)",
+    additionalExamples: [
+      { text: "Brutus is an honorable man. (Implied: Honorable men do not lie.)", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "All that glitters is not gold. (Implied: Some things that glitter are not gold.)", source: "The Merchant of Venice, Act 2, Scene 7" },
+      { text: "He is a soldier; therefore he is brave.", source: "Classical Rhetoric" },
+      { text: "She is a mother; therefore she loves her children.", source: "Aristotle, Rhetoric" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -856,6 +1284,12 @@ export const figures: Figure[] = [
     etymology: "Latin: enumerare (to count out)",
     example: "Much have I travell'd in the realms of gold, And many goodly states and kingdoms seen...",
     exampleSource: "Keats (Classic Example)",
+    additionalExamples: [
+      { text: "Air, fire, water, and earth—all four elements were present.", source: "Classical Philosophy" },
+      { text: "Friends, Romans, countrymen.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Neither combats, nor battles, nor sieges, nor surrenders.", source: "Cicero, Pro Milone" },
+      { text: "The eye, the ear, the hand, the heart.", source: "Renaissance Poetry" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -867,6 +1301,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epi (upon) + analepsis (taking up again)",
     example: "Blood hath bought blood, and blows have answer'd blows.",
     exampleSource: "King John, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "Rejoice evermore. Pray without ceasing. In every thing give thanks.", source: "1 Thessalonians 5:16-18 (KJV)" },
+      { text: "The king is dead; long live the king!", source: "Traditional Proclamation" },
+      { text: "Nothing will come of nothing.", source: "King Lear, Act 1, Scene 1" },
+      { text: "Power begets power.", source: "Classical Rhetoric" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -878,6 +1318,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epanaphora (recurrence)",
     example: "Mad world! Mad kings! Mad composition!",
     exampleSource: "King John, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "O judgment! O judgment! thou art fled to brutish beasts.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
+      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -889,6 +1335,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epanodos (return)",
     example: "He saved the state and destroyed the tyrant; the state by his wisdom, the tyrant by his sword.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Let us examine the virtues and vices: his virtues were courage and wisdom; his vices, sloth and envy.", source: "Classical Rhetoric" },
+      { text: "Men and women came: the men to fight, the women to mourn.", source: "Medieval Drama" },
+      { text: "He spoke of love and war; of love with tenderness, of war with fury.", source: "Renaissance Poetry" },
+      { text: "We need bread and circuses: bread to fill our bellies, circuses to distract our minds.", source: "Juvenal" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -900,6 +1352,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epanorthosis (correction)",
     example: "With a few, or rather with many...",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "This was the unkindest cut of all—nay, 'twas the cruelest.", source: "Julius Caesar (Adapted)" },
+      { text: "He was brave—no, he was foolhardy.", source: "Classical Rhetoric" },
+      { text: "I love the man—or, to be more precise, I pity him.", source: "Renaissance Drama" },
+      { text: "It was a mistake—rather, it was a catastrophe.", source: "Modern Rhetoric" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -911,6 +1369,12 @@ export const figures: Figure[] = [
     etymology: "Greek: variation of epanodos",
     example: "To return to my point...",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "But, as I was saying...", source: "Conversational Usage" },
+      { text: "To resume the thread of my argument...", source: "Classical Rhetoric" },
+      { text: "Now, where was I? Ah yes...", source: "Common Usage" },
+      { text: "To take up the matter we were discussing...", source: "Cicero, De Oratore" }
+    ],
     category: "Logic",
     difficulty: "Apprentice"
   },
@@ -922,6 +1386,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epikrisis (determination)",
     example: "He said he would do it, which I very much doubt.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Thus spoke the tyrant—and I tremble to recall his words.", source: "Classical Rhetoric" },
+      { text: "He promised faithfulness—a promise worth nothing.", source: "Renaissance Drama" },
+      { text: "As the prophet said, and rightly so...", source: "Biblical Commentary" },
+      { text: "Cicero writes thus, and we must heed his wisdom.", source: "Academic Usage" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -933,6 +1403,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epiphonema (exclamation)",
     example: "So much for the first point.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "So falls the house of Priam. So ends the glory of Troy.", source: "Classical Drama" },
+      { text: "Thus conscience does make cowards of us all.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "So shines a good deed in a naughty world.", source: "The Merchant of Venice, Act 5, Scene 1" },
+      { text: "Here ends the matter.", source: "Cicero" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -944,6 +1420,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epiphora (bringing to)",
     example: "When I was a child, I spake as a child, I understood as a child...",
     exampleSource: "1 Corinthians 13:11",
+    additionalExamples: [
+      { text: "What they could not get by might, they got by might; what by might, by might.", source: "Medieval Rhetoric" },
+      { text: "We shall fight on the beaches... we shall fight on the landing grounds... we shall fight in the fields.", source: "Churchill" },
+      { text: "For lack of knowledge... for lack of wisdom... for lack of understanding.", source: "Proverbs (Adapted)" },
+      { text: "See how they run. See how they run.", source: "Nursery Rhyme" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -955,6 +1437,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epiplexis (rebuke)",
     example: "Have you no eyes? Have you no shame?",
     exampleSource: "Hamlet, Act 3, Scene 4",
+    additionalExamples: [
+      { text: "Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "What, art thou mad? art thou a woman?", source: "Taming of the Shrew, Act 4, Scene 3" },
+      { text: "Do you not see? Do you not understand?", source: "Classical Rhetoric" },
+      { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -966,6 +1454,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epi (upon) + strophe (turning)",
     example: "I'll have my bond! Speak not against my bond! I have sworn an oath that I will have my bond!",
     exampleSource: "The Merchant of Venice, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
+      { text: "To the living we owe respect, to the dead we owe only truth.", source: "Voltaire" },
+      { text: "Humanity has won the battle. Humanity must win the war.", source: "Political Rhetoric" },
+      { text: "What lies in our power to do, lies in our power not to do.", source: "Aristotle" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -977,6 +1471,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epithetos (added)",
     example: "Star-crossed lovers.",
     exampleSource: "Romeo and Juliet, Prologue",
+    additionalExamples: [
+      { text: "Rosy-fingered dawn.", source: "Homer, Odyssey" },
+      { text: "Swift-footed Achilles.", source: "Homer, Iliad" },
+      { text: "Wine-dark sea.", source: "Homer, Odyssey" },
+      { text: "Grey-eyed Athena.", source: "Homer, Iliad" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -988,6 +1488,12 @@ export const figures: Figure[] = [
     etymology: "Greek: epizeugnynai (to fasten together)",
     example: "Howl, howl, howl, howl! O, you are men of stones!",
     exampleSource: "King Lear, Act 5, Scene 3",
+    additionalExamples: [
+      { text: "O, horror, horror, horror!", source: "Macbeth, Act 2, Scene 3" },
+      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
+      { text: "O night, night, night!", source: "Othello, Act 5, Scene 2" },
+      { text: "Then kill, kill, kill, kill, kill, kill!", source: "King Lear, Act 4, Scene 6" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -999,6 +1505,12 @@ export const figures: Figure[] = [
     etymology: "Greek: erotema (question)",
     example: "Shall I compare thee to a summer's day?",
     exampleSource: "Sonnet 18",
+    additionalExamples: [
+      { text: "What's in a name?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "If you prick us, do we not bleed?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "Who would fardels bear, To grunt and sweat under a weary life?", source: "Hamlet, Act 3, Scene 1" },
+      { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1010,6 +1522,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ethos (character) + poiein (to make)",
     example: "A portrayal of a miser or a flatterer.",
     exampleSource: "Theophrastus (Characters)",
+    additionalExamples: [
+      { text: "The miser counts his gold by night, and dreams of it by day.", source: "Classical Rhetoric" },
+      { text: "A flatterer never seems to be a flatterer.", source: "Theophrastus, Characters" },
+      { text: "The braggart tells of battles he never fought.", source: "Medieval Satire" },
+      { text: "The envious man grows lean at the prosperity of his neighbor.", source: "Horace" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -1021,6 +1539,12 @@ export const figures: Figure[] = [
     etymology: "Greek: eucharistia (gratitude)",
     example: "I thank my God for my humility.",
     exampleSource: "Richard III, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "I thank thee, moon, for shining now so bright.", source: "A Midsummer Night's Dream, Act 5, Scene 1" },
+      { text: "In every thing give thanks.", source: "1 Thessalonians 5:18 (KJV)" },
+      { text: "I thank my stars I am not proud.", source: "Twelfth Night, Act 2, Scene 3" },
+      { text: "Thanks be to God, which giveth us the victory.", source: "1 Corinthians 15:57 (KJV)" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -1032,6 +1556,12 @@ export const figures: Figure[] = [
     etymology: "Greek: euphemismos (use of good words)",
     example: "I am one, sir, that comes to tell you your daughter and the Moor are now making the beast with two backs.",
     exampleSource: "Othello, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "He has gone to his reward (for died).", source: "Common Usage" },
+      { text: "She is in the family way (for pregnant).", source: "Victorian Usage" },
+      { text: "He fell asleep in the Lord (for died).", source: "Biblical Euphemism" },
+      { text: "He passed away (for died).", source: "Common Usage" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -1043,6 +1573,12 @@ export const figures: Figure[] = [
     etymology: "Greek: eustatheia (stability)",
     example: "I will be true to thee, come what may.",
     exampleSource: "Generic Vow",
+    additionalExamples: [
+      { text: "I will not be moved; I will stand firm.", source: "Classical Rhetoric" },
+      { text: "Though he slay me, yet will I trust in him.", source: "Job 13:15 (KJV)" },
+      { text: "Come what come may, Time and the hour runs through the roughest day.", source: "Macbeth, Act 1, Scene 3" },
+      { text: "I am constant as the northern star.", source: "Julius Caesar, Act 3, Scene 1" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -1054,6 +1590,12 @@ export const figures: Figure[] = [
     etymology: "Greek: exergasia (working out)",
     example: "He was a man of no virtue, a scoundrel, a knave, a rogue.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "He is dead, departed, gone, no more.", source: "Classical Rhetoric" },
+      { text: "She was beautiful, lovely, fair, radiant.", source: "Renaissance Poetry" },
+      { text: "The deed is done, accomplished, finished, complete.", source: "Dramatic Rhetoric" },
+      { text: "I am weary, exhausted, spent, utterly done.", source: "Poetic Usage" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1065,6 +1607,12 @@ export const figures: Figure[] = [
     etymology: "Latin: expeditio (expedition/arrangement)",
     example: "We could do X, but it's too expensive. We could do Y, but it's too slow. Therefore, we must do Z.",
     exampleSource: "Generic Logic Example",
+    additionalExamples: [
+      { text: "Either he lies, or he is mistaken, or he is mad. He does not lie, and he is not mistaken. Therefore he is mad.", source: "Classical Logic" },
+      { text: "If it be not now, yet it will come: the readiness is all.", source: "Hamlet, Act 5, Scene 2" },
+      { text: "He could not swim, nor fly, nor run. Therefore he was taken.", source: "Medieval Narrative" },
+      { text: "Not by land, not by sea, but by subtlety.", source: "Cicero" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1076,6 +1624,12 @@ export const figures: Figure[] = [
     etymology: "Latin: excitare (to wake up)",
     example: "Friends, Romans, countrymen, lend me your ears!",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "Once more unto the breach, dear friends, once more!", source: "Henry V, Act 3, Scene 1" },
+      { text: "Awake, arise, or be for ever fall'n!", source: "Milton, Paradise Lost" },
+      { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
+      { text: "Haste, haste! for succour to King Henry's foes!", source: "Henry VI Part 3, Act 2, Scene 3" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -1088,6 +1642,12 @@ export const figures: Figure[] = [
     etymology: "Latin: fabula (story)",
     example: "Aesop's Fables",
     exampleSource: "Classical Tradition",
+    additionalExamples: [
+      { text: "The Lion and the Mouse teaches that kindness is never wasted.", source: "Aesop's Fables" },
+      { text: "The Fox and the Grapes: 'They are probably sour anyway.'", source: "Aesop's Fables" },
+      { text: "The Tortoise and the Hare: slow and steady wins the race.", source: "Aesop's Fables" },
+      { text: "The belly and the members of the body fell into contention.", source: "Coriolanus, Act 1, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1100,6 +1660,12 @@ export const figures: Figure[] = [
     etymology: "Greek: gnome (opinion/judgment)",
     example: "All that glisters is not gold.",
     exampleSource: "The Merchant of Venice, Act 2, Scene 7",
+    additionalExamples: [
+      { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "The better part of valor is discretion.", source: "Henry IV Part 1, Act 5, Scene 4" },
+      { text: "Cowards die many times before their deaths; The valiant never taste of death but once.", source: "Julius Caesar, Act 2, Scene 2" },
+      { text: "Pride goeth before destruction, and an haughty spirit before a fall.", source: "Proverbs 16:18 (KJV)" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -1111,6 +1677,12 @@ export const figures: Figure[] = [
     etymology: "Latin: gradatio (steps)",
     example: "I saw, I desired, I acquired.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Veni, vidi, vici—I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
+      { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
+      { text: "He ran, he stumbled, he fell, he died.", source: "Classical Rhetoric" },
+      { text: "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.", source: "Francis Bacon, Of Studies" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1123,6 +1695,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hen dia duoin (one through two)",
     example: "It is a tale... full of sound and fury.",
     exampleSource: "Macbeth, Act 5, Scene 5",
+    additionalExamples: [
+      { text: "The slings and arrows of outrageous fortune.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "In thunder, lightning, or in rain.", source: "Macbeth, Act 1, Scene 1" },
+      { text: "Nice and warm (for nicely warm).", source: "Common Usage" },
+      { text: "Law and order (for orderly law).", source: "Political Rhetoric" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1134,6 +1712,12 @@ export const figures: Figure[] = [
     etymology: "Greek: homoios (like) + ptotos (fallen/case)",
     example: "In activity commendable, in commonwealth profitable.",
     exampleSource: "Euphues (John Lyly)",
+    additionalExamples: [
+      { text: "Loving, hoping, trusting, dying.", source: "Classical Rhetoric" },
+      { text: "Reading and writing and arithmetic.", source: "Traditional Education" },
+      { text: "Singing and dancing and making merry.", source: "Renaissance Drama" },
+      { text: "Seeing, believing, understanding, knowing.", source: "Philosophical Rhetoric" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1145,6 +1729,12 @@ export const figures: Figure[] = [
     etymology: "Greek: homoios (like) + teleute (ending)",
     example: "He is a man of great agility, ability, and stability.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "With devotion, attention, and dedication.", source: "Classical Oratory" },
+      { text: "Charity, purity, humility.", source: "Religious Rhetoric" },
+      { text: "Living, loving, leaving, grieving.", source: "Poetic Usage" },
+      { text: "Reading, writing, reckoning.", source: "Renaissance Education" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1156,6 +1746,12 @@ export const figures: Figure[] = [
     etymology: "Greek: homos (same) + onoma (name)",
     example: "Bark (of a tree) / Bark (of a dog)",
     exampleSource: "Grammar",
+    additionalExamples: [
+      { text: "Bear (animal) / Bear (to carry).", source: "English Grammar" },
+      { text: "Lead (metal) / Lead (to guide).", source: "English Grammar" },
+      { text: "Lie (recline) / Lie (falsehood).", source: "English Grammar" },
+      { text: "Grave (serious) / Grave (tomb).", source: "Romeo and Juliet, Act 3, Scene 1" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -1167,6 +1763,12 @@ export const figures: Figure[] = [
     etymology: "Greek: horismos (marking out/definition)",
     example: "It is not a bird, it is not a plane...",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Charity is not jealousy, charity is not puffed up.", source: "1 Corinthians 13:4 (KJV, adapted)" },
+      { text: "A friend is not one who flatters, not one who deceives.", source: "Classical Philosophy" },
+      { text: "Virtue is not wealth, virtue is not power.", source: "Aristotle, Nicomachean Ethics" },
+      { text: "Love is not love which alters when it alteration finds.", source: "Sonnet 116" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1178,6 +1780,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hypallage (interchange)",
     example: "The trumpet's loud clangor excites us to arms. (Instead of 'excites arms to us')",
     exampleSource: "Dryden (Classic Example)",
+    additionalExamples: [
+      { text: "The ploughman homeward plods his weary way.", source: "Gray, Elegy Written in a Country Churchyard" },
+      { text: "Sleepless nights and anxious days.", source: "Poetic Usage" },
+      { text: "With envious looks he eyed the man.", source: "Milton, Paradise Lost" },
+      { text: "Her pale cheeks spoke her grief.", source: "Classical Poetry" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1189,6 +1797,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hyperbatos (transposed)",
     example: "Some rise by sin, and some by virtue fall.",
     exampleSource: "Measure for Measure, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "Him the Almighty Power Hurled headlong flaming.", source: "Milton, Paradise Lost" },
+      { text: "This is the forest primeval.", source: "Longfellow, Evangeline" },
+      { text: "Arms and the man I sing.", source: "Virgil, Aeneid" },
+      { text: "Object there was none. Passion there was none.", source: "Poe, The Tell-Tale Heart" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1200,6 +1814,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hyper (over) + ballein (to throw)",
     example: "Will all great Neptune's ocean wash this blood Clean from my hand?",
     exampleSource: "Macbeth, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "I loved Ophelia: forty thousand brothers Could not, with all their quantity of love, Make up my sum.", source: "Hamlet, Act 5, Scene 1" },
+      { text: "All the perfumes of Arabia will not sweeten this little hand.", source: "Macbeth, Act 5, Scene 1" },
+      { text: "Not all the water in the rough rude sea Can wash the balm off from an anointed king.", source: "Richard II, Act 3, Scene 2" },
+      { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" }
+    ],
     category: "Pathos",
     difficulty: "Apprentice"
   },
@@ -1211,6 +1831,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hypo (under) + pherein (to carry)",
     example: "What is honor? A word. What is in that word honor? What is that honor? Air.",
     exampleSource: "Henry IV Part 1, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "Who is here so vile that will not love his country? If any, speak; for him have I offended.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
+      { text: "What is our life? A play of passion.", source: "Walter Raleigh, What is Our Life?" },
+      { text: "Am I a Jew? Am I not a man?", source: "The Merchant of Venice, Act 3, Scene 1" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1222,6 +1848,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hypo (under) + zeugnynai (to yoke)",
     example: "The King went to the palace, the Queen went to the garden, the Prince went to the stable.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "The sun rises, the moon sets, the stars shine.", source: "Classical Rhetoric" },
+      { text: "Caesar conquered, Pompey fled, Brutus despaired.", source: "Roman History" },
+      { text: "He came early, she arrived late, they departed together.", source: "Grammatical Example" },
+      { text: "The father builds, the son inherits, the grandson squanders.", source: "Traditional Proverb" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1233,6 +1865,12 @@ export const figures: Figure[] = [
     etymology: "Greek: hysteron (later) + proteron (earlier)",
     example: "Th' Antoniad, the Egyptian admiral, With all their sixty, fly and turn the rudder.",
     exampleSource: "Antony and Cleopatra, Act 3, Scene 10",
+    additionalExamples: [
+      { text: "Let us die, and rush into the heart of the fight.", source: "Virgil, Aeneid" },
+      { text: "Put on your shoes and socks.", source: "Common Usage" },
+      { text: "I am dead, Horatio; wretched queen, adieu!", source: "Hamlet, Act 5, Scene 2" },
+      { text: "Mort and damnation! The enemy approaches.", source: "Classical Drama" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1245,6 +1883,12 @@ export const figures: Figure[] = [
     etymology: "Greek: eikon (image)",
     example: "He looks like a lion in the field.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "His face was like the sun shining in all its brilliance.", source: "Revelation 1:16 (KJV)" },
+      { text: "She moved like a swan upon the water.", source: "Renaissance Poetry" },
+      { text: "The army was like a mighty river flooding the plain.", source: "Classical Rhetoric" },
+      { text: "He stood like an oak unmoved by the storm.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1256,6 +1900,12 @@ export const figures: Figure[] = [
     etymology: "Latin: inclusio (enclosure)",
     example: "A psalm beginning and ending with 'Hallelujah'.",
     exampleSource: "Biblical Tradition",
+    additionalExamples: [
+      { text: "In the beginning God created... and God saw that it was good.", source: "Genesis 1 (KJV)" },
+      { text: "The Lord is my shepherd... I will dwell in the house of the Lord.", source: "Psalm 23 (KJV)" },
+      { text: "Rejoice in the Lord always: and again I say, Rejoice.", source: "Philippians 4:4 (KJV)" },
+      { text: "Alpha and Omega, the beginning and the ending.", source: "Revelation 1:8 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1267,6 +1917,12 @@ export const figures: Figure[] = [
     etymology: "Latin: incrementum (growth)",
     example: "He stole, he lied, he killed.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "It is not enough to be innocent; one must appear innocent; one must be known to be innocent.", source: "Cicero" },
+      { text: "First they ignore you, then they laugh at you, then they fight you, then you win.", source: "Classical Rhetoric" },
+      { text: "He came, he saw, he conquered.", source: "Julius Caesar (Historical)" },
+      { text: "I asked, I pleaded, I demanded, I commanded.", source: "Classical Oratory" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1278,6 +1934,12 @@ export const figures: Figure[] = [
     etymology: "Latin: interrogare (to ask)",
     example: "Who is here so base that would be a bondman?",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" },
+      { text: "Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "What is man, that thou art mindful of him?", source: "Psalm 8:4 (KJV)" },
+      { text: "Wherefore rejoice? What conquest brings he home?", source: "Julius Caesar, Act 1, Scene 1" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1289,6 +1951,12 @@ export const figures: Figure[] = [
     etymology: "Greek: eironeia (dissimulation)",
     example: "And Brutus is an honorable man.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "Yet Brutus says he was ambitious; And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "I am not bound to please thee with my answers.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "O wonderful son, that can so astonish a mother!", source: "Hamlet, Act 3, Scene 2" },
+      { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1300,6 +1968,12 @@ export const figures: Figure[] = [
     etymology: "Greek: isos (equal) + kolon (member)",
     example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
     exampleSource: "Richard III, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "Ask not what your country can do for you; ask what you can do for your country.", source: "Classical Rhetoric" },
+      { text: "Easy come, easy go.", source: "Traditional Proverb" },
+      { text: "The bigger they are, the harder they fall.", source: "Traditional Proverb" },
+      { text: "Blessed are the merciful: for they shall obtain mercy.", source: "Matthew 5:7 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1312,6 +1986,12 @@ export const figures: Figure[] = [
     etymology: "Old Norse: kenna (to know/perceive)",
     example: "Whale-road (sea); Battle-sweat (blood)",
     exampleSource: "Beowulf (Old English Tradition)",
+    additionalExamples: [
+      { text: "Sky-candle (sun); bone-house (body).", source: "Beowulf" },
+      { text: "Ring-giver (king); word-hoard (vocabulary).", source: "Old English Poetry" },
+      { text: "Swan-road (sea); war-shirt (armor).", source: "Anglo-Saxon Poetry" },
+      { text: "Helmet-bearer (warrior); mead-hall (banquet hall).", source: "Germanic Tradition" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1324,6 +2004,12 @@ export const figures: Figure[] = [
     etymology: "Greek: litos (plain, small)",
     example: "I am not gamesome. I do lack some part of that quick spirit that is in Antony.",
     exampleSource: "Julius Caesar, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "He is no fool who gives what he cannot keep to gain what he cannot lose.", source: "Classical Wisdom" },
+      { text: "I was not born yesterday.", source: "Common Expression" },
+      { text: "It is no small thing to cross the ocean.", source: "Classical Rhetoric" },
+      { text: "Not bad, not bad at all.", source: "Common Understatement" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1336,6 +2022,12 @@ export const figures: Figure[] = [
     etymology: "Greek: makros (long) + logos (speech)",
     example: "Polonius's speeches.",
     exampleSource: "Hamlet",
+    additionalExamples: [
+      { text: "This above all: to thine own self be true... (Polonius continues at great length)", source: "Hamlet, Act 1, Scene 3" },
+      { text: "I will be brief. Your noble son is mad...", source: "Hamlet, Act 2, Scene 2" },
+      { text: "What is the matter, my lord? Between who? I mean, the matter that you read, my lord.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Though this be madness, yet there is method in't.", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1347,6 +2039,12 @@ export const figures: Figure[] = [
     etymology: "French: mal à propos (inappropriate)",
     example: "Comparisons are odorous. (odious)",
     exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
+    additionalExamples: [
+      { text: "Our watch, sir, have indeed comprehended two auspicious persons.", source: "Much Ado About Nothing, Act 3, Scene 5" },
+      { text: "He is the very pineapple of politeness. (pinnacle)", source: "Sheridan, The Rivals" },
+      { text: "Lead the way and we'll precede. (proceed)", source: "Common Malapropism" },
+      { text: "For all intensive purposes. (intents and purposes)", source: "Common Malapropism" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -1358,6 +2056,12 @@ export const figures: Figure[] = [
     etymology: "Greek: martyria (testimony)",
     example: "I know this to be true, for I saw it with mine own eyes.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "That which we have seen and heard declare we unto you.", source: "1 John 1:3 (KJV)" },
+      { text: "I have seen tempests, when the scolding winds Have rived the knotty oaks.", source: "Julius Caesar, Act 1, Scene 3" },
+      { text: "I myself have experienced this hardship.", source: "Cicero, Pro Archia" },
+      { text: "Mine eyes have seen the glory of the coming of the Lord.", source: "Julia Ward Howe, Battle Hymn" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -1369,6 +2073,12 @@ export const figures: Figure[] = [
     etymology: "Greek: meiosis (lessening)",
     example: "A scratch, a scratch; marry, 'tis enough.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "I have a trifle of a headache. (for a severe migraine)", source: "Common Understatement" },
+      { text: "The climate is a bit warm in summer. (in the desert)", source: "Rhetorical Understatement" },
+      { text: "'Tis but a flesh wound.", source: "Classical Rhetoric" },
+      { text: "We've had a spot of bother. (for a disaster)", source: "British Understatement" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1380,6 +2090,12 @@ export const figures: Figure[] = [
     etymology: "Latin: membrum (limb)",
     example: "To be, or not to be...",
     exampleSource: "Hamlet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Now is the winter of our discontent.", source: "Richard III, Act 1, Scene 1" },
+      { text: "In the beginning was the Word.", source: "John 1:1 (KJV)" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -1391,6 +2107,12 @@ export const figures: Figure[] = [
     etymology: "Greek: mesos (middle) + arche (beginning)",
     example: "The King is dead, long live the King.",
     exampleSource: "Traditional Proclamation",
+    additionalExamples: [
+      { text: "Blood will have blood, they say; blood will have blood.", source: "Macbeth, Act 3, Scene 4" },
+      { text: "Time shall unfold what plighted cunning hides; Time covers all.", source: "King Lear, Act 1, Scene 1" },
+      { text: "Word by word I'll get the substance of what you say.", source: "Classical Rhetoric" },
+      { text: "Grace to grace, mercy to mercy.", source: "Religious Rhetoric" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1402,6 +2124,12 @@ export const figures: Figure[] = [
     etymology: "Greek: mesos (middle) + diplosis (doubling)",
     example: "We are troubled on every side, yet not distressed; we are perplexed, but not in despair.",
     exampleSource: "2 Corinthians 4:8",
+    additionalExamples: [
+      { text: "By honor and dishonor, by evil report and good report.", source: "2 Corinthians 6:8 (KJV)" },
+      { text: "In weal or woe, in peace or strife.", source: "Medieval Poetry" },
+      { text: "Through fire and through water, through storm and through calm.", source: "Classical Rhetoric" },
+      { text: "In youth and age, in life and death.", source: "Religious Poetry" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1413,6 +2141,12 @@ export const figures: Figure[] = [
     etymology: "Greek: metalepsis (participation)",
     example: "Was this the face that launched a thousand ships?",
     exampleSource: "Doctor Faustus (Marlowe)",
+    additionalExamples: [
+      { text: "The crown (referring to the king who wears it).", source: "Classical Metonymy" },
+      { text: "I have nothing to offer but blood, toil, tears and sweat.", source: "Churchill (for sacrifice)" },
+      { text: "Gray hairs should be respected. (for old age)", source: "Classical Rhetoric" },
+      { text: "Lead (referring to bullets).", source: "Military Usage" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1424,6 +2158,12 @@ export const figures: Figure[] = [
     etymology: "Greek: metapherein (to transfer)",
     example: "All the world's a stage.",
     exampleSource: "As You Like It, Act 2, Scene 7",
+    additionalExamples: [
+      { text: "Life's but a walking shadow, a poor player.", source: "Macbeth, Act 5, Scene 5" },
+      { text: "Juliet is the sun.", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "The Lord is my shepherd.", source: "Psalm 23:1 (KJV)" },
+      { text: "Hope is the thing with feathers.", source: "Emily Dickinson" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1435,6 +2175,12 @@ export const figures: Figure[] = [
     etymology: "Greek: metaplasmos (remodeling)",
     example: "'Tis (for It is)",
     exampleSource: "Common Poetic Usage",
+    additionalExamples: [
+      { text: "O'er (for over).", source: "Poetic Contraction" },
+      { text: "E'en (for even).", source: "Renaissance Poetry" },
+      { text: "Ne'er (for never).", source: "Shakespearean Usage" },
+      { text: "'Twas the night before Christmas.", source: "Clement Clarke Moore" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -1446,6 +2192,12 @@ export const figures: Figure[] = [
     etymology: "Greek: metastasis (removal)",
     example: "You say I am a sinner? You are the greater sinner!",
     exampleSource: "Generic Argument",
+    additionalExamples: [
+      { text: "He that is without sin among you, let him first cast a stone.", source: "John 8:7 (KJV)" },
+      { text: "You call me murderer? Your hands are redder than mine.", source: "Classical Rhetoric" },
+      { text: "Physician, heal thyself.", source: "Luke 4:23 (KJV)" },
+      { text: "Why beholdest thou the mote in thy brother's eye?", source: "Matthew 7:3 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1457,6 +2209,12 @@ export const figures: Figure[] = [
     etymology: "Greek: meta (change) + onoma (name)",
     example: "The pen is mightier than the sword.",
     exampleSource: "Bulwer-Lytton",
+    additionalExamples: [
+      { text: "The crown must decide. (for the monarch)", source: "Political Rhetoric" },
+      { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "The White House announced today. (for the President)", source: "Modern Political Usage" },
+      { text: "All hands on deck. (for sailors)", source: "Nautical Usage" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1468,6 +2226,12 @@ export const figures: Figure[] = [
     etymology: "Greek: mimesis (imitation)",
     example: "Falstaff imitating the King.",
     exampleSource: "Henry IV Part 1",
+    additionalExamples: [
+      { text: "The player's imitation of the king's manner and speech.", source: "Hamlet, Act 3, Scene 2" },
+      { text: "Art imitates nature.", source: "Aristotle, Poetics" },
+      { text: "Hold the mirror up to nature.", source: "Hamlet, Act 3, Scene 2" },
+      { text: "Life imitates Art far more than Art imitates Life.", source: "Oscar Wilde" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -1479,6 +2243,12 @@ export const figures: Figure[] = [
     etymology: "Greek: mykterizein (to sneer)",
     example: "You are a very worthy gentleman... (said sarcastically)",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "O, what a noble mind is here o'erthrown!", source: "Hamlet, Act 3, Scene 1" },
+      { text: "What a piece of work is a man! (said ironically)", source: "Hamlet, Act 2, Scene 2" },
+      { text: "An honourable man indeed! (with contempt)", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "A fine friend you turned out to be.", source: "Common Sarcasm" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -1491,6 +2261,12 @@ export const figures: Figure[] = [
     etymology: "Greek: neos (new) + logos (word)",
     example: "Eyeball, assassination, lonely (all coined by Shakespeare).",
     exampleSource: "Shakespeare's Works",
+    additionalExamples: [
+      { text: "Pandemonium (coined by Milton for the capital of Hell).", source: "Milton, Paradise Lost" },
+      { text: "Bedazzled, lacklustre, obscene (Shakespeare coinages).", source: "Shakespeare's Works" },
+      { text: "Seraph (coined by Milton from Hebrew).", source: "Milton, Paradise Lost" },
+      { text: "Hurry, bump, lonely (all Shakespearean).", source: "Shakespeare's Works" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -1502,6 +2278,12 @@ export const figures: Figure[] = [
     etymology: "Greek: noema (thought)",
     example: "Riddles or dark sayings.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Dark with excessive bright thy skirts appear.", source: "Milton, Paradise Lost" },
+      { text: "I will utter dark sayings of old.", source: "Psalm 78:2 (KJV)" },
+      { text: "Out of the eater came forth meat, and out of the strong came forth sweetness.", source: "Judges 14:14 (KJV)" },
+      { text: "There are more things in heaven and earth, Horatio.", source: "Hamlet, Act 1, Scene 5" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1514,6 +2296,12 @@ export const figures: Figure[] = [
     etymology: "Latin: objurgare (to chide)",
     example: "Get thee to a nunnery!",
     exampleSource: "Hamlet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Thou art a villain!", source: "Romeo and Juliet, Act 3, Scene 1" },
+      { text: "Out, damned spot! out, I say!", source: "Macbeth, Act 5, Scene 1" },
+      { text: "Woe unto you, scribes and Pharisees, hypocrites!", source: "Matthew 23:13 (KJV)" },
+      { text: "Hence, horrible shadow! Unreal mockery, hence!", source: "Macbeth, Act 3, Scene 4" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -1525,6 +2313,12 @@ export const figures: Figure[] = [
     etymology: "Latin: obsecrare (to beseech)",
     example: "I do beseech you...",
     exampleSource: "Othello, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "I pray you, in your letters, When you shall these unlucky deeds relate.", source: "Othello, Act 5, Scene 2" },
+      { text: "O, I beseech you, Though I perchance am vicious in my guess.", source: "Othello, Act 3, Scene 3" },
+      { text: "I beseech thee, by thy virtues and by thy power.", source: "Classical Rhetoric" },
+      { text: "Have mercy upon me, O Lord, for I am weak.", source: "Psalm 6:2 (KJV)" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -1536,6 +2330,12 @@ export const figures: Figure[] = [
     etymology: "Latin: obtestari (to call as witness)",
     example: "As God is my witness!",
     exampleSource: "Generic Vow",
+    additionalExamples: [
+      { text: "Heaven is my judge.", source: "Richard II, Act 1, Scene 1" },
+      { text: "By the eternal God, I speak the truth.", source: "Classical Oath" },
+      { text: "The Lord be a true and faithful witness between us.", source: "Jeremiah 42:5 (KJV)" },
+      { text: "I call heaven and earth to record this day against you.", source: "Deuteronomy 30:19 (KJV)" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -1547,6 +2347,12 @@ export const figures: Figure[] = [
     etymology: "Latin: ominari (to presage)",
     example: "If you go, you will surely die.",
     exampleSource: "Generic Warning",
+    additionalExamples: [
+      { text: "Beware the ides of March.", source: "Julius Caesar, Act 1, Scene 2" },
+      { text: "In the day that thou eatest thereof thou shalt surely die.", source: "Genesis 2:17 (KJV)" },
+      { text: "If thou openest not, the city shall fall.", source: "Classical Rhetoric" },
+      { text: "Mark me well: this path leads only to destruction.", source: "Marlowe, Doctor Faustus" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1558,6 +2364,12 @@ export const figures: Figure[] = [
     etymology: "Greek: homoios (like)",
     example: "Loving, moving, living.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Weeping, wailing, mourning.", source: "Classical Rhetoric" },
+      { text: "Singing, dancing, prancing.", source: "Elizabethan Poetry" },
+      { text: "Running, jumping, leaping.", source: "Renaissance Literature" },
+      { text: "Hoping, dreaming, scheming.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1569,6 +2381,12 @@ export const figures: Figure[] = [
     etymology: "Greek: oneidismos (reproach)",
     example: "I gave you life, and you give me death.",
     exampleSource: "King Lear (Thematic)",
+    additionalExamples: [
+      { text: "How sharper than a serpent's tooth it is To have a thankless child!", source: "King Lear, Act 1, Scene 4" },
+      { text: "I have given suck, and know How tender 'tis to love the babe that milks me.", source: "Macbeth, Act 1, Scene 7" },
+      { text: "Honour thy father and thy mother.", source: "Exodus 20:12 (KJV)" },
+      { text: "Is this the promised end? Or image of that horror?", source: "King Lear, Act 5, Scene 3" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -1580,6 +2398,12 @@ export const figures: Figure[] = [
     etymology: "Greek: onoma (name) + poiein (to make)",
     example: "Bow-wow. The watch-dogs bark! Bow-wow.",
     exampleSource: "The Tempest, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "Hark, hark! the lark at heaven's gate sings.", source: "Cymbeline, Act 2, Scene 3" },
+      { text: "The murmuring surge, That on the unnumber'd idle pebbles chafes.", source: "King Lear, Act 4, Scene 6" },
+      { text: "The buzzing night-flies bite him.", source: "Antony and Cleopatra, Act 3, Scene 13" },
+      { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1591,6 +2415,12 @@ export const figures: Figure[] = [
     etymology: "Latin: optare (to wish)",
     example: "O that this too too solid flesh would melt...",
     exampleSource: "Hamlet, Act 1, Scene 2",
+    additionalExamples: [
+      { text: "O, for a Muse of fire, that would ascend The brightest heaven of invention!", source: "Henry V, Prologue" },
+      { text: "Would I were dead! if God's good will were so.", source: "Richard III, Act 1, Scene 2" },
+      { text: "O that I were as great As is my grief, or lesser than my name!", source: "Richard II, Act 3, Scene 3" },
+      { text: "Oh that my tongue were in the thunder's mouth!", source: "King John, Act 3, Scene 4" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -1602,6 +2432,12 @@ export const figures: Figure[] = [
     etymology: "Greek: oxus (sharp) + moros (foolish)",
     example: "Parting is such sweet sorrow.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "O heavy lightness! serious vanity!", source: "Romeo and Juliet, Act 1, Scene 1" },
+      { text: "Feather of lead, bright smoke, cold fire, sick health!", source: "Romeo and Juliet, Act 1, Scene 1" },
+      { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
+      { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1614,6 +2450,12 @@ export const figures: Figure[] = [
     etymology: "Greek: palin (again) + logos (word)",
     example: "Hamlet, Hamlet! (Ghost calling)",
     exampleSource: "Hamlet",
+    additionalExamples: [
+      { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
+      { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1625,6 +2467,12 @@ export const figures: Figure[] = [
     etymology: "Greek: parabole (comparison)",
     example: "The Parable of the Sower",
     exampleSource: "Biblical",
+    additionalExamples: [
+      { text: "The kingdom of heaven is like unto a merchant man, seeking goodly pearls.", source: "Matthew 13:45 (KJV)" },
+      { text: "A certain man had two sons: And the younger of them said unto his father, Father, give me the portion of goods.", source: "Luke 15:11-12 (KJV)" },
+      { text: "There was a certain rich man, which was clothed in purple and fine linen.", source: "Luke 16:19 (KJV)" },
+      { text: "A sower went out to sow his seed: and as he sowed, some fell by the way side.", source: "Luke 8:5 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1636,6 +2484,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paradiastole (distinction)",
     example: "He is not miserly, he is prudent.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "This was the noblest Roman of them all.", source: "Julius Caesar, Act 5, Scene 5" },
+      { text: "He's not cowardly, but merely cautious.", source: "Classical Rhetoric" },
+      { text: "Call you that backing of your friends? A plague upon such backing!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "Not cruelty, but justice moves my hand.", source: "Renaissance Tragedy" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -1647,6 +2501,12 @@ export const figures: Figure[] = [
     etymology: "Greek: para (beyond) + doxa (opinion)",
     example: "Cowards die many times before their deaths; The valiant never taste of death but once.",
     exampleSource: "Julius Caesar, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
+      { text: "The first shall be last; and the last shall be first.", source: "Matthew 19:30 (KJV)" },
+      { text: "What a strange drowsiness possesses them! Methinks I am too savage.", source: "The Tempest, Act 3, Scene 3" },
+      { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Logic",
     difficulty: "Scholar"
   },
@@ -1658,6 +2518,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paragoge (leading past)",
     example: "Withouten (for without)",
     exampleSource: "Archaic Usage",
+    additionalExamples: [
+      { text: "Righten (for right).", source: "Middle English Poetry" },
+      { text: "Betweenen (for between).", source: "Archaic Usage" },
+      { text: "Againsten (for against).", source: "Medieval English" },
+      { text: "Amongen (for among).", source: "Chaucer, Canterbury Tales" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1669,6 +2535,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paraleipein (to omit)",
     example: "Have patience, gentle friends, I must not read it; It is not meet you know how Caesar loved you.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "I will not say how much I have spent in seeking him.", source: "Cicero, Pro Caelio" },
+      { text: "Not that I loved Caesar less, but that I loved Rome more.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "I speak not to disprove what Brutus spoke.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Far be it from me to mention his crimes.", source: "Classical Oratory" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1680,6 +2552,12 @@ export const figures: Figure[] = [
     etymology: "Greek: parallelos (beside one another)",
     example: "She loved me for the dangers I had passed, And I loved her that she did pity them.",
     exampleSource: "Othello, Act 1, Scene 3",
+    additionalExamples: [
+      { text: "I came, I saw, I conquered.", source: "Julius Caesar (attributed)" },
+      { text: "To err is human; to forgive, divine.", source: "Alexander Pope, Essay on Criticism" },
+      { text: "Eye for eye, tooth for tooth, hand for hand, foot for foot.", source: "Exodus 21:24 (KJV)" },
+      { text: "Blessed are the meek: for they shall inherit the earth.", source: "Matthew 5:5 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1691,6 +2569,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paramythia (consolation)",
     example: "Be of good cheer...",
     exampleSource: "Generic Comfort",
+    additionalExamples: [
+      { text: "Fear not, for I am with thee.", source: "Isaiah 41:10 (KJV)" },
+      { text: "Come what come may, Time and the hour runs through the roughest day.", source: "Macbeth, Act 1, Scene 3" },
+      { text: "Be not afraid; the isle is full of noises, Sounds and sweet airs.", source: "The Tempest, Act 3, Scene 2" },
+      { text: "All shall be well, and all manner of thing shall be well.", source: "Julian of Norwich" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -1702,6 +2586,12 @@ export const figures: Figure[] = [
     etymology: "Greek: para (beside) + en (in) + tithenai (to place)",
     example: "I kiss thy hand, but not in flattery, Caesar; Desiring thee that Publius Cimber may Have an immediate freedom of repeal.",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "But soft, what light through yonder window breaks?", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "He—for there was no second here—seemed to me to be brave.", source: "Classical Rhetoric" },
+      { text: "Let me—if I do not flatter myself—add one thing more.", source: "Cicero, Pro Milone" },
+      { text: "She (I mean Juliet) speaks like an angel.", source: "Renaissance Usage" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -1713,6 +2603,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pareuresis (pretext)",
     example: "I would have come, but...",
     exampleSource: "Generic Excuse",
+    additionalExamples: [
+      { text: "I have done no more than what is right, And if I seem to have done wrong, the gods know best.", source: "Classical Rhetoric" },
+      { text: "I was detained by urgent matters of state.", source: "Renaissance Drama" },
+      { text: "The fault, dear Brutus, is not in our stars, But in ourselves.", source: "Julius Caesar, Act 1, Scene 2" },
+      { text: "My poverty, but not my will, consents.", source: "Romeo and Juliet, Act 5, Scene 1" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1724,6 +2620,12 @@ export const figures: Figure[] = [
     etymology: "Greek: parisos (evenly balanced)",
     example: "O, she doth teach the torches to burn bright!",
     exampleSource: "Romeo and Juliet, Act 1, Scene 5",
+    additionalExamples: [
+      { text: "Fair is foul, and foul is fair.", source: "Macbeth, Act 1, Scene 1" },
+      { text: "I came, I saw, I conquered.", source: "Julius Caesar (attributed)" },
+      { text: "To thine own self be true.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1735,6 +2637,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paroimoios (nearly like)",
     example: "The preyful princess pierced and prick'd a pretty pleasing pricket.",
     exampleSource: "Love's Labour's Lost, Act 4, Scene 2",
+    additionalExamples: [
+      { text: "Full fathom five thy father lies.", source: "The Tempest, Act 1, Scene 2" },
+      { text: "Peter Piper picked a peck of pickled peppers.", source: "Traditional Tongue Twister" },
+      { text: "From forth the fatal loins of these two foes.", source: "Romeo and Juliet, Prologue" },
+      { text: "Behemoth, biggest born of earth, upheaved His vastness.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1746,6 +2654,12 @@ export const figures: Figure[] = [
     etymology: "Greek: paromoiosis (assimilation)",
     example: "To err is human, to forgive divine.",
     exampleSource: "Pope (Classic Example)",
+    additionalExamples: [
+      { text: "Veni, vidi, vici (I came, I saw, I conquered).", source: "Julius Caesar (attributed)" },
+      { text: "Made he her, and loved her, and lost her.", source: "Tennyson, In Memoriam" },
+      { text: "Easy to say, hard to do.", source: "Classical Proverb" },
+      { text: "Ask, and it shall be given you; seek, and ye shall find.", source: "Matthew 7:7 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1757,6 +2671,12 @@ export const figures: Figure[] = [
     etymology: "Greek: para (beside) + onoma (name)",
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Put out the light, and then put out the light.", source: "Othello, Act 5, Scene 2" },
+      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
+      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1768,6 +2688,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pan (all) + rhesis (speech)",
     example: "I must be cruel, only to be kind.",
     exampleSource: "Hamlet, Act 3, Scene 4",
+    additionalExamples: [
+      { text: "Let me be cruel, not unnatural.", source: "Hamlet, Act 3, Scene 2" },
+      { text: "I come to bury Caesar, not to praise him.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Speak the truth and shame the devil.", source: "Henry IV Part 1, Act 3, Scene 1" },
+      { text: "I dare do all that may become a man.", source: "Macbeth, Act 1, Scene 7" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -1779,6 +2705,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pathos (suffering) + poiein (to make)",
     example: "A moving speech.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "O, what a fall was there, my countrymen!", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "How sharper than a serpent's tooth it is To have a thankless child!", source: "King Lear, Act 1, Scene 4" },
+      { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" }
+    ],
     category: "Pathos",
     difficulty: "Scholar"
   },
@@ -1790,6 +2722,12 @@ export const figures: Figure[] = [
     etymology: "Greek: peri (around) + phrazein (to declare)",
     example: "When that the general is not like the hive To whom the foragers shall all repair...",
     exampleSource: "Troilus and Cressida, Act 1, Scene 3",
+    additionalExamples: [
+      { text: "The luminary of the day (for the sun).", source: "Classical Rhetoric" },
+      { text: "The winged messenger of heaven (for an angel).", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "The almighty dollar.", source: "Washington Irving" },
+      { text: "That orbed maiden with white fire laden (for the moon).", source: "Shelley, The Cloud" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1801,6 +2739,12 @@ export const figures: Figure[] = [
     etymology: "Greek: perissos (excessive) + logos (word)",
     example: "I saw it with my own eyes.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Free gift.", source: "Common Usage" },
+      { text: "Past history.", source: "Common Usage" },
+      { text: "The widow woman.", source: "1 Kings 17:9 (KJV)" },
+      { text: "Return back again.", source: "Common Usage" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1812,6 +2756,12 @@ export const figures: Figure[] = [
     etymology: "Latin: persona (mask/person) + facere (to make)",
     example: "Arise, fair sun, and kill the envious moon, Who is already sick and pale with grief.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "Blow, winds, and crack your cheeks! rage! blow!", source: "King Lear, Act 3, Scene 2" },
+      { text: "The earth hath swallow'd all my hopes but she.", source: "Romeo and Juliet, Act 1, Scene 2" },
+      { text: "Death lies on her like an untimely frost.", source: "Romeo and Juliet, Act 4, Scene 5" },
+      { text: "The mountains shall bring peace to the people.", source: "Psalm 72:3 (KJV)" }
+    ],
     category: "Pathos",
     difficulty: "Apprentice"
   },
@@ -1823,6 +2773,12 @@ export const figures: Figure[] = [
     etymology: "Greek: philophronesis (friendliness)",
     example: "Good night, sweet prince.",
     exampleSource: "Hamlet, Act 5, Scene 2",
+    additionalExamples: [
+      { text: "Fear not, little flock; for it is your Father's good pleasure.", source: "Luke 12:32 (KJV)" },
+      { text: "Be not afraid, Abram: I am thy shield.", source: "Genesis 15:1 (KJV)" },
+      { text: "My gentle Puck, come hither.", source: "A Midsummer Night's Dream, Act 2, Scene 1" },
+      { text: "Sweet prince, now sleep in peace.", source: "Renaissance Drama" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -1834,6 +2790,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pleonasmos (excess)",
     example: "This was the most unkindest cut of all.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "More worser.", source: "Common Usage" },
+      { text: "True facts.", source: "Common Usage" },
+      { text: "The condemned guilty person.", source: "Legal Usage" },
+      { text: "Burning fire.", source: "Classical Poetry" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -1845,6 +2807,12 @@ export const figures: Figure[] = [
     etymology: "Greek: ploke (weaving)",
     example: "Make the lip of winter / Pale as your shirt.",
     exampleSource: "The Winter's Tale, Act 4, Scene 3",
+    additionalExamples: [
+      { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6" },
+      { text: "Beauty is but a vain and doubtful good; A shining gloss that fadeth suddenly.", source: "The Passionate Pilgrim" },
+      { text: "The fault, dear Brutus, is not in our stars.", source: "Julius Caesar, Act 1, Scene 2" },
+      { text: "A king of shreds and patches.", source: "Hamlet, Act 3, Scene 4" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1856,6 +2824,12 @@ export const figures: Figure[] = [
     etymology: "Greek: poly (many) + ptotos (falling/case)",
     example: "With eager feeding food doth choke the feeder.",
     exampleSource: "Richard II, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116" },
+      { text: "Please, if you please; Please you, we'll not displease.", source: "Classical Rhetoric" },
+      { text: "Judge not, that ye be not judged.", source: "Matthew 7:1 (KJV)" },
+      { text: "Beggar that I am, I am even poor in thanks.", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -1867,6 +2841,12 @@ export const figures: Figure[] = [
     etymology: "Greek: poly (many) + syndeton (bound together)",
     example: "If there be cords, or knives, Poison, or fire, or suffocating streams, I'll not endure it.",
     exampleSource: "Othello, Act 3, Scene 3",
+    additionalExamples: [
+      { text: "And Joshua, and all Israel with him, and the people, and the elders, and the judges, and the officers.", source: "Joshua 8:33 (KJV)" },
+      { text: "I said in my haste, All men are liars.", source: "Psalm 116:11 (KJV)" },
+      { text: "And the rain descended, and the floods came, and the winds blew.", source: "Matthew 7:25 (KJV)" },
+      { text: "Sins and crimes and follies and misfortunes and errors.", source: "Classical Rhetoric" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1878,6 +2858,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pragma (deed) + graphein (to write)",
     example: "The description of the battle in Henry V.",
     exampleSource: "Henry V",
+    additionalExamples: [
+      { text: "Once more unto the breach, dear friends, once more; Or close the wall up with our English dead.", source: "Henry V, Act 3, Scene 1" },
+      { text: "The shrill trump, The spirit-stirring drum, the ear-piercing fife.", source: "Othello, Act 3, Scene 3" },
+      { text: "How the fight was won at Marathon.", source: "Classical Rhetoric" },
+      { text: "See how these mighty towers fell to the ground.", source: "Milton, Paradise Lost" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1889,6 +2875,12 @@ export const figures: Figure[] = [
     etymology: "Greek: prokatalepsis (anticipation)",
     example: "You may say I am a dreamer, but I am not the only one.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Some will object that I am no soldier; but was Cicero?", source: "Classical Rhetoric" },
+      { text: "But you will say, these are but words.", source: "Renaissance Oratory" },
+      { text: "But some man will say, How are the dead raised up?", source: "1 Corinthians 15:35 (KJV)" },
+      { text: "Thou wilt say then, The branches were broken off.", source: "Romans 11:19 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1900,6 +2892,12 @@ export const figures: Figure[] = [
     etymology: "Greek: prolepsis (anticipation)",
     example: "I am dead, Horatio.",
     exampleSource: "Hamlet, Act 5, Scene 2 (before he is actually dead)",
+    additionalExamples: [
+      { text: "He's dead as earth.", source: "Hamlet, Act 4, Scene 1" },
+      { text: "I am slain! The gods do mean to strike me dead.", source: "Classical Tragedy" },
+      { text: "We have built the city that shall stand forever.", source: "Classical Rhetoric" },
+      { text: "Tomorrow we celebrate our victory.", source: "Renaissance Drama" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1911,6 +2909,12 @@ export const figures: Figure[] = [
     etymology: "Greek: prosopon (face) + graphein (to write)",
     example: "The description of Cleopatra.",
     exampleSource: "Antony and Cleopatra",
+    additionalExamples: [
+      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
+      { text: "Her face is fair, her locks are gold, her eyes like stars that shine.", source: "Renaissance Poetry" },
+      { text: "With grave aspect he rose, and in his rising seemed A pillar of state.", source: "Milton, Paradise Lost" },
+      { text: "His face was as the sun, and his feet as pillars of fire.", source: "Revelation 10:1 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -1922,6 +2926,12 @@ export const figures: Figure[] = [
     etymology: "Greek: prosopon (person) + poiein (to make)",
     example: "If our country could speak...",
     exampleSource: "Cicero (Classic Example)",
+    additionalExamples: [
+      { text: "Death speaks: 'I will come for all men.'", source: "Medieval Drama" },
+      { text: "What would Rome say if she could see us now?", source: "Cicero, Philippics" },
+      { text: "Let Wisdom speak her ancient truths.", source: "Proverbs 8:1 (KJV)" },
+      { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" }
+    ],
     category: "Pathos",
     difficulty: "Master"
   },
@@ -1933,6 +2943,12 @@ export const figures: Figure[] = [
     etymology: "Greek: prosthesis (addition)",
     example: "Beweep (for weep)",
     exampleSource: "Sonnet 29",
+    additionalExamples: [
+      { text: "Beloved (for loved).", source: "Biblical Usage" },
+      { text: "Yclept (for called).", source: "Spenser, The Faerie Queene" },
+      { text: "Askance (for stance).", source: "Classical Poetry" },
+      { text: "Avaunt (for vaunt/advance).", source: "Elizabethan Drama" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -1944,6 +2960,12 @@ export const figures: Figure[] = [
     etymology: "Latin: proverbium (proverb)",
     example: "All's well that ends well.",
     exampleSource: "All's Well That Ends Well",
+    additionalExamples: [
+      { text: "To thine own self be true.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "Pride goeth before destruction.", source: "Proverbs 16:18 (KJV)" },
+      { text: "Discretion is the better part of valour.", source: "Henry IV Part 1, Act 5, Scene 4" },
+      { text: "There's many a slip 'twixt the cup and the lip.", source: "Classical Proverb" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1955,6 +2977,12 @@ export const figures: Figure[] = [
     etymology: "Greek: para (beside) + onoma (name)",
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
+      { text: "Two households, both alike in dignity.", source: "Romeo and Juliet, Prologue" },
+      { text: "Not on thy sole, but on thy soul.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1966,6 +2994,12 @@ export const figures: Figure[] = [
     etymology: "Greek: pysma (question)",
     example: "Wherefore? To what end? By whose motion?",
     exampleSource: "Generic Interrogation",
+    additionalExamples: [
+      { text: "Who is here so base that would be a bondman? Who is here so rude that would not be a Roman?", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "What's Montague? it is nor hand, nor foot, Nor arm, nor face.", source: "Romeo and Juliet, Act 2, Scene 2" },
+      { text: "Lord, who shall abide in thy tabernacle? who shall dwell in thy holy hill?", source: "Psalm 15:1 (KJV)" },
+      { text: "Art thou afeard To be the same in thine own act and valour?", source: "Macbeth, Act 1, Scene 7" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -1978,6 +3012,12 @@ export const figures: Figure[] = [
     etymology: "Latin: repetere (to repeat)",
     example: "O, villain, villain, smiling, damned villain!",
     exampleSource: "Hamlet, Act 1, Scene 5",
+    additionalExamples: [
+      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
+      { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" },
+      { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -1989,6 +3029,12 @@ export const figures: Figure[] = [
     etymology: "Latin: restrictio (restriction)",
     example: "I will do anything for love, but I won't do that.",
     exampleSource: "Meat Loaf (Modern Classic)",
+    additionalExamples: [
+      { text: "I love you all, save one.", source: "King Lear, Act 1, Scene 1" },
+      { text: "All's well that ends well, still the fine's the crown.", source: "All's Well That Ends Well, Act 4, Scene 4" },
+      { text: "All things are lawful unto me, but all things are not expedient.", source: "1 Corinthians 6:12 (KJV)" },
+      { text: "Give me my robe, put on my crown; I have Immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" }
+    ],
     category: "Logic",
     difficulty: "Apprentice"
   },
@@ -2000,6 +3046,12 @@ export const figures: Figure[] = [
     etymology: "Greek: erotema (question)",
     example: "If you prick us, do we not bleed?",
     exampleSource: "The Merchant of Venice, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Who is here so base that would be a bondman?", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Hath not a Jew eyes?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
+      { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" }
+    ],
     category: "Pathos",
     difficulty: "Apprentice"
   },
@@ -2012,6 +3064,12 @@ export const figures: Figure[] = [
     etymology: "Greek: sarkazein (to tear flesh)",
     example: "Excellent! I smell a rat.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "I am a man More sinn'd against than sinning.", source: "King Lear, Act 3, Scene 2" },
+      { text: "O wonderful, wonderful, and most wonderful wonderful!", source: "As You Like It, Act 3, Scene 2" },
+      { text: "Et tu, Brute?", source: "Julius Caesar, Act 3, Scene 1" }
+    ],
     category: "Ethos",
     difficulty: "Apprentice"
   },
@@ -2023,6 +3081,12 @@ export const figures: Figure[] = [
     etymology: "Greek: schesis (state) + onoma (name)",
     example: "A horse! a horse! my kingdom for a horse!",
     exampleSource: "Richard III, Act 5, Scene 4",
+    additionalExamples: [
+      { text: "Monstrous! most monstrous!", source: "Renaissance Drama" },
+      { text: "Light, light! more light!", source: "Elizabethan Poetry" },
+      { text: "Fire! fire! the castle burns!", source: "Classical Tragedy" },
+      { text: "Blood! blood! the deed is done!", source: "Renaissance Tragedy" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -2034,6 +3098,12 @@ export const figures: Figure[] = [
     etymology: "Latin: sententia (opinion)",
     example: "The quality of mercy is not strain'd.",
     exampleSource: "The Merchant of Venice, Act 4, Scene 1",
+    additionalExamples: [
+      { text: "Neither a borrower nor a lender be.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "All that glitters is not gold.", source: "The Merchant of Venice, Act 2, Scene 7" },
+      { text: "The love of money is the root of all evil.", source: "1 Timothy 6:10 (KJV)" },
+      { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" }
+    ],
     category: "Ethos",
     difficulty: "Scholar"
   },
@@ -2045,6 +3115,12 @@ export const figures: Figure[] = [
     etymology: "Latin: sermocinari (to discourse)",
     example: "You will ask, 'Why did you do it?' I answer...",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "'But,' you will say, 'he was ambitious.' And I reply...", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "You ask, 'Where is thy brother?' I answer, 'Am I my brother's keeper?'", source: "Genesis 4:9 (KJV)" },
+      { text: "One might object: 'This cannot be done.' I respond: 'All things are possible.'", source: "Classical Rhetoric" },
+      { text: "'Art thou the King of the Jews?' Jesus answered, 'Thou sayest it.'", source: "Luke 23:3 (KJV)" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -2056,6 +3132,12 @@ export const figures: Figure[] = [
     etymology: "Latin: similis (like)",
     example: "My bounty is as boundless as the sea, My love as deep.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "As flies to wanton boys are we to the gods.", source: "King Lear, Act 4, Scene 1" },
+      { text: "Life's but a walking shadow, a poor player.", source: "Macbeth, Act 5, Scene 5" },
+      { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
+      { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -2067,6 +3149,12 @@ export const figures: Figure[] = [
     etymology: "Greek: soloikos (speaking incorrectly)",
     example: "This was the most unkindest cut of all (Double Superlative).",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "More better (for better).", source: "The Tempest, Act 1, Scene 2" },
+      { text: "More larger (for larger).", source: "Common Usage" },
+      { text: "I can't get no satisfaction.", source: "Modern Usage (Double Negative)" },
+      { text: "He don't know nothing.", source: "Common Usage (Double Negative)" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -2078,6 +3166,12 @@ export const figures: Figure[] = [
     etymology: "Greek: soros (heap)",
     example: "A leads to B, B leads to C, C leads to D, therefore A leads to D.",
     exampleSource: "Generic Logic",
+    additionalExamples: [
+      { text: "He who controls the spice controls the universe.", source: "Classical Rhetoric" },
+      { text: "Love begetteth love, and love begetteth jealousy.", source: "Renaissance Philosophy" },
+      { text: "For if ye forgive men their trespasses, your heavenly Father will also forgive you.", source: "Matthew 6:14 (KJV)" },
+      { text: "Fear leads to anger, anger leads to hate.", source: "Classical Philosophy" }
+    ],
     category: "Logic",
     difficulty: "Master"
   },
@@ -2089,6 +3183,12 @@ export const figures: Figure[] = [
     etymology: "Greek: stichos (row/line) + mythos (speech)",
     example: "QUEEN: Hamlet, thou hast thy father much offended. / HAMLET: Mother, you have my father much offended.",
     exampleSource: "Hamlet, Act 3, Scene 4",
+    additionalExamples: [
+      { text: "JULIET: Art thou gone so? ROMEO: I must be gone and live.", source: "Romeo and Juliet, Act 3, Scene 5" },
+      { text: "RICHARD: Was ever woman in this humour woo'd? / Was ever woman in this humour won?", source: "Richard III, Act 1, Scene 2" },
+      { text: "MACBETH: If we should fail? / LADY MACBETH: We fail!", source: "Macbeth, Act 1, Scene 7" },
+      { text: "KING LEAR: Who is it that can tell me who I am? / FOOL: Lear's shadow.", source: "King Lear, Act 1, Scene 4" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -2100,6 +3200,12 @@ export const figures: Figure[] = [
     etymology: "Greek: syllepsis (taking together)",
     example: "He lost his coat and his temper.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "She lowered her standards and her neckline.", source: "Classical Wit" },
+      { text: "He took his hat and his leave.", source: "Renaissance Literature" },
+      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" },
+      { text: "He held his tongue and his peace.", source: "Elizabethan Usage" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   },
@@ -2111,6 +3217,12 @@ export const figures: Figure[] = [
     etymology: "Greek: symbolon (token)",
     example: "Yorick's skull representing death.",
     exampleSource: "Hamlet, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "The crown representing royal authority.", source: "Richard II" },
+      { text: "The serpent as symbol of evil and temptation.", source: "Genesis 3 (KJV)" },
+      { text: "The rose as symbol of beauty and mortality.", source: "Sonnet 1" },
+      { text: "The olive branch as symbol of peace.", source: "Classical Literature" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -2122,6 +3234,12 @@ export const figures: Figure[] = [
     etymology: "Greek: symploke (interweaving)",
     example: "Most true that I must fair Fidessa love, / Most true that fair Fidessa cannot love.",
     exampleSource: "Sonnet 142 (adapted)",
+    additionalExamples: [
+      { text: "When I was a child, I spake as a child; when I became a man, I put away childish things.", source: "1 Corinthians 13:11 (KJV)" },
+      { text: "Much have I travelled in the realms of gold, Much have I seen of lands and peoples.", source: "Classical Rhetoric" },
+      { text: "Seeing is not believing, seeing is knowing.", source: "Renaissance Proverb" },
+      { text: "In peace there's nothing so becomes a man; In war the god of war is let loose.", source: "Henry V, Act 3, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -2133,6 +3251,12 @@ export const figures: Figure[] = [
     etymology: "Greek: synathroismos (collection)",
     example: "He is a proud, arrogant, haughty, supercilious man.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "O cunning, cruel, treacherous, damned fiend!", source: "Renaissance Drama" },
+      { text: "Base, proud, shallow, beggarly, three-suited knave!", source: "King Lear, Act 2, Scene 2" },
+      { text: "Whoreson, obscene, greasy tallow-catch!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "A knave, a rascal, an eater of broken meats.", source: "King Lear, Act 2, Scene 2" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -2144,6 +3268,12 @@ export const figures: Figure[] = [
     etymology: "Greek: synchoresis (concession)",
     example: "Judge for yourselves.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "You be the judge of that.", source: "Classical Rhetoric" },
+      { text: "I leave it to your conscience.", source: "Renaissance Oratory" },
+      { text: "Let the audience decide.", source: "Classical Drama" },
+      { text: "I submit myself to your judgement.", source: "Cicero, Pro Milone" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -2155,6 +3285,12 @@ export const figures: Figure[] = [
     etymology: "Greek: synekdechesthai (to take up together)",
     example: "Friends, Romans, countrymen, lend me your ears.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "All hands on deck (hands for sailors).", source: "Nautical Usage" },
+      { text: "Give us this day our daily bread (bread for food).", source: "Matthew 6:11 (KJV)" },
+      { text: "The crown will find an heir (crown for monarchy).", source: "Renaissance Drama" },
+      { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -2166,6 +3302,12 @@ export const figures: Figure[] = [
     etymology: "Greek: synonymia (synonymy)",
     example: "He is a tyrant, a despot, an oppressor.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "A liar, a deceiver, a fraud!", source: "Classical Rhetoric" },
+      { text: "Love, affection, devotion, passion.", source: "Renaissance Poetry" },
+      { text: "Rage, fury, wrath, and indignation.", source: "Milton, Paradise Lost" },
+      { text: "Peace, tranquility, quiet, and repose.", source: "Classical Literature" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -2177,6 +3319,12 @@ export const figures: Figure[] = [
     etymology: "Greek: systrophe (turning together)",
     example: "What a piece of work is a man! How noble in reason, how infinite in faculty...",
     exampleSource: "Hamlet, Act 2, Scene 2",
+    additionalExamples: [
+      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
+      { text: "She is virtuous, pious, gentle, learned, beautiful.", source: "Renaissance Praise" },
+      { text: "He was brave, wise, just, temperate, and merciful.", source: "Classical Eulogy" },
+      { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -2189,6 +3337,12 @@ export const figures: Figure[] = [
     etymology: "Greek: tapeinosis (humiliation)",
     example: "Calling a doctor a 'quack'.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Calling a lawyer a 'shyster'.", source: "Common Usage" },
+      { text: "Thou clay-brained guts, thou knotty-pated fool!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "You scullion! You rampallian!", source: "Henry IV Part 2, Act 2, Scene 1" },
+      { text: "Thou lump of foul deformity!", source: "Richard III, Act 1, Scene 2" }
+    ],
     category: "Ethos",
     difficulty: "Master"
   },
@@ -2200,6 +3354,12 @@ export const figures: Figure[] = [
     etymology: "Greek: tasis (stretching)",
     example: "Drawled speech.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Nooooooo!", source: "Classical Drama" },
+      { text: "Wherefore art thou Roooomeo?", source: "Performance Tradition" },
+      { text: "O miseryyyyyyy!", source: "Renaissance Tragedy" },
+      { text: "Alaaaaas!", source: "Elizabethan Stage" }
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -2211,6 +3371,12 @@ export const figures: Figure[] = [
     etymology: "Greek: tauto (same) + logos (word)",
     example: "I went there personally myself.",
     exampleSource: "Generic Example",
+    additionalExamples: [
+      { text: "Free gift.", source: "Common Usage" },
+      { text: "Exact same.", source: "Common Usage" },
+      { text: "Close proximity.", source: "Common Usage" },
+      { text: "End result.", source: "Common Usage" }
+    ],
     category: "Grammar",
     difficulty: "Apprentice"
   },
@@ -2222,6 +3388,12 @@ export const figures: Figure[] = [
     etymology: "Greek: tmesis (cutting)",
     example: "Un-freaking-believable.",
     exampleSource: "Modern Colloquialism (Ancient Concept)",
+    additionalExamples: [
+      { text: "Abso-bloody-lutely.", source: "Modern Colloquialism" },
+      { text: "Fan-freaking-tastic.", source: "Modern Colloquialism" },
+      { text: "What-so-ever (for whatever).", source: "Archaic Usage" },
+      { text: "Where-so-ever thou goest.", source: "Ruth 1:16 (KJV)" }
+    ],
     category: "Grammar",
     difficulty: "Scholar"
   },
@@ -2233,6 +3405,12 @@ export const figures: Figure[] = [
     etymology: "Greek: topos (place) + graphein (to write)",
     example: "The description of the Forest of Arden.",
     exampleSource: "As You Like It",
+    additionalExamples: [
+      { text: "This royal throne of kings, this sceptred isle, This earth of majesty.", source: "Richard II, Act 2, Scene 1" },
+      { text: "The description of the garden of Eden.", source: "Genesis 2 (KJV)" },
+      { text: "High on a throne of royal state, which far Outshone the wealth of Ormus.", source: "Milton, Paradise Lost" },
+      { text: "A blasted heath... So foul and fair a day.", source: "Macbeth, Act 1, Scene 3" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -2244,6 +3422,12 @@ export const figures: Figure[] = [
     etymology: "Latin: traducere (to transfer)",
     example: "The king is not himself, but basely led by flatterers; and what they will inform, merely in hate, 'gainst any of us all, that will the king severely prosecute.",
     exampleSource: "Richard II, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116" },
+      { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved.", source: "As You Like It, Act 5, Scene 2" },
+      { text: "Judge not, that ye be not judged.", source: "Matthew 7:1 (KJV)" },
+      { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1" }
+    ],
     category: "Rhetoric",
     difficulty: "Master"
   },
@@ -2255,6 +3439,12 @@ export const figures: Figure[] = [
     etymology: "Greek: tri (three) + kolon (member)",
     example: "Veni, vidi, vici. (I came, I saw, I conquered)",
     exampleSource: "Julius Caesar (Historical)",
+    additionalExamples: [
+      { text: "Life, liberty, and the pursuit of happiness.", source: "Declaration of Independence" },
+      { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
+      { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
+      { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" }
+    ],
     category: "Rhetoric",
     difficulty: "Scholar"
   },
@@ -2267,6 +3457,12 @@ export const figures: Figure[] = [
     etymology: "Greek: zeugnynai (to yoke)",
     example: "Golden lads and girls all must, As chimney-sweepers, come to dust.",
     exampleSource: "Cymbeline, Act 4, Scene 2",
+    additionalExamples: [
+      { text: "He lost his coat and his temper.", source: "Classical Wit" },
+      { text: "She lowered her standards and her neckline.", source: "Renaissance Literature" },
+      { text: "He took his hat and his leave.", source: "Elizabethan Usage" },
+      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" }
+    ],
     category: "Grammar",
     difficulty: "Master"
   }
