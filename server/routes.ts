@@ -12,15 +12,20 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
+    // Prevent caching to avoid 304 responses that can hang the client
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+    
     try {
       // Check if user is authenticated
       if (!req.isAuthenticated() || !req.user?.claims?.sub) {
-        return res.json(null);
+        return res.status(200).json(null);
       }
       
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
-      res.json(user);
+      res.status(200).json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });

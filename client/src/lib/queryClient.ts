@@ -31,14 +31,27 @@ export const getQueryFn: <T>(options: {
   async ({ queryKey }) => {
     const res = await fetch(queryKey.join("/") as string, {
       credentials: "include",
+      cache: "no-store",
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
       return null;
     }
 
+    // Handle 304 Not Modified or empty responses gracefully
+    if (res.status === 304) {
+      return null;
+    }
+
     await throwIfResNotOk(res);
-    return await res.json();
+    
+    // Check for empty response body
+    const text = await res.text();
+    if (!text) {
+      return null;
+    }
+    
+    return JSON.parse(text);
   };
 
 export const queryClient = new QueryClient({
