@@ -21,7 +21,7 @@ export default function FigureDetail() {
     description: figure 
       ? `Learn about ${figure.name}: ${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''}`
       : "The requested rhetorical figure was not found.",
-    canonicalUrl: figure ? `https://witandword.co.uk/figure/${figure.id}` : undefined,
+    canonicalUrl: figure ? `https://www.witandword.co.uk/figure/${figure.id}` : undefined,
     ogType: "article",
     structuredData: figure ? {
       "@context": "https://schema.org",
@@ -34,7 +34,7 @@ export default function FigureDetail() {
         "description": "Henry Peacham's catalogue of rhetorical figures (1577)"
       },
       "termCode": figure.id,
-      "url": `https://witandword.co.uk/figure/${figure.id}`
+      "url": `https://www.witandword.co.uk/figure/${figure.id}`
     } : undefined,
   });
 
