@@ -28,6 +28,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <footer className="py-8 text-center text-muted-foreground text-sm font-serif border-t border-stone-300/50 mt-12 space-y-2">
         <p>Inspired by Tudor Rhetoric & The Garden of Eloquence (1577)</p>
         <p>
+          <a href="/learning" className="underline hover:text-primary transition-colors">How It Works</a>
+          <span className="mx-2">|</span>
           <a href="/privacy" className="underline hover:text-primary transition-colors">Privacy & Cookie Policy</a>
           <span className="mx-2">|</span>
           <a href="mailto:steve@witandword.co.uk" className="underline hover:text-primary transition-colors">Contact Us</a>

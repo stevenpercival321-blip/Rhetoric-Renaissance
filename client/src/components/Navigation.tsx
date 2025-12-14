@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,16 @@ export default function Navigation() {
   const { isAuthenticated, user, isPremium } = useAuth();
   const typedUser = user as User | undefined;
 
-  const links = [
+  const authLinks = [
     { href: "/", label: "Home", icon: Feather },
     { href: "/garden", label: "The Garden", icon: Scroll },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
+  ];
+
+  const publicLinks = [
+    { href: "/learning", label: "How It Works", icon: Brain },
+    { href: "/garden", label: "The Garden", icon: Scroll },
   ];
 
   return (
@@ -29,7 +34,26 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-4">
-          {isAuthenticated && links.map((link) => {
+          {!isAuthenticated && publicLinks.map((link) => {
+            const Icon = link.icon;
+            const isActive = location === link.href;
+            return (
+              <Link key={link.href} href={link.href}>
+                <a
+                  className={cn(
+                    "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
+                    isActive
+                      ? "bg-primary/10 text-primary font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{link.label}</span>
+                </a>
+              </Link>
+            );
+          })}
+          {isAuthenticated && authLinks.map((link) => {
             const Icon = link.icon;
             const isActive = location === link.href;
             return (
