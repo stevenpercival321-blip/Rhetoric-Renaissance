@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Sunrise, BookOpen, Quote, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import SocialShare from "./SocialShare";
 
 function getDailyFigure() {
   const today = new Date();
@@ -84,11 +85,19 @@ export default function FigureOfTheDay() {
           <span className="text-xs text-muted-foreground font-serif">
             Category: {figure.category}
           </span>
-          <Link href={`/figure/${figure.id}`}>
-            <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
-              Learn more <ArrowRight className="w-4 h-4" />
-            </span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <SocialShare 
+              title={`Figure of the Day: ${figure.name}`}
+              text={`Today's rhetorical figure is "${figure.name}" - ${figure.definition.slice(0, 100)}...`}
+              variant="ghost"
+              size="sm"
+            />
+            <Link href={`/figure/${figure.id}`}>
+              <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
+                Learn more <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
         </div>
       </CardContent>
     </Card>

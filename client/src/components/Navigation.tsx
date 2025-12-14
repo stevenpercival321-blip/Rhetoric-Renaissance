@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import type { User } from "@shared/schema";
@@ -15,6 +15,7 @@ export default function Navigation() {
     { href: "/garden", label: "The Garden", icon: Scroll },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
+    { href: "/progress", label: "Progress", icon: BarChart3 },
   ];
 
   const publicLinks = [
