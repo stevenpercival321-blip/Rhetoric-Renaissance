@@ -1,0 +1,142 @@
+import { figures, categories } from "@/lib/data";
+import { Link } from "wouter";
+import { BookOpen, Feather, Scale, Heart, Users, ChevronRight } from "lucide-react";
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  Grammar: <BookOpen className="w-4 h-4" />,
+  Rhetoric: <Feather className="w-4 h-4" />,
+  Logic: <Scale className="w-4 h-4" />,
+  Pathos: <Heart className="w-4 h-4" />,
+  Ethos: <Users className="w-4 h-4" />,
+};
+
+export default function Figures() {
+  const figuresByCategory = categories.slice(1).map(category => ({
+    category,
+    figures: figures.filter(f => f.category === category)
+  }));
+
+  return (
+    <div className="max-w-5xl mx-auto space-y-12">
+      <header className="text-center space-y-4 border-b border-stone-300 pb-8">
+        <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
+          Complete Guide to Rhetorical Figures
+        </h1>
+        <p className="text-lg text-muted-foreground font-serif max-w-3xl mx-auto">
+          Explore over 200 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), 
+          the definitive Renaissance guide to the art of persuasion used by Shakespeare, 
+          Marlowe, and the greatest writers of the Tudor era.
+        </p>
+        <p className="text-sm text-muted-foreground font-serif">
+          {figures.length} figures of speech • 5 categories • Examples from Shakespeare & Classical Literature
+        </p>
+      </header>
+
+      <nav className="bg-paper/60 border border-stone-300 rounded-lg p-6">
+        <h2 className="text-xl font-serif font-bold text-primary mb-4">Categories</h2>
+        <ul className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          {figuresByCategory.map(({ category, figures: catFigures }) => (
+            <li key={category}>
+              <a 
+                href={`#${category.toLowerCase()}`}
+                className="flex items-center gap-2 text-stone-700 hover:text-primary transition-colors font-serif"
+              >
+                {categoryIcons[category]}
+                <span>{category}</span>
+                <span className="text-xs text-muted-foreground">({catFigures.length})</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-primary">What Are Rhetorical Figures?</h2>
+        <div className="prose prose-stone max-w-none font-serif">
+          <p>
+            Rhetorical figures, also known as figures of speech or schemes, are deliberate 
+            departures from ordinary language use designed to create emphasis, clarity, or 
+            emotional impact. Renaissance writers mastered these techniques to persuade, 
+            delight, and move their audiences.
+          </p>
+          <p>
+            Henry Peacham's "The Garden of Eloquence" (1577) catalogued these devices into 
+            categories based on their function: <strong>Grammar</strong> (word-level changes), 
+            <strong>Rhetoric</strong> (arrangement and style), <strong>Logic</strong> (reasoning patterns), 
+            <strong>Pathos</strong> (emotional appeals), and <strong>Ethos</strong> (credibility and character).
+          </p>
+        </div>
+      </section>
+
+      {figuresByCategory.map(({ category, figures: catFigures }) => (
+        <section key={category} id={category.toLowerCase()} className="scroll-mt-8">
+          <div className="flex items-center gap-3 mb-6 border-b border-stone-300 pb-4">
+            <span className="p-2 bg-primary/10 rounded-lg text-primary">
+              {categoryIcons[category]}
+            </span>
+            <div>
+              <h2 className="text-2xl font-serif font-bold text-primary">{category}</h2>
+              <p className="text-sm text-muted-foreground font-serif">{catFigures.length} figures</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {catFigures.map(figure => (
+              <Link 
+                key={figure.id} 
+                href={`/figure/${figure.id}`}
+                className="group block"
+              >
+                <article 
+                  className="p-4 border border-stone-200 rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all"
+                  data-testid={`figure-link-${figure.id}`}
+                >
+                  <div className="flex justify-between items-start">
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-serif font-semibold text-primary group-hover:underline">
+                        {figure.name}
+                      </h3>
+                      <p className="text-xs text-muted-foreground font-serif italic">
+                        ({figure.pronunciation})
+                      </p>
+                    </div>
+                    <span className={`text-xs px-2 py-1 rounded font-mono ${
+                      figure.difficulty === "Apprentice" ? "bg-emerald-100 text-emerald-700" :
+                      figure.difficulty === "Scholar" ? "bg-blue-100 text-blue-700" :
+                      "bg-amber-100 text-amber-700"
+                    }`}>
+                      {figure.difficulty}
+                    </span>
+                  </div>
+                  <p className="text-sm text-stone-600 font-serif mt-2 line-clamp-2">
+                    {figure.definition}
+                  </p>
+                  <p className="text-xs text-muted-foreground font-serif mt-2 italic line-clamp-1">
+                    "{figure.example}"
+                  </p>
+                  <div className="flex items-center gap-1 text-xs text-primary mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span>Learn more</span>
+                    <ChevronRight className="w-3 h-3" />
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <footer className="text-center py-8 border-t border-stone-300 space-y-4">
+        <h2 className="text-xl font-serif font-bold text-primary">Master These Figures</h2>
+        <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
+          Ready to learn these rhetorical devices? Sign up for free to access flashcards, 
+          quizzes, and track your progress as you master the art of eloquence.
+        </p>
+        <a href="/api/login">
+          <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+            Start Learning Free
+          </button>
+        </a>
+      </footer>
+    </div>
+  );
+}

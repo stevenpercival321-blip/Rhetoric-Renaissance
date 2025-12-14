@@ -15,6 +15,8 @@ import Landing from "@/pages/Landing";
 import Upgrade from "@/pages/Upgrade";
 import Privacy from "@/pages/Privacy";
 import Flashcards from "@/pages/Flashcards";
+import Figures from "@/pages/Figures";
+import FigureDetail from "@/pages/FigureDetail";
 import CheckoutSuccess from "@/pages/CheckoutSuccess";
 import CheckoutCancel from "@/pages/CheckoutCancel";
 import Layout from "@/components/Layout";
@@ -39,6 +41,8 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/privacy" component={Privacy} />
+        <Route path="/figures" component={Figures} />
+        <Route path="/figure/:id" component={FigureDetail} />
         {!isAuthenticated && <Route path="/" component={Landing} />}
         {isAuthenticated && <Route path="/" component={Home} />}
         {isAuthenticated && <Route path="/garden" component={Garden} />}

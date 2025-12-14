@@ -1,0 +1,184 @@
+import { figures } from "@/lib/data";
+import { Link, useParams } from "wouter";
+import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  Grammar: <BookOpen className="w-5 h-5" />,
+  Rhetoric: <Feather className="w-5 h-5" />,
+  Logic: <Scale className="w-5 h-5" />,
+  Pathos: <Heart className="w-5 h-5" />,
+  Ethos: <Users className="w-5 h-5" />,
+};
+
+export default function FigureDetail() {
+  const { id } = useParams<{ id: string }>();
+  const figure = figures.find(f => f.id === id);
+
+  if (!figure) {
+    return (
+      <div className="max-w-3xl mx-auto text-center py-20 space-y-4">
+        <h1 className="text-3xl font-serif font-bold text-primary">Figure Not Found</h1>
+        <p className="text-muted-foreground font-serif">
+          The rhetorical figure you're looking for doesn't exist.
+        </p>
+        <Link href="/figures">
+          <button className="mt-4 px-6 py-2 bg-primary text-primary-foreground rounded-lg font-serif">
+            Browse All Figures
+          </button>
+        </Link>
+      </div>
+    );
+  }
+
+  const relatedFigures = figures
+    .filter(f => f.category === figure.category && f.id !== figure.id)
+    .slice(0, 4);
+
+  return (
+    <article className="max-w-4xl mx-auto space-y-8">
+      <nav className="flex items-center gap-2 text-sm text-muted-foreground font-serif">
+        <Link href="/figures" className="hover:text-primary flex items-center gap-1">
+          <ArrowLeft className="w-4 h-4" />
+          All Figures
+        </Link>
+        <span>/</span>
+        <Link href={`/figures#${figure.category.toLowerCase()}`} className="hover:text-primary">
+          {figure.category}
+        </Link>
+        <span>/</span>
+        <span className="text-foreground">{figure.name}</span>
+      </nav>
+
+      <header className="space-y-4 border-b border-stone-300 pb-8">
+        <div className="flex items-center gap-3">
+          <span className="p-2 bg-primary/10 rounded-lg text-primary">
+            {categoryIcons[figure.category]}
+          </span>
+          <span className="text-sm text-muted-foreground font-serif">{figure.category}</span>
+          <span className={`text-xs px-2 py-1 rounded font-mono ${
+            figure.difficulty === "Apprentice" ? "bg-emerald-100 text-emerald-700" :
+            figure.difficulty === "Scholar" ? "bg-blue-100 text-blue-700" :
+            "bg-amber-100 text-amber-700"
+          }`}>
+            {figure.difficulty}
+          </span>
+        </div>
+        
+        <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
+          {figure.name}
+        </h1>
+        
+        <p className="text-lg text-muted-foreground font-serif italic">
+          Pronunciation: {figure.pronunciation}
+        </p>
+      </header>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-primary">Definition</h2>
+        <p className="text-lg text-stone-700 font-serif leading-relaxed">
+          {figure.definition}
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-primary">Etymology</h2>
+        <p className="text-stone-600 font-serif">
+          {figure.etymology}
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-primary">Examples</h2>
+        
+        <Card className="bg-paper/60 border-stone-300">
+          <CardContent className="p-6">
+            <div className="flex gap-3">
+              <Quote className="w-8 h-8 text-primary/30 flex-shrink-0" />
+              <div>
+                <blockquote className="text-lg font-serif italic text-stone-700">
+                  "{figure.example}"
+                </blockquote>
+                <p className="text-sm text-muted-foreground mt-2 font-serif">
+                  — {figure.exampleSource}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {figure.additionalExamples && figure.additionalExamples.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {figure.additionalExamples.map((ex, i) => (
+              <Card key={i} className="bg-stone-50/50 border-stone-200">
+                <CardContent className="p-4">
+                  <blockquote className="text-sm font-serif italic text-stone-600">
+                    "{ex.text}"
+                  </blockquote>
+                  <p className="text-xs text-muted-foreground mt-2 font-serif">
+                    — {ex.source}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-primary">How to Use {figure.name}</h2>
+        <div className="prose prose-stone max-w-none font-serif">
+          <p>
+            <strong>{figure.name}</strong> is classified as a figure of <strong>{figure.category}</strong>, 
+            meaning it primarily functions to {
+              figure.category === "Grammar" ? "modify the structure or form of words and sentences" :
+              figure.category === "Rhetoric" ? "enhance the style and arrangement of language for persuasive effect" :
+              figure.category === "Logic" ? "construct and present reasoned arguments" :
+              figure.category === "Pathos" ? "evoke emotional responses in the audience" :
+              "establish the speaker's credibility and character"
+            }.
+          </p>
+          <p>
+            This device was catalogued by Henry Peacham in "The Garden of Eloquence" (1577) as a 
+            {figure.difficulty === "Apprentice" ? " foundational" : 
+             figure.difficulty === "Scholar" ? " intermediate" : " advanced"} rhetorical technique. 
+            Writers like Shakespeare, Marlowe, and other Renaissance masters employed {figure.name.toLowerCase()} 
+            to add depth and persuasive power to their works.
+          </p>
+        </div>
+      </section>
+
+      {relatedFigures.length > 0 && (
+        <section className="space-y-4 border-t border-stone-300 pt-8">
+          <h2 className="text-2xl font-serif font-bold text-primary">Related Figures</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {relatedFigures.map(related => (
+              <Link key={related.id} href={`/figure/${related.id}`}>
+                <div className="p-4 border border-stone-200 rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all">
+                  <h3 className="font-serif font-semibold text-primary">{related.name}</h3>
+                  <p className="text-sm text-stone-600 font-serif mt-1 line-clamp-2">
+                    {related.definition}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <footer className="text-center py-8 border-t border-stone-300 space-y-4 bg-paper/40 -mx-4 px-4 rounded-lg">
+        <Scroll className="w-10 h-10 mx-auto text-primary" />
+        <h2 className="text-xl font-serif font-bold text-primary">Practice {figure.name}</h2>
+        <p className="text-muted-foreground font-serif max-w-xl mx-auto">
+          Test your knowledge of {figure.name} and {figures.length - 1} other rhetorical figures 
+          with our interactive flashcards and quizzes.
+        </p>
+        <a href="/api/login">
+          <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+            Start Learning Free
+          </button>
+        </a>
+      </footer>
+    </article>
+  );
+}
