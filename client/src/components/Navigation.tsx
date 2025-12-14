@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
-import { Button } from "@/components/ui/button";
 import type { User } from "@shared/schema";
 
 export default function Navigation() {
@@ -38,18 +37,18 @@ export default function Navigation() {
             const Icon = link.icon;
             const isActive = location === link.href;
             return (
-              <Link key={link.href} href={link.href}>
-                <a
-                  className={cn(
-                    "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
-                    isActive
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
-                  )}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="hidden sm:inline">{link.label}</span>
-                </a>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
+                  isActive
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
+                )}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="hidden sm:inline">{link.label}</span>
               </Link>
             );
           })}
@@ -57,32 +56,30 @@ export default function Navigation() {
             const Icon = link.icon;
             const isActive = location === link.href;
             return (
-              <Link key={link.href} href={link.href}>
-                <a
-                  className={cn(
-                    "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
-                    isActive
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
-                  )}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="hidden sm:inline">{link.label}</span>
-                </a>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
+                  isActive
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
+                )}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="hidden sm:inline">{link.label}</span>
               </Link>
             );
           })}
           
           {isAuthenticated && !isPremium && (
-            <Link href="/upgrade">
-              <Button 
-                data-testid="button-nav-upgrade"
-                size="sm" 
-                className="bg-amber-600 hover:bg-amber-700 text-white font-serif"
-              >
-                <Crown className="w-4 h-4 mr-1" />
-                <span className="hidden sm:inline">Upgrade</span>
-              </Button>
+            <Link
+              href="/upgrade"
+              data-testid="button-nav-upgrade"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-amber-600 hover:bg-amber-700 text-white font-serif h-8 rounded-md px-3"
+            >
+              <Crown className="w-4 h-4" />
+              <span className="hidden sm:inline">Upgrade</span>
             </Link>
           )}
 
@@ -107,11 +104,12 @@ export default function Navigation() {
                   {typedUser.firstName || typedUser.email}
                 </span>
               </div>
-              <a href="/api/logout">
-                <Button variant="ghost" size="sm" className="font-serif">
-                  <LogOut className="w-4 h-4 mr-2" />
-                  <span className="hidden sm:inline">Log Out</span>
-                </Button>
+              <a 
+                href="/api/logout"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium hover:bg-accent hover:text-accent-foreground font-serif h-8 rounded-md px-3"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Log Out</span>
               </a>
             </div>
           )}
