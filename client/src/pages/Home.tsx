@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Scroll, Sparkles } from "lucide-react";
+import FigureOfTheDay from "@/components/FigureOfTheDay";
 
 export default function Home() {
   return (
@@ -76,6 +77,15 @@ export default function Home() {
           <h3 className="font-serif text-xl font-semibold mb-2 text-primary">Poetics</h3>
           <p className="text-stone-600">The beauty of expression. Adorn your speech with flowers of eloquence.</p>
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.0 }}
+        className="mt-12 w-full max-w-2xl mx-auto"
+      >
+        <FigureOfTheDay />
       </motion.div>
     </div>
   );
