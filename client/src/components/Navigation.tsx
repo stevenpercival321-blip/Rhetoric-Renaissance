@@ -20,7 +20,7 @@ export default function Navigation() {
 
   const publicLinks = [
     { href: "/learning", label: "How It Works", icon: Brain },
-    { href: "/garden", label: "The Garden", icon: Scroll },
+    { href: "/figures", label: "The Garden", icon: Scroll },
   ];
 
   return (
