@@ -353,6 +353,7 @@ export default function Quiz() {
           <SocialShare 
             title="My Quiz Results - Garden of Eloquence"
             text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Test your knowledge of rhetorical figures.`}
+            url={typeof window !== 'undefined' ? window.location.origin : 'https://witandword.co.uk'}
             hashtags={["GardenOfEloquence", "Rhetoric", "Shakespeare", "Quiz"]}
           />
         </div>
