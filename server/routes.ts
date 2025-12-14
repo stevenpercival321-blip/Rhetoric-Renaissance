@@ -143,9 +143,6 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const user = await storage.getUser(userId);
       const { priceId, isSubscription } = req.body;
 
-      console.log('Checkout request - priceId:', JSON.stringify(priceId), 'type:', typeof priceId);
-      console.log('Full req.body:', JSON.stringify(req.body));
-
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
