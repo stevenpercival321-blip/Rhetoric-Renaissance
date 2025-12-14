@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
 import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock } from "lucide-react";
 import type { UserProgress, QuizResult } from "@shared/schema";
+import SocialShare from "@/components/SocialShare";
 
 export default function Progress() {
   const { data: progressData, isLoading: progressLoading } = useQuery<UserProgress[]>({
@@ -42,9 +43,16 @@ export default function Progress() {
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
-      <div className="border-b border-stone-300 pb-6">
-        <h1 className="text-4xl font-serif font-bold text-primary mb-2">Your Progress</h1>
-        <p className="text-muted-foreground font-serif">Track your journey through the Garden of Eloquence</p>
+      <div className="border-b border-stone-300 pb-6 flex justify-between items-start">
+        <div>
+          <h1 className="text-4xl font-serif font-bold text-primary mb-2">Your Progress</h1>
+          <p className="text-muted-foreground font-serif">Track your journey through the Garden of Eloquence</p>
+        </div>
+        <SocialShare 
+          title="My Learning Progress - Garden of Eloquence"
+          text={`I've mastered ${figuresMastered} of ${totalFigures} rhetorical figures with ${accuracy}% accuracy! Join me in learning the art of eloquence.`}
+          hashtags={["GardenOfEloquence", "Rhetoric", "Learning"]}
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import SocialShare from "@/components/SocialShare";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -346,6 +347,14 @@ export default function Quiz() {
            {score === quizQuestions.length ? "Truly a Master of Rhetoric!" : 
            score > quizQuestions.length / 2 ? "A Scholar in the making." : 
            "An Apprentice with much to learn."}
+        </div>
+
+        <div className="mt-6">
+          <SocialShare 
+            title="My Quiz Results - Garden of Eloquence"
+            text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Test your knowledge of rhetorical figures.`}
+            hashtags={["GardenOfEloquence", "Rhetoric", "Shakespeare", "Quiz"]}
+          />
         </div>
         
         <Button onClick={resetGame} className="mt-8 bg-primary text-primary-foreground font-serif">
