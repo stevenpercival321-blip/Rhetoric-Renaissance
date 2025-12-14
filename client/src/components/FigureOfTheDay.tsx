@@ -35,7 +35,7 @@ export default function FigureOfTheDay() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <Link href={`/figures/${figure.id}`}>
+          <Link href={`/figure/${figure.id}`}>
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-primary hover:text-primary/80 transition-colors cursor-pointer" data-testid="text-figure-of-day-name">
               {figure.name}
             </h3>
@@ -84,7 +84,7 @@ export default function FigureOfTheDay() {
           <span className="text-xs text-muted-foreground font-serif">
             Category: {figure.category}
           </span>
-          <Link href={`/figures/${figure.id}`}>
+          <Link href={`/figure/${figure.id}`}>
             <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
               Learn more <ArrowRight className="w-4 h-4" />
             </span>
