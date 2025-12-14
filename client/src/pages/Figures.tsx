@@ -1,6 +1,7 @@
 import { figures, categories } from "@/lib/data";
 import { Link } from "wouter";
 import { BookOpen, Feather, Scale, Heart, Users, ChevronRight } from "lucide-react";
+import { useSEO } from "@/hooks/useSEO";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-4 h-4" />,
@@ -11,6 +12,25 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 export default function Figures() {
+  useSEO({
+    title: "Complete Guide to Rhetorical Figures",
+    description: `Explore over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577). Learn figures of speech used by Shakespeare and Renaissance writers with definitions, examples, and etymology.`,
+    canonicalUrl: "https://witandword.com/figures",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "DefinedTermSet",
+      "name": "Complete Guide to Rhetorical Figures",
+      "description": `Over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577)`,
+      "url": "https://witandword.com/figures",
+      "hasDefinedTerm": figures.slice(0, 50).map(f => ({
+        "@type": "DefinedTerm",
+        "name": f.name,
+        "description": f.definition.slice(0, 100),
+        "url": `https://witandword.com/figure/${f.id}`
+      }))
+    },
+  });
+
   const figuresByCategory = categories.slice(1).map(category => ({
     category,
     figures: figures.filter(f => f.category === category)

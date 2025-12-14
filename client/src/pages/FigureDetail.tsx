@@ -2,6 +2,7 @@ import { figures } from "@/lib/data";
 import { Link, useParams } from "wouter";
 import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useSEO } from "@/hooks/useSEO";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-5 h-5" />,
@@ -14,6 +15,28 @@ const categoryIcons: Record<string, React.ReactNode> = {
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
+
+  useSEO({
+    title: figure ? `${figure.name} - Rhetorical Figure` : "Figure Not Found",
+    description: figure 
+      ? `Learn about ${figure.name}: ${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''}`
+      : "The requested rhetorical figure was not found.",
+    canonicalUrl: figure ? `https://witandword.com/figure/${figure.id}` : undefined,
+    ogType: "article",
+    structuredData: figure ? {
+      "@context": "https://schema.org",
+      "@type": "DefinedTerm",
+      "name": figure.name,
+      "description": figure.definition,
+      "inDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "name": "The Garden of Eloquence",
+        "description": "Henry Peacham's catalogue of rhetorical figures (1577)"
+      },
+      "termCode": figure.id,
+      "url": `https://witandword.com/figure/${figure.id}`
+    } : undefined,
+  });
 
   if (!figure) {
     return (
