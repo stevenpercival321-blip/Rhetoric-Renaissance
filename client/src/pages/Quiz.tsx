@@ -12,6 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { Lock } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -65,6 +66,7 @@ export default function Quiz() {
 
   // Initialize Quiz
   const startQuiz = () => {
+    trackEvent('quiz_start', 'Quiz', `${gameMode}-${difficulty}`, questionCount);
     if (gameMode === "battle") {
       setIsMatchmaking(true);
       setTimeout(() => {
@@ -178,15 +180,18 @@ export default function Quiz() {
 
   // Save quiz result when quiz finishes
   useEffect(() => {
-    if (showResult && isAuthenticated && quizQuestions.length > 0) {
-      saveQuizResult.mutate({
-        gameMode,
-        difficulty,
-        questionCount: quizQuestions.length,
-        score,
-        opponentScore: gameMode === "battle" ? opponentScore : null,
-        opponentName: gameMode === "battle" ? opponentName : null,
-      });
+    if (showResult && quizQuestions.length > 0) {
+      trackEvent('quiz_complete', 'Quiz', `${gameMode}-${difficulty}`, score);
+      if (isAuthenticated) {
+        saveQuizResult.mutate({
+          gameMode,
+          difficulty,
+          questionCount: quizQuestions.length,
+          score,
+          opponentScore: gameMode === "battle" ? opponentScore : null,
+          opponentName: gameMode === "battle" ? opponentName : null,
+        });
+      }
     }
   }, [showResult]);
 

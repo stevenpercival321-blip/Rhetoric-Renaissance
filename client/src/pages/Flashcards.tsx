@@ -18,6 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
@@ -59,6 +60,7 @@ export default function Flashcards() {
   const currentFigure = displayFigures[currentIndex];
 
   const handleShuffle = useCallback(() => {
+    trackEvent('flashcard_shuffle', 'Flashcards', `${filteredFigures.length} cards`);
     const indices = Array.from({ length: filteredFigures.length }, (_, i) => i);
     for (let i = indices.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -85,11 +87,18 @@ export default function Flashcards() {
   };
 
   const handleFlip = () => {
-    setIsFlipped(prev => !prev);
+    setIsFlipped(prev => {
+      const newState = !prev;
+      if (newState && currentFigure) {
+        trackEvent('flashcard_flip', 'Flashcards', currentFigure.name);
+      }
+      return newState;
+    });
   };
 
   const handleKnown = () => {
     if (currentFigure) {
+      trackEvent('flashcard_known', 'Flashcards', currentFigure.name);
       setKnownCards(prev => new Set(Array.from(prev).concat(currentFigure.id)));
       setLearningCards(prev => {
         const next = new Set(prev);
@@ -102,6 +111,7 @@ export default function Flashcards() {
 
   const handleLearning = () => {
     if (currentFigure) {
+      trackEvent('flashcard_learning', 'Flashcards', currentFigure.name);
       setLearningCards(prev => new Set(Array.from(prev).concat(currentFigure.id)));
       setKnownCards(prev => {
         const next = new Set(prev);
