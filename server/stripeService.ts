@@ -95,6 +95,11 @@ export class StripeService {
     }
     return await stripe.prices.create(priceData);
   }
+
+  async deactivatePrice(priceId: string) {
+    const stripe = await getUncachableStripeClient();
+    return await stripe.prices.update(priceId, { active: false });
+  }
 }
 
 export const stripeService = new StripeService();
