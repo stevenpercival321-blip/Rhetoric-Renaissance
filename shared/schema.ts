@@ -31,6 +31,7 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   isPremium: integer("is_premium").default(0),
   stripeCustomerId: varchar("stripe_customer_id"),
+  emailReminders: integer("email_reminders").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

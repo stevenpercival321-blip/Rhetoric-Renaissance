@@ -198,5 +198,23 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Email reminder settings
+  app.put('/api/settings/email-reminders', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { enabled } = req.body;
+
+      if (typeof enabled !== 'boolean') {
+        return res.status(400).json({ message: "enabled must be a boolean" });
+      }
+
+      await storage.updateEmailReminders(userId, enabled);
+      res.json({ success: true, emailReminders: enabled });
+    } catch (error) {
+      console.error("Error updating email reminders:", error);
+      res.status(500).json({ message: "Failed to update email reminders" });
+    }
+  });
+
   return httpServer;
 }

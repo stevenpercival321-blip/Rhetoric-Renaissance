@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3 } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import type { User } from "@shared/schema";
@@ -105,6 +105,13 @@ export default function Navigation() {
                   {typedUser.firstName || typedUser.email}
                 </span>
               </div>
+              <Link 
+                href="/settings"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium hover:bg-accent hover:text-accent-foreground font-serif h-8 rounded-md px-3"
+              >
+                <Settings className="w-4 h-4" />
+                <span className="hidden sm:inline sr-only">Settings</span>
+              </Link>
               <a 
                 href="/api/logout"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium hover:bg-accent hover:text-accent-foreground font-serif h-8 rounded-md px-3"

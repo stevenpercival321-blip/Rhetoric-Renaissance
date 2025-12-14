@@ -19,6 +19,7 @@ export interface IStorage {
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void>;
   upgradeToPremium(userId: string): Promise<void>;
+  updateEmailReminders(userId: string, enabled: boolean): Promise<void>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -67,6 +68,13 @@ export class DatabaseStorage implements IStorage {
     await db
       .update(users)
       .set({ isPremium: 1, updatedAt: new Date() })
+      .where(eq(users.id, userId));
+  }
+
+  async updateEmailReminders(userId: string, enabled: boolean): Promise<void> {
+    await db
+      .update(users)
+      .set({ emailReminders: enabled ? 1 : 0, updatedAt: new Date() })
       .where(eq(users.id, userId));
   }
 
