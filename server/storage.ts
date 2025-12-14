@@ -20,7 +20,7 @@ export interface IStorage {
   updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void>;
   upgradeToPremium(userId: string): Promise<void>;
   updateEmailReminders(userId: string, enabled: boolean): Promise<void>;
-  getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number }>>;
+  getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -79,7 +79,7 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, userId));
   }
 
-  async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number }>> {
+  async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>> {
     const now = new Date();
     
     const usersWithReminders = await db
@@ -87,7 +87,7 @@ export class DatabaseStorage implements IStorage {
       .from(users)
       .where(eq(users.emailReminders, 1));
     
-    const results: Array<{ userId: string; email: string; firstName: string | null; dueCount: number }> = [];
+    const results: Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }> = [];
     
     for (const user of usersWithReminders) {
       if (!user.email) continue;
@@ -106,6 +106,7 @@ export class DatabaseStorage implements IStorage {
           email: user.email,
           firstName: user.firstName,
           dueCount: dueCards.length,
+          figureIds: dueCards.map(c => c.figureId),
         });
       }
     }

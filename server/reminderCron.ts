@@ -3,6 +3,7 @@
 
 import { storage } from './storage';
 import { emailService } from './emailService';
+import { getFigureName } from '@shared/figures';
 
 const REMINDER_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
@@ -21,10 +22,16 @@ async function sendDueReminders() {
     
     for (const user of usersWithDue) {
       try {
+        // Convert figure IDs to names
+        const figureNames = user.figureIds
+          .map(id => getFigureName(id))
+          .filter((name): name is string => name !== undefined);
+        
         await emailService.sendReminderEmail({
           to: user.email,
           firstName: user.firstName || undefined,
           dueCount: user.dueCount,
+          figureNames,
         });
       } catch (error) {
         console.error(`[Reminder Cron] Failed to send email to ${user.email}:`, error);

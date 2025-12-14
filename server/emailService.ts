@@ -48,13 +48,26 @@ interface ReminderEmailData {
   to: string;
   firstName?: string;
   dueCount: number;
+  figureNames?: string[];
 }
 
-export async function sendReminderEmail({ to, firstName, dueCount }: ReminderEmailData): Promise<boolean> {
+export async function sendReminderEmail({ to, firstName, dueCount, figureNames }: ReminderEmailData): Promise<boolean> {
   try {
     const { client, fromEmail } = await getResendClient();
     
     const name = firstName || 'Scholar';
+    
+    const figureListHtml = figureNames && figureNames.length > 0
+      ? `
+        <div style="margin: 20px 0; padding: 15px; background: #fef3c7; border-radius: 6px;">
+          <p style="margin: 0 0 10px 0; font-weight: bold; color: #92400e;">Figures awaiting your attention:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #78350f;">
+            ${figureNames.slice(0, 10).map(name => `<li style="margin: 4px 0;">${name}</li>`).join('')}
+            ${figureNames.length > 10 ? `<li style="margin: 4px 0; font-style: italic;">...and ${figureNames.length - 10} more</li>` : ''}
+          </ul>
+        </div>
+      `
+      : '';
     
     const { error } = await client.emails.send({
       from: fromEmail || 'Garden of Eloquence <noreply@witandword.co.uk>',
@@ -85,6 +98,7 @@ export async function sendReminderEmail({ to, firstName, dueCount }: ReminderEma
               <p>Your rhetorical garden requires tending. You have figures due for review:</p>
               <div class="highlight">${dueCount}</div>
               <p style="text-align: center; margin-top: 10px;">figures ready for spaced repetition</p>
+              ${figureListHtml}
               <p>Regular review strengthens your mastery of these eloquent devices. Take a few minutes to cultivate your knowledge.</p>
               <p style="text-align: center;">
                 <a href="https://witandword.co.uk/flashcards" class="cta">Review Now</a>
