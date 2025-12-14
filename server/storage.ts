@@ -2,6 +2,7 @@ import {
   users,
   quizResults,
   userProgress,
+  challenges,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -9,9 +10,11 @@ import {
   type UserProgress,
   type InsertUserProgress,
   type FlashcardReview,
+  type Challenge,
+  type InsertChallenge,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, lte } from "drizzle-orm";
+import { eq, and, desc, lte, or } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -34,6 +37,18 @@ export interface IStorage {
   // Spaced repetition operations
   getDueFlashcards(userId: string, limit?: number): Promise<UserProgress[]>;
   recordFlashcardReview(userId: string, review: FlashcardReview): Promise<UserProgress>;
+  
+  // Username operations
+  updateUsername(userId: string, username: string): Promise<User>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  
+  // Challenge operations
+  createChallenge(challenge: InsertChallenge): Promise<Challenge>;
+  getChallengeByCode(code: string): Promise<Challenge | undefined>;
+  getUserChallenges(userId: string): Promise<Challenge[]>;
+  acceptChallenge(code: string, opponentId: string): Promise<Challenge>;
+  submitCreatorScore(code: string, score: number): Promise<Challenge>;
+  submitOpponentScore(code: string, score: number): Promise<Challenge>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -265,6 +280,87 @@ export class DatabaseStorage implements IStorage {
       
       return updatedProgress;
     }
+  }
+
+  // Username operations
+  async updateUsername(userId: string, username: string): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ username, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.username, username));
+    return user;
+  }
+
+  // Challenge operations
+  async createChallenge(challenge: InsertChallenge): Promise<Challenge> {
+    const [newChallenge] = await db
+      .insert(challenges)
+      .values(challenge)
+      .returning();
+    return newChallenge;
+  }
+
+  async getChallengeByCode(code: string): Promise<Challenge | undefined> {
+    const [challenge] = await db
+      .select()
+      .from(challenges)
+      .where(eq(challenges.code, code));
+    return challenge;
+  }
+
+  async getUserChallenges(userId: string): Promise<Challenge[]> {
+    return await db
+      .select()
+      .from(challenges)
+      .where(or(
+        eq(challenges.creatorId, userId),
+        eq(challenges.opponentId, userId)
+      ))
+      .orderBy(desc(challenges.createdAt));
+  }
+
+  async acceptChallenge(code: string, opponentId: string): Promise<Challenge> {
+    const [challenge] = await db
+      .update(challenges)
+      .set({ opponentId, status: "accepted" })
+      .where(eq(challenges.code, code))
+      .returning();
+    return challenge;
+  }
+
+  async submitCreatorScore(code: string, score: number): Promise<Challenge> {
+    const challenge = await this.getChallengeByCode(code);
+    const newStatus = challenge?.opponentScore !== null ? "completed" : challenge?.status;
+    const completedAt = challenge?.opponentScore !== null ? new Date() : null;
+    
+    const [updated] = await db
+      .update(challenges)
+      .set({ creatorScore: score, status: newStatus, completedAt })
+      .where(eq(challenges.code, code))
+      .returning();
+    return updated;
+  }
+
+  async submitOpponentScore(code: string, score: number): Promise<Challenge> {
+    const challenge = await this.getChallengeByCode(code);
+    const newStatus = challenge?.creatorScore !== null ? "completed" : challenge?.status;
+    const completedAt = challenge?.creatorScore !== null ? new Date() : null;
+    
+    const [updated] = await db
+      .update(challenges)
+      .set({ opponentScore: score, status: newStatus, completedAt })
+      .where(eq(challenges.code, code))
+      .returning();
+    return updated;
   }
 }
 
