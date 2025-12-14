@@ -58,6 +58,17 @@ Preferred communication style: Simple, everyday language.
 - **API Client**: Custom fetch wrapper with React Query integration
 - **Type Safety**: Zod schemas for validation, Drizzle-Zod for DB types
 
+### Spaced Repetition System
+- **Algorithm**: SM-2 with ease factor (starting 2.5, min 1.3), interval scheduling
+- **Schema Fields**: `easeFactor`, `interval`, `nextReviewDate`, `repetitions` on userProgress table
+- **API Endpoints**: `GET /api/flashcards/due`, `POST /api/flashcards/review`
+- **UI**: Flashcards page with "Spaced Repetition" toggle showing due cards
+
+### Figure of the Day
+- **Location**: `client/src/components/FigureOfTheDay.tsx`
+- **Algorithm**: Deterministic daily selection based on day-of-year modulo total figures
+- **Display**: Shows on Landing page with definition, example, and category
+
 ## External Dependencies
 
 ### Third-Party Services
