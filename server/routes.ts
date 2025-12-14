@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertQuizResultSchema, insertUserProgressSchema } from "@shared/schema";
+import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema } from "@shared/schema";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 
@@ -81,6 +81,32 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error updating user progress:", error);
       res.status(400).json({ message: "Failed to update user progress" });
+    }
+  });
+
+  // Spaced repetition routes
+  app.get('/api/flashcards/due', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 20;
+      const dueCards = await storage.getDueFlashcards(userId, limit);
+      res.json(dueCards);
+    } catch (error) {
+      console.error("Error fetching due flashcards:", error);
+      res.status(500).json({ message: "Failed to fetch due flashcards" });
+    }
+  });
+
+  app.post('/api/flashcards/review', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = flashcardReviewSchema.parse(req.body);
+      
+      const progress = await storage.recordFlashcardReview(userId, validatedData);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error recording flashcard review:", error);
+      res.status(400).json({ message: "Failed to record flashcard review" });
     }
   });
 

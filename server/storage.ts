@@ -8,9 +8,10 @@ import {
   type InsertQuizResult,
   type UserProgress,
   type InsertUserProgress,
+  type FlashcardReview,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, lte } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -27,6 +28,10 @@ export interface IStorage {
   updateUserProgress(progress: InsertUserProgress): Promise<UserProgress>;
   getUserProgress(userId: string): Promise<UserProgress[]>;
   getFigureProgress(userId: string, figureId: string): Promise<UserProgress | undefined>;
+  
+  // Spaced repetition operations
+  getDueFlashcards(userId: string, limit?: number): Promise<UserProgress[]>;
+  recordFlashcardReview(userId: string, review: FlashcardReview): Promise<UserProgress>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -128,6 +133,94 @@ export class DatabaseStorage implements IStorage {
         eq(userProgress.figureId, figureId)
       ));
     return progress;
+  }
+
+  // Spaced repetition operations
+  async getDueFlashcards(userId: string, limit: number = 20): Promise<UserProgress[]> {
+    const now = new Date();
+    return await db
+      .select()
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        lte(userProgress.nextReviewDate, now)
+      ))
+      .orderBy(userProgress.nextReviewDate)
+      .limit(limit);
+  }
+
+  async recordFlashcardReview(userId: string, review: FlashcardReview): Promise<UserProgress> {
+    const existing = await this.getFigureProgress(userId, review.figureId);
+    
+    // SM-2 algorithm implementation
+    const { quality } = review;
+    let easeFactor = existing?.easeFactor ?? 250;
+    let interval = existing?.interval ?? 1;
+    let repetitions = existing?.repetitions ?? 0;
+    
+    // Update ease factor for all reviews: EF' = EF + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))
+    const efDelta = Math.round((0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)) * 100);
+    easeFactor = Math.max(130, easeFactor + efDelta);
+    
+    if (quality < 3) {
+      // Failed review - reset repetitions and interval
+      repetitions = 0;
+      interval = 1;
+    } else {
+      // Successful review
+      repetitions += 1;
+      
+      if (repetitions === 1) {
+        interval = 1;
+      } else if (repetitions === 2) {
+        interval = 6;
+      } else {
+        interval = Math.round(interval * (easeFactor / 100));
+      }
+    }
+    
+    const nextReviewDate = new Date();
+    nextReviewDate.setDate(nextReviewDate.getDate() + interval);
+    
+    if (existing) {
+      const [updated] = await db
+        .update(userProgress)
+        .set({
+          timesEncountered: existing.timesEncountered + 1,
+          timesCorrect: existing.timesCorrect + (quality >= 3 ? 1 : 0),
+          lastEncountered: new Date(),
+          easeFactor,
+          interval,
+          nextReviewDate,
+          repetitions,
+        })
+        .where(eq(userProgress.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      // Set nextReviewDate explicitly for new cards
+      const [newProgress] = await db
+        .insert(userProgress)
+        .values({
+          userId,
+          figureId: review.figureId,
+          timesEncountered: 1,
+          timesCorrect: quality >= 3 ? 1 : 0,
+          easeFactor,
+          interval,
+          repetitions,
+        })
+        .returning();
+      
+      // Update the nextReviewDate after insert
+      const [updatedProgress] = await db
+        .update(userProgress)
+        .set({ nextReviewDate, lastEncountered: new Date() })
+        .where(eq(userProgress.id, newProgress.id))
+        .returning();
+      
+      return updatedProgress;
+    }
   }
 }
 

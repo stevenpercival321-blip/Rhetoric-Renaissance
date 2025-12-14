@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Trophy, Users, Scroll } from "lucide-react";
+import FigureOfTheDay from "@/components/FigureOfTheDay";
 
 export default function Landing() {
   return (
@@ -64,6 +65,10 @@ export default function Landing() {
             "Eloquence is the power to translate a truth into language perfectly intelligible to the person to whom you speak."
           </blockquote>
           <p className="text-sm text-muted-foreground mt-2 font-serif">— Ralph Waldo Emerson</p>
+        </div>
+
+        <div className="mt-12 w-full max-w-2xl mx-auto">
+          <FigureOfTheDay />
         </div>
       </div>
     </div>
