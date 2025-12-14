@@ -21,6 +21,7 @@ export default function Settings() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ enabled }),
+        credentials: "include",
       });
       if (!response.ok) throw new Error("Failed to update settings");
       return response.json();
