@@ -29,6 +29,7 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  username: varchar("username").unique(),
   isPremium: integer("is_premium").default(0),
   stripeCustomerId: varchar("stripe_customer_id"),
   emailReminders: integer("email_reminders").default(0),
@@ -92,3 +93,44 @@ export const flashcardReviewSchema = z.object({
 });
 
 export type FlashcardReview = z.infer<typeof flashcardReviewSchema>;
+
+// Challenges table for async duels
+export const challenges = pgTable("challenges", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  code: varchar("code").unique().notNull(),
+  creatorId: varchar("creator_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  opponentId: varchar("opponent_id").references(() => users.id, { onDelete: "set null" }),
+  difficulty: varchar("difficulty").notNull(),
+  questionCount: integer("question_count").notNull(),
+  figureIds: text("figure_ids").notNull(), // JSON array of figure IDs for consistent questions
+  creatorScore: integer("creator_score"),
+  opponentScore: integer("opponent_score"),
+  status: varchar("status").notNull().default("pending"), // pending, accepted, completed, expired
+  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: timestamp("expires_at"),
+  completedAt: timestamp("completed_at"),
+});
+
+export const insertChallengeSchema = createInsertSchema(challenges).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
+export type Challenge = typeof challenges.$inferSelect;
+
+// Schema for creating a challenge
+export const createChallengeSchema = z.object({
+  difficulty: z.enum(["Apprentice", "Scholar", "Master", "All"]),
+  questionCount: z.number().min(5).max(50),
+});
+
+export type CreateChallenge = z.infer<typeof createChallengeSchema>;
+
+// Schema for submitting a challenge score
+export const submitChallengeScoreSchema = z.object({
+  score: z.number().min(0),
+});
+
+export type SubmitChallengeScore = z.infer<typeof submitChallengeScoreSchema>;
