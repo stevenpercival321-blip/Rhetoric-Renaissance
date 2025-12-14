@@ -38,7 +38,7 @@ Preferred communication style: Simple, everyday language.
 ### Data Storage
 - **Database**: PostgreSQL with Drizzle ORM
 - **Schema Location**: `shared/schema.ts` (shared between client/server)
-- **Tables**: users, sessions, quizResults, userProgress
+- **Tables**: users, sessions, quizResults, userProgress, challenges
 - **Migrations**: Drizzle Kit with `db:push` command
 
 ### Authentication & Authorization
@@ -68,6 +68,19 @@ Preferred communication style: Simple, everyday language.
 - **Location**: `client/src/components/FigureOfTheDay.tsx`
 - **Algorithm**: Deterministic daily selection based on day-of-year modulo total figures
 - **Display**: Shows on Landing page with definition, example, and category
+
+### Challenge a Friend (Premium Feature)
+- **Location**: `client/src/pages/Challenge.tsx`
+- **Schema**: `challenges` table with code, creatorId, opponentId, scores, figureIds, difficulty, status
+- **Flow**: Create challenge → Share 12-char code → Friend accepts → Both take same quiz → Compare scores
+- **API Endpoints**: 
+  - `POST /api/challenges` - Create challenge (premium only)
+  - `GET /api/challenges` - List user's challenges
+  - `GET /api/challenges/:code` - Get single challenge
+  - `POST /api/challenges/:code/accept` - Accept challenge
+  - `POST /api/challenges/:code/submit` - Submit score
+  - `PUT /api/users/username` - Set username (premium only)
+- **Expiration**: Challenges expire after 7 days
 
 ## External Dependencies
 
