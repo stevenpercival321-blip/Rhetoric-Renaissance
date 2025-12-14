@@ -1,16 +1,18 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../hooks/useAuth";
 import { apiRequest } from "../lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Crown, BookOpen, Swords, Infinity, LogIn } from "lucide-react";
+import { Check, Crown, BookOpen, Swords, Infinity, LogIn, Loader2 } from "lucide-react";
 
-const MONTHLY_PRICE_ID = "price_1SeDD1BNAw9OtCligvSVWnBj";
-const LIFETIME_PRICE_ID = "price_1SeDD0BNAw9OtClivPJQ5b23";
-
-interface CheckoutPayload {
-  priceId: string;
-  isSubscription: boolean;
+interface StripePrice {
+  product_id: string;
+  product_name: string;
+  product_description: string | null;
+  price_id: string;
+  unit_amount: number;
+  currency: string;
 }
 
 export default function Upgrade() {
@@ -18,12 +20,20 @@ export default function Upgrade() {
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const { data: productsData, isLoading: productsLoading } = useQuery<{ data: StripePrice[] }>({
+    queryKey: ["/api/products"],
+  });
+
+  const prices = productsData?.data || [];
+  
+  const monthlyPrice = prices.find(p => p.unit_amount === 499);
+  const lifetimePrice = prices.find(p => p.unit_amount === 1299);
+
   const handleCheckout = async (priceId: string, isSubscription: boolean) => {
     setLoading(priceId);
     setError(null);
     try {
-      const payload: CheckoutPayload = { priceId, isSubscription };
-      const response = await apiRequest("POST", "/api/checkout", payload);
+      const response = await apiRequest("POST", "/api/checkout", { priceId, isSubscription });
       const data = await response.json();
       if (data.url) {
         window.location.href = data.url;
@@ -138,25 +148,44 @@ export default function Upgrade() {
                       Sign in with your Replit account to purchase
                     </p>
                   </>
+                ) : productsLoading ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
+                  </div>
+                ) : prices.length === 0 ? (
+                  <div className="text-center py-4">
+                    <p className="text-amber-700 mb-2">Pricing is being configured.</p>
+                    <p className="text-sm text-amber-600">Please check back shortly or contact support.</p>
+                  </div>
                 ) : (
                   <>
-                    <Button
-                      data-testid="button-upgrade-lifetime"
-                      onClick={() => handleCheckout(LIFETIME_PRICE_ID, false)}
-                      disabled={loading === LIFETIME_PRICE_ID}
-                      className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
-                    >
-                      {loading === LIFETIME_PRICE_ID ? "Processing..." : "$12.99 — Lifetime Access"}
-                    </Button>
-                    <Button
-                      data-testid="button-upgrade-monthly"
-                      onClick={() => handleCheckout(MONTHLY_PRICE_ID, true)}
-                      disabled={loading === MONTHLY_PRICE_ID}
-                      variant="outline"
-                      className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
-                    >
-                      {loading === MONTHLY_PRICE_ID ? "Processing..." : "$4.99/month"}
-                    </Button>
+                    {lifetimePrice && (
+                      <Button
+                        data-testid="button-upgrade-lifetime"
+                        onClick={() => handleCheckout(lifetimePrice.price_id, false)}
+                        disabled={loading === lifetimePrice.price_id}
+                        className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
+                      >
+                        {loading === lifetimePrice.price_id ? (
+                          <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                        ) : null}
+                        ${(lifetimePrice.unit_amount / 100).toFixed(2)} — Lifetime Access
+                      </Button>
+                    )}
+                    {monthlyPrice && (
+                      <Button
+                        data-testid="button-upgrade-monthly"
+                        onClick={() => handleCheckout(monthlyPrice.price_id, true)}
+                        disabled={loading === monthlyPrice.price_id}
+                        variant="outline"
+                        className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
+                      >
+                        {loading === monthlyPrice.price_id ? (
+                          <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                        ) : null}
+                        ${(monthlyPrice.unit_amount / 100).toFixed(2)}/month
+                      </Button>
+                    )}
                     {error && (
                       <p className="text-red-600 text-sm text-center mt-2">{error}</p>
                     )}
