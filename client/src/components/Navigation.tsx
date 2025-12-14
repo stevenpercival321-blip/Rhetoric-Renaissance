@@ -26,12 +26,12 @@ export default function Navigation() {
   return (
     <nav className="border-b border-stone-300 bg-paper/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <Feather className="w-6 h-6 text-primary rotate-[-45deg]" />
           <span className="font-serif text-xl font-bold text-foreground tracking-tight">
             Garden of Eloquence
           </span>
-        </div>
+        </Link>
 
         <div className="flex items-center gap-1 sm:gap-4">
           {!isAuthenticated && publicLinks.map((link) => {
