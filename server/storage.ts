@@ -20,6 +20,7 @@ export interface IStorage {
   updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void>;
   upgradeToPremium(userId: string): Promise<void>;
   updateEmailReminders(userId: string, enabled: boolean): Promise<void>;
+  getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number }>>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -76,6 +77,40 @@ export class DatabaseStorage implements IStorage {
       .update(users)
       .set({ emailReminders: enabled ? 1 : 0, updatedAt: new Date() })
       .where(eq(users.id, userId));
+  }
+
+  async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number }>> {
+    const now = new Date();
+    
+    const usersWithReminders = await db
+      .select()
+      .from(users)
+      .where(eq(users.emailReminders, 1));
+    
+    const results: Array<{ userId: string; email: string; firstName: string | null; dueCount: number }> = [];
+    
+    for (const user of usersWithReminders) {
+      if (!user.email) continue;
+      
+      const dueCards = await db
+        .select()
+        .from(userProgress)
+        .where(and(
+          eq(userProgress.userId, user.id),
+          lte(userProgress.nextReviewDate, now)
+        ));
+      
+      if (dueCards.length > 0) {
+        results.push({
+          userId: user.id,
+          email: user.email,
+          firstName: user.firstName,
+          dueCount: dueCards.length,
+        });
+      }
+    }
+    
+    return results;
   }
 
   // Quiz results operations
