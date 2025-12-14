@@ -10,7 +10,7 @@ A gamified educational web application for learning rhetorical figures from Tudo
 
 **Freemium Model - Scholar's License:**
 - **Free Tier:** 49 Apprentice figures, 10 questions max, solo mode only
-- **Premium ($6.99 one-time or $2.99/month):** All 200+ figures, unlimited questions, battle mode, Scholar & Master difficulties
+- **Premium ($12.99 one-time or $4.99/month):** All 200+ figures, unlimited questions, battle mode, Scholar & Master difficulties
 
 **Payment Processing:** Stripe integration with secure session verification
 
@@ -48,7 +48,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Payment Integration
 - **Provider**: Stripe (via Replit connector)
-- **Products**: Scholar's License with one-time ($6.99) and monthly ($2.99) options
+- **Products**: Scholar's License with one-time ($12.99) and monthly ($4.99) options
 - **Webhooks**: Managed webhook processing via stripe-replit-sync
 - **Schema**: Stripe data synced to separate `stripe` schema in PostgreSQL
 

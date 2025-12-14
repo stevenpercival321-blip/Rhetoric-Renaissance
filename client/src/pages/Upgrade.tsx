@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Crown, BookOpen, Swords, Infinity, LogIn } from "lucide-react";
 
-const MONTHLY_PRICE_ID = "price_1SdGLeI35HQSthUbn6XOIYQX";
-const LIFETIME_PRICE_ID = "price_1SdGLeI35HQSthUb3pMtQcdG";
+const MONTHLY_PRICE_ID = "price_1SeDD1BNAw9OtCligvSVWnBj";
+const LIFETIME_PRICE_ID = "price_1SeDD0BNAw9OtClivPJQ5b23";
 
 interface CheckoutPayload {
   priceId: string;
@@ -146,7 +146,7 @@ export default function Upgrade() {
                       disabled={loading === LIFETIME_PRICE_ID}
                       className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
                     >
-                      {loading === LIFETIME_PRICE_ID ? "Processing..." : "$6.99 — Lifetime Access"}
+                      {loading === LIFETIME_PRICE_ID ? "Processing..." : "$12.99 — Lifetime Access"}
                     </Button>
                     <Button
                       data-testid="button-upgrade-monthly"
@@ -155,7 +155,7 @@ export default function Upgrade() {
                       variant="outline"
                       className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 py-5"
                     >
-                      {loading === MONTHLY_PRICE_ID ? "Processing..." : "$2.99/month"}
+                      {loading === MONTHLY_PRICE_ID ? "Processing..." : "$4.99/month"}
                     </Button>
                     {error && (
                       <p className="text-red-600 text-sm text-center mt-2">{error}</p>

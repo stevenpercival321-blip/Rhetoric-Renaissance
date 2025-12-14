@@ -82,6 +82,19 @@ export class StripeService {
     );
     return result.rows[0] || null;
   }
+
+  async createPrice(productId: string, unitAmount: number, currency: string = 'usd', recurring?: { interval: 'month' | 'year' }) {
+    const stripe = await getUncachableStripeClient();
+    const priceData: any = {
+      product: productId,
+      unit_amount: unitAmount,
+      currency,
+    };
+    if (recurring) {
+      priceData.recurring = recurring;
+    }
+    return await stripe.prices.create(priceData);
+  }
 }
 
 export const stripeService = new StripeService();
