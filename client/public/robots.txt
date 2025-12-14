@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://witandword.com/sitemap.xml
+Sitemap: https://witandword.co.uk/sitemap.xml

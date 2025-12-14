@@ -15,18 +15,18 @@ export default function Figures() {
   useSEO({
     title: "Complete Guide to Rhetorical Figures",
     description: `Explore over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577). Learn figures of speech used by Shakespeare and Renaissance writers with definitions, examples, and etymology.`,
-    canonicalUrl: "https://witandword.com/figures",
+    canonicalUrl: "https://witandword.co.uk/figures",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "DefinedTermSet",
       "name": "Complete Guide to Rhetorical Figures",
       "description": `Over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577)`,
-      "url": "https://witandword.com/figures",
+      "url": "https://witandword.co.uk/figures",
       "hasDefinedTerm": figures.slice(0, 50).map(f => ({
         "@type": "DefinedTerm",
         "name": f.name,
         "description": f.definition.slice(0, 100),
-        "url": `https://witandword.com/figure/${f.id}`
+        "url": `https://witandword.co.uk/figure/${f.id}`
       }))
     },
   });
