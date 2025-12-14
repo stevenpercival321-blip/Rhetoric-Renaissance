@@ -94,20 +94,6 @@ export default function Landing() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card/50 backdrop-blur border-stone-300" data-testid="card-audience-students">
-              <CardHeader>
-                <BookOpen className="w-10 h-10 text-primary mb-2" />
-                <CardTitle className="font-serif">Students & Scholars</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="font-serif text-base">
-                  Excel in essays, debates, and presentations. Understanding rhetorical figures sharpens critical 
-                  thinking, improves literary analysis, and equips students with the tools to craft compelling 
-                  arguments that stand out in academic writing.
-                </CardDescription>
-              </CardContent>
-            </Card>
-
             <Card className="bg-card/50 backdrop-blur border-stone-300" data-testid="card-audience-writers">
               <CardHeader>
                 <PenTool className="w-10 h-10 text-primary mb-2" />
@@ -135,31 +121,44 @@ export default function Landing() {
                 </CardDescription>
               </CardContent>
             </Card>
+
+            <Card className="bg-card/50 backdrop-blur border-stone-300" data-testid="card-audience-hypnotherapy">
+              <CardHeader>
+                <Brain className="w-10 h-10 text-primary mb-2" />
+                <CardTitle className="font-serif">Hypnotherapists & Practitioners</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="font-serif text-base">
+                  Following Milton Erickson's legacy, therapeutic practitioners use metaphors, oxymorons, and 
+                  descriptive language to bypass conscious resistance and facilitate healing. Rhetorical mastery 
+                  is an essential toolkit for NLP and hypnotherapy.
+                </CardDescription>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
         <div className="mt-16 w-full max-w-4xl mx-auto">
-          <Card className="bg-gradient-to-br from-stone-100 to-amber-50 border-stone-300" data-testid="card-hypnotherapy">
+          <Card className="bg-gradient-to-br from-stone-100 to-amber-50 border-stone-300" data-testid="card-students-featured">
             <CardHeader className="text-center">
-              <Brain className="w-12 h-12 text-primary mx-auto mb-2" />
-              <CardTitle className="font-serif text-2xl">Hypnotherapists & Healing Practitioners</CardTitle>
+              <BookOpen className="w-12 h-12 text-primary mx-auto mb-2" />
+              <CardTitle className="font-serif text-2xl">Students & Scholars</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <CardDescription className="font-serif text-base text-stone-700">
-                The legendary psychiatrist <strong>Milton H. Erickson</strong>, widely regarded as the father of 
-                modern hypnotherapy, demonstrated the profound therapeutic power of rhetorical language. His 
-                revolutionary approach relied heavily on:
+                Whether you're studying English literature, preparing for debates, or crafting compelling essays, 
+                mastery of rhetorical figures gives you a decisive academic advantage. Understanding these devices helps you:
               </CardDescription>
               <ul className="space-y-2 text-stone-700 font-serif text-base list-disc list-inside ml-4">
-                <li><strong>Metaphors</strong> — Stories and analogies that bypass conscious resistance and speak directly to the unconscious mind</li>
-                <li><strong>Oxymorons</strong> — Paradoxical phrases like "painful comfort" that create cognitive openings for change</li>
-                <li><strong>Descriptive language</strong> — Vivid, sensory-rich imagery that guides clients into therapeutic trance states</li>
+                <li><strong>Analyse literature deeply</strong> — Identify the techniques Shakespeare, Milton, and other masters used to create emotional impact</li>
+                <li><strong>Write persuasively</strong> — Craft essays and arguments that stand out with elegant, memorable phrasing</li>
+                <li><strong>Think critically</strong> — Recognise rhetorical strategies in media, politics, and everyday communication</li>
+                <li><strong>Excel in exams</strong> — Demonstrate sophisticated understanding of language that impresses examiners</li>
               </ul>
               <CardDescription className="font-serif text-base text-stone-700 pt-2">
-                Erickson's masterful use of these rhetorical devices enabled him to help patients where 
-                traditional approaches had failed. For modern hypnotherapists, NLP practitioners, and 
-                counsellors, understanding these figures of speech isn't just academic—it's an essential 
-                toolkit for facilitating healing and transformation through the artful use of language.
+                From GCSE and A-Level English to university dissertations, rhetorical knowledge transforms 
+                average writing into exceptional work. Our gamified approach makes learning these 200+ figures 
+                engaging and memorable—no more dry textbook cramming.
               </CardDescription>
             </CardContent>
           </Card>
