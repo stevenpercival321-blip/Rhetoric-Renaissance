@@ -131,7 +131,24 @@ export default function Privacy() {
 
       <Card className="bg-card/50">
         <CardHeader>
-          <CardTitle className="font-serif text-xl">8. Contact Us</CardTitle>
+          <CardTitle className="font-serif text-xl">8. Content Attributions</CardTitle>
+        </CardHeader>
+        <CardContent className="font-serif text-stone-700 space-y-4">
+          <p>
+            Scripture quotations from The Authorized (King James) Version. Rights in the Authorized 
+            Version in the United Kingdom are vested in the Crown. Reproduced by permission of the 
+            Crown's patentee, Cambridge University Press.
+          </p>
+          <p>
+            Quotations from Shakespeare and other Renaissance literature are used for educational 
+            purposes to illustrate rhetorical figures.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="bg-card/50">
+        <CardHeader>
+          <CardTitle className="font-serif text-xl">9. Contact Us</CardTitle>
         </CardHeader>
         <CardContent className="font-serif text-stone-700 space-y-4">
           <p>For privacy-related enquiries or to exercise your data rights, please contact us at:</p>
