@@ -229,6 +229,58 @@ export default function Learning() {
         </div>
       </section>
 
+      <section className="space-y-6 border-t border-stone-300 pt-8">
+        <h2 className="text-2xl font-serif font-bold text-primary">Academic References</h2>
+        <div className="prose prose-stone prose-sm max-w-none font-serif">
+          <p className="text-muted-foreground italic mb-4">
+            The learning techniques used in Wit and Word are grounded in peer-reviewed cognitive science research:
+          </p>
+          <ol className="space-y-3 text-sm text-stone-700">
+            <li>
+              <strong>Ebbinghaus, H.</strong> (1885). <em>Über das Gedächtnis: Untersuchungen zur experimentellen Psychologie</em>. 
+              Leipzig: Duncker & Humblot. — The foundational study on the forgetting curve and spacing effect.
+            </li>
+            <li>
+              <strong>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D.</strong> (2006). 
+              Distributed practice in verbal recall tasks: A review and quantitative synthesis. 
+              <em>Psychological Bulletin, 132</em>(3), 354–380. — Meta-analysis confirming spaced repetition benefits.
+            </li>
+            <li>
+              <strong>Roediger, H. L., & Karpicke, J. D.</strong> (2006). 
+              Test-enhanced learning: Taking memory tests improves long-term retention. 
+              <em>Psychological Science, 17</em>(3), 249–255. — Key study on the testing effect.
+            </li>
+            <li>
+              <strong>Karpicke, J. D., & Roediger, H. L.</strong> (2008). 
+              The critical importance of retrieval for learning. 
+              <em>Science, 319</em>(5865), 966–968. — Demonstrates retrieval practice outperforms repeated study.
+            </li>
+            <li>
+              <strong>Pimsleur, P.</strong> (1967). 
+              A memory schedule. <em>The Modern Language Journal, 51</em>(2), 73–75. 
+              — Early application of graduated interval recall to language learning.
+            </li>
+            <li>
+              <strong>Leitner, S.</strong> (1972). 
+              <em>So lernt man lernen: Der Weg zum Erfolg</em>. Freiburg: Herder. 
+              — Introduced the Leitner system for flashcard-based spaced repetition.
+            </li>
+            <li>
+              <strong>Deterding, S., Dixon, D., Khaled, R., & Nacke, L.</strong> (2011). 
+              From game design elements to gamefulness: Defining "gamification." 
+              <em>Proceedings of the 15th International Academic MindTrek Conference</em>, 9–15. 
+              — Foundational framework for gamification in education.
+            </li>
+            <li>
+              <strong>Hamari, J., Koivisto, J., & Sarsa, H.</strong> (2014). 
+              Does gamification work? A literature review of empirical studies on gamification. 
+              <em>47th Hawaii International Conference on System Sciences</em>, 3025–3034. 
+              — Comprehensive review of gamification effectiveness.
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <footer className="text-center py-8 border-t border-stone-300 space-y-4 bg-paper/40 -mx-4 px-4 rounded-lg">
         <Brain className="w-10 h-10 mx-auto text-primary" />
         <h2 className="text-xl font-serif font-bold text-primary">Start Learning Smarter</h2>
