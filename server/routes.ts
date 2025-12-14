@@ -2,9 +2,10 @@ import type { Express } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema } from "@shared/schema";
+import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema } from "@shared/schema";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
+import crypto from "crypto";
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   // Auth middleware
@@ -218,6 +219,186 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error updating email reminders:", error);
       res.status(500).json({ message: "Failed to update email reminders" });
+    }
+  });
+
+  // Username update (premium only)
+  app.put('/api/users/username', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { username } = req.body;
+
+      if (!username || typeof username !== 'string') {
+        return res.status(400).json({ message: "Username is required" });
+      }
+
+      // Validate username format (alphanumeric, 3-20 chars)
+      const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+      if (!usernameRegex.test(username)) {
+        return res.status(400).json({ message: "Username must be 3-20 characters, letters, numbers, and underscores only" });
+      }
+
+      // Check if user is premium
+      const user = await storage.getUser(userId);
+      if (!user || !user.isPremium) {
+        return res.status(403).json({ message: "Premium subscription required to set username" });
+      }
+
+      // Check if username is already taken
+      const existingUser = await storage.getUserByUsername(username);
+      if (existingUser && existingUser.id !== userId) {
+        return res.status(409).json({ message: "Username already taken" });
+      }
+
+      const updatedUser = await storage.updateUsername(userId, username);
+      res.json(updatedUser);
+    } catch (error) {
+      console.error("Error updating username:", error);
+      res.status(500).json({ message: "Failed to update username" });
+    }
+  });
+
+  // Challenge routes
+  app.post('/api/challenges', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = createChallengeSchema.parse(req.body);
+
+      // Check if user is premium
+      const user = await storage.getUser(userId);
+      if (!user || !user.isPremium) {
+        return res.status(403).json({ message: "Premium subscription required to create challenges" });
+      }
+
+      // Generate unique challenge code
+      const code = crypto.randomBytes(6).toString('hex');
+
+      // Select random figures based on difficulty
+      const { figures } = await import('../shared/figures');
+      let pool = figures;
+      if (validatedData.difficulty !== "All") {
+        pool = figures.filter((f) => f.difficulty === validatedData.difficulty);
+      }
+
+      // Shuffle and select figure IDs
+      const shuffled = [...pool].sort(() => 0.5 - Math.random());
+      const selectedFigures = shuffled.slice(0, Math.min(validatedData.questionCount, pool.length));
+      const figureIds = JSON.stringify(selectedFigures.map((f) => f.id));
+
+      // Set expiration to 7 days from now
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 7);
+
+      const challenge = await storage.createChallenge({
+        code,
+        creatorId: userId,
+        difficulty: validatedData.difficulty,
+        questionCount: validatedData.questionCount,
+        figureIds,
+        status: "pending",
+        expiresAt,
+      });
+
+      res.json({ challenge, code, figureIds: selectedFigures.map((f) => f.id) });
+    } catch (error) {
+      console.error("Error creating challenge:", error);
+      res.status(400).json({ message: "Failed to create challenge" });
+    }
+  });
+
+  app.get('/api/challenges', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const challenges = await storage.getUserChallenges(userId);
+      res.json(challenges);
+    } catch (error) {
+      console.error("Error fetching challenges:", error);
+      res.status(500).json({ message: "Failed to fetch challenges" });
+    }
+  });
+
+  app.get('/api/challenges/:code', isAuthenticated, async (req: any, res) => {
+    try {
+      const { code } = req.params;
+      const challenge = await storage.getChallengeByCode(code);
+
+      if (!challenge) {
+        return res.status(404).json({ message: "Challenge not found" });
+      }
+
+      res.json(challenge);
+    } catch (error) {
+      console.error("Error fetching challenge:", error);
+      res.status(500).json({ message: "Failed to fetch challenge" });
+    }
+  });
+
+  app.post('/api/challenges/:code/accept', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { code } = req.params;
+
+      const challenge = await storage.getChallengeByCode(code);
+
+      if (!challenge) {
+        return res.status(404).json({ message: "Challenge not found" });
+      }
+
+      if (challenge.creatorId === userId) {
+        return res.status(400).json({ message: "You cannot accept your own challenge" });
+      }
+
+      if (challenge.status !== "pending") {
+        return res.status(400).json({ message: "Challenge has already been accepted or completed" });
+      }
+
+      // Check if challenge has expired
+      if (challenge.expiresAt && new Date() > new Date(challenge.expiresAt)) {
+        return res.status(400).json({ message: "Challenge has expired" });
+      }
+
+      const updatedChallenge = await storage.acceptChallenge(code, userId);
+      res.json(updatedChallenge);
+    } catch (error) {
+      console.error("Error accepting challenge:", error);
+      res.status(500).json({ message: "Failed to accept challenge" });
+    }
+  });
+
+  app.post('/api/challenges/:code/submit', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { code } = req.params;
+      const validatedData = submitChallengeScoreSchema.parse(req.body);
+
+      const challenge = await storage.getChallengeByCode(code);
+
+      if (!challenge) {
+        return res.status(404).json({ message: "Challenge not found" });
+      }
+
+      let updatedChallenge;
+      
+      if (challenge.creatorId === userId) {
+        // Creator is submitting their score
+        if (challenge.creatorScore !== null) {
+          return res.status(400).json({ message: "You have already submitted your score" });
+        }
+        updatedChallenge = await storage.submitCreatorScore(code, validatedData.score);
+      } else if (challenge.opponentId === userId) {
+        // Opponent is submitting their score
+        if (challenge.opponentScore !== null) {
+          return res.status(400).json({ message: "You have already submitted your score" });
+        }
+        updatedChallenge = await storage.submitOpponentScore(code, validatedData.score);
+      } else {
+        return res.status(403).json({ message: "You are not a participant in this challenge" });
+      }
+
+      res.json(updatedChallenge);
+    } catch (error) {
+      console.error("Error submitting challenge score:", error);
+      res.status(500).json({ message: "Failed to submit challenge score" });
     }
   });
 

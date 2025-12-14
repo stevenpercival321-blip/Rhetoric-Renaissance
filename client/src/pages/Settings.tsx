@@ -3,17 +3,59 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Bell, Mail, User, Crown } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Bell, Mail, User, Crown, Swords, Lock, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
 import type { User as UserType } from "@shared/schema";
 
 export default function Settings() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [username, setUsername] = useState("");
+  const [isEditingUsername, setIsEditingUsername] = useState(false);
   
   const { data: user, isLoading } = useQuery<UserType>({
     queryKey: ["/api/auth/user"],
   });
+
+  const usernameMutation = useMutation({
+    mutationFn: async (newUsername: string) => {
+      const response = await fetch("/api/users/username", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: newUsername }),
+        credentials: "include",
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || "Failed to update username");
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setIsEditingUsername(false);
+      toast({
+        title: "Username updated",
+        description: "Your username has been saved. Friends can now challenge you!",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to update username. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleUsernameSubmit = () => {
+    if (username.trim()) {
+      usernameMutation.mutate(username.trim());
+    }
+  };
 
   const emailRemindersMutation = useMutation({
     mutationFn: async (enabled: boolean) => {
@@ -91,6 +133,99 @@ export default function Settings() {
               </p>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-serif flex items-center gap-2">
+            <Swords className="w-5 h-5" />
+            Challenge a Friend
+          </CardTitle>
+          <CardDescription>Set a username so friends can challenge you to rhetorical duels</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {user?.isPremium ? (
+            <div className="space-y-4">
+              <div>
+                <Label className="text-sm font-medium">Your Username</Label>
+                {user?.username && !isEditingUsername ? (
+                  <div className="flex items-center gap-2 mt-2">
+                    <p className="text-lg font-serif text-primary">@{user.username}</p>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setUsername(user.username || "");
+                        setIsEditingUsername(true);
+                      }}
+                      data-testid="button-edit-username"
+                    >
+                      Edit
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2 mt-2">
+                    <Input
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="Enter username"
+                      className="max-w-xs"
+                      maxLength={20}
+                      data-testid="input-username"
+                    />
+                    <Button
+                      onClick={handleUsernameSubmit}
+                      disabled={usernameMutation.isPending || !username.trim()}
+                      data-testid="button-save-username"
+                    >
+                      {usernameMutation.isPending ? (
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                      ) : (
+                        <Check className="w-4 h-4" />
+                      )}
+                    </Button>
+                    {isEditingUsername && (
+                      <Button
+                        variant="ghost"
+                        onClick={() => setIsEditingUsername(false)}
+                        data-testid="button-cancel-username"
+                      >
+                        Cancel
+                      </Button>
+                    )}
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground mt-1">
+                  3-20 characters, letters, numbers, and underscores only
+                </p>
+              </div>
+              {user?.username && (
+                <div className="pt-2">
+                  <Link href="/challenge">
+                    <Button className="font-serif" data-testid="button-go-to-challenges">
+                      <Swords className="w-4 h-4 mr-2" />
+                      View My Challenges
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="flex items-center gap-4 py-2">
+              <Lock className="w-8 h-8 text-muted-foreground" />
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  Challenge mode is available for premium members only.
+                </p>
+                <Link href="/upgrade">
+                  <Button variant="link" className="p-0 h-auto text-primary" data-testid="link-upgrade-challenges">
+                    Upgrade to Scholar's License
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 

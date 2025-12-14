@@ -22,6 +22,7 @@ import CheckoutSuccess from "@/pages/CheckoutSuccess";
 import CheckoutCancel from "@/pages/CheckoutCancel";
 import Progress from "@/pages/Progress";
 import Settings from "@/pages/Settings";
+import Challenge from "@/pages/Challenge";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -55,6 +56,7 @@ function Router() {
         {isAuthenticated && <Route path="/upgrade" component={Upgrade} />}
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}
+        {isAuthenticated && <Route path="/challenge" component={Challenge} />}
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
         <Route component={NotFound} />
