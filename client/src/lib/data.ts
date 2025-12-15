@@ -1673,15 +1673,15 @@ export const figures: Figure[] = [
     id: "gradatio",
     name: "Gradatio",
     pronunciation: "gruh-day-she-oh",
-    definition: "Climax; ascending order.",
+    definition: "Climax; ascending order of intensity or importance.",
     etymology: "Latin: gradatio (steps)",
-    example: "I saw, I desired, I acquired.",
-    exampleSource: "Generic Example",
+    example: "With malice toward none, with charity for all, with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in.",
+    exampleSource: "Abraham Lincoln, Second Inaugural Address (ascending from malice/charity to divine right to action)",
     additionalExamples: [
       { text: "Veni, vidi, vici—I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
       { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
-      { text: "He ran, he stumbled, he fell, he died.", source: "Classical Rhetoric" },
-      { text: "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.", source: "Francis Bacon, Of Studies" }
+      { text: "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.", source: "Francis Bacon, Of Studies" },
+      { text: "By the pricking of my thumbs, something wicked this way comes.", source: "Macbeth, Act 4, Scene 1" }
     ],
     category: "Logic",
     difficulty: "Scholar"

@@ -458,15 +458,13 @@ export default function Quiz() {
                           <p className="text-stone-700 font-serif">
                             <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
                           </p>
-                          {isCorrect === false && (
-                            <Button 
-                              onClick={goToNextQuestion}
-                              className="font-serif"
-                              data-testid="button-next-question"
-                            >
-                              {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
-                            </Button>
-                          )}
+                          <Button 
+                            onClick={goToNextQuestion}
+                            className="font-serif"
+                            data-testid="button-next-question"
+                          >
+                            {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
+                          </Button>
                         </div>
                     ) : (
                         <p className="text-stone-500 font-serif italic text-sm flex items-center gap-2">
