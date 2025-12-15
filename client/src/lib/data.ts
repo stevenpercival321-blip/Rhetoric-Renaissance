@@ -61,9 +61,9 @@ export const figures: Figure[] = [
     example: "Our watch, sir, have indeed comprehended two auspicious persons.",
     exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
     additionalExamples: [
-      { text: "O villain! thou wilt be condemned into everlasting redemption for this.", source: "Much Ado About Nothing, Act 4, Scene 2" },
-      { text: "Is it not strange that sheeps' guts should hale souls out of men's bodies?", source: "Much Ado About Nothing, Act 2, Scene 3" },
-      { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2" }
+      { text: "O villain! thou wilt be condemned into everlasting redemption for this.", source: "Much Ado About Nothing, Act 4, Scene 2 ('redemption' for 'perdition')" },
+      { text: "Thou hast most traitorously corrupted the youth of the realm in erecting a grammar school.", source: "Henry VI Part 2, Act 4, Scene 7 ('erecting' misused)" },
+      { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2 (nonsensical grammar)" }
     ],
     category: "Grammar",
     difficulty: "Apprentice"
@@ -77,10 +77,10 @@ export const figures: Figure[] = [
     example: "I had rather be a toad, / And live upon the vapour of a dungeon...",
     exampleSource: "Othello, Act 3, Scene 3",
     additionalExamples: [
-      { text: "I will kiss thy lips; Haply some poison yet doth hang on them, To make die with a restorative.", source: "Romeo and Juliet, Act 5, Scene 3" },
-      { text: "Till that the conquering wine hath steep'd our sense In soft and delicate Lethe.", source: "Antony and Cleopatra, Act 2, Scene 7" },
       { text: "Sooner shall fire cool in the dragon's mouth than I shall be by love.", source: "Doctor Faustus, Marlowe" },
-      { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" }
+      { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" },
+      { text: "I will sooner have a beard grow in the palm of my hand than he shall get one on his cheek.", source: "Henry IV Part 2, Act 1, Scene 2" },
+      { text: "When the sky falls, we shall catch larks.", source: "Erasmus, Adagia (proverb of impossibility)" }
     ],
     category: "Pathos",
     difficulty: "Scholar"
@@ -196,10 +196,10 @@ export const figures: Figure[] = [
     example: "The love of wicked men converts to fear; That fear to hate, and hate turns one or both To extreme danger.",
     exampleSource: "Richard II, Act 5, Scene 1",
     additionalExamples: [
-      { text: "Grief fills the room up of my absent child, Lies in his bed, walks up and down with me.", source: "King John, Act 3, Scene 4" },
       { text: "Labour begetteth appetite, appetite drives to labour.", source: "Cicero, Tusculan Disputations" },
-      { text: "Fear leads to anger, anger leads to hate, hate leads to suffering.", source: "Classical Philosophical Tradition" },
-      { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved.", source: "As You Like It, Act 5, Scene 2" }
+      { text: "Fear leads to anger, anger leads to hate, hate leads to suffering.", source: "Yoda, Star Wars (modern example of classical form)" },
+      { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved, no sooner loved but they sighed.", source: "As You Like It, Act 5, Scene 2" },
+      { text: "In the beginning was the Word, and the Word was with God, and God was...", source: "John 1:1 (KJV)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
@@ -655,10 +655,10 @@ export const figures: Figure[] = [
     example: "I have done the state some service, and they know't.",
     exampleSource: "Othello, Act 5, Scene 2 (Othello's final defense)",
     additionalExamples: [
-      { text: "I am more sinned against than sinning.", source: "King Lear, Act 3, Scene 2" },
-      { text: "My reputation! my reputation! my reputation!", source: "Othello, Act 2, Scene 3" },
-      { text: "I have immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" },
-      { text: "What a piece of work is a man!", source: "Hamlet, Act 2, Scene 2" }
+      { text: "I am Sir Oracle, And when I ope my lips, let no dog bark!", source: "The Merchant of Venice, Act 1, Scene 1" },
+      { text: "My deeds upon my head! I crave the law.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "I am Duchess of Malfi still.", source: "Webster, The Duchess of Malfi" },
+      { text: "Was the hope drunk Wherein you dressed yourself?", source: "Macbeth, Act 1, Scene 7 (Lady Macbeth's pompous rebuke)" }
     ],
     category: "Ethos",
     difficulty: "Master"
@@ -1029,10 +1029,10 @@ export const figures: Figure[] = [
     example: "Boys will be boys.",
     exampleSource: "Common Proverb",
     additionalExamples: [
-      { text: "When I was a child, I spake as a child.", source: "1 Corinthians 13:11 (KJV)" },
-      { text: "A rose by any other name would smell as sweet.", source: "Romeo and Juliet, Act 2, Scene 2" },
-      { text: "Whereof one cannot speak, thereof one must be silent.", source: "Wittgenstein" },
-      { text: "War is war.", source: "Common Expression" }
+      { text: "When I was a child, I spake as a child, I understood as a child.", source: "1 Corinthians 13:11 (KJV) ('child' as person and as quality)" },
+      { text: "Boys will be boys.", source: "Common Proverb ('boys' as individuals and as nature)" },
+      { text: "War is war.", source: "Common Expression ('war' as event and as nature)" },
+      { text: "A man's a man for a' that.", source: "Robert Burns ('man' as individual and as essential quality)" }
     ],
     category: "Logic",
     difficulty: "Scholar"
@@ -1302,10 +1302,10 @@ export const figures: Figure[] = [
     example: "Blood hath bought blood, and blows have answer'd blows.",
     exampleSource: "King John, Act 2, Scene 1",
     additionalExamples: [
-      { text: "Rejoice evermore. Pray without ceasing. In every thing give thanks.", source: "1 Thessalonians 5:16-18 (KJV)" },
-      { text: "The king is dead; long live the king!", source: "Traditional Proclamation" },
-      { text: "Nothing will come of nothing.", source: "King Lear, Act 1, Scene 1" },
-      { text: "Power begets power.", source: "Classical Rhetoric" }
+      { text: "Nothing will come of nothing.", source: "King Lear, Act 1, Scene 1 ('nothing' begins and ends)" },
+      { text: "Severe to his servants, to his children severe.", source: "Classical Rhetoric" },
+      { text: "Possessing what we have, much have we not.", source: "Seneca (adapted)" },
+      { text: "Believing, we rejoice, and rejoicing, believe.", source: "Augustine (adapted)" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
@@ -2978,10 +2978,10 @@ export const figures: Figure[] = [
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
     additionalExamples: [
-      { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
-      { text: "Two households, both alike in dignity.", source: "Romeo and Juliet, Prologue" },
-      { text: "Not on thy sole, but on thy soul.", source: "The Merchant of Venice, Act 4, Scene 1" },
-      { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2" }
+      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1 ('sole/soul' homophone pun)" },
+      { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2 ('dust' as death and as soot)" },
+      { text: "Every why hath a wherefore.", source: "The Comedy of Errors, Act 2, Scene 2" },
+      { text: "Here I and sorrows sit; Here is my throne, bid kings come bow to it.", source: "King John, Act 3, Scene 1 ('here' repeated with emphasis)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice"
