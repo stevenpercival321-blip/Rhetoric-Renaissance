@@ -266,7 +266,7 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "Whoever hath her wish, thou hast thy Will, And Will to boot, and Will in overplus.", source: "Sonnet 135 ('Will' as desire and as the poet's name)" },
       { text: "Not on thy sole, but on thy soul, harsh Jew, Thou mak'st thy knife keen.", source: "The Merchant of Venice, Act 4, Scene 1" },
-      { text: "Ask for me tomorrow, and you shall find me a grave man.", source: "Romeo and Juliet, Act 3, Scene 1 ('grave' as serious and as burial place)" },
+      { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin ('hang' as unite and as be executed)" },
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin ('sound' as valid and as mere noise)" }
     ],
     category: "Rhetoric",
