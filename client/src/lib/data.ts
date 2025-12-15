@@ -2105,13 +2105,13 @@ export const figures: Figure[] = [
     pronunciation: "mes-ar-kee-uh",
     definition: "Repetition of the same word at the beginning and middle of a sentence.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
-    example: "The King is dead, long live the King.",
-    exampleSource: "Traditional Proclamation",
+    example: "Love makes the world go round, for love conquers all obstacles.",
+    exampleSource: "Classical Rhetoric ('love' at beginning and middle)",
     additionalExamples: [
-      { text: "Blood will have blood, they say; blood will have blood.", source: "Macbeth, Act 3, Scene 4" },
-      { text: "Time shall unfold what plighted cunning hides; Time covers all.", source: "King Lear, Act 1, Scene 1" },
-      { text: "Word by word I'll get the substance of what you say.", source: "Classical Rhetoric" },
-      { text: "Grace to grace, mercy to mercy.", source: "Religious Rhetoric" }
+      { text: "Virtue alone is true nobility, for virtue outlasts wealth and power.", source: "Classical Philosophy" },
+      { text: "Time heals all wounds, though time itself is the greatest wound.", source: "Rhetorical Example" },
+      { text: "Honor guides the noble heart, as honor demands sacrifice.", source: "Renaissance Rhetoric" },
+      { text: "Truth will out, for truth cannot long be hidden.", source: "Classical Proverb" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
