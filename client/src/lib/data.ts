@@ -907,7 +907,7 @@ export const figures: Figure[] = [
     definition: "A heap or pile of words (Accumulation).",
     etymology: "Latin: congerere (to bring together)",
     example: "Lies, damned lies, and statistics.",
-    exampleSource: "Generic Example",
+    exampleSource: "Attributed to Mark Twain / Benjamin Disraeli",
     additionalExamples: [
       { text: "Thane of Glamis, Thane of Cawdor, and shalt be What thou art promised.", source: "Macbeth, Act 1, Scene 5" },
       { text: "Fire, famine, steel, and sword.", source: "King John, Act 2, Scene 1" },
@@ -1762,7 +1762,7 @@ export const figures: Figure[] = [
     definition: "Defining a term by stating what it is not.",
     etymology: "Greek: horismos (marking out/definition)",
     example: "It is not a bird, it is not a plane...",
-    exampleSource: "Generic Example",
+    exampleSource: "Superman radio series (1940s)",
     additionalExamples: [
       { text: "Charity is not jealousy, charity is not puffed up.", source: "1 Corinthians 13:4 (KJV, adapted)" },
       { text: "A friend is not one who flatters, not one who deceives.", source: "Classical Philosophy" },
@@ -2874,7 +2874,7 @@ export const figures: Figure[] = [
     definition: "Anticipating an objection and answering it.",
     etymology: "Greek: prokatalepsis (anticipation)",
     example: "You may say I am a dreamer, but I am not the only one.",
-    exampleSource: "Generic Example",
+    exampleSource: "John Lennon, 'Imagine' (1971)",
     additionalExamples: [
       { text: "Some will object that I am no soldier; but was Cicero?", source: "Classical Rhetoric" },
       { text: "But you will say, these are but words.", source: "Renaissance Oratory" },
