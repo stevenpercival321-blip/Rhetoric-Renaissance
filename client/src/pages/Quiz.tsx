@@ -153,12 +153,8 @@ export default function Quiz() {
         origin: { y: 0.7 },
         colors: ['#8a0000', '#d4af37', '#f4e4bc']
       });
-      // Auto-advance after 1.5s only if correct
-      setTimeout(() => {
-        goToNextQuestion();
-      }, 1500);
     }
-    // If incorrect, wait for user to click "Next Question" button
+    // Wait for user to click "Next Question" button
   };
 
   const goToNextQuestion = () => {

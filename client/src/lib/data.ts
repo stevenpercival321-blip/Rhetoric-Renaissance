@@ -3403,13 +3403,13 @@ export const figures: Figure[] = [
     pronunciation: "top-uh-graf-ee-uh",
     definition: "Description of a place.",
     etymology: "Greek: topos (place) + graphein (to write)",
-    example: "The description of the Forest of Arden.",
-    exampleSource: "As You Like It",
+    example: "All the world's a stage, And all the men and women merely players; They have their exits and their entrances, And one man in his time plays many parts, His acts being seven ages. At first, the infant... Then the whining school-boy... And then the justice, In fair round belly with good capon lined... The sixth age shifts into the lean and slippered pantaloon... Last scene of all, that ends this strange eventful history, Is second childishness and mere oblivion.",
+    exampleSource: "As You Like It, Act 2, Scene 7 (Jacques' speech describing the world as a stage and life's stages)",
     additionalExamples: [
-      { text: "This royal throne of kings, this sceptred isle, This earth of majesty.", source: "Richard II, Act 2, Scene 1" },
-      { text: "The description of the garden of Eden.", source: "Genesis 2 (KJV)" },
-      { text: "High on a throne of royal state, which far Outshone the wealth of Ormus.", source: "Milton, Paradise Lost" },
-      { text: "A blasted heath... So foul and fair a day.", source: "Macbeth, Act 1, Scene 3" }
+      { text: "This royal throne of kings, this sceptred isle, This earth of majesty, this seat of Mars.", source: "Richard II, Act 2, Scene 1" },
+      { text: "And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed.", source: "Genesis 2:8 (KJV)" },
+      { text: "High on a throne of royal state, which far Outshone the wealth of Ormus and of Ind.", source: "Milton, Paradise Lost, Book II" },
+      { text: "A blasted heath. Enter three witches.", source: "Macbeth, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
