@@ -788,13 +788,13 @@ export const figures: Figure[] = [
     pronunciation: "kor-uh-graf-ee-uh",
     definition: "Description of a nation or group of people.",
     etymology: "Greek: chora (land) + graphein (to write)",
-    example: "A description of the English or the French.",
-    exampleSource: "Henry V",
+    example: "This blessed plot, this earth, this realm, this England, This nurse, this teeming womb of royal kings...",
+    exampleSource: "Richard II, Act 2, Scene 1 (John of Gaunt's speech on England)",
     additionalExamples: [
       { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" },
       { text: "The Englishman will give his vote freely, and the Frenchman will obey his king.", source: "Henry V, Act 4, Scene 1" },
-      { text: "Behold the threaden sails, Borne with the invisible and creeping wind.", source: "Henry V, Act 3, Prologue" },
-      { text: "The barbarous Scythian, Or he that makes his generation messes.", source: "King Lear, Act 1, Scene 1" }
+      { text: "The barbarous Scythian, Or he that makes his generation messes To gorge his appetite.", source: "King Lear, Act 1, Scene 1" },
+      { text: "Can this cockpit hold The vasty fields of France?", source: "Henry V, Prologue" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
