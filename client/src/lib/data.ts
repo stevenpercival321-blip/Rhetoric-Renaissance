@@ -1845,15 +1845,15 @@ export const figures: Figure[] = [
     id: "hypozeuxis",
     name: "Hypozeuxis",
     pronunciation: "hy-poh-zook-sis",
-    definition: "The use of a separate verb for each subject in a series of clauses (opposite of Zeugma).",
+    definition: "Each clause in a series has its own verb, rather than sharing one verb across clauses (opposite of Zeugma).",
     etymology: "Greek: hypo (under) + zeugnynai (to yoke)",
-    example: "The King went to the palace, the Queen went to the garden, the Prince went to the stable.",
-    exampleSource: "Generic Example",
+    example: "Caesar conquered, Pompey fled, Brutus despaired.",
+    exampleSource: "Roman History (each subject has its own distinct verb)",
     additionalExamples: [
       { text: "The sun rises, the moon sets, the stars shine.", source: "Classical Rhetoric" },
-      { text: "Caesar conquered, Pompey fled, Brutus despaired.", source: "Roman History" },
+      { text: "The father builds, the son inherits, the grandson squanders.", source: "Traditional Proverb" },
       { text: "He came early, she arrived late, they departed together.", source: "Grammatical Example" },
-      { text: "The father builds, the son inherits, the grandson squanders.", source: "Traditional Proverb" }
+      { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" }
     ],
     category: "Grammar",
     difficulty: "Master"
