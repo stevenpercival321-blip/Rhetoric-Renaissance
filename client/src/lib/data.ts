@@ -361,14 +361,15 @@ export const figures: Figure[] = [
     id: "antisthecon",
     name: "Antisthecon",
     pronunciation: "an-tis-thuh-kon",
-    definition: "Substitution of one sound or syllable for another within a word (related to Metaplasmus).",
-    etymology: "Greek: antistoichon (corresponding)",
-    example: "Or (for ere/before)",
-    exampleSource: "Archaic",
+    definition: "Substitution of one sound or letter for another within a word; a type of metaplasmus.",
+    etymology: "Greek: antistoichon (corresponding position)",
+    example: "Pistol for Pistola (Italian word with letter substitution in English)",
+    exampleSource: "Renaissance Borrowing",
     additionalExamples: [
-      { text: "Whan that Aprille with his shoures soote.", source: "Chaucer, Canterbury Tales" },
-      { text: "Ich am from heovene y-come.", source: "Medieval English" },
-      { text: "Ye olde (for the old).", source: "Archaic English" }
+      { text: "Shoures for showers (with u for w sound).", source: "Chaucer, Canterbury Tales" },
+      { text: "Yclept for called (y- prefix substitution).", source: "Archaic English" },
+      { text: "Oft for often (sound reduction through letter drop).", source: "Poetic Usage" },
+      { text: "Dint for dent (alternative vowel in same word).", source: "English Variation" }
     ],
     category: "Grammar",
     difficulty: "Master"
