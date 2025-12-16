@@ -2857,13 +2857,13 @@ export const figures: Figure[] = [
     pronunciation: "prag-mat-uh-graf-ee-uh",
     definition: "Vivid description of an action or event.",
     etymology: "Greek: pragma (deed) + graphein (to write)",
-    example: "The description of the battle in Henry V.",
-    exampleSource: "Henry V",
+    example: "Once more unto the breach, dear friends, once more; Or close the wall up with our English dead! In peace there's nothing so becomes a man As modest stillness and humility: But when the blast of war blows in our ears, Then imitate the action of the tiger.",
+    exampleSource: "Henry V, Act 3, Scene 1",
     additionalExamples: [
-      { text: "Once more unto the breach, dear friends, once more; Or close the wall up with our English dead.", source: "Henry V, Act 3, Scene 1" },
-      { text: "The shrill trump, The spirit-stirring drum, the ear-piercing fife.", source: "Othello, Act 3, Scene 3" },
-      { text: "How the fight was won at Marathon.", source: "Classical Rhetoric" },
-      { text: "See how these mighty towers fell to the ground.", source: "Milton, Paradise Lost" }
+      { text: "The shrill trump, The spirit-stirring drum, the ear-piercing fife, The royal banner, and all quality, Pride, pomp and circumstance of glorious war!", source: "Othello, Act 3, Scene 3" },
+      { text: "Now entertain conjecture of a time When creeping murmur and the poring dark Fills the wide vessel of the universe.", source: "Henry V, Act 4, Prologue" },
+      { text: "Confusion now hath made his masterpiece! Most sacrilegious murder hath broke ope The Lord's anointed temple.", source: "Macbeth, Act 2, Scene 3" },
+      { text: "The multitudinous seas incarnadine, Making the green one red.", source: "Macbeth, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
