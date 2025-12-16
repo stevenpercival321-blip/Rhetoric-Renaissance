@@ -295,7 +295,7 @@ export default function Flashcards() {
         />
       </div>
 
-      <div className="relative perspective-1000" style={{ perspective: "1000px" }}>
+      <div className="relative" style={{ perspective: "1000px" }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentFigure?.id}-${currentIndex}`}
@@ -314,6 +314,7 @@ export default function Flashcards() {
               }}
               data-testid="flashcard"
             >
+              {/* Front of card */}
               <Card 
                 className={cn(
                   "min-h-[350px] flex flex-col justify-center border-2 transition-colors",
@@ -324,67 +325,75 @@ export default function Flashcards() {
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <CardContent className="p-8 text-center">
-                  {!isFlipped ? (
-                    <div className="space-y-4">
-                      <p className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
-                        {currentFigure?.category} • {currentFigure?.difficulty}
-                      </p>
-                      <h3 className="text-3xl md:text-4xl font-serif font-bold text-primary">
-                        {currentFigure?.name}
-                      </h3>
-                      <p className="text-sm text-muted-foreground font-serif italic">
-                        ({currentFigure?.pronunciation})
-                      </p>
-                      <p className="text-sm text-muted-foreground font-serif mt-8">
-                        Click to reveal definition
+                  <div className="space-y-4">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
+                      {currentFigure?.category} • {currentFigure?.difficulty}
+                    </p>
+                    <h3 className="text-3xl md:text-4xl font-serif font-bold text-primary">
+                      {currentFigure?.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground font-serif italic">
+                      ({currentFigure?.pronunciation})
+                    </p>
+                    <p className="text-sm text-muted-foreground font-serif mt-8">
+                      Click to reveal definition
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Back of card */}
+              <Card 
+                className={cn(
+                  "min-h-[350px] flex flex-col justify-center border-2 transition-colors absolute inset-0",
+                  knownCards.has(currentFigure?.id || "") && "border-emerald-300 bg-emerald-50/50",
+                  learningCards.has(currentFigure?.id || "") && "border-amber-300 bg-amber-50/50",
+                  !knownCards.has(currentFigure?.id || "") && !learningCards.has(currentFigure?.id || "") && "border-stone-300 bg-card/80"
+                )}
+                style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              >
+                <CardContent className="p-8 text-center">
+                  <div className="space-y-4 max-h-[300px] overflow-y-auto">
+                    <h3 className="text-xl font-serif font-bold text-primary">
+                      {currentFigure?.name}
+                    </h3>
+                    <p className="text-base font-serif text-foreground leading-relaxed">
+                      {currentFigure?.definition}
+                    </p>
+                    <div className="pt-4 border-t border-stone-200">
+                      <blockquote className="text-sm font-serif italic text-stone-600">
+                        "{currentFigure?.example}"
+                      </blockquote>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        — {currentFigure?.exampleSource}
                       </p>
                     </div>
-                  ) : (
-                    <div 
-                      className="space-y-4 max-h-[300px] overflow-y-auto"
-                      style={{ transform: "rotateY(180deg)" }}
-                    >
-                      <h3 className="text-xl font-serif font-bold text-primary">
-                        {currentFigure?.name}
-                      </h3>
-                      <p className="text-base font-serif text-foreground leading-relaxed">
-                        {currentFigure?.definition}
-                      </p>
-                      <div className="pt-4 border-t border-stone-200">
-                        <blockquote className="text-sm font-serif italic text-stone-600">
-                          "{currentFigure?.example}"
-                        </blockquote>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          — {currentFigure?.exampleSource}
+                    {isPremium && currentFigure?.additionalExamples && currentFigure.additionalExamples.length > 0 && (
+                      <div className="pt-3 border-t border-stone-200 space-y-2">
+                        <p className="text-xs font-medium text-primary/70 uppercase tracking-wide flex items-center justify-center gap-1">
+                          <Crown className="w-3 h-3" /> More Examples
                         </p>
+                        {currentFigure.additionalExamples.slice(0, 2).map((ex, i) => (
+                          <div key={i} className="text-left">
+                            <blockquote className="text-xs font-serif italic text-stone-500">
+                              "{ex.text}"
+                            </blockquote>
+                            <p className="text-xs text-muted-foreground text-right">— {ex.source}</p>
+                          </div>
+                        ))}
                       </div>
-                      {isPremium && currentFigure?.additionalExamples && currentFigure.additionalExamples.length > 0 && (
-                        <div className="pt-3 border-t border-stone-200 space-y-2">
-                          <p className="text-xs font-medium text-primary/70 uppercase tracking-wide flex items-center justify-center gap-1">
-                            <Crown className="w-3 h-3" /> More Examples
-                          </p>
-                          {currentFigure.additionalExamples.slice(0, 2).map((ex, i) => (
-                            <div key={i} className="text-left">
-                              <blockquote className="text-xs font-serif italic text-stone-500">
-                                "{ex.text}"
-                              </blockquote>
-                              <p className="text-xs text-muted-foreground text-right">— {ex.source}</p>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {!isPremium && currentFigure?.additionalExamples && currentFigure.additionalExamples.length > 0 && (
-                        <div className="pt-3 border-t border-stone-200">
-                          <Link href="/upgrade">
-                            <div className="flex items-center justify-center gap-1 text-xs text-amber-600 hover:text-amber-700" data-testid="link-unlock-flashcard-examples">
-                              <Lock className="w-3 h-3" />
-                              <span>+{currentFigure.additionalExamples.length} more examples with Scholar's License</span>
-                            </div>
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                    )}
+                    {!isPremium && currentFigure?.additionalExamples && currentFigure.additionalExamples.length > 0 && (
+                      <div className="pt-3 border-t border-stone-200">
+                        <Link href="/upgrade">
+                          <div className="flex items-center justify-center gap-1 text-xs text-amber-600 hover:text-amber-700" data-testid="link-unlock-flashcard-examples">
+                            <Lock className="w-3 h-3" />
+                            <span>+{currentFigure.additionalExamples.length} more examples with Scholar's License</span>
+                          </div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </CardContent>
               </Card>
             </div>
