@@ -3419,15 +3419,15 @@ export const figures: Figure[] = [
     id: "traductio",
     name: "Traductio",
     pronunciation: "truh-duk-she-oh",
-    definition: "Repeating the same word in different forms or senses (Transplacement).",
+    definition: "Repeating the same word in different grammatical forms (Transplacement).",
     etymology: "Latin: traducere (to transfer)",
-    example: "The king is not himself, but basely led by flatterers; and what they will inform, merely in hate, 'gainst any of us all, that will the king severely prosecute.",
-    exampleSource: "Richard II, Act 2, Scene 1",
+    example: "Judge not, that ye be not judged.",
+    exampleSource: "Matthew 7:1 (KJV) (judge/judged = same word in different forms)",
     additionalExamples: [
-      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116" },
-      { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved.", source: "As You Like It, Act 5, Scene 2" },
-      { text: "Judge not, that ye be not judged.", source: "Matthew 7:1 (KJV)" },
-      { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1" }
+      { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1 (feeding/food/feeder)" },
+      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116 (alters/alteration)" },
+      { text: "The fool doth think he is wise, but the wise man knows himself to be a fool.", source: "As You Like It, Act 5, Scene 1 (fool/wise repeated in different positions)" },
+      { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6 (love/lovers)" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
