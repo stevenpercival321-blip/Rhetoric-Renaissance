@@ -1215,13 +1215,13 @@ export const figures: Figure[] = [
     pronunciation: "ih-lip-sis",
     definition: "Omission of a word or words readily implied by context.",
     etymology: "Greek: elleipsis (omission)",
-    example: "I will [go] to Ireland.",
-    exampleSource: "Henry IV Part 1, Act 3, Scene 1",
+    example: "And he to England shall along with you.",
+    exampleSource: "Hamlet, Act 3, Scene 3 (omits 'go')",
     additionalExamples: [
-      { text: "Brutus said he was ambitious, And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "I came, saw, and overcame.", source: "Julius Caesar (Historical)" },
-      { text: "One more, [one] last, [one] dying, [one] final time.", source: "Poetic Usage" },
-      { text: "Some to dance, [some] to sing, [some] to make merry.", source: "Medieval Drama" }
+      { text: "I will to my honest knight Falstaff.", source: "Merry Wives of Windsor, Act 2, Scene 2 (omits 'go')" },
+      { text: "I must to Coventry.", source: "Henry IV Part 1, Act 4, Scene 2 (omits 'go')" },
+      { text: "I'll to my book.", source: "The Tempest, Act 3, Scene 1 (omits 'go')" },
+      { text: "I will to the king.", source: "Hamlet, Act 4, Scene 7 (omits 'go')" }
     ],
     category: "Grammar",
     difficulty: "Apprentice"
@@ -1417,14 +1417,14 @@ export const figures: Figure[] = [
     id: "epiphora",
     name: "Epiphora",
     pronunciation: "ih-pif-er-uh",
-    definition: "Same as Epistrophe: Repetition at the end.",
+    definition: "Repetition of the same word or phrase at the end of successive clauses or sentences.",
     etymology: "Greek: epiphora (bringing to)",
-    example: "When I was a child, I spake as a child, I understood as a child...",
-    exampleSource: "1 Corinthians 13:11",
+    example: "I'll have my bond! Speak not against my bond! I have sworn an oath that I will have my bond!",
+    exampleSource: "The Merchant of Venice, Act 3, Scene 3",
     additionalExamples: [
-      { text: "What they could not get by might, they got by might; what by might, by might.", source: "Medieval Rhetoric" },
-      { text: "We shall fight on the beaches... we shall fight on the landing grounds... we shall fight in the fields.", source: "Churchill" },
-      { text: "For lack of knowledge... for lack of wisdom... for lack of understanding.", source: "Proverbs (Adapted)" },
+      { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
+      { text: "When I was a child, I spake as a child, I understood as a child, I thought as a child.", source: "1 Corinthians 13:11 (KJV)" },
+      { text: "The time for the healing of the wounds has come. The moment to bridge the chasms that divide us has come.", source: "Mandela, Inaugural Address" },
       { text: "See how they run. See how they run.", source: "Nursery Rhyme" }
     ],
     category: "Rhetoric",
@@ -3151,7 +3151,7 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
     additionalExamples: [
       { text: "As flies to wanton boys are we to the gods.", source: "King Lear, Act 4, Scene 1" },
-      { text: "Life's but a walking shadow, a poor player.", source: "Macbeth, Act 5, Scene 5" },
+      { text: "O, she doth teach the torches to burn bright! It seems she hangs upon the cheek of night Like a rich jewel in an Ethiope's ear.", source: "Romeo and Juliet, Act 1, Scene 5" },
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
     ],
@@ -3478,7 +3478,7 @@ export const figures: Figure[] = [
       { text: "She lowered her standards and her neckline.", source: "Renaissance Literature" },
       { text: "He took his hat and his leave.", source: "Elizabethan Usage" },
       { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" },
-      { text: "Nor shall death brag thou wander'st in his shade, When eternal lines to time thou growest.", source: "Shakespeare, Sonnet 19" }
+      { text: "You held your breath and the door for me.", source: "Alanis Morissette, Head Over Feet" }
     ],
     category: "Grammar",
     difficulty: "Master"
