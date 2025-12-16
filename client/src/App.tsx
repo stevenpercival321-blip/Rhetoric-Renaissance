@@ -23,6 +23,7 @@ import CheckoutCancel from "@/pages/CheckoutCancel";
 import Progress from "@/pages/Progress";
 import Settings from "@/pages/Settings";
 import Challenge from "@/pages/Challenge";
+import Glossary from "@/pages/Glossary";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -47,6 +48,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/figures" component={Figures} />
         <Route path="/figure/:id" component={FigureDetail} />
+        <Route path="/glossary" component={Glossary} />
         <Route path="/learning" component={Learning} />
         {!isAuthenticated && <Route path="/" component={Landing} />}
         {isAuthenticated && <Route path="/" component={Home} />}
