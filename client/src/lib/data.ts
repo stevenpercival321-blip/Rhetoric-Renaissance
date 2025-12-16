@@ -1848,7 +1848,7 @@ export const figures: Figure[] = [
     definition: "Each clause in a series has its own verb, rather than sharing one verb across clauses (opposite of Zeugma).",
     etymology: "Greek: hypo (under) + zeugnynai (to yoke)",
     example: "Caesar conquered, Pompey fled, Brutus despaired.",
-    exampleSource: "Roman History (each subject has its own distinct verb)",
+    exampleSource: "Roman History",
     additionalExamples: [
       { text: "The sun rises, the moon sets, the stars shine.", source: "Classical Rhetoric" },
       { text: "The father builds, the son inherits, the grandson squanders.", source: "Traditional Proverb" },
@@ -2107,7 +2107,7 @@ export const figures: Figure[] = [
     definition: "Repetition of the same word at the beginning and middle of a sentence.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
     example: "Love makes the world go round, for love conquers all obstacles.",
-    exampleSource: "Classical Rhetoric ('love' at beginning and middle)",
+    exampleSource: "Classical Rhetoric",
     additionalExamples: [
       { text: "Virtue alone is true nobility, for virtue outlasts wealth and power.", source: "Classical Philosophy" },
       { text: "Time heals all wounds, though time itself is the greatest wound.", source: "Rhetorical Example" },
@@ -3422,12 +3422,12 @@ export const figures: Figure[] = [
     definition: "Repeating the same word in different grammatical forms (Transplacement).",
     etymology: "Latin: traducere (to transfer)",
     example: "Judge not, that ye be not judged.",
-    exampleSource: "Matthew 7:1 (KJV) (judge/judged = same word in different forms)",
+    exampleSource: "Matthew 7:1 (KJV)",
     additionalExamples: [
-      { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1 (feeding/food/feeder)" },
-      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116 (alters/alteration)" },
-      { text: "The fool doth think he is wise, but the wise man knows himself to be a fool.", source: "As You Like It, Act 5, Scene 1 (fool/wise repeated in different positions)" },
-      { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6 (love/lovers)" }
+      { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1" },
+      { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116" },
+      { text: "The fool doth think he is wise, but the wise man knows himself to be a fool.", source: "As You Like It, Act 5, Scene 1" },
+      { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
@@ -3457,12 +3457,12 @@ export const figures: Figure[] = [
     definition: "Use of a single word to apply to two parts of a sentence in different senses, often creating an incongruous or witty effect.",
     etymology: "Greek: zeugnynai (to yoke together)",
     example: "He lost his coat and his temper.",
-    exampleSource: "Classical Wit (lost = physically misplaced vs. lost = surrendered control)",
+    exampleSource: "Classical Wit",
     additionalExamples: [
-      { text: "She lowered her standards and her neckline.", source: "Renaissance Literature (lowered = diminished morals vs. lowered = physically descended)" },
-      { text: "He took his hat and his leave.", source: "Elizabethan Usage (took = grasped/put on vs. took = departed)" },
-      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb (sowed = planted seeds vs. sowed = indulged in youthful excess)" },
-      { text: "Nor shall death brag thou wander'st in his shade, When eternal lines to time thou growest.", source: "Shakespeare, Sonnet 19 (thou growest = you grow and you are recorded)" }
+      { text: "She lowered her standards and her neckline.", source: "Renaissance Literature" },
+      { text: "He took his hat and his leave.", source: "Elizabethan Usage" },
+      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" },
+      { text: "Nor shall death brag thou wander'st in his shade, When eternal lines to time thou growest.", source: "Shakespeare, Sonnet 19" }
     ],
     category: "Grammar",
     difficulty: "Master"
