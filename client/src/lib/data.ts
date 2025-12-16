@@ -3454,15 +3454,15 @@ export const figures: Figure[] = [
     id: "zeugma",
     name: "Zeugma",
     pronunciation: "zoog-muh",
-    definition: "Use of two different words in a grammatically similar way that produces different, often incongruous, meanings.",
-    etymology: "Greek: zeugnynai (to yoke)",
-    example: "Golden lads and girls all must, As chimney-sweepers, come to dust.",
-    exampleSource: "Cymbeline, Act 4, Scene 2",
+    definition: "Use of a single word to apply to two parts of a sentence in different senses, often creating an incongruous or witty effect.",
+    etymology: "Greek: zeugnynai (to yoke together)",
+    example: "He lost his coat and his temper.",
+    exampleSource: "Classical Wit (lost = physically misplaced vs. lost = surrendered control)",
     additionalExamples: [
-      { text: "He lost his coat and his temper.", source: "Classical Wit" },
-      { text: "She lowered her standards and her neckline.", source: "Renaissance Literature" },
-      { text: "He took his hat and his leave.", source: "Elizabethan Usage" },
-      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" }
+      { text: "She lowered her standards and her neckline.", source: "Renaissance Literature (lowered = diminished morals vs. lowered = physically descended)" },
+      { text: "He took his hat and his leave.", source: "Elizabethan Usage (took = grasped/put on vs. took = departed)" },
+      { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb (sowed = planted seeds vs. sowed = indulged in youthful excess)" },
+      { text: "Nor shall death brag thou wander'st in his shade, When eternal lines to time thou growest.", source: "Shakespeare, Sonnet 19 (thou growest = you grow and you are recorded)" }
     ],
     category: "Grammar",
     difficulty: "Master"
