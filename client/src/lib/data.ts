@@ -1235,10 +1235,14 @@ export const figures: Figure[] = [
     example: "Is there not wars? Is there not employment?",
     exampleSource: "Henry IV Part 2, Act 1, Scene 2",
     additionalExamples: [
-      { text: "We was robbed!", source: "Colloquial Usage" },
-      { text: "The multitude is come.", source: "Biblical Style" },
-      { text: "Is there no end to this suffering?", source: "Classical Rhetoric" },
-      { text: "The army have their orders.", source: "British English" }
+      { text: "Think Different.", source: "Apple Advertising Campaign, 1997 (adjective for adverb)" },
+      { text: "We was robbed!", source: "Boxing Manager Joe Jacobs, 1932" },
+      { text: "Curiouser and curiouser!", source: "Alice's Adventures in Wonderland, Lewis Carroll" },
+      { text: "I'll queen it no inch farther.", source: "The Winter's Tale, Act 4, Scene 4" },
+      { text: "But me no buts.", source: "Common Shakespearean construction" },
+      { text: "Got Milk?", source: "California Milk Processor Board, 1993 (omits auxiliary verb)" },
+      { text: "Strong you are. Wise you have become.", source: "Yoda, Star Wars: Return of the Jedi" },
+      { text: "We wants it, we needs it.", source: "Gollum, The Lord of the Rings" }
     ],
     category: "Grammar",
     difficulty: "Master"
