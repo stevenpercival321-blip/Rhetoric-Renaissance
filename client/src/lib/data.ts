@@ -1677,7 +1677,7 @@ export const figures: Figure[] = [
     definition: "Climax; ascending order of intensity or importance.",
     etymology: "Latin: gradatio (steps)",
     example: "With malice toward none, with charity for all, with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in.",
-    exampleSource: "Abraham Lincoln, Second Inaugural Address (ascending from malice/charity to divine right to action)",
+    exampleSource: "Abraham Lincoln, Second Inaugural Address",
     additionalExamples: [
       { text: "Veni, vidi, vici—I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
       { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
