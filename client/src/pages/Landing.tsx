@@ -63,7 +63,7 @@ export default function Landing() {
             <a href="/api/login">
               <Button size="lg" className="text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
                 <Scroll className="w-5 h-5 mr-2" />
-                Sign In
+                Begin Your Study
               </Button>
             </a>
             <Button 
