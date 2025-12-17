@@ -88,7 +88,9 @@ export default function FigureOfTheDay() {
           <div className="flex items-center gap-3">
             <SocialShare 
               title={`Figure of the Day: ${figure.name}`}
-              text={`Today's rhetorical figure is "${figure.name}" - ${figure.definition.slice(0, 100)}...`}
+              text={`"${figure.example}" — ${figure.exampleSource}\n\nToday's rhetorical figure: ${figure.name} (${figure.definition.slice(0, 80)}...)`}
+              url={`https://witandword.co.uk/figure/${figure.id}`}
+              hashtags={["FigureOfTheDay", "Rhetoric", "Shakespeare", "GardenOfEloquence"]}
               variant="ghost"
               size="sm"
             />
