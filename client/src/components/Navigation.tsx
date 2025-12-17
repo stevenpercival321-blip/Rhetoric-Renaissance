@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3, Settings, BookOpen, UserCircle } from "lucide-react";
+import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3, Settings, BookOpen, UserCircle, History } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import type { User } from "@shared/schema";
@@ -28,6 +28,7 @@ export default function Navigation() {
 
   const publicLinks = [
     { href: "/learning", label: "How It Works", icon: Brain },
+    { href: "/history", label: "History", icon: History },
     { href: "/figures", label: "The Garden", icon: Scroll },
     { href: "/glossary", label: "Glossary", icon: BookOpen },
   ];

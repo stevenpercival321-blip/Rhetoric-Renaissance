@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb, UserCircle } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb, UserCircle, ArrowRight } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import { useAuth } from "@/hooks/useAuth";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 
 export default function Landing() {
   const { enterGuestMode } = useAuth();
@@ -189,6 +189,9 @@ export default function Landing() {
                   <p className="text-sm text-stone-500 italic">
                     (Baldwin, T.W. "William Shakspere's Small Latine and Lesse Greeke", 1944)
                   </p>
+                  <Link href="/history" className="inline-flex items-center text-primary hover:underline font-medium mt-2">
+                    Explore the full history of rhetoric <ArrowRight className="w-4 h-4 ml-1" />
+                  </Link>
                 </CardDescription>
               </CardContent>
             </Card>

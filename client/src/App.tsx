@@ -18,6 +18,7 @@ import Flashcards from "@/pages/Flashcards";
 import Figures from "@/pages/Figures";
 import FigureDetail from "@/pages/FigureDetail";
 import Learning from "@/pages/Learning";
+import History from "@/pages/History";
 import CheckoutSuccess from "@/pages/CheckoutSuccess";
 import CheckoutCancel from "@/pages/CheckoutCancel";
 import Progress from "@/pages/Progress";
@@ -52,6 +53,7 @@ function Router() {
         <Route path="/figure/:id" component={FigureDetail} />
         <Route path="/glossary" component={Glossary} />
         <Route path="/learning" component={Learning} />
+        <Route path="/history" component={History} />
         <Route path="/" component={Landing} />
         {canAccess && <Route path="/home" component={Home} />}
         {canAccess && <Route path="/garden" component={Garden} />}
