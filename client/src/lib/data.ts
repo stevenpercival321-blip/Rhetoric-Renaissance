@@ -2047,13 +2047,13 @@ export const figures: Figure[] = [
     pronunciation: "mak-roh-loh-jee-uh",
     definition: "Long-winded speech; unnecessary detail.",
     etymology: "Greek: makros (long) + logos (speech)",
-    example: "Polonius's speeches.",
-    exampleSource: "Hamlet",
+    example: "My liege, and madam, to expostulate What majesty should be, what duty is, Why day is day, night night, and time is time, Were nothing but to waste night, day and time. Therefore, since brevity is the soul of wit, And tediousness the limbs and outward flourishes, I will be brief: your noble son is mad.",
+    exampleSource: "Polonius, Hamlet, Act 2, Scene 2 (ironically verbose while claiming brevity)",
     additionalExamples: [
-      { text: "This above all: to thine own self be true... (Polonius continues at great length)", source: "Hamlet, Act 1, Scene 3" },
-      { text: "I will be brief. Your noble son is mad...", source: "Hamlet, Act 2, Scene 2" },
-      { text: "What is the matter, my lord? Between who? I mean, the matter that you read, my lord.", source: "Hamlet, Act 2, Scene 2" },
-      { text: "Though this be madness, yet there is method in't.", source: "Hamlet, Act 2, Scene 2" }
+      { text: "This above all: to thine own self be true, And it must follow, as the night the day, Thou canst not then be false to any man.", source: "Polonius, Hamlet, Act 1, Scene 3" },
+      { text: "Neither a borrower nor a lender be; For loan oft loses both itself and friend, And borrowing dulls the edge of husbandry.", source: "Polonius, Hamlet, Act 1, Scene 3" },
+      { text: "Give every man thy ear, but few thy voice; Take each man's censure, but reserve thy judgment.", source: "Polonius, Hamlet, Act 1, Scene 3" },
+      { text: "Beware of entrance to a quarrel, but being in, bear't that the opposed may beware of thee.", source: "Polonius, Hamlet, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice"
