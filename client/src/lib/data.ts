@@ -1530,12 +1530,12 @@ export const figures: Figure[] = [
     pronunciation: "eth-oh-pee-uh",
     definition: "Description and portrayal of a character's natural propensities, manners, and affections.",
     etymology: "Greek: ethos (character) + poiein (to make)",
-    example: "A portrayal of a miser or a flatterer.",
-    exampleSource: "Theophrastus (Characters)",
+    example: "He was a man, take him for all in all, I shall not look upon his like again.",
+    exampleSource: "Hamlet, Act 1, Scene 2",
     additionalExamples: [
-      { text: "The miser counts his gold by night, and dreams of it by day.", source: "Classical Rhetoric" },
+      { text: "He hath a daily beauty in his life That makes me ugly.", source: "Othello, Act 5, Scene 1 (Iago characterizing Cassio)" },
+      { text: "His life was gentle, and the elements So mix'd in him that Nature might stand up And say to all the world 'This was a man!'", source: "Julius Caesar, Act 5, Scene 5" },
       { text: "A flatterer never seems to be a flatterer.", source: "Theophrastus, Characters" },
-      { text: "The braggart tells of battles he never fought.", source: "Medieval Satire" },
       { text: "The envious man grows lean at the prosperity of his neighbor.", source: "Horace" }
     ],
     category: "Ethos",
