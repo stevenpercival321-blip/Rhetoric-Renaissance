@@ -1924,15 +1924,16 @@ export const figures: Figure[] = [
     id: "inclusio",
     name: "Inclusio",
     pronunciation: "in-kloo-zee-oh",
-    definition: "Beginning and ending a passage with the same word (Epanalepsis at a larger scale).",
+    definition: "Beginning and ending a passage with the same word or phrase (Epanalepsis at a larger scale).",
     etymology: "Latin: inclusio (enclosure)",
-    example: "A psalm beginning and ending with 'Hallelujah'.",
-    exampleSource: "Biblical Tradition",
+    example: "Praise ye the Lord... Praise ye the Lord.",
+    exampleSource: "Psalm 150 (KJV) — opens and closes with 'Hallelujah'",
     additionalExamples: [
-      { text: "In the beginning God created... and God saw that it was good.", source: "Genesis 1 (KJV)" },
-      { text: "The Lord is my shepherd... I will dwell in the house of the Lord.", source: "Psalm 23 (KJV)" },
+      { text: "The Lord is my shepherd... I will dwell in the house of the Lord for ever.", source: "Psalm 23 (KJV) — begins and ends with 'the Lord'" },
       { text: "Rejoice in the Lord always: and again I say, Rejoice.", source: "Philippians 4:4 (KJV)" },
-      { text: "Alpha and Omega, the beginning and the ending.", source: "Revelation 1:8 (KJV)" }
+      { text: "Bless the Lord, O my soul... Bless the Lord, O my soul.", source: "Psalm 103 (KJV)" },
+      { text: "O Lord our Lord, how excellent is thy name in all the earth!", source: "Psalm 8 (KJV) — identical opening and closing verse" },
+      { text: "It was the best of times, it was the worst of times... it is a far, far better thing that I do.", source: "A Tale of Two Cities, Dickens (novel-length inclusio)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
