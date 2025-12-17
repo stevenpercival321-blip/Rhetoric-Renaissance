@@ -2939,8 +2939,8 @@ export const figures: Figure[] = [
     pronunciation: "pros-uh-poh-graf-ee-uh",
     definition: "Description of a person's face or looks.",
     etymology: "Greek: prosopon (face) + graphein (to write)",
-    example: "The description of Cleopatra.",
-    exampleSource: "Antony and Cleopatra",
+    example: "The barge she sat in, like a burnish'd throne, Burn'd on the water... For her own person, It beggar'd all description: she did lie In her pavilion, cloth-of-gold of tissue, O'erpicturing that Venus where we see The fancy outwork nature.",
+    exampleSource: "Shakespeare, Antony and Cleopatra, Act 2, Scene 2",
     additionalExamples: [
       { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
       { text: "Her face is fair, her locks are gold, her eyes like stars that shine.", source: "Renaissance Poetry" },
