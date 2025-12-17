@@ -11,7 +11,7 @@ export default function Navigation() {
   const typedUser = user as User | undefined;
 
   const authLinks = [
-    { href: "/", label: "Home", icon: Feather },
+    { href: "/home", label: "Home", icon: Feather },
     { href: "/garden", label: "The Garden", icon: Scroll },
     { href: "/glossary", label: "Glossary", icon: BookOpen },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
@@ -20,7 +20,6 @@ export default function Navigation() {
   ];
 
   const guestLinks = [
-    { href: "/", label: "Home", icon: Feather },
     { href: "/garden", label: "The Garden", icon: Scroll },
     { href: "/glossary", label: "Glossary", icon: BookOpen },
     { href: "/flashcards", label: "Flashcards", icon: Layers },

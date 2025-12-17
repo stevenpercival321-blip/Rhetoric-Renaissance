@@ -52,8 +52,8 @@ function Router() {
         <Route path="/figure/:id" component={FigureDetail} />
         <Route path="/glossary" component={Glossary} />
         <Route path="/learning" component={Learning} />
-        {!canAccess && <Route path="/" component={Landing} />}
-        {canAccess && <Route path="/" component={Home} />}
+        <Route path="/" component={Landing} />
+        {canAccess && <Route path="/home" component={Home} />}
         {canAccess && <Route path="/garden" component={Garden} />}
         {canAccess && <Route path="/flashcards" component={Flashcards} />}
         {canAccess && <Route path="/quiz" component={Quiz} />}
