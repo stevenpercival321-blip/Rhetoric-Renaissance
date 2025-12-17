@@ -2682,13 +2682,14 @@ export const figures: Figure[] = [
     pronunciation: "par-oh-moy-oh-sis",
     definition: "Parallelism of sound between the words of adjacent clauses (rhyme or assonance).",
     etymology: "Greek: paromoiosis (assimilation)",
-    example: "To err is human, to forgive divine.",
-    exampleSource: "Pope (Classic Example)",
+    example: "Veni, vidi, vici.",
+    exampleSource: "Julius Caesar (I came, I saw, I conquered — parallel 'v' sounds and '-i' endings)",
     additionalExamples: [
-      { text: "Veni, vidi, vici (I came, I saw, I conquered).", source: "Julius Caesar (attributed)" },
-      { text: "Made he her, and loved her, and lost her.", source: "Tennyson, In Memoriam" },
-      { text: "Easy to say, hard to do.", source: "Classical Proverb" },
-      { text: "Ask, and it shall be given you; seek, and ye shall find.", source: "Matthew 7:7 (KJV)" }
+      { text: "To err is human, to forgive divine.", source: "Alexander Pope, An Essay on Criticism" },
+      { text: "In for a penny, in for a pound.", source: "English Proverb (parallel 'in for a p-' sounds)" },
+      { text: "Where there's a will, there's a way.", source: "English Proverb (parallel 'w' sounds)" },
+      { text: "No pain, no gain.", source: "Common Saying (rhyming parallel clauses)" },
+      { text: "Haste makes waste.", source: "English Proverb (rhyming parallel)" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
