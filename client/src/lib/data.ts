@@ -2592,15 +2592,17 @@ export const figures: Figure[] = [
     id: "paramythia",
     name: "Paramythia",
     pronunciation: "par-uh-mith-ee-uh",
-    definition: "Consoling or encouraging someone.",
+    definition: "Consoling or encouraging someone in distress.",
     etymology: "Greek: paramythia (consolation)",
-    example: "Be of good cheer...",
-    exampleSource: "Generic Comfort",
+    example: "Be not afraid; the isle is full of noises, Sounds and sweet airs, that give delight and hurt not.",
+    exampleSource: "Caliban, The Tempest, Act 3, Scene 2",
     additionalExamples: [
-      { text: "Fear not, for I am with thee.", source: "Isaiah 41:10 (KJV)" },
+      { text: "Fear not, for I am with thee; be not dismayed, for I am thy God.", source: "Isaiah 41:10 (KJV)" },
       { text: "Come what come may, Time and the hour runs through the roughest day.", source: "Macbeth, Act 1, Scene 3" },
-      { text: "Be not afraid; the isle is full of noises, Sounds and sweet airs.", source: "The Tempest, Act 3, Scene 2" },
-      { text: "All shall be well, and all manner of thing shall be well.", source: "Julian of Norwich" }
+      { text: "All shall be well, and all manner of thing shall be well.", source: "Julian of Norwich, Revelations of Divine Love" },
+      { text: "Give sorrow words; the grief that does not speak knits up the o-er wrought heart and bids it break.", source: "Malcolm, Macbeth, Act 4, Scene 3" },
+      { text: "Be of good cheer, Master Ridley, and play the man.", source: "Hugh Latimer to Nicholas Ridley, 1555" },
+      { text: "To-morrow, and to-morrow, and to-morrow... it is a tale told by an idiot, full of sound and fury, signifying nothing.", source: "Macbeth, Act 5, Scene 5 (dark consolation)" }
     ],
     category: "Pathos",
     difficulty: "Scholar"
