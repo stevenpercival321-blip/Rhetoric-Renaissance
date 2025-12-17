@@ -11,7 +11,7 @@ export default function Landing() {
 
   const handleGuestMode = () => {
     enterGuestMode();
-    setLocation("/");
+    window.location.href = "/";
   };
 
   return (
