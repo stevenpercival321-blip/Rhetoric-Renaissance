@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect, useCallback } from "react";
+import { isGuestMode, enableGuestMode, disableGuestMode } from "@/lib/guestStorage";
 
 interface User {
   id: string;
@@ -11,16 +13,39 @@ interface User {
 }
 
 export function useAuth() {
+  const [isGuest, setIsGuest] = useState(() => isGuestMode());
+
   const { data: user, isLoading, refetch } = useQuery<User | null>({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
 
+  useEffect(() => {
+    if (user && isGuest) {
+      disableGuestMode();
+      setIsGuest(false);
+    }
+  }, [user, isGuest]);
+
+  const enterGuestMode = useCallback(() => {
+    enableGuestMode();
+    setIsGuest(true);
+  }, []);
+
+  const exitGuestMode = useCallback(() => {
+    disableGuestMode();
+    setIsGuest(false);
+  }, []);
+
   return {
     user,
     isLoading,
     isAuthenticated: !!user,
+    isGuest,
+    canAccess: !!user || isGuest,
     isPremium: !!user?.isPremium,
     refetch,
+    enterGuestMode,
+    exitGuestMode,
   };
 }
