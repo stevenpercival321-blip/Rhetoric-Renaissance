@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replit_integrations/auth";
@@ -6,10 +6,82 @@ import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 import crypto from "crypto";
+import { figures } from "../client/src/lib/data";
+
+const SOCIAL_BOT_UA = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
+
+function isSocialBot(userAgent: string | undefined): boolean {
+  return userAgent ? SOCIAL_BOT_UA.test(userAgent) : false;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function generateSocialBotHtml(figure: typeof figures[0]): string {
+  const baseUrl = 'https://www.witandword.co.uk';
+  const pageUrl = `${baseUrl}/figure/${figure.id}`;
+  const title = `${figure.name} - The Garden of Eloquence`;
+  const description = `"${figure.example}" — ${figure.exampleSource}. ${figure.definition}`;
+  const imageUrl = `${baseUrl}/attached_assets/parchment-bg.png`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:image" content="${imageUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Wit and Word - The Garden of Eloquence" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${imageUrl}" />
+  <link rel="canonical" href="${pageUrl}" />
+</head>
+<body>
+  <h1>${escapeHtml(figure.name)}</h1>
+  <p>${escapeHtml(figure.definition)}</p>
+  <blockquote>"${escapeHtml(figure.example)}" — ${escapeHtml(figure.exampleSource)}</blockquote>
+  <p><a href="${pageUrl}">View on Wit and Word</a></p>
+</body>
+</html>`;
+}
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+
+  // Social media bot handler for figure pages - serves dynamic OG tags
+  app.get('/figure/:id', (req: Request, res: Response, next: NextFunction) => {
+    const userAgent = req.get('User-Agent');
+    
+    if (!isSocialBot(userAgent)) {
+      return next();
+    }
+
+    const figureId = req.params.id;
+    const figure = figures.find(f => f.id === figureId);
+
+    if (!figure) {
+      return next();
+    }
+
+    const html = generateSocialBotHtml(figure);
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
+  });
 
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
