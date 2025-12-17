@@ -27,7 +27,7 @@ export default function SocialShare({
 }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = url || (typeof window !== 'undefined' ? window.location.origin : 'https://witandword.co.uk');
+  const shareUrl = url || (typeof window !== 'undefined' ? window.location.origin : 'https://www.witandword.co.uk');
   const hashtagString = hashtags.join(",");
 
   const shareLinks = {
