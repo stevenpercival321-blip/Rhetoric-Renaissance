@@ -28,7 +28,7 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
   const title = `${figure.name} - The Garden of Eloquence`;
   const description = `"${figure.example}" — ${figure.exampleSource}. ${figure.definition}`;
-  const imageUrl = `${baseUrl}/attached_assets/parchment-bg.png`;
+  const imageUrl = `${baseUrl}/opengraph.jpg`;
 
   return `<!DOCTYPE html>
 <html lang="en">
