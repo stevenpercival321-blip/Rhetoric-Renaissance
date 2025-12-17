@@ -16,6 +16,7 @@ export default function Navigation() {
     { href: "/glossary", label: "Glossary", icon: BookOpen },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
+    { href: "/history", label: "History", icon: History },
     { href: "/progress", label: "Progress", icon: BarChart3 },
   ];
 
@@ -24,6 +25,7 @@ export default function Navigation() {
     { href: "/glossary", label: "Glossary", icon: BookOpen },
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
+    { href: "/history", label: "History", icon: History },
   ];
 
   const publicLinks = [
