@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { figures, categories, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +28,7 @@ import { updateGuestFlashcardProgress, getGuestFlashcardProgress } from "@/lib/g
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
 export default function Flashcards() {
-  const { isPremium, user } = useAuth();
+  const { isPremium, user, isGuest, isAuthenticated } = useAuth();
   const { dueCards, recordReview, isLoadingDue } = useSpacedRepetition();
   
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -124,6 +124,8 @@ export default function Flashcards() {
       });
       if (user) {
         recordReview({ figureId: currentFigure.id, quality: 4 });
+      } else if (isGuest) {
+        updateGuestFlashcardProgress(currentFigure.id, 'known');
       }
     }
     handleNext();
@@ -140,6 +142,8 @@ export default function Flashcards() {
       });
       if (user) {
         recordReview({ figureId: currentFigure.id, quality: 2 });
+      } else if (isGuest) {
+        updateGuestFlashcardProgress(currentFigure.id, 'learning');
       }
     }
     handleNext();
@@ -163,6 +167,14 @@ export default function Flashcards() {
     setIsFlipped(false);
     trackEvent('flashcard_spaced_rep_toggle', 'Flashcards', spacedRepMode ? 'off' : 'on');
   };
+
+  useEffect(() => {
+    if (isGuest) {
+      const progress = getGuestFlashcardProgress();
+      setKnownCards(new Set(progress.known));
+      setLearningCards(new Set(progress.learning));
+    }
+  }, [isGuest]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
@@ -197,6 +209,20 @@ export default function Flashcards() {
         <h2 className="text-4xl font-serif font-bold text-primary">Flashcards</h2>
         <p className="text-muted-foreground font-serif">Flip cards to reveal definitions and test your memory.</p>
       </div>
+
+      {isGuest && (
+        <div className="bg-gradient-to-r from-primary/5 via-amber-50/50 to-primary/5 border border-primary/20 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-sm font-serif text-stone-600">
+            Your progress is saved on this device. <span className="font-medium">Sign in to sync across devices.</span>
+          </p>
+          <a href="/api/login">
+            <Button size="sm" className="font-serif" data-testid="button-flashcard-signin">
+              <LogIn className="w-4 h-4 mr-2" />
+              Sign In
+            </Button>
+          </a>
+        </div>
+      )}
 
       {user && (
         <div className="flex justify-center gap-2">

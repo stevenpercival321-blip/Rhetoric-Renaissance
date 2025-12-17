@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
@@ -23,7 +23,7 @@ const FREE_MAX_QUESTIONS = 10;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 
 export default function Quiz() {
-  const { isAuthenticated, isPremium } = useAuth();
+  const { isAuthenticated, isPremium, isGuest } = useAuth();
   
   // Setup State
   const [gameStarted, setGameStarted] = useState(false);
@@ -225,6 +225,20 @@ export default function Quiz() {
           <h2 className="text-4xl font-serif font-bold text-primary">Prepare Thy Wit</h2>
           <p className="text-xl text-muted-foreground font-serif">Configure your rhetorical challenge.</p>
         </div>
+
+        {isGuest && (
+          <div className="bg-gradient-to-r from-primary/5 via-amber-50/50 to-primary/5 border border-primary/20 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="text-sm font-serif text-stone-600">
+              Your quiz results are saved on this device. <span className="font-medium">Sign in to track progress.</span>
+            </p>
+            <a href="/api/login">
+              <Button size="sm" className="font-serif" data-testid="button-quiz-signin">
+                <LogIn className="w-4 h-4 mr-2" />
+                Sign In
+              </Button>
+            </a>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card 

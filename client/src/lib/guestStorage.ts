@@ -11,10 +11,9 @@ export interface GuestQuizResult {
   completedAt: string;
 }
 
-export interface GuestFlashcardProgress {
-  figureId: string;
-  known: boolean;
-  lastReviewed: string;
+export interface GuestFlashcardProgressData {
+  known: string[];
+  learning: string[];
 }
 
 export function isGuestMode(): boolean {
@@ -48,25 +47,31 @@ export function saveGuestQuizResult(result: Omit<GuestQuizResult, "id" | "comple
   return newResult;
 }
 
-export function getGuestFlashcardProgress(): GuestFlashcardProgress[] {
-  if (typeof window === "undefined") return [];
+export function getGuestFlashcardProgress(): GuestFlashcardProgressData {
+  if (typeof window === "undefined") return { known: [], learning: [] };
   const data = localStorage.getItem(GUEST_FLASHCARD_PROGRESS_KEY);
-  return data ? JSON.parse(data) : [];
+  if (!data) return { known: [], learning: [] };
+  try {
+    const parsed = JSON.parse(data);
+    return {
+      known: Array.isArray(parsed.known) ? parsed.known : [],
+      learning: Array.isArray(parsed.learning) ? parsed.learning : [],
+    };
+  } catch {
+    return { known: [], learning: [] };
+  }
 }
 
-export function updateGuestFlashcardProgress(figureId: string, known: boolean): void {
+export function updateGuestFlashcardProgress(figureId: string, status: 'known' | 'learning'): void {
   const progress = getGuestFlashcardProgress();
-  const existing = progress.findIndex(p => p.figureId === figureId);
-  const entry: GuestFlashcardProgress = {
-    figureId,
-    known,
-    lastReviewed: new Date().toISOString(),
-  };
   
-  if (existing >= 0) {
-    progress[existing] = entry;
+  progress.known = progress.known.filter(id => id !== figureId);
+  progress.learning = progress.learning.filter(id => id !== figureId);
+  
+  if (status === 'known') {
+    progress.known.push(figureId);
   } else {
-    progress.push(entry);
+    progress.learning.push(figureId);
   }
   
   localStorage.setItem(GUEST_FLASHCARD_PROGRESS_KEY, JSON.stringify(progress));
@@ -88,7 +93,7 @@ export function getGuestStats(): { quizzesTaken: number; cardsReviewed: number; 
   
   return {
     quizzesTaken: quizResults.length,
-    cardsReviewed: flashcardProgress.length,
+    cardsReviewed: flashcardProgress.known.length + flashcardProgress.learning.length,
     bestScore,
   };
 }
