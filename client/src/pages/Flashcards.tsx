@@ -15,13 +15,15 @@ import {
   Crown,
   Scroll,
   Brain,
-  Clock
+  Clock,
+  LogIn
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import { Link } from "wouter";
 import { trackEvent } from "@/lib/analytics";
+import { updateGuestFlashcardProgress, getGuestFlashcardProgress } from "@/lib/guestStorage";
 
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 

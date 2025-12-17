@@ -2,10 +2,14 @@ import React from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Scroll, Sparkles } from "lucide-react";
+import { ArrowRight, Scroll, Sparkles, UserCircle, LogIn } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
+import { useAuth } from "@/hooks/useAuth";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function Home() {
+  const { isGuest } = useAuth();
+
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] text-center space-y-8 max-w-4xl mx-auto">
       <motion.div
@@ -26,6 +30,33 @@ export default function Home() {
           Master the ancient figures of speech used by Shakespeare and the great orators of the Renaissance.
         </p>
       </motion.div>
+
+      {isGuest && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="w-full max-w-2xl"
+        >
+          <Card className="bg-gradient-to-r from-primary/5 via-amber-50 to-primary/5 border-primary/20">
+            <CardContent className="py-4 px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <UserCircle className="w-8 h-8 text-stone-500" />
+                <div className="text-left">
+                  <p className="font-serif font-medium text-stone-700">You're exploring as a guest</p>
+                  <p className="text-sm text-muted-foreground">Sign in to save progress across devices</p>
+                </div>
+              </div>
+              <a href="/api/login">
+                <Button className="font-serif" data-testid="button-guest-signin">
+                  <LogIn className="w-4 h-4 mr-2" />
+                  Sign In
+                </Button>
+              </a>
+            </CardContent>
+          </Card>
+        </motion.div>
+      )}
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}

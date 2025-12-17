@@ -29,7 +29,7 @@ import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, isGuest, canAccess } = useAuth();
   useAnalytics();
 
   if (isLoading) {
@@ -52,11 +52,11 @@ function Router() {
         <Route path="/figure/:id" component={FigureDetail} />
         <Route path="/glossary" component={Glossary} />
         <Route path="/learning" component={Learning} />
-        {!isAuthenticated && <Route path="/" component={Landing} />}
-        {isAuthenticated && <Route path="/" component={Home} />}
-        {isAuthenticated && <Route path="/garden" component={Garden} />}
-        {isAuthenticated && <Route path="/flashcards" component={Flashcards} />}
-        {isAuthenticated && <Route path="/quiz" component={Quiz} />}
+        {!canAccess && <Route path="/" component={Landing} />}
+        {canAccess && <Route path="/" component={Home} />}
+        {canAccess && <Route path="/garden" component={Garden} />}
+        {canAccess && <Route path="/flashcards" component={Flashcards} />}
+        {canAccess && <Route path="/quiz" component={Quiz} />}
         {isAuthenticated && <Route path="/upgrade" component={Upgrade} />}
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}

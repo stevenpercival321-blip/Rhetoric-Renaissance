@@ -1,9 +1,19 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb, UserCircle } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
+import { useAuth } from "@/hooks/useAuth";
+import { useLocation } from "wouter";
 
 export default function Landing() {
+  const { enterGuestMode } = useAuth();
+  const [, setLocation] = useLocation();
+
+  const handleGuestMode = () => {
+    enterGuestMode();
+    setLocation("/");
+  };
+
   return (
     <div className="min-h-[80vh] flex flex-col items-center justify-center px-4">
       <div className="max-w-4xl mx-auto text-center space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -49,14 +59,26 @@ export default function Landing() {
         </div>
 
         <div className="space-y-4">
-          <a href="/api/login">
-            <Button size="lg" className="text-xl px-12 py-6 font-serif bg-primary hover:bg-primary/90">
-              <Scroll className="w-5 h-5 mr-2" />
-              Begin Your Study
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/api/login">
+              <Button size="lg" className="text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
+                <Scroll className="w-5 h-5 mr-2" />
+                Sign In
+              </Button>
+            </a>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="text-xl px-10 py-6 font-serif border-primary/50 hover:bg-primary/10"
+              onClick={handleGuestMode}
+              data-testid="button-guest"
+            >
+              <UserCircle className="w-5 h-5 mr-2" />
+              Try as Guest
             </Button>
-          </a>
+          </div>
           <p className="text-sm text-muted-foreground font-serif">
-            Sign in to save your progress and compete with scholars worldwide
+            Sign in to save progress across devices, or try as guest to explore freely
           </p>
         </div>
 

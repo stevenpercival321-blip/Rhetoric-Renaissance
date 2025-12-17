@@ -14,6 +14,7 @@ import { Link } from "wouter";
 import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import SocialShare from "@/components/SocialShare";
+import { saveGuestQuizResult } from "@/lib/guestStorage";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -187,6 +188,13 @@ export default function Quiz() {
           score,
           opponentScore: gameMode === "battle" ? opponentScore : null,
           opponentName: gameMode === "battle" ? opponentName : null,
+        });
+      } else {
+        saveGuestQuizResult({
+          gameMode,
+          difficulty,
+          questionCount: quizQuestions.length,
+          score,
         });
       }
     }
