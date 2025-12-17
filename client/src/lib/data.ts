@@ -1785,15 +1785,17 @@ export const figures: Figure[] = [
     id: "hypallage",
     name: "Hypallage",
     pronunciation: "hy-pal-uh-jee",
-    definition: "Reversal of syntactic relation; transferred epithet.",
+    definition: "Transferred epithet: an adjective grammatically modifies a noun other than the one it logically describes.",
     etymology: "Greek: hypallage (interchange)",
-    example: "The trumpet's loud clangor excites us to arms. (Instead of 'excites arms to us')",
-    exampleSource: "Dryden (Classic Example)",
+    example: "The ploughman homeward plods his weary way.",
+    exampleSource: "Gray, Elegy Written in a Country Churchyard ('weary' describes the ploughman, not the way)",
     additionalExamples: [
-      { text: "The ploughman homeward plods his weary way.", source: "Gray, Elegy Written in a Country Churchyard" },
-      { text: "Sleepless nights and anxious days.", source: "Poetic Usage" },
-      { text: "With envious looks he eyed the man.", source: "Milton, Paradise Lost" },
-      { text: "Her pale cheeks spoke her grief.", source: "Classical Poetry" }
+      { text: "I spent sleepless nights worrying.", source: "Common Usage (the person is sleepless, not the nights)" },
+      { text: "The condemned man ate a hearty breakfast.", source: "Common Usage (the breakfast is hearty, the man is condemned)" },
+      { text: "Angry crowns have threatened war.", source: "Classical Rhetoric (the kings are angry, not the crowns)" },
+      { text: "He smoked a thoughtful cigarette.", source: "Literary Usage (the smoker is thoughtful, not the cigarette)" },
+      { text: "She gave him a nervous smile.", source: "Common Usage (she is nervous, not the smile)" },
+      { text: "The sun looked down from smiling skies.", source: "Poetic Usage (the sky seems cheerful, not literally smiling)" }
     ],
     category: "Grammar",
     difficulty: "Master"
