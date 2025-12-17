@@ -2305,13 +2305,13 @@ export const figures: Figure[] = [
     pronunciation: "noh-ee-muh",
     definition: "Speech that is obscure or subtle.",
     etymology: "Greek: noema (thought)",
-    example: "Riddles or dark sayings.",
-    exampleSource: "Generic Example",
+    example: "Out of the eater came forth meat, and out of the strong came forth sweetness.",
+    exampleSource: "Judges 14:14 (KJV) - Samson's riddle",
     additionalExamples: [
       { text: "Dark with excessive bright thy skirts appear.", source: "Milton, Paradise Lost" },
       { text: "I will utter dark sayings of old.", source: "Psalm 78:2 (KJV)" },
-      { text: "Out of the eater came forth meat, and out of the strong came forth sweetness.", source: "Judges 14:14 (KJV)" },
-      { text: "There are more things in heaven and earth, Horatio.", source: "Hamlet, Act 1, Scene 5" }
+      { text: "There are more things in heaven and earth, Horatio, Than are dreamt of in your philosophy.", source: "Hamlet, Act 1, Scene 5" },
+      { text: "The quality of mercy is not strain'd, It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Logic",
     difficulty: "Master"
