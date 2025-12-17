@@ -2837,13 +2837,13 @@ export const figures: Figure[] = [
     pronunciation: "ploh-see",
     definition: "Repetition of a word with a new or specified sense, or with pregnant reference to its special significance.",
     etymology: "Greek: ploke (weaving)",
-    example: "Make the lip of winter / Pale as your shirt.",
-    exampleSource: "The Winter's Tale, Act 4, Scene 3",
+    example: "Put out the light, and then put out the light.",
+    exampleSource: "Othello, Act 5, Scene 2",
     additionalExamples: [
-      { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6" },
-      { text: "Beauty is but a vain and doubtful good; A shining gloss that fadeth suddenly.", source: "The Passionate Pilgrim" },
-      { text: "The fault, dear Brutus, is not in our stars.", source: "Julius Caesar, Act 1, Scene 2" },
-      { text: "A king of shreds and patches.", source: "Hamlet, Act 3, Scene 4" }
+      { text: "But love is blind, and lovers cannot see / The pretty follies that themselves commit.", source: "The Merchant of Venice, Act 2, Scene 6" },
+      { text: "Who dares do more is none. (I dare do all that may become a man.)", source: "Macbeth, Act 1, Scene 7" },
+      { text: "O, then I see Queen Mab hath been with you... Queen Mab... the fairies' midwife.", source: "Romeo and Juliet, Act 1, Scene 4" },
+      { text: "The quality of mercy is not strained... mercy seasons justice.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
