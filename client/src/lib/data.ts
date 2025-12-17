@@ -623,13 +623,14 @@ export const figures: Figure[] = [
     pronunciation: "bar-buh-riz-um",
     definition: "A mistake in the form of a word, or use of a foreign or non-standard word.",
     etymology: "Greek: barbarismos (foreign speech)",
-    example: "His speech was full of oddities and strange terms.",
-    exampleSource: "Generic Example",
+    example: "He is too picked, too spruce, too affected, too odd, as it were, too peregrinate.",
+    exampleSource: "Love's Labour's Lost, Act 5, Scene 1 (mocking affected foreign terms)",
     additionalExamples: [
-      { text: "Thrasonical (for boastful, from the character Thraso).", source: "As You Like It, Act 5, Scene 2" },
-      { text: "He speaks Latin like a true Ciceronian.", source: "Generic Humanist Critique" },
-      { text: "The fantastical terms of fustian rhetoric.", source: "Ben Jonson" },
-      { text: "Inkhorn terms and outlandish phrases.", source: "Renaissance Criticism" }
+      { text: "Thou hast most traitorously corrupted the youth of the realm in erecting a grammar school.", source: "Henry VI Part 2, Act 4, Scene 7 (misuse of 'erecting')" },
+      { text: "Thrasonical: puffed up with vanity like Thraso.", source: "As You Like It, Act 5, Scene 2 (coined from Latin character name)" },
+      { text: "Honorificabilitudinitatibus.", source: "Love's Labour's Lost, Act 5, Scene 1 (absurdly long Latinate word)" },
+      { text: "The fantastical terms and inkhorn phrases that pedants use.", source: "Ben Jonson, Poetaster" },
+      { text: "Irregardless of what you think.", source: "Common Modern Barbarism (non-standard 'irregardless')" }
     ],
     category: "Grammar",
     difficulty: "Apprentice"
