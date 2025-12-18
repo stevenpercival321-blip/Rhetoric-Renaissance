@@ -16,6 +16,16 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.witandword.co.uk/why-rhetoric</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.witandword.co.uk/who-benefits</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.witandword.co.uk/figure/abominatio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
