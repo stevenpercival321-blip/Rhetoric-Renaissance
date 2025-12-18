@@ -6,6 +6,17 @@ import { Resend } from 'resend';
 let connectionSettings: any;
 
 async function getCredentials() {
+  // Try environment variable first (more reliable)
+  const envApiKey = process.env.RESEND_API_KEY;
+  if (envApiKey) {
+    console.log('[Resend] Using RESEND_API_KEY env variable, length:', envApiKey.length);
+    return {
+      apiKey: envApiKey,
+      fromEmail: 'Wit and Word <noreply@witandword.co.uk>'
+    };
+  }
+
+  // Fall back to Replit connector
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY 
     ? 'repl ' + process.env.REPL_IDENTITY 
