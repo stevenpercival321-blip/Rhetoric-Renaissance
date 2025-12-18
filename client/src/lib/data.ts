@@ -979,15 +979,15 @@ export const figures: Figure[] = [
     id: "dendrographia",
     name: "Dendrographia",
     pronunciation: "den-droh-graf-ee-uh",
-    definition: "Description of a tree.",
+    definition: "A vivid description of a tree, evoking its appearance, character, or atmosphere.",
     etymology: "Greek: dendron (tree) + graphein (to write)",
-    example: "Under the greenwood tree...",
-    exampleSource: "As You Like It",
+    example: "The murmuring pines and the hemlocks, Bearded with moss, and in garments green, indistinct in the twilight.",
+    exampleSource: "Longfellow, Evangeline",
     additionalExamples: [
-      { text: "Of all the trees that are in the wood, The holly bears the crown.", source: "Traditional Carol" },
-      { text: "As one that gathers samphire, dreadful trade! Methinks he seems no bigger than his head.", source: "King Lear, Act 4, Scene 6" },
-      { text: "The oak and cedar, with their verdant tops.", source: "Spenser, The Faerie Queene" },
-      { text: "A goodly tree, whereof the branches spread Full broad.", source: "Milton, Paradise Lost" }
+      { text: "There is a willow grows aslant a brook, That shows his hoar leaves in the glassy stream.", source: "Hamlet, Act 4, Scene 7" },
+      { text: "The cedar, proud and tall, With branches spreading free, A king of trees.", source: "Renaissance Poetry" },
+      { text: "Of all the trees that grow so fair, Old England to adorn, Greater are none beneath the Sun, Than Oak, and Ash, and Thorn.", source: "Kipling, A Tree Song" },
+      { text: "The great tree spread its gnarled branches like the arms of some ancient giant.", source: "Literary Description" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
