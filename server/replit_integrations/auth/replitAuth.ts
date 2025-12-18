@@ -119,21 +119,48 @@ export async function setupAuth(app: Express) {
   });
 
   app.get("/api/logout", (req, res) => {
+    // Clear magic link session data
+    if ((req.session as any)?.userId) {
+      delete (req.session as any).userId;
+      delete (req.session as any).userEmail;
+    }
+    
+    // Check if user was logged in via Replit Auth (has claims)
+    const wasReplitAuth = !!(req.user as any)?.claims?.sub;
+    
     req.logout(() => {
-      res.redirect(
-        client.buildEndSessionUrl(config, {
-          client_id: process.env.REPL_ID!,
-          post_logout_redirect_uri: `${req.protocol}://${req.hostname}`,
-        }).href
-      );
+      // Destroy the entire session
+      req.session.destroy((err) => {
+        if (err) {
+          console.error("Error destroying session:", err);
+        }
+        
+        // For Replit Auth users, redirect to OIDC end session
+        if (wasReplitAuth) {
+          res.redirect(
+            client.buildEndSessionUrl(config, {
+              client_id: process.env.REPL_ID!,
+              post_logout_redirect_uri: `${req.protocol}://${req.hostname}`,
+            }).href
+          );
+        } else {
+          // For magic link users, just redirect home
+          res.redirect('/');
+        }
+      });
     });
   });
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
+  // First check for magic link session
+  if ((req.session as any)?.userId) {
+    return next();
+  }
+  
   const user = req.user as any;
 
-  if (!req.isAuthenticated() || !user.expires_at) {
+  if (!req.isAuthenticated() || !user?.expires_at) {
     return res.status(401).json({ message: "Unauthorized" });
   }
 

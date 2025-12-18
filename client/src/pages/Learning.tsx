@@ -288,7 +288,7 @@ export default function Learning() {
           Experience the power of spaced repetition and gamification. Master rhetorical figures 
           the way your brain was designed to learn.
         </p>
-        <a href="/api/login">
+        <a href="/login">
           <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
             Start Learning Free
           </button>

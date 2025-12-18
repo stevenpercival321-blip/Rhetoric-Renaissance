@@ -47,7 +47,7 @@ export default function Home() {
                   <p className="text-sm text-muted-foreground">Sign in to save progress across devices</p>
                 </div>
               </div>
-              <a href="/api/login">
+              <a href="/login">
                 <Button className="font-serif" data-testid="button-guest-signin">
                   <LogIn className="w-4 h-4 mr-2" />
                   Sign In

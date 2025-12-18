@@ -282,7 +282,7 @@ export default function Quiz() {
             <p className="text-sm font-serif text-stone-600">
               Your quiz results are saved on this device. <span className="font-medium">Sign in to track progress.</span>
             </p>
-            <a href="/api/login">
+            <a href="/login">
               <Button size="sm" className="font-serif" data-testid="button-quiz-signin">
                 <LogIn className="w-4 h-4 mr-2" />
                 Sign In

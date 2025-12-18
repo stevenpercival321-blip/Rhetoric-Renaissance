@@ -215,7 +215,7 @@ export default function Flashcards() {
           <p className="text-sm font-serif text-stone-600">
             Your progress is saved on this device. <span className="font-medium">Sign in to sync across devices.</span>
           </p>
-          <a href="/api/login">
+          <a href="/login">
             <Button size="sm" className="font-serif" data-testid="button-flashcard-signin">
               <LogIn className="w-4 h-4 mr-2" />
               Sign In

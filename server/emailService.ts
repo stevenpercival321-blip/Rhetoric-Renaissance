@@ -127,6 +127,79 @@ export async function sendReminderEmail({ to, firstName, dueCount, figureNames }
   }
 }
 
+interface MagicLinkEmailData {
+  to: string;
+  token: string;
+  baseUrl: string;
+}
+
+export async function sendMagicLinkEmail({ to, token, baseUrl }: MagicLinkEmailData): Promise<boolean> {
+  try {
+    const { client, fromEmail } = await getResendClient();
+    
+    const loginUrl = `${baseUrl}/api/auth/verify/${token}`;
+    
+    const { error } = await client.emails.send({
+      from: fromEmail || 'Garden of Eloquence <noreply@witandword.co.uk>',
+      to: [to],
+      subject: 'Your sign-in link for Wit and Word',
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Georgia, serif; line-height: 1.6; color: #1c1917; background-color: #faf5e6; margin: 0; padding: 0; }
+            .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+            .header { text-align: center; border-bottom: 2px solid #78350f; padding-bottom: 20px; margin-bottom: 30px; }
+            .header h1 { color: #78350f; font-size: 28px; margin: 0; font-style: italic; }
+            .content { background: #fffbeb; border: 1px solid #d4c5a9; border-radius: 8px; padding: 30px; }
+            .cta { display: inline-block; background: #78350f; color: white !important; padding: 16px 40px; text-decoration: none; border-radius: 6px; margin: 20px 0; font-size: 18px; font-weight: bold; }
+            .cta:hover { background: #92400e; }
+            .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #78716c; }
+            .link-text { font-size: 12px; color: #78716c; word-break: break-all; margin-top: 15px; }
+            .security { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 12px; margin-top: 20px; font-size: 13px; color: #92400e; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>The Garden of Eloquence</h1>
+            </div>
+            <div class="content">
+              <p>Greetings, Scholar!</p>
+              <p>Click the button below to sign in to <strong>Wit and Word</strong> and continue your journey through the Garden of Eloquence.</p>
+              <p style="text-align: center;">
+                <a href="${loginUrl}" class="cta">Sign In to Wit and Word</a>
+              </p>
+              <p class="link-text">If the button doesn't work, copy and paste this link into your browser:<br/>${loginUrl}</p>
+              <div class="security">
+                <strong>Security note:</strong> This link expires in 15 minutes. If you didn't request this email, you can safely ignore it.
+              </div>
+            </div>
+            <div class="footer">
+              <p>Wit and Word - The Garden of Eloquence</p>
+              <p>Master the rhetorical figures of Tudor England</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+    });
+
+    if (error) {
+      console.error('Error sending magic link email:', error);
+      return false;
+    }
+
+    console.log(`Magic link email sent to ${to}`);
+    return true;
+  } catch (error) {
+    console.error('Failed to send magic link email:', error);
+    return false;
+  }
+}
+
 export const emailService = {
   sendReminderEmail,
+  sendMagicLinkEmail,
 };

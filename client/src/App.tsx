@@ -27,6 +27,7 @@ import Challenge from "@/pages/Challenge";
 import Glossary from "@/pages/Glossary";
 import SocialCard from "@/pages/SocialCard";
 import LoginPreview from "@/pages/LoginPreview";
+import Login from "@/pages/Login";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -51,6 +52,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/social-card" component={SocialCard} />
         <Route path="/login-preview" component={LoginPreview} />
+        <Route path="/login" component={Login} />
         <Route path="/figures" component={Figures} />
         <Route path="/figure/:id" component={FigureDetail} />
         <Route path="/glossary" component={Glossary} />

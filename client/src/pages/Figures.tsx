@@ -151,7 +151,7 @@ export default function Figures() {
           Ready to learn these rhetorical devices? Sign up for free to access flashcards, 
           quizzes, and track your progress as you master the art of eloquence.
         </p>
-        <a href="/api/login">
+        <a href="/login">
           <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
             Start Learning Free
           </button>

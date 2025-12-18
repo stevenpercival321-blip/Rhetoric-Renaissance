@@ -2,16 +2,33 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replit_integrations/auth";
-import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema } from "@shared/schema";
+import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema } from "@shared/schema";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
+import { sendMagicLinkEmail } from "./emailService";
 import crypto from "crypto";
 import { figures } from "../client/src/lib/data";
+import { db } from "./db";
+import { magicLinkTokens, users } from "@shared/schema";
+import { eq, and, gt, isNull } from "drizzle-orm";
 
 const SOCIAL_BOT_UA = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
 
 function isSocialBot(userAgent: string | undefined): boolean {
   return userAgent ? SOCIAL_BOT_UA.test(userAgent) : false;
+}
+
+// Helper to get user ID from either magic link session or Replit Auth
+function getUserId(req: any): string | null {
+  // Magic link session
+  if (req.session?.userId) {
+    return req.session.userId;
+  }
+  // Replit Auth
+  if (req.user?.claims?.sub) {
+    return req.user.claims.sub;
+  }
+  return null;
 }
 
 function escapeHtml(str: string): string {
@@ -83,6 +100,109 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
   });
 
+  // Magic link auth routes
+  app.post('/api/auth/magic-link', async (req: Request, res: Response) => {
+    try {
+      const validatedData = requestMagicLinkSchema.parse(req.body);
+      const email = validatedData.email.toLowerCase().trim();
+      
+      // Generate secure token
+      const token = crypto.randomBytes(32).toString('hex');
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+      
+      // Store token in database
+      await db.insert(magicLinkTokens).values({
+        email,
+        token,
+        expiresAt,
+      });
+      
+      // Send magic link email
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const sent = await sendMagicLinkEmail({ to: email, token, baseUrl });
+      
+      if (!sent) {
+        return res.status(500).json({ message: "Failed to send email. Please try again." });
+      }
+      
+      res.json({ success: true, message: "Check your email for a sign-in link" });
+    } catch (error: any) {
+      console.error("Error sending magic link:", error);
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ message: "Please enter a valid email address" });
+      }
+      res.status(500).json({ message: "Failed to send magic link" });
+    }
+  });
+  
+  app.get('/api/auth/verify/:token', async (req: Request, res: Response) => {
+    try {
+      const { token } = req.params;
+      
+      // Find valid token
+      const [tokenRecord] = await db
+        .select()
+        .from(magicLinkTokens)
+        .where(
+          and(
+            eq(magicLinkTokens.token, token),
+            gt(magicLinkTokens.expiresAt, new Date()),
+            isNull(magicLinkTokens.usedAt)
+          )
+        )
+        .limit(1);
+      
+      if (!tokenRecord) {
+        return res.redirect('/login?error=invalid');
+      }
+      
+      // Mark token as used
+      await db
+        .update(magicLinkTokens)
+        .set({ usedAt: new Date() })
+        .where(eq(magicLinkTokens.id, tokenRecord.id));
+      
+      // Find or create user
+      let [user] = await db
+        .select()
+        .from(users)
+        .where(eq(users.email, tokenRecord.email))
+        .limit(1);
+      
+      if (!user) {
+        // Create new user
+        const [newUser] = await db
+          .insert(users)
+          .values({
+            email: tokenRecord.email,
+          })
+          .returning();
+        user = newUser;
+      }
+      
+      // Create session by setting req.user (we need to manually handle this)
+      // Store user ID in session
+      (req.session as any).userId = user.id;
+      (req.session as any).userEmail = user.email;
+      
+      // Redirect to home
+      res.redirect('/?loggedIn=true');
+    } catch (error) {
+      console.error("Error verifying magic link:", error);
+      res.redirect('/login?error=server');
+    }
+  });
+  
+  app.post('/api/auth/logout', (req: Request, res: Response) => {
+    req.session.destroy((err) => {
+      if (err) {
+        console.error("Error destroying session:", err);
+        return res.status(500).json({ message: "Failed to logout" });
+      }
+      res.json({ success: true });
+    });
+  });
+
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     // Prevent caching to avoid 304 responses that can hang the client
@@ -91,14 +211,22 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     res.set('Expires', '0');
     
     try {
-      // Check if user is authenticated
-      if (!req.isAuthenticated() || !req.user?.claims?.sub) {
-        return res.status(200).json(null);
+      // First check for magic link session
+      if (req.session?.userId) {
+        const user = await storage.getUser(req.session.userId);
+        if (user) {
+          return res.status(200).json(user);
+        }
       }
       
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.status(200).json(user);
+      // Then check for Replit Auth
+      if (req.isAuthenticated() && req.user?.claims?.sub) {
+        const userId = req.user.claims.sub;
+        const user = await storage.getUser(userId);
+        return res.status(200).json(user);
+      }
+      
+      return res.status(200).json(null);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -108,7 +236,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Quiz results routes
   app.post('/api/quiz-results', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const validatedData = insertQuizResultSchema.parse({
         ...req.body,
         userId,
@@ -124,7 +254,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.get('/api/quiz-results', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
       const results = await storage.getUserQuizResults(userId, limit);
       res.json(results);
@@ -137,7 +269,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // User progress routes
   app.get('/api/progress', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const progress = await storage.getUserProgress(userId);
       res.json(progress);
     } catch (error) {
@@ -148,7 +282,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/progress', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const validatedData = insertUserProgressSchema.parse({
         ...req.body,
         userId,
@@ -165,7 +301,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Spaced repetition routes
   app.get('/api/flashcards/due', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 20;
       const dueCards = await storage.getDueFlashcards(userId, limit);
       res.json(dueCards);
@@ -177,7 +315,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/flashcards/review', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const validatedData = flashcardReviewSchema.parse(req.body);
       
       const progress = await storage.recordFlashcardReview(userId, validatedData);
@@ -211,7 +351,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/checkout', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const user = await storage.getUser(userId);
       const { priceId, isSubscription } = req.body;
 
@@ -249,7 +391,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/verify-payment', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const { sessionId } = req.body;
 
       if (!sessionId) {
@@ -279,7 +423,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Email reminder settings
   app.put('/api/settings/email-reminders', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const { enabled } = req.body;
 
       if (typeof enabled !== 'boolean') {
@@ -297,7 +443,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Username update (premium only)
   app.put('/api/users/username', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const { username } = req.body;
 
       if (!username || typeof username !== 'string') {
@@ -333,7 +481,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Challenge routes
   app.post('/api/challenges', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const validatedData = createChallengeSchema.parse(req.body);
 
       // Check if user is premium
@@ -380,7 +530,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.get('/api/challenges', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const challenges = await storage.getUserChallenges(userId);
       res.json(challenges);
     } catch (error) {
@@ -407,7 +559,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/challenges/:code/accept', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const { code } = req.params;
 
       const challenge = await storage.getChallengeByCode(code);
@@ -439,7 +593,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post('/api/challenges/:code/submit', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
       const { code } = req.params;
       const validatedData = submitChallengeScoreSchema.parse(req.body);
 

@@ -138,14 +138,14 @@ export default function Upgrade() {
                   <>
                     <Button
                       data-testid="button-login-to-upgrade"
-                      onClick={() => window.location.href = "/api/login"}
+                      onClick={() => window.location.href = "/login"}
                       className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg"
                     >
                       <LogIn className="mr-2 h-5 w-5" />
                       Sign in to Upgrade
                     </Button>
                     <p className="text-sm text-amber-600 text-center">
-                      Sign in with your Replit account to purchase
+                      Sign in with your email to purchase
                     </p>
                   </>
                 ) : productsLoading ? (

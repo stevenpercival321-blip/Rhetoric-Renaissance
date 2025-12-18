@@ -111,7 +111,7 @@ export default function Navigation() {
                 <span className="text-xs font-serif text-stone-600 hidden sm:inline">Guest</span>
               </div>
               <a 
-                href="/api/login"
+                href="/login"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-primary hover:bg-primary/90 text-white font-serif h-8 rounded-md px-3"
                 data-testid="button-nav-signin"
               >
