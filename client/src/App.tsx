@@ -31,6 +31,7 @@ import LoginPreview from "@/pages/LoginPreview";
 import Login from "@/pages/Login";
 import WhyRhetoric from "@/pages/WhyRhetoric";
 import WhoBenefits from "@/pages/WhoBenefits";
+import AboutResearch from "@/pages/AboutResearch";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -64,6 +65,7 @@ function Router() {
         <Route path="/history" component={History} />
         <Route path="/why-rhetoric" component={WhyRhetoric} />
         <Route path="/who-benefits" component={WhoBenefits} />
+        <Route path="/about-research" component={AboutResearch} />
         <Route path="/" component={Landing} />
         {canAccess && <Route path="/home" component={Home} />}
         {canAccess && <Route path="/garden" component={Garden} />}

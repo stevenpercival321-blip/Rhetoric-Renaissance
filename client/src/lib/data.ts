@@ -3,6 +3,13 @@ export interface AdditionalExample {
   source: string;
 }
 
+export interface PrimarySource {
+  author: string;
+  work: string;
+  year: string;
+  note?: string;
+}
+
 export interface Figure {
   id: string;
   name: string;
@@ -14,6 +21,8 @@ export interface Figure {
   additionalExamples?: AdditionalExample[];
   category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
+  primarySources?: PrimarySource[];
+  modernReferences?: string[];
 }
 
 export const figures: Figure[] = [
@@ -138,7 +147,16 @@ export const figures: Figure[] = [
       { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Aligoria' under Tropes of Sentences" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Fletcher, Angus. Allegory: The Theory of a Symbolic Mode (1964)",
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "amphibologia",
@@ -1851,7 +1869,16 @@ export const figures: Figure[] = [
       { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Sentences" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Overreacher' or 'Loud Liar'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "hypophora",
@@ -1989,7 +2016,16 @@ export const figures: Figure[] = [
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Sentences as 'Ironia'" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the dry mock'" },
+      { author: "Cicero", work: "De Oratore", year: "55 BC" }
+    ],
+    modernReferences: [
+      "Booth, Wayne C. A Rhetoric of Irony (1974)",
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "isocolon",
@@ -2197,7 +2233,16 @@ export const figures: Figure[] = [
       { text: "Hope is the thing with feathers.", source: "Emily Dickinson" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as first of the Tropes of Words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Lakoff & Johnson. Metaphors We Live By (1980)"
+    ]
   },
   {
     id: "metaplasmus",

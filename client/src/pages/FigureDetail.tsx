@@ -1,6 +1,6 @@
 import { figures } from "@/lib/data";
 import { Link, useParams } from "wouter";
-import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll } from "lucide-react";
+import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll, Library } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -170,6 +170,51 @@ export default function FigureDetail() {
           </p>
         </div>
       </section>
+
+      {(figure.primarySources && figure.primarySources.length > 0) || (figure.modernReferences && figure.modernReferences.length > 0) ? (
+        <section className="space-y-4 bg-stone-50/50 rounded-lg p-6 border border-stone-200">
+          <div className="flex items-center gap-2">
+            <Library className="w-5 h-5 text-primary" />
+            <h2 className="text-xl font-serif font-bold text-primary">Sources & References</h2>
+          </div>
+          
+          {figure.primarySources && figure.primarySources.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold text-stone-600 uppercase tracking-wide">Primary Sources</h3>
+              <ul className="space-y-1">
+                {figure.primarySources.map((source, i) => (
+                  <li key={i} className="text-sm font-serif text-stone-700">
+                    {source.author}, <em>{source.work}</em> ({source.year})
+                    {source.note && <span className="text-stone-500"> — {source.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          
+          {figure.modernReferences && figure.modernReferences.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold text-stone-600 uppercase tracking-wide">Modern References</h3>
+              <ul className="space-y-1">
+                {figure.modernReferences.map((ref, i) => (
+                  <li key={i} className="text-sm font-serif text-stone-600">{ref}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          
+          <Link href="/about-research" className="inline-flex items-center text-primary hover:underline text-sm font-serif mt-2">
+            Learn about our research methodology →
+          </Link>
+        </section>
+      ) : (
+        <section className="text-center py-4">
+          <Link href="/about-research" className="inline-flex items-center text-primary hover:underline text-sm font-serif">
+            <Library className="w-4 h-4 mr-1" />
+            Learn about our research methodology
+          </Link>
+        </section>
+      )}
 
       {relatedFigures.length > 0 && (
         <section className="space-y-4 border-t border-stone-300 pt-8">

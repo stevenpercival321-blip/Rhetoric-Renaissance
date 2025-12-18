@@ -3,6 +3,13 @@ export interface AdditionalExample {
   source: string;
 }
 
+export interface PrimarySource {
+  author: string;
+  work: string;
+  year: string;
+  note?: string;
+}
+
 export interface Figure {
   id: string;
   name: string;
@@ -14,6 +21,8 @@ export interface Figure {
   additionalExamples?: AdditionalExample[];
   category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
+  primarySources?: PrimarySource[];
+  modernReferences?: string[];
 }
 
 export const figures: Figure[] = [
