@@ -3,60 +3,16 @@
 
 import { Resend } from 'resend';
 
-let connectionSettings: any;
-
 async function getCredentials() {
-  // Try environment variable first (more reliable)
-  const envApiKey = process.env.RESEND_API_KEY;
-  if (envApiKey) {
-    console.log('[Resend] Using RESEND_API_KEY env variable, length:', envApiKey.length);
-    return {
-      apiKey: envApiKey,
-      fromEmail: 'Wit and Word <noreply@witandword.co.uk>'
-    };
+  // Use RESEND_API_KEY environment variable
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY environment variable is required');
   }
-
-  // Fall back to Replit connector
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
-
-  console.log('[Resend] Hostname:', hostname);
-  console.log('[Resend] Token type:', xReplitToken ? xReplitToken.split(' ')[0] : 'none');
-
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
-  }
-
-  const response = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  );
-  
-  const data = await response.json();
-  console.log('[Resend] Connection response items count:', data.items?.length);
-  
-  connectionSettings = data.items?.[0];
-
-  if (!connectionSettings || (!connectionSettings.settings?.api_key)) {
-    console.log('[Resend] Connection settings:', JSON.stringify(connectionSettings?.settings || 'none', null, 2));
-    throw new Error('Resend not connected');
-  }
-  
-  console.log('[Resend] API key length:', connectionSettings.settings.api_key?.length);
-  console.log('[Resend] From email:', connectionSettings.settings.from_email);
   
   return {
-    apiKey: connectionSettings.settings.api_key, 
-    fromEmail: connectionSettings.settings.from_email
+    apiKey,
+    fromEmail: 'Wit and Word <noreply@witandword.co.uk>'
   };
 }
 

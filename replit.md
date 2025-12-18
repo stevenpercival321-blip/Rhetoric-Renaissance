@@ -42,8 +42,13 @@ Preferred communication style: Simple, everyday language.
 - **Migrations**: Drizzle Kit with `db:push` command
 
 ### Authentication & Authorization
-- **Method**: Replit Auth via OpenID Connect
-- **Session**: Express sessions stored in PostgreSQL
+- **Primary Method**: Magic Link (passwordless email login via Resend)
+  - User enters email → receives magic link → clicks to sign in
+  - Tokens: 32-byte random, 15-minute expiry, single-use enforced
+  - Schema: `magic_link_tokens` table with token, email, expiresAt, usedAt
+  - API: `POST /api/auth/magic-link`, `GET /api/auth/verify/:token`, `POST /api/auth/logout`
+- **Fallback Method**: Replit Auth via OpenID Connect (legacy, still supported)
+- **Session**: Express sessions stored in PostgreSQL (supports both auth methods)
 - **Premium Access**: Boolean flag on user record, gated features in frontend
 
 ### Payment Integration
@@ -99,6 +104,7 @@ Preferred communication style: Simple, everyday language.
 ### Environment Variables Required
 - `DATABASE_URL`: PostgreSQL connection string
 - `SESSION_SECRET`: Express session encryption key
+- `RESEND_API_KEY`: Resend API key for magic link emails
 - `ISSUER_URL`: Replit OIDC issuer (defaults to https://replit.com/oidc)
 - `REPL_ID`: Replit environment identifier
 - Stripe credentials via Replit connector
