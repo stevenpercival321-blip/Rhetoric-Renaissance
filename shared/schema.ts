@@ -134,3 +134,23 @@ export const submitChallengeScoreSchema = z.object({
 });
 
 export type SubmitChallengeScore = z.infer<typeof submitChallengeScoreSchema>;
+
+// Magic link tokens for passwordless auth
+export const magicLinkTokens = pgTable("magic_link_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email").notNull(),
+  token: varchar("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  usedAt: timestamp("used_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type MagicLinkToken = typeof magicLinkTokens.$inferSelect;
+export type InsertMagicLinkToken = typeof magicLinkTokens.$inferInsert;
+
+// Schema for requesting a magic link
+export const requestMagicLinkSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+});
+
+export type RequestMagicLink = z.infer<typeof requestMagicLinkSchema>;
