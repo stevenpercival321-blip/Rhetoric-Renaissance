@@ -130,7 +130,14 @@ export const figures: Figure[] = [
       { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Words as 'Paroemion'" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "allegory",
@@ -259,7 +266,16 @@ export const figures: Figure[] = [
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Words" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "anastrophe",
@@ -412,7 +428,16 @@ export const figures: Figure[] = [
       { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Contentio'" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Quarreller'" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "antonomasia",
@@ -531,7 +556,16 @@ export const figures: Figure[] = [
       { text: "Come, thou mortal wretch, With thy sharp teeth this knot intrinsicate Of life at once untie.", source: "Antony and Cleopatra, Act 5, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Sentences" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Turne tale'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Culler, Jonathan. The Pursuit of Signs (1981)",
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "ara",
@@ -805,7 +839,16 @@ export const figures: Figure[] = [
       { text: "The first shall be last, and the last shall be first.", source: "Matthew 20:16 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Related to 'Antimetabole'" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterchange'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Welch, John W. Chiasmus in Antiquity (1981)"
+    ]
   },
   {
     id: "chorographia",
@@ -2293,7 +2336,16 @@ export const figures: Figure[] = [
       { text: "All hands on deck. (for sailors)", source: "Nautical Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Misnamer'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Lakoff & Johnson. Metaphors We Live By (1980)"
+    ]
   },
   {
     id: "mimesis",
@@ -2516,7 +2568,16 @@ export const figures: Figure[] = [
       { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   // P
   {
@@ -2843,7 +2904,16 @@ export const figures: Figure[] = [
       { text: "The mountains shall bring peace to the people.", source: "Psalm 72:3 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Prosopopoeia'" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterfait in personation'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Paxson, James J. The Poetics of Personification (1994)"
+    ]
   },
   {
     id: "philophronesis",
@@ -3219,7 +3289,16 @@ export const figures: Figure[] = [
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Similitudo' under Tropes" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'Resemblance'" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Ortony, Andrew. Metaphor and Thought (2nd ed., 1993)"
+    ]
   },
   {
     id: "solecism",
@@ -3372,7 +3451,16 @@ export const figures: Figure[] = [
       { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Quick Conceite'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Burke, Kenneth. A Grammar of Motives (1945)"
+    ]
   },
   {
     id: "synonymia",
