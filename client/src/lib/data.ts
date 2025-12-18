@@ -2034,7 +2034,8 @@ export const figures: Figure[] = [
     example: "I am not gamesome. I do lack some part of that quick spirit that is in Antony.",
     exampleSource: "Julius Caesar, Act 1, Scene 2",
     additionalExamples: [
-      { text: "He is no fool who gives what he cannot keep to gain what he cannot lose.", source: "Classical Wisdom" },
+      { text: "You'll like this — not a lot, but you'll like it.", source: "Paul Daniels, The Paul Daniels Magic Show" },
+      { text: "He is no fool who gives what he cannot keep to gain what he cannot lose.", source: "Jim Elliot" },
       { text: "I was not born yesterday.", source: "Common Expression" },
       { text: "It is no small thing to cross the ocean.", source: "Classical Rhetoric" },
       { text: "Not bad, not bad at all.", source: "Common Understatement" }
