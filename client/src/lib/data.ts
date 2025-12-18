@@ -234,6 +234,7 @@ export const figures: Figure[] = [
     example: "This royal throne of kings, this sceptered isle, This earth of majesty, this seat of Mars...",
     exampleSource: "Richard II, Act 2, Scene 1",
     additionalExamples: [
+      { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", source: "Henry Stanley Haskins, Meditations in Wall Street (often misattributed to Emerson)" },
       { text: "Mad world! Mad kings! Mad composition!", source: "King John, Act 2, Scene 1" },
       { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "To die, to sleep; To sleep: perchance to dream.", source: "Hamlet, Act 3, Scene 1" },
