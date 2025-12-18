@@ -3,14 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Mail, ArrowLeft, Loader2, AlertCircle, Sparkles, Shield, Smartphone } from "lucide-react";
+import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
+import { motion } from "framer-motion";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [emailSent, setEmailSent] = useState(false);
-  const [location] = useLocation();
   
   const errorParam = new URLSearchParams(window.location.search).get('error');
 
@@ -41,67 +41,102 @@ export default function Login() {
 
   if (emailSent) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-amber-50 to-stone-100 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md border-stone-300 shadow-xl">
-          <CardHeader className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center">
-              <Mail className="w-8 h-8 text-emerald-600" />
-            </div>
-            <CardTitle className="text-2xl font-serif text-primary">Check Your Email</CardTitle>
-            <CardDescription className="text-base">
-              We've sent a magic link to <strong>{email}</strong>
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-center">
-            <p className="text-sm text-muted-foreground">
-              Click the link in your email to sign in. The link expires in 15 minutes.
-            </p>
-            <Button 
-              variant="outline" 
-              className="font-serif"
-              onClick={() => {
-                setEmailSent(false);
-                sendMagicLink.reset();
-              }}
-              data-testid="button-back-signin"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Sign In
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50/30 to-stone-100 flex items-center justify-center p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Card className="w-full max-w-md border-amber-200/60 shadow-2xl bg-gradient-to-b from-amber-50/80 to-white">
+            <CardHeader className="text-center space-y-4 pb-2">
+              <motion.div 
+                className="mx-auto w-20 h-20 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center shadow-lg"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+              >
+                <Mail className="w-10 h-10 text-emerald-600" />
+              </motion.div>
+              <CardTitle className="text-2xl font-serif text-amber-900">Check Your Email</CardTitle>
+              <CardDescription className="text-base text-stone-600">
+                We've sent a magic link to <strong className="text-amber-800">{email}</strong>
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6 text-center px-8 pb-8">
+              <div className="bg-amber-50/50 border border-amber-200/50 rounded-lg p-4">
+                <p className="text-sm text-stone-600">
+                  Click the link in your email to sign in. The link expires in 15 minutes.
+                </p>
+              </div>
+              
+              <div className="bg-stone-50 border border-stone-200/50 rounded-lg p-4 text-left">
+                <p className="text-xs text-stone-500 mb-2 font-medium uppercase tracking-wide">Didn't receive it?</p>
+                <p className="text-sm text-stone-600">
+                  Check your spam folder, or request a new link below. You can request a new link anytime.
+                </p>
+              </div>
+
+              <Button 
+                variant="outline" 
+                className="font-serif border-amber-300 hover:bg-amber-50"
+                onClick={() => {
+                  setEmailSent(false);
+                  sendMagicLink.reset();
+                }}
+                data-testid="button-back-signin"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Request New Link
+              </Button>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-stone-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50/30 to-stone-100 flex items-center justify-center p-4">
+      <motion.div 
+        className="w-full max-w-md space-y-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="text-center space-y-2 mb-8">
           <Link href="/">
-            <a className="inline-block">
-              <h1 className="text-3xl font-serif font-bold text-primary">Wit & Word</h1>
-              <p className="text-sm text-muted-foreground font-serif italic">The Garden of Eloquence</p>
+            <a className="inline-block group">
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <Sparkles className="w-6 h-6 text-amber-600 group-hover:text-amber-700 transition-colors" />
+                <h1 className="text-3xl font-serif font-bold text-amber-900 group-hover:text-amber-800 transition-colors">Wit & Word</h1>
+                <Sparkles className="w-6 h-6 text-amber-600 group-hover:text-amber-700 transition-colors" />
+              </div>
+              <p className="text-sm text-stone-500 font-serif italic">The Garden of Eloquence</p>
             </a>
           </Link>
         </div>
 
         {errorParam && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+          <motion.div 
+            className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
             <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-red-700">
-              {errorParam === 'invalid' && 'This sign-in link has expired or is invalid. Please request a new one.'}
+              {errorParam === 'invalid' && 'This sign-in link has expired or is invalid. Please request a new one below.'}
               {errorParam === 'server' && 'Something went wrong. Please try again.'}
             </div>
-          </div>
+          </motion.div>
         )}
 
-        <Card className="border-stone-300 shadow-xl">
-          <CardHeader className="text-center pb-2">
-            <CardTitle className="text-xl font-serif">Welcome, Scholar</CardTitle>
-            <CardDescription>Sign in to track your progress</CardDescription>
+        <Card className="border-amber-200/60 shadow-2xl bg-gradient-to-b from-amber-50/80 to-white overflow-hidden">
+          <div className="h-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400" />
+          <CardHeader className="text-center pb-2 pt-6">
+            <CardTitle className="text-2xl font-serif text-amber-900">Welcome, Scholar</CardTitle>
+            <CardDescription className="text-stone-500">Enter your email to receive a sign-in link</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5 px-8 pb-8">
             {sendMagicLink.error && (
               <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
                 {sendMagicLink.error.message}
@@ -110,7 +145,7 @@ export default function Login() {
 
             <form onSubmit={handleEmailSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email" className="font-serif">Email address</Label>
+                <Label htmlFor="email" className="font-serif text-stone-700">Email address</Label>
                 <Input
                   id="email"
                   type="email"
@@ -118,14 +153,14 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-12"
+                  className="h-12 border-stone-300 focus:border-amber-400 focus:ring-amber-400"
                   disabled={sendMagicLink.isPending}
                   data-testid="input-email"
                 />
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-12 font-serif text-base"
+                className="w-full h-12 font-serif text-base bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 shadow-lg hover:shadow-xl transition-all duration-200"
                 disabled={sendMagicLink.isPending}
                 data-testid="button-send-magic-link"
               >
@@ -142,25 +177,49 @@ export default function Login() {
                 )}
               </Button>
             </form>
-
-            <p className="text-xs text-center text-muted-foreground pt-4">
-              By signing in, you agree to our{" "}
-              <Link href="/terms" className="underline hover:text-primary">Terms</Link>
-              {" "}and{" "}
-              <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>
-            </p>
           </CardContent>
         </Card>
 
+        <Card className="border-stone-200/60 bg-stone-50/50" data-testid="info-magic-links">
+          <CardContent className="py-4 px-5">
+            <p className="text-xs font-medium text-stone-500 uppercase tracking-wide mb-3">How it works</p>
+            <div className="space-y-3">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-4 h-4 text-amber-700" />
+                </div>
+                <p className="text-sm text-stone-600">
+                  <strong className="text-stone-700">No password needed.</strong> We'll email you a secure link that signs you in instantly.
+                </p>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                  <Smartphone className="w-4 h-4 text-amber-700" />
+                </div>
+                <p className="text-sm text-stone-600">
+                  <strong className="text-stone-700">New device?</strong> Just enter your email again to get a fresh link. Request as many as you need.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <p className="text-xs text-center text-stone-400 pt-2">
+          By signing in, you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-amber-700">Terms</Link>
+          {" "}and{" "}
+          <Link href="/privacy" className="underline hover:text-amber-700">Privacy Policy</Link>
+        </p>
+
         <div className="text-center">
           <Link href="/">
-            <Button variant="ghost" className="font-serif text-muted-foreground" data-testid="button-continue-guest">
+            <Button variant="ghost" className="font-serif text-stone-500 hover:text-amber-700 hover:bg-amber-50" data-testid="button-continue-guest">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Continue as Guest
             </Button>
           </Link>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
