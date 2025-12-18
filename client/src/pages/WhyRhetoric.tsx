@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function WhyRhetoric() {
-  const { enterGuestMode } = useAuth();
+  const { user, enterGuestMode } = useAuth();
 
   const handleGuestMode = () => {
     enterGuestMode();
@@ -141,23 +141,34 @@ export default function WhyRhetoric() {
           <h2 className="text-2xl font-serif font-bold text-primary">
             Ready to Begin?
           </h2>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/login">
-              <Button size="lg" className="text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
-                <Scroll className="w-5 h-5 mr-2" />
-                Begin Your Study
+          {user ? (
+            <div className="flex justify-center">
+              <a href="/garden">
+                <Button size="lg" className="text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-continue">
+                  <Scroll className="w-5 h-5 mr-2" />
+                  Continue to the Garden
+                </Button>
+              </a>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="/login">
+                <Button size="lg" className="text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
+                  <Scroll className="w-5 h-5 mr-2" />
+                  Begin Your Study
+                </Button>
+              </a>
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="text-lg px-8 py-5 font-serif border-primary/50 hover:bg-primary/10"
+                onClick={handleGuestMode}
+                data-testid="button-guest"
+              >
+                Try as Guest
               </Button>
-            </a>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="text-lg px-8 py-5 font-serif border-primary/50 hover:bg-primary/10"
-              onClick={handleGuestMode}
-              data-testid="button-guest"
-            >
-              Try as Guest
-            </Button>
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
