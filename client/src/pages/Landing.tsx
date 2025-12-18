@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb, UserCircle, ArrowRight } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Sparkles, History, Lightbulb, UserCircle, ArrowRight, Heart, Target } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import { useAuth } from "@/hooks/useAuth";
 import { Link, useLocation } from "wouter";
@@ -154,6 +154,63 @@ export default function Landing() {
                   Following Milton Erickson's legacy, therapeutic practitioners use metaphors, oxymorons, and 
                   descriptive language to bypass conscious resistance and facilitate healing. Rhetorical mastery 
                   is an essential toolkit for NLP and hypnotherapy.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-rose-50 to-amber-50 border-rose-200" data-testid="card-audience-seniors">
+              <CardHeader>
+                <Heart className="w-10 h-10 text-rose-600 mb-2" />
+                <CardTitle className="font-serif">Seniors & Lifelong Learners</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="font-serif text-base text-stone-700 space-y-3">
+                  <p>
+                    Research from the University of Texas shows that seniors who learn <strong>complex new skills</strong> experience 
+                    significant improvements in memory and cognitive function—gains that persist long after training ends.
+                  </p>
+                  <p>
+                    A study published in <em>Psychological Science</em> found that older adults (ages 60-90) learning challenging 
+                    skills showed <strong>wide-range memory improvement</strong> compared to those doing simpler activities like 
+                    crossword puzzles. The key: choose activities that are unfamiliar, mentally demanding, and engaging.
+                  </p>
+                  <p>
+                    Learning rhetorical figures offers the perfect combination—it exercises memory, pattern recognition, 
+                    and creative thinking while connecting you to centuries of literary tradition.
+                  </p>
+                  <p className="text-sm text-stone-500 italic">
+                    (Park et al., "The Impact of Sustained Engagement on Cognitive Function in Older Adults", Psychological Science, 2014; 
+                    Harvard Health, 2016)
+                  </p>
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-sky-50 to-stone-50 border-sky-200" data-testid="card-audience-everyone">
+              <CardHeader>
+                <Target className="w-10 h-10 text-sky-600 mb-2" />
+                <CardTitle className="font-serif">Critical Thinkers & Curious Minds</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="font-serif text-base text-stone-700 space-y-3">
+                  <p>
+                    In an age of misinformation and persuasive media, <strong>understanding rhetorical techniques is a superpower</strong>. 
+                    When you can identify how arguments are constructed, you become resistant to manipulation and better 
+                    equipped to evaluate claims critically.
+                  </p>
+                  <p>
+                    Learning rhetorical figures sharpens your ability to:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 ml-2">
+                    <li>Spot persuasion tactics in advertising, politics, and media</li>
+                    <li>Construct more compelling arguments in everyday life</li>
+                    <li>Express complex ideas with clarity and elegance</li>
+                    <li>Appreciate literature, speeches, and great writing on a deeper level</li>
+                  </ul>
+                  <p>
+                    Whether you're simply curious or seeking practical skills, mastering rhetoric enriches 
+                    both how you think and how you communicate.
+                  </p>
                 </CardDescription>
               </CardContent>
             </Card>
