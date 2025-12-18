@@ -1500,6 +1500,7 @@ export const figures: Figure[] = [
     example: "Howl, howl, howl, howl! O, you are men of stones!",
     exampleSource: "King Lear, Act 5, Scene 3",
     additionalExamples: [
+      { text: "Row, row, row your boat, gently down the stream.", source: "Traditional Nursery Rhyme" },
       { text: "O, horror, horror, horror!", source: "Macbeth, Act 2, Scene 3" },
       { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
       { text: "O night, night, night!", source: "Othello, Act 5, Scene 2" },
