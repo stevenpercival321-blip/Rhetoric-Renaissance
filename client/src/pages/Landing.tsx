@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 
 export default function Landing() {
-  const { enterGuestMode } = useAuth();
+  const { user, enterGuestMode } = useAuth();
 
   const handleGuestMode = () => {
     enterGuestMode();
@@ -58,27 +58,40 @@ export default function Landing() {
         </div>
 
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/login">
-              <Button size="lg" className="text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
-                <Scroll className="w-5 h-5 mr-2" />
-                Begin Your Study
-              </Button>
-            </a>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="text-xl px-10 py-6 font-serif border-primary/50 hover:bg-primary/10"
-              onClick={handleGuestMode}
-              data-testid="button-guest"
-            >
-              <UserCircle className="w-5 h-5 mr-2" />
-              Try as Guest
-            </Button>
-          </div>
-          <p className="text-sm text-muted-foreground font-serif">
-            Sign in to save progress across devices, or try as guest to explore freely
-          </p>
+          {user ? (
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="/garden">
+                <Button size="lg" className="text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-continue">
+                  <Scroll className="w-5 h-5 mr-2" />
+                  Continue to the Garden
+                </Button>
+              </a>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/login">
+                  <Button size="lg" className="text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
+                    <Scroll className="w-5 h-5 mr-2" />
+                    Begin Your Study
+                  </Button>
+                </a>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="text-xl px-10 py-6 font-serif border-primary/50 hover:bg-primary/10"
+                  onClick={handleGuestMode}
+                  data-testid="button-guest"
+                >
+                  <UserCircle className="w-5 h-5 mr-2" />
+                  Try as Guest
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground font-serif">
+                Sign in to save progress across devices, or try as guest to explore freely
+              </p>
+            </>
+          )}
         </div>
 
         <div className="mt-16 p-6 bg-paper/60 border border-stone-300 rounded-lg max-w-2xl mx-auto">
