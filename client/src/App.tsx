@@ -14,6 +14,7 @@ import Quiz from "@/pages/Quiz";
 import Landing from "@/pages/Landing";
 import Upgrade from "@/pages/Upgrade";
 import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import Flashcards from "@/pages/Flashcards";
 import Figures from "@/pages/Figures";
 import FigureDetail from "@/pages/FigureDetail";
@@ -50,6 +51,7 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/privacy" component={Privacy} />
+        <Route path="/terms" component={Terms} />
         <Route path="/social-card" component={SocialCard} />
         <Route path="/login-preview" component={LoginPreview} />
         <Route path="/login" component={Login} />
