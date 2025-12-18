@@ -2844,8 +2844,8 @@ export const figures: Figure[] = [
     pronunciation: "path-oh-pee-uh",
     definition: "Arousing passion or emotion.",
     etymology: "Greek: pathos (suffering) + poiein (to make)",
-    example: "A moving speech.",
-    exampleSource: "Generic Example",
+    example: "If we fail, then the whole world, including all that we have known and cared for, will sink into the abyss of a new Dark Age made more sinister, and perhaps more protracted, by the lights of perverted science.",
+    exampleSource: "Winston Churchill, 'Their Finest Hour' (1940)",
     additionalExamples: [
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "O, what a fall was there, my countrymen!", source: "Julius Caesar, Act 3, Scene 2" },
