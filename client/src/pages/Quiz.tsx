@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { figures, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import SocialShare from "@/components/SocialShare";
 import { saveGuestQuizResult } from "@/lib/guestStorage";
+import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -23,7 +24,12 @@ const FREE_MAX_QUESTIONS = 10;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 
 export default function Quiz() {
-  const { isAuthenticated, isPremium, isGuest } = useAuth();
+  const { isAuthenticated, isPremium, isGuest, user } = useAuth();
+  
+  // Only use spaced repetition for authenticated users
+  const spacedRep = useSpacedRepetition();
+  const dueCards = isAuthenticated ? spacedRep.dueCards : [];
+  const recordReview = spacedRep.recordReview;
   
   // Setup State
   const [gameStarted, setGameStarted] = useState(false);
@@ -44,6 +50,12 @@ export default function Quiz() {
   // Battle Mockup State
   const [opponentName, setOpponentName] = useState("Unknown Scholar");
   const [opponentAnswered, setOpponentAnswered] = useState(false);
+  
+  // Get figures that are due for review (only for authenticated users)
+  const dueFigureIds = useMemo(() => {
+    if (!isAuthenticated) return new Set<string>();
+    return new Set(dueCards.map(card => card.figureId));
+  }, [dueCards, isAuthenticated]);
 
   // Save quiz results mutation
   const saveQuizResult = useMutation({
@@ -97,9 +109,42 @@ export default function Quiz() {
     // Free users limited to FREE_MAX_QUESTIONS
     const maxQuestions = isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS);
     
-    // Shuffle and slice
-    const shuffled = [...pool].sort(() => 0.5 - Math.random());
-    setQuizQuestions(shuffled.slice(0, Math.min(maxQuestions, pool.length)));
+    // Weighted random selection: prioritize due figures
+    // Due figures get 3x weight, others get 1x weight
+    const weightedPool = pool.map(figure => ({
+      figure,
+      weight: dueFigureIds.has(figure.id) ? 3 : 1
+    }));
+    
+    const selectedFigures: Figure[] = [];
+    const remainingPool = [...weightedPool];
+    
+    while (selectedFigures.length < Math.min(maxQuestions, pool.length) && remainingPool.length > 0) {
+      // Calculate total weight
+      const totalWeight = remainingPool.reduce((sum, item) => sum + item.weight, 0);
+      
+      // Pick a random value within the total weight
+      let random = Math.random() * totalWeight;
+      
+      // Find the figure that corresponds to this weight
+      let selectedIndex = 0;
+      for (let i = 0; i < remainingPool.length; i++) {
+        random -= remainingPool[i].weight;
+        if (random <= 0) {
+          selectedIndex = i;
+          break;
+        }
+      }
+      
+      // Add the selected figure and remove from pool
+      selectedFigures.push(remainingPool[selectedIndex].figure);
+      remainingPool.splice(selectedIndex, 1);
+    }
+    
+    // Shuffle the selected questions so due figures aren't all at the start
+    const shuffledQuestions = selectedFigures.sort(() => 0.5 - Math.random());
+    
+    setQuizQuestions(shuffledQuestions);
     setCurrentQuestionIndex(0);
     setScore(0);
     setOpponentScore(0);
@@ -154,6 +199,12 @@ export default function Quiz() {
         origin: { y: 0.7 },
         colors: ['#8a0000', '#d4af37', '#f4e4bc']
       });
+    }
+    
+    // Record in spaced repetition system (for logged-in users)
+    // Quality: 4 = correct (good recall), 1 = incorrect (failed recall)
+    if (user) {
+      recordReview({ figureId: currentFigure.id, quality: correct ? 4 : 1 });
     }
     // Wait for user to click "Next Question" button
   };
