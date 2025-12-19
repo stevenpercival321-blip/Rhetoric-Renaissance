@@ -10,7 +10,7 @@ import crypto from "crypto";
 import { figures } from "../client/src/lib/data";
 import { db } from "./db";
 import { magicLinkTokens, users } from "@shared/schema";
-import { eq, and, gt, isNull } from "drizzle-orm";
+import { eq, and, gt, isNull, or } from "drizzle-orm";
 
 const SOCIAL_BOT_UA = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
 
@@ -139,7 +139,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     try {
       const { token } = req.params;
       
-      // Find valid token
+      // Find valid token - allow reuse within 60 seconds for iPhone PWA workaround
+      // (Safari may consume the token before user can paste in PWA)
+      const sixtySecondsAgo = new Date(Date.now() - 60 * 1000);
+      
       const [tokenRecord] = await db
         .select()
         .from(magicLinkTokens)
@@ -147,7 +150,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
           and(
             eq(magicLinkTokens.token, token),
             gt(magicLinkTokens.expiresAt, new Date()),
-            isNull(magicLinkTokens.usedAt)
+            or(
+              isNull(magicLinkTokens.usedAt),
+              gt(magicLinkTokens.usedAt, sixtySecondsAgo) // Allow reuse within 60 seconds
+            )
           )
         )
         .limit(1);
