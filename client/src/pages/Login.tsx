@@ -102,6 +102,57 @@ export default function Login() {
                 </p>
               </div>
 
+              <div className="bg-blue-50/50 border border-blue-200/50 rounded-lg p-4 text-left" data-testid="paste-link-card">
+                <button
+                  onClick={() => setShowPasteLink(!showPasteLink)}
+                  className="w-full flex items-center justify-between text-left"
+                  data-testid="button-toggle-paste-link"
+                >
+                  <div className="flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-blue-600" />
+                    <span className="text-sm font-medium text-blue-800">Using iPhone home screen app?</span>
+                  </div>
+                  {showPasteLink ? (
+                    <ChevronUp className="w-4 h-4 text-blue-600" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-blue-600" />
+                  )}
+                </button>
+                
+                {showPasteLink && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    className="mt-4 space-y-3"
+                  >
+                    <p className="text-sm text-stone-600">
+                      If the sign-in link opens in Safari instead of this app, copy the full link from your email and paste it here:
+                    </p>
+                    <div className="space-y-2">
+                      <Label htmlFor="paste-link" className="font-serif text-stone-700 text-sm">Paste your sign-in link</Label>
+                      <Input
+                        id="paste-link"
+                        type="text"
+                        placeholder="https://www.witandword.co.uk/api/auth/verify/..."
+                        value={pastedLink}
+                        onChange={(e) => setPastedLink(e.target.value)}
+                        className="h-10 border-stone-300 focus:border-blue-400 focus:ring-blue-400 text-sm"
+                        data-testid="input-paste-link"
+                      />
+                    </div>
+                    <Button 
+                      onClick={handlePasteLink}
+                      className="w-full h-10 font-serif text-sm bg-blue-600 hover:bg-blue-700"
+                      disabled={!pastedLink.trim()}
+                      data-testid="button-use-pasted-link"
+                    >
+                      <Link2 className="w-4 h-4 mr-2" />
+                      Sign In With Pasted Link
+                    </Button>
+                  </motion.div>
+                )}
+              </div>
+
               <Button 
                 variant="outline" 
                 className="font-serif border-amber-300 hover:bg-amber-50"
@@ -227,60 +278,6 @@ export default function Login() {
                 </p>
               </div>
             </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-blue-200/60 bg-blue-50/30" data-testid="paste-link-card">
-          <CardContent className="py-4 px-5">
-            <button
-              onClick={() => setShowPasteLink(!showPasteLink)}
-              className="w-full flex items-center justify-between text-left"
-              data-testid="button-toggle-paste-link"
-            >
-              <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-blue-600" />
-                <span className="text-sm font-medium text-blue-800">Using iPhone home screen app?</span>
-              </div>
-              {showPasteLink ? (
-                <ChevronUp className="w-4 h-4 text-blue-600" />
-              ) : (
-                <ChevronDown className="w-4 h-4 text-blue-600" />
-              )}
-            </button>
-            
-            {showPasteLink && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="mt-4 space-y-3"
-              >
-                <p className="text-sm text-stone-600">
-                  If you've added this app to your iPhone home screen, the sign-in link might open in Safari instead. 
-                  To fix this, copy the link from your email and paste it here:
-                </p>
-                <div className="space-y-2">
-                  <Label htmlFor="paste-link" className="font-serif text-stone-700 text-sm">Paste your sign-in link</Label>
-                  <Input
-                    id="paste-link"
-                    type="text"
-                    placeholder="https://www.witandword.co.uk/api/auth/verify/..."
-                    value={pastedLink}
-                    onChange={(e) => setPastedLink(e.target.value)}
-                    className="h-10 border-stone-300 focus:border-blue-400 focus:ring-blue-400 text-sm"
-                    data-testid="input-paste-link"
-                  />
-                </div>
-                <Button 
-                  onClick={handlePasteLink}
-                  className="w-full h-10 font-serif text-sm bg-blue-600 hover:bg-blue-700"
-                  disabled={!pastedLink.trim()}
-                  data-testid="button-use-pasted-link"
-                >
-                  <Link2 className="w-4 h-4 mr-2" />
-                  Sign In With Pasted Link
-                </Button>
-              </motion.div>
-            )}
           </CardContent>
         </Card>
 
