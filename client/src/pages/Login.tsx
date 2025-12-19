@@ -3,16 +3,42 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, ArrowLeft, Loader2, AlertCircle, Sparkles, Shield, Smartphone } from "lucide-react";
-import { Link } from "wouter";
+import { Mail, ArrowLeft, Loader2, AlertCircle, Sparkles, Shield, Smartphone, Link2, ChevronDown, ChevronUp } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [emailSent, setEmailSent] = useState(false);
+  const [showPasteLink, setShowPasteLink] = useState(false);
+  const [pastedLink, setPastedLink] = useState("");
+  const [, setLocation] = useLocation();
   
   const errorParam = new URLSearchParams(window.location.search).get('error');
+
+  const handlePasteLink = () => {
+    if (!pastedLink.trim()) return;
+    
+    try {
+      const url = new URL(pastedLink.trim());
+      const token = url.pathname.split('/').pop();
+      if (token && url.pathname.includes('/api/auth/verify/')) {
+        window.location.href = `/api/auth/verify/${token}`;
+      } else {
+        alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email.');
+      }
+    } catch {
+      if (pastedLink.includes('/api/auth/verify/')) {
+        const token = pastedLink.split('/api/auth/verify/').pop()?.split('?')[0];
+        if (token) {
+          window.location.href = `/api/auth/verify/${token}`;
+          return;
+        }
+      }
+      alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email.');
+    }
+  };
 
   const sendMagicLink = useMutation({
     mutationFn: async (email: string) => {
@@ -201,6 +227,60 @@ export default function Login() {
                 </p>
               </div>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-blue-200/60 bg-blue-50/30" data-testid="paste-link-card">
+          <CardContent className="py-4 px-5">
+            <button
+              onClick={() => setShowPasteLink(!showPasteLink)}
+              className="w-full flex items-center justify-between text-left"
+              data-testid="button-toggle-paste-link"
+            >
+              <div className="flex items-center gap-2">
+                <Smartphone className="w-4 h-4 text-blue-600" />
+                <span className="text-sm font-medium text-blue-800">Using iPhone home screen app?</span>
+              </div>
+              {showPasteLink ? (
+                <ChevronUp className="w-4 h-4 text-blue-600" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-blue-600" />
+              )}
+            </button>
+            
+            {showPasteLink && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                className="mt-4 space-y-3"
+              >
+                <p className="text-sm text-stone-600">
+                  If you've added this app to your iPhone home screen, the sign-in link might open in Safari instead. 
+                  To fix this, copy the link from your email and paste it here:
+                </p>
+                <div className="space-y-2">
+                  <Label htmlFor="paste-link" className="font-serif text-stone-700 text-sm">Paste your sign-in link</Label>
+                  <Input
+                    id="paste-link"
+                    type="text"
+                    placeholder="https://www.witandword.co.uk/api/auth/verify/..."
+                    value={pastedLink}
+                    onChange={(e) => setPastedLink(e.target.value)}
+                    className="h-10 border-stone-300 focus:border-blue-400 focus:ring-blue-400 text-sm"
+                    data-testid="input-paste-link"
+                  />
+                </div>
+                <Button 
+                  onClick={handlePasteLink}
+                  className="w-full h-10 font-serif text-sm bg-blue-600 hover:bg-blue-700"
+                  disabled={!pastedLink.trim()}
+                  data-testid="button-use-pasted-link"
+                >
+                  <Link2 className="w-4 h-4 mr-2" />
+                  Sign In With Pasted Link
+                </Button>
+              </motion.div>
+            )}
           </CardContent>
         </Card>
 
