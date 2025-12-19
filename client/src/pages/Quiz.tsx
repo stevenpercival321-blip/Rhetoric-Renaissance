@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn } from "lucide-react";
 import confetti from "canvas-confetti";
+import { playCelebrationSound } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
@@ -217,7 +218,17 @@ export default function Quiz() {
       setOpponentAnswered(false);
     } else {
       setShowResult(true);
-      if (score > quizQuestions.length / 2 && score >= opponentScore) {
+      // Perfect score celebration with cheering sound
+      // Note: score is already updated from handleAnswer by the time user clicks the button
+      if (score === quizQuestions.length) {
+        confetti({
+          particleCount: 150,
+          spread: 100,
+          origin: { y: 0.6 },
+          colors: ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4']
+        });
+        playCelebrationSound();
+      } else if (score > quizQuestions.length / 2 && score >= opponentScore) {
         confetti({
           particleCount: 100,
           spread: 70,
