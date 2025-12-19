@@ -183,8 +183,8 @@ export default function WhoBenefits() {
             </div>
           ) : (
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/login">
-                <Button size="lg" className="text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
+              <a href="/login" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto min-w-[200px] text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
                   <Scroll className="w-5 h-5 mr-2" />
                   Begin Your Study
                 </Button>
@@ -192,7 +192,7 @@ export default function WhoBenefits() {
               <Button 
                 size="lg" 
                 variant="outline"
-                className="text-lg px-8 py-5 font-serif border-primary/50 hover:bg-primary/10"
+                className="w-full sm:w-auto min-w-[200px] text-lg px-8 py-5 font-serif border-primary/50 hover:bg-primary/10"
                 onClick={handleGuestMode}
                 data-testid="button-guest"
               >
