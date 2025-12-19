@@ -236,13 +236,13 @@ export default function History() {
         </p>
         <div className="flex flex-wrap gap-4 justify-center pt-2">
           <Link href="/figures">
-            <Button size="lg" className="font-serif">
+            <Button size="lg" className="min-w-[200px] font-serif">
               <Scroll className="w-4 h-4 mr-2" />
               Explore the Figures
             </Button>
           </Link>
           <Link href="/learning">
-            <Button size="lg" variant="outline" className="font-serif">
+            <Button size="lg" variant="outline" className="min-w-[200px] font-serif">
               <BookOpen className="w-4 h-4 mr-2" />
               How It Works
             </Button>
