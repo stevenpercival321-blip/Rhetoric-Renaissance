@@ -108,3 +108,26 @@ Preferred communication style: Simple, everyday language.
 - `ISSUER_URL`: Replit OIDC issuer (defaults to https://replit.com/oidc)
 - `REPL_ID`: Replit environment identifier
 - Stripe credentials via Replit connector
+
+## Scholarly Content Enhancement (Ongoing)
+
+### Primary Source for Figure Definitions
+- **Henry Peacham's "Garden of Eloquence" (1593)** - Full text available at:
+  - Perseus Digital Library: https://www.perseus.tufts.edu/hopper/collection?collection=Perseus:collection:Peachum_Garden
+  - Tropes section: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.03.0082
+  - Schemes section: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.03.0096
+- Licensed under Creative Commons Attribution-ShareAlike 3.0
+
+### Figures Already Enhanced with Peacham Commentary
+- metaphor, synecdoche, anadiplosis, epizeuxis, climax, catachresis, consociatio
+
+### Enhancement Pattern
+When updating figure definitions:
+1. Fetch Peacham's original definition from Perseus
+2. Adapt the Tudor English for modern readability while preserving scholarly flavor
+3. Include Peacham's practical notes on usage (e.g., "serveth to expresse a vehement affection")
+4. Add warnings or cautions Peacham mentions (e.g., "unfit among ignorant hearers")
+
+### Remaining Work
+- ~190+ figures could still benefit from Peacham's scholarly commentary
+- Focus on commonly-used figures first (anaphora, antithesis, chiasmus, etc.)
