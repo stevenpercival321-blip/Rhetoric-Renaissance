@@ -42,11 +42,6 @@ export default function Friends() {
       </header>
 
       <section className="space-y-6">
-        <p className="font-serif text-stone-700 text-center max-w-2xl mx-auto">
-          The Garden of Eloquence is grateful to these friends who have shared our work with their readers. 
-          We commend their blogs and websites to you.
-        </p>
-
         <div className="grid gap-6">
           {friends.map((friend) => (
             <Card key={friend.url} className="bg-gradient-to-br from-amber-50 to-stone-50 border-amber-200 hover:shadow-md transition-shadow">
