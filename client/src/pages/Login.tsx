@@ -40,8 +40,9 @@ export default function Login() {
     
     // Validate token format (should be 64 hex characters)
     if (token && /^[a-f0-9]{64}$/i.test(token)) {
-      // Navigate directly to the full production URL to ensure proper cookie handling
-      window.location.href = `https://www.witandword.co.uk/api/auth/verify/${token}`;
+      // Use relative URL to stay within the PWA's origin sandbox
+      // This prevents www/non-www domain mismatch issues on iOS
+      window.location.href = `/api/auth/verify/${token}`;
     } else {
       alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email (it should end with a long code).');
     }
