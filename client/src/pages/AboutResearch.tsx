@@ -199,6 +199,38 @@ export default function AboutResearch() {
         </div>
       </section>
 
+      <section className="space-y-6">
+        <h2 className="text-2xl font-serif font-bold text-primary">A Note on Overlapping Figures</h2>
+        
+        <Card className="bg-paper/60 border-stone-300">
+          <CardContent className="p-6 space-y-4">
+            <p className="font-serif text-stone-700">
+              Classical rhetoric is not a system of neat, separate boxes. Many of the finest passages in literature 
+              employ several figures simultaneously—a single sentence might contain metaphor, anaphora, and antithesis 
+              working in concert to achieve its effect.
+            </p>
+            <p className="font-serif text-stone-700">
+              Consider Mark Antony's famous line: <em>"Friends, Romans, countrymen, lend me your ears."</em> This 
+              demonstrates <strong>synecdoche</strong> (ears standing for attention), <strong>tricolon</strong> (the 
+              three-part address), and <strong>apostrophe</strong> (directly addressing the crowd). Shakespeare layers 
+              these devices deliberately, each reinforcing the others.
+            </p>
+            <p className="font-serif text-stone-700">
+              Or take Churchill's <em>"We shall fight on the beaches, we shall fight on the landing grounds, we shall 
+              fight in the fields..."</em> This is primarily catalogued under <strong>anaphora</strong> (the repeated 
+              "we shall fight"), but it also exemplifies <strong>climax</strong> (building intensity) and 
+              <strong>pathopoeia</strong> (arousing determination and defiance).
+            </p>
+            <p className="font-serif text-stone-700">
+              We have done our best to place each quotation under the figure it most prominently illustrates. However, 
+              with over 200 figures and hundreds of examples, the occasional misattribution is inevitable. If you spot 
+              a glaring error or believe a quote would be better placed elsewhere, please do let us know. We welcome 
+              corrections from fellow scholars of eloquence.
+            </p>
+          </CardContent>
+        </Card>
+      </section>
+
       <section className="bg-gradient-to-r from-primary/5 via-amber-50 to-primary/5 rounded-lg p-8 text-center space-y-4">
         <h2 className="text-2xl font-serif font-bold text-primary">
           Questions or Corrections?
