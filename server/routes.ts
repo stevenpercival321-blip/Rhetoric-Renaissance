@@ -117,10 +117,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         expiresAt,
       });
       
-      // Send magic link email - always use canonical bare domain (no www) for consistency
-      // This prevents www/non-www mismatch issues with iPhone PWA
+      // Send magic link email - use www subdomain in production for valid SSL certificate
+      // The paste handler uses relative URLs so iPhone PWA still works
       const host = req.get('host') || '';
-      const canonicalHost = host.replace(/^www\./i, ''); // Strip www if present
+      const canonicalHost = host.startsWith('www.') ? host : `www.${host}`;
       const baseUrl = process.env.NODE_ENV === 'production' 
         ? `https://${canonicalHost}`
         : `${req.protocol}://${host}`;
