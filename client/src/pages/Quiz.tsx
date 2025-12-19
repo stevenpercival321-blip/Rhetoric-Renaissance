@@ -429,19 +429,19 @@ export default function Quiz() {
 
         {isPremium ? (
           <Link href="/challenge">
-            <Button variant="outline" className="mt-6 font-serif border-primary/50 text-primary hover:bg-primary/10" data-testid="button-challenge-friend">
+            <Button variant="outline" className="mt-6 min-w-[220px] font-serif border-primary/50 text-primary hover:bg-primary/10" data-testid="button-challenge-friend">
               <Users className="w-4 h-4 mr-2" /> Challenge a Friend
             </Button>
           </Link>
         ) : (
           <Link href="/upgrade">
-            <Button variant="outline" className="mt-6 font-serif border-amber-500/50 text-amber-700 hover:bg-amber-50" data-testid="button-upgrade-for-challenge">
+            <Button variant="outline" className="mt-6 min-w-[220px] font-serif border-amber-500/50 text-amber-700 hover:bg-amber-50" data-testid="button-upgrade-for-challenge">
               <Lock className="w-4 h-4 mr-2" /> Unlock Friend Challenges
             </Button>
           </Link>
         )}
         
-        <Button onClick={resetGame} className="mt-4 bg-primary text-primary-foreground font-serif">
+        <Button onClick={resetGame} className="mt-4 min-w-[220px] bg-primary text-primary-foreground font-serif">
           <RefreshCw className="w-4 h-4 mr-2" /> Return to Menu
         </Button>
       </div>
