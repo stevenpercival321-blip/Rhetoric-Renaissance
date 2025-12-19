@@ -20,23 +20,30 @@ export default function Login() {
   const handlePasteLink = () => {
     if (!pastedLink.trim()) return;
     
+    const trimmedLink = pastedLink.trim();
+    
+    // Extract token from various URL formats
+    let token: string | null = null;
+    
     try {
-      const url = new URL(pastedLink.trim());
-      const token = url.pathname.split('/').pop();
-      if (token && url.pathname.includes('/api/auth/verify/')) {
-        window.location.href = `/api/auth/verify/${token}`;
-      } else {
-        alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email.');
+      // Try parsing as full URL first
+      const url = new URL(trimmedLink);
+      if (url.pathname.includes('/api/auth/verify/')) {
+        token = url.pathname.split('/api/auth/verify/').pop()?.split('?')[0] || null;
       }
     } catch {
-      if (pastedLink.includes('/api/auth/verify/')) {
-        const token = pastedLink.split('/api/auth/verify/').pop()?.split('?')[0];
-        if (token) {
-          window.location.href = `/api/auth/verify/${token}`;
-          return;
-        }
+      // If not a valid URL, try extracting directly
+      if (trimmedLink.includes('/api/auth/verify/')) {
+        token = trimmedLink.split('/api/auth/verify/').pop()?.split('?')[0] || null;
       }
-      alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email.');
+    }
+    
+    // Validate token format (should be 64 hex characters)
+    if (token && /^[a-f0-9]{64}$/i.test(token)) {
+      // Navigate directly to the full production URL to ensure proper cookie handling
+      window.location.href = `https://www.witandword.co.uk/api/auth/verify/${token}`;
+    } else {
+      alert('This doesn\'t look like a valid sign-in link. Please copy the full link from your email (it should end with a long code).');
     }
   };
 
@@ -125,9 +132,15 @@ export default function Login() {
                     animate={{ opacity: 1, height: 'auto' }}
                     className="mt-4 space-y-3"
                   >
-                    <p className="text-sm text-stone-600">
-                      If the sign-in link opens in Safari instead of this app, copy the full link from your email and paste it here:
-                    </p>
+                    <div className="text-sm text-stone-600 space-y-2">
+                      <p className="font-medium text-stone-700">Important: Don't tap the link first!</p>
+                      <ol className="list-decimal list-inside space-y-1 text-xs">
+                        <li>Open your email app</li>
+                        <li><strong>Long-press</strong> (hold) the sign-in link</li>
+                        <li>Tap "Copy Link" from the menu</li>
+                        <li>Come back here and paste it below</li>
+                      </ol>
+                    </div>
                     <div className="space-y-2">
                       <Label htmlFor="paste-link" className="font-serif text-stone-700 text-sm">Paste your sign-in link</Label>
                       <Input
