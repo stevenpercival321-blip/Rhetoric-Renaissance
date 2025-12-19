@@ -34,6 +34,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span className="mx-2">|</span>
           <a href="/privacy" className="underline hover:text-primary transition-colors">Privacy & Cookie Policy</a>
           <span className="mx-2">|</span>
+          <a href="/friends" className="underline hover:text-primary transition-colors">Friends & Links</a>
+          <span className="mx-2">|</span>
           <a href="mailto:steve@witandword.co.uk" className="underline hover:text-primary transition-colors">Contact Us</a>
         </p>
       </footer>
