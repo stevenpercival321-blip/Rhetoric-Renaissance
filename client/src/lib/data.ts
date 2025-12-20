@@ -219,7 +219,7 @@ export const figures: Figure[] = [
       { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" },
       { text: "The Matrix depicts reality as a simulation, representing humanity's enslavement to technology and illusion.", source: "The Matrix, Wachowskis (1999)" },
       { text: "Animal Farm uses farm animals to represent the corruption of Soviet communism.", source: "George Orwell, Animal Farm (1945, influential 1950s-present)" },
-      { text: "The Hunger Games represents class struggle and media manipulation through its dystopian arena.", source: "Suzanne Collins, The Hunger Games (2008)" },
+      { text: "All animals are equal, but some animals are more equal than others.", source: "George Orwell, Animal Farm (1945)" },
       { text: "In WALL-E, the abandoned Earth represents environmental neglect while the spaceship represents humanity's detachment.", source: "Pixar, WALL-E (2008)" },
       { text: "The Dark Knight's Joker represents chaos and anarchy challenging order and societal rules.", source: "Christopher Nolan, The Dark Knight (2008)" }
     ],
@@ -284,7 +284,7 @@ export const figures: Figure[] = [
       { text: "That's one small step for man, one giant leap for mankind.", source: "Neil Armstrong, Moon Landing (1969)" },
       { text: "In the beginning, the Universe was created. This has made a lot of people very angry and been widely regarded as a bad move.", source: "Douglas Adams, The Restaurant at the End of the Universe (1980)" },
       { text: "Life is like a box of chocolates. You never know what you're gonna get.", source: "Forrest Gump, Forrest Gump (1994)" },
-      { text: "Hope. It is the only thing stronger than fear.", source: "President Snow, The Hunger Games (2012)" }
+      { text: "The reports of my death are greatly exaggerated.", source: "Mark Twain (1897)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
