@@ -2668,7 +2668,7 @@ export const figures: Figure[] = [
       { text: "The Lion and the Mouse teaches that kindness is never wasted.", source: "Aesop (6th century BC)" },
       { text: "The Fox and the Grapes: 'They are probably sour anyway.'", source: "Aesop (6th century BC)" },
       { text: "The Tortoise and the Hare: slow and steady wins the race.", source: "Aesop (6th century BC)" },
-      { text: "The belly and the members of the body fell into contention.", source: "Coriolanus, Act 1, Scene 1" }
+      { text: "There was a time when all the body's members rebell'd against the belly.", source: "Coriolanus, Act 1, Scene 1" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
