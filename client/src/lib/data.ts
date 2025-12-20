@@ -156,7 +156,7 @@ export const figures: Figure[] = [
     example: "I love thee not, therefore pursue me not.",
     exampleSource: "A Midsummer Night's Dream, Act 2, Scene 1",
     additionalExamples: [
-      { text: "I am a Jew. Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "What's in a name? That which we call a rose by any other name would smell as sweet.", source: "Romeo and Juliet, Act 2, Scene 2" },
       { text: "For this reason I bow my knees unto the Father of our Lord Jesus Christ.", source: "Ephesians 3:14 (KJV)" },
       { text: "Caesar wept; Ambition should be made of sterner stuff: Yet Brutus says he was ambitious.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" },
@@ -459,7 +459,6 @@ export const figures: Figure[] = [
     exampleSource: "Othello, Act 5, Scene 2",
     additionalExamples: [
       { text: "Whoever hath her wish, thou hast thy Will, And Will to boot, and Will in overplus.", source: "Sonnet 135 ('Will' as desire and as the poet's name)" },
-      { text: "Not on thy sole, but on thy soul, harsh Jew, Thou mak'st thy knife keen.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin ('hang' as unite and as be executed)" },
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin ('sound' as valid and as mere noise)" },
       { text: "If you're not fired with enthusiasm, you will be fired with enthusiasm.", source: "Vince Lombardi (attributed, 1960s)" },
@@ -2362,7 +2361,7 @@ export const figures: Figure[] = [
     example: "Have you no eyes? Have you no shame?",
     exampleSource: "Hamlet, Act 3, Scene 4",
     additionalExamples: [
-      { text: "Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "If you prick us, do we not bleed? If you tickle us, do we not laugh?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "What, art thou mad? art thou a woman?", source: "Taming of the Shrew, Act 4, Scene 3" },
       { text: "Do you not see? Do you not understand?", source: "Classical Rhetoric" },
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" }
@@ -2971,7 +2970,7 @@ export const figures: Figure[] = [
       { text: "Who is here so vile that will not love his country? If any, speak; for him have I offended.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
       { text: "What is our life? A play of passion.", source: "Walter Raleigh, What is Our Life?" },
-      { text: "Am I a Jew? Am I not a man?", source: "The Merchant of Venice, Act 3, Scene 1" }
+      { text: "The quality of mercy is not strained; It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -3121,7 +3120,7 @@ export const figures: Figure[] = [
     exampleSource: "Julius Caesar, Act 3, Scene 2",
     additionalExamples: [
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" },
-      { text: "Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "If you prick us, do we not bleed? If you tickle us, do we not laugh?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "What is man, that thou art mindful of him?", source: "Psalm 8:4 (KJV)" },
       { text: "Wherefore rejoice? What conquest brings he home?", source: "Julius Caesar, Act 1, Scene 1" }
     ],
@@ -3146,7 +3145,7 @@ export const figures: Figure[] = [
     exampleSource: "Julius Caesar, Act 3, Scene 2",
     additionalExamples: [
       { text: "Yet Brutus says he was ambitious; And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "I am a Jew. Hath not a Jew eyes? Hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "All the world's a stage, And all the men and women merely players.", source: "As You Like It, Act 2, Scene 7" },
       { text: "O wonderful son, that can so astonish a mother!", source: "Hamlet, Act 3, Scene 2" },
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
     ],
@@ -3349,9 +3348,9 @@ export const figures: Figure[] = [
     example: "To be, or not to be...",
     exampleSource: "Hamlet, Act 3, Scene 1",
     additionalExamples: [
-      { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" },
-      { text: "Now is the winter of our discontent.", source: "Richard III, Act 1, Scene 1" },
+      { text: "Friends, Romans, countrymen, lend me your ears...", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "The quality of mercy is not strained...", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Now is the winter of our discontent...", source: "Richard III, Act 1, Scene 1" },
       { text: "In the beginning was the Word...", source: "John 1:1 (KJV)" }
     ],
     category: "Grammar",
@@ -4199,9 +4198,9 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
     additionalExamples: [
       { text: "Put out the light, and then put out the light.", source: "Othello, Act 5, Scene 2" },
-      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" },
       { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
-      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" }
+      { text: "Time flies like an arrow; fruit flies like a banana.", source: "Groucho Marx (attributed)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -4655,7 +4654,7 @@ export const figures: Figure[] = [
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
     additionalExamples: [
-      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1" },
+      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" },
       { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2 ('dust' as death and as soot)" },
       { text: "Every why hath a wherefore.", source: "The Comedy of Errors, Act 2, Scene 2" },
       { text: "Here I and sorrows sit; Here is my throne, bid kings come bow to it.", source: "King John, Act 3, Scene 1 ('here' repeated with emphasis)" }
@@ -4755,7 +4754,7 @@ export const figures: Figure[] = [
     exampleSource: "The Merchant of Venice, Act 3, Scene 1",
     additionalExamples: [
       { text: "Who is here so base that would be a bondman?", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "Hath not a Jew eyes?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "If you wrong us, shall we not revenge?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
       { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" }
     ],
@@ -4860,7 +4859,7 @@ export const figures: Figure[] = [
       { text: "'But,' you will say, 'he was ambitious.' And I reply...", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "You ask, 'Where is thy brother?' I answer, 'Am I my brother's keeper?'", source: "Genesis 4:9 (KJV)" },
       { text: "One might object: 'This cannot be done.' I respond: 'All things are possible.'", source: "Classical Rhetoric" },
-      { text: "'Art thou the King of the Jews?' Jesus answered, 'Thou sayest it.'", source: "Luke 23:3 (KJV)" }
+      { text: "'What is truth?' asked Pilate, and would not stay for an answer.", source: "John 18:38 (adapted)" }
     ],
     category: "Logic",
     difficulty: "Master",
@@ -4883,7 +4882,7 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
     additionalExamples: [
       { text: "As flies to wanton boys are we to the gods.", source: "King Lear, Act 4, Scene 1" },
-      { text: "O, she doth teach the torches to burn bright! It seems she hangs upon the cheek of night Like a rich jewel in an Ethiope's ear.", source: "Romeo and Juliet, Act 1, Scene 5" },
+      { text: "O, she doth teach the torches to burn bright! It seems she hangs upon the cheek of night, beauty too rich for use, for earth too dear.", source: "Romeo and Juliet, Act 1, Scene 5" },
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
     ],
@@ -5064,7 +5063,7 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "O cunning, cruel, treacherous, damned fiend!", source: "Renaissance Drama" },
       { text: "Base, proud, shallow, beggarly, three-suited knave!", source: "King Lear, Act 2, Scene 2" },
-      { text: "Whoreson, obscene, greasy tallow-catch!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "Thou clay-brained guts, thou knotty-pated fool!", source: "Henry IV Part 1, Act 2, Scene 4" },
       { text: "A knave, a rascal, an eater of broken meats.", source: "King Lear, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
