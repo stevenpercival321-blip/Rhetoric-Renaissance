@@ -3342,7 +3342,7 @@ export const figures: Figure[] = [
     id: "membrum",
     name: "Membrum",
     pronunciation: "mem-brum",
-    definition: "A clause or sentence that is part of a larger sentence. Peacham notes this term from classical rhetoric, wherein the period is divided into its members or cola, each being a distinct part that contributes to the whole, as limbs make up the body.",
+    definition: "A clause or phrase that forms part of a larger period. Peacham notes this term from classical rhetoric, wherein the period is divided into its members or cola, each being a distinct part that contributes to the whole, as limbs make up the body.",
     etymology: "Latin: membrum (limb)",
     example: "To be, or not to be...",
     exampleSource: "Hamlet, Act 3, Scene 1",
