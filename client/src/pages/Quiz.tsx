@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
-import { playCelebrationSound } from "@/lib/sounds";
+import { playCelebrationSound, unlockAudio } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
@@ -88,6 +88,7 @@ export default function Quiz() {
 
   // Initialize Quiz
   const startQuiz = () => {
+    unlockAudio(); // Unlock audio on iOS before quiz starts
     trackEvent('quiz_start', 'Quiz', `${gameMode}-${difficulty}`, questionCount);
     if (gameMode === "battle") {
       setIsMatchmaking(true);

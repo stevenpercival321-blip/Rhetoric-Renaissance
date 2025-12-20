@@ -2,12 +2,38 @@
 // Uses Web Audio API to generate celebration sounds
 
 let audioContext: AudioContext | null = null;
+let audioUnlocked = false;
 
 function getAudioContext(): AudioContext {
   if (!audioContext) {
     audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
   }
   return audioContext;
+}
+
+// Unlock audio on iOS - must be called from a user gesture (click/touch)
+export function unlockAudio() {
+  if (audioUnlocked) return;
+  
+  try {
+    const ctx = getAudioContext();
+    
+    // Create and play a silent buffer to unlock audio
+    const buffer = ctx.createBuffer(1, 1, 22050);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.start(0);
+    
+    // Resume context if suspended
+    if (ctx.state === 'suspended') {
+      ctx.resume();
+    }
+    
+    audioUnlocked = true;
+  } catch (e) {
+    // Silently fail
+  }
 }
 
 // Play a celebratory cheer/applause sound for perfect scores
