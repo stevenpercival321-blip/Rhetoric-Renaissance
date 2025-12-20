@@ -4657,7 +4657,7 @@ export const figures: Figure[] = [
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" },
       { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2 ('dust' as death and as soot)" },
       { text: "Every why hath a wherefore.", source: "The Comedy of Errors, Act 2, Scene 2" },
-      { text: "Here I and sorrows sit; Here is my throne, bid kings come bow to it.", source: "King John, Act 3, Scene 1 ('here' repeated with emphasis)" }
+      { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin (attributed)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
