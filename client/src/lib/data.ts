@@ -3144,7 +3144,7 @@ export const figures: Figure[] = [
     exampleSource: "Julius Caesar, Act 3, Scene 2",
     additionalExamples: [
       { text: "Yet Brutus says he was ambitious; And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "All the world's a stage, And all the men and women merely players.", source: "As You Like It, Act 2, Scene 7" },
+      { text: "I am not bound to please thee with my answers.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "O wonderful son, that can so astonish a mother!", source: "Hamlet, Act 3, Scene 2" },
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
     ],
