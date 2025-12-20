@@ -14,9 +14,16 @@ export class StripeService {
 
   async createCheckoutSession(customerId: string, priceId: string, successUrl: string, cancelUrl: string, isSubscription: boolean = false) {
     const stripe = await getUncachableStripeClient();
+    
+    // For one-time payments, we can include PayPal
+    // For subscriptions, only card is supported with PayPal in some regions
+    const paymentMethodTypes: ('card' | 'paypal' | 'link')[] = isSubscription 
+      ? ['card', 'link']  // Link is Stripe's one-click checkout
+      : ['card', 'paypal', 'link'];  // PayPal available for one-time payments
+    
     return await stripe.checkout.sessions.create({
       customer: customerId,
-      payment_method_types: ['card'],
+      payment_method_types: paymentMethodTypes,
       line_items: [{ price: priceId, quantity: 1 }],
       mode: isSubscription ? 'subscription' : 'payment',
       success_url: successUrl,
