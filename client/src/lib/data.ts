@@ -191,8 +191,7 @@ export const figures: Figure[] = [
       { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" },
       { text: "Peter Piper picked a peck of pickled peppers.", source: "Traditional Tongue Twister (Popular Culture)" },
       { text: "Pay peanuts, get monkeys.", source: "Business Proverb (1960s)" },
-      { text: "Coca-Cola: The Real Thing.", source: "Coca-Cola Advertising Slogan (1969)" },
-      { text: "Intel Inside.", source: "Intel Corporation Slogan (1991)" },
+      { text: "Krispy Kreme: Krazy for Kreme.", source: "Krispy Kreme Advertising (Modern Usage)" },
       { text: "Best Buy: Big Brands, Better Prices.", source: "Best Buy Advertising (Modern Usage)" }
     ],
     category: "Rhetoric",
