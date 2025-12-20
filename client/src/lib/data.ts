@@ -1094,10 +1094,10 @@ export const figures: Figure[] = [
       { text: "Thrasonical: puffed up with vanity like Thraso.", source: "As You Like It, Act 5, Scene 2 (coined from Latin character name)" },
       { text: "Honorificabilitudinitatibus.", source: "Love's Labour's Lost, Act 5, Scene 1 (absurdly long Latinate word)" },
       { text: "The fantastical terms and inkhorn phrases that pedants use.", source: "Ben Jonson, Poetaster" },
-      { text: "Irregardless of what you think.", source: "Common Modern Barbarism (non-standard 'irregardless')" },
+      { text: "Irregardless of what you think.", source: "Common Usage" },
       { text: "Supposably, that's incorrect.", source: "Joey Tribbiani, Friends (1994-2004)" },
-      { text: "I could care less about your opinings.", source: "Common Modern Barbarism (double error)" },
-      { text: "Expresso with extra cream.", source: "Common Modern Barbarism ('espresso' mispronounced)" },
+      { text: "I could care less about your opinings.", source: "Common Usage" },
+      { text: "Expresso with extra cream.", source: "Common Usage" },
       { text: "Nucular power is the future.", source: "George W. Bush, Various Speeches (2000s)" },
       { text: "It's a whole nother thing entirely.", source: "Common Usage" }
     ],
