@@ -4655,7 +4655,7 @@ export const figures: Figure[] = [
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
     additionalExamples: [
-      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1 ('sole/soul' homophone pun)" },
+      { text: "Not on thy sole, but on thy soul, harsh Jew.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2 ('dust' as death and as soot)" },
       { text: "Every why hath a wherefore.", source: "The Comedy of Errors, Act 2, Scene 2" },
       { text: "Here I and sorrows sit; Here is my throne, bid kings come bow to it.", source: "King John, Act 3, Scene 1 ('here' repeated with emphasis)" }
