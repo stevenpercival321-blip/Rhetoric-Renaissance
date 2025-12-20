@@ -3352,7 +3352,7 @@ export const figures: Figure[] = [
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "Now is the winter of our discontent.", source: "Richard III, Act 1, Scene 1" },
-      { text: "In the beginning was the Word.", source: "John 1:1 (KJV)" }
+      { text: "In the beginning was the Word...", source: "John 1:1 (KJV)" }
     ],
     category: "Grammar",
     difficulty: "Apprentice",
