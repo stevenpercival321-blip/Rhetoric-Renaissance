@@ -2455,9 +2455,9 @@ export const figures: Figure[] = [
   },
   {
     id: "erotema",
-    name: "Erotema",
+    name: "Erotema (Rhetorical Question)",
     pronunciation: "er-oh-tee-muh",
-    definition: "Rhetorical question. Peacham places this among the most powerful figures of speech, noting it is an interrogation not expecting an answer, for the answer is implied and evident, used to affirm or deny strongly, or to stir the hearer's emotions.",
+    definition: "The classical term for rhetorical question. Peacham places this among the most powerful figures of speech, noting it is an interrogation not expecting an answer, for the answer is implied and evident, used to affirm or deny strongly, or to stir the hearer's emotions.",
     etymology: "Greek: erotema (question)",
     example: "Shall I compare thee to a summer's day?",
     exampleSource: "Sonnet 18",
@@ -4745,17 +4745,17 @@ export const figures: Figure[] = [
   },
   {
     id: "rhetorical_question",
-    name: "Rhetorical Question",
+    name: "Rhetorical Question (Erotema)",
     pronunciation: "ri-tor-i-kuh l kwes-chuh n",
-    definition: "Asking a question, not for the purpose of eliciting an answer but to assert or deny something obliquely. Peacham treats this under Erotema, noting it is a questioning figure wherein we ask not to learn but to move the affections, the answer being so manifest that the hearer cannot but confess the truth we would have him see.",
+    definition: "Same as Erotema: asking a question not for an answer but to assert or deny something. This is the modern English term for what Peacham and classical rhetoricians call Erotema.",
     etymology: "Greek: erotema (question)",
     example: "If you prick us, do we not bleed?",
     exampleSource: "The Merchant of Venice, Act 3, Scene 1",
     additionalExamples: [
       { text: "Who is here so base that would be a bondman?", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "If you wrong us, shall we not revenge?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
-      { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" }
+      { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" },
+      { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" }
     ],
     category: "Pathos",
     difficulty: "Apprentice",
