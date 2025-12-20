@@ -2189,10 +2189,10 @@ export const figures: Figure[] = [
     example: "Mad world! Mad kings! Mad composition!",
     exampleSource: "King John, Act 2, Scene 1",
     additionalExamples: [
-      { text: "O judgment! O judgment! thou art fled to brutish beasts.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
-      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
-      { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
+      { text: "This blessed plot, this earth, this realm, this England.", source: "Richard II, Act 2, Scene 1" },
+      { text: "If you wrong us, shall we not revenge? If you tickle us, do we not laugh? If you poison us, do we not die?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, 1940" },
+      { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
