@@ -3254,7 +3254,7 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "This above all: to thine own self be true, And it must follow, as the night the day, Thou canst not then be false to any man.", source: "Polonius, Hamlet, Act 1, Scene 3" },
       { text: "Neither a borrower nor a lender be; For loan oft loses both itself and friend, And borrowing dulls the edge of husbandry.", source: "Polonius, Hamlet, Act 1, Scene 3" },
-      { text: "Give every man thy ear, but few thy voice; Take each man's censure, but reserve thy judgment.", source: "Polonius, Hamlet, Act 1, Scene 3" },
+      { text: "The best actors in the world, either for tragedy, comedy, history, pastoral, pastoral-comical, historical-pastoral, tragical-historical, tragical-comical-historical-pastoral...", source: "Polonius, Hamlet, Act 2, Scene 2" },
       { text: "Beware of entrance to a quarrel, but being in, bear't that the opposed may beware of thee.", source: "Polonius, Hamlet, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
