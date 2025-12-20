@@ -3872,13 +3872,13 @@ export const figures: Figure[] = [
     pronunciation: "par-uh-son",
     definition: "Corresponding structure in a series of clauses (often used with Isocolon). Peacham notes this figure is a kind of even measure wherein clauses are framed in like number of words and similar construction, so that they answer one another in balanced proportion, delighting the ear with their symmetry.",
     etymology: "Greek: parisos (evenly balanced)",
-    example: "O, she doth teach the torches to burn bright!",
-    exampleSource: "Romeo and Juliet, Act 1, Scene 5",
+    example: "I came, I saw, I conquered.",
+    exampleSource: "Julius Caesar (attributed)",
     additionalExamples: [
-      { text: "Fair is foul, and foul is fair.", source: "Macbeth, Act 1, Scene 1" },
-      { text: "I came, I saw, I conquered.", source: "Julius Caesar (attributed)" },
-      { text: "To thine own self be true.", source: "Hamlet, Act 1, Scene 3" },
-      { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" }
+      { text: "His life was gentle, and the elements / So mix'd in him that Nature might stand up.", source: "Julius Caesar, Act 5, Scene 5" },
+      { text: "The eye of man hath not heard, the ear of man hath not seen.", source: "A Midsummer Night's Dream, Act 4, Scene 1" },
+      { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" },
+      { text: "Reading maketh a full man; conference a ready man; and writing an exact man.", source: "Francis Bacon, Of Studies" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
