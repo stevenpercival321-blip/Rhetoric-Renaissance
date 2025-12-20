@@ -41,7 +41,6 @@ export const figures: Figure[] = [
       { text: "You can't handle the truth!", source: "Col. Jessup, A Few Good Men (1992)" },
       { text: "My name is Maximus Decimus Meridius... And I will have my vengeance, in this life or the next.", source: "Gladiator (2000)" },
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catiline Oration (63 BC)" },
-      { text: "I hate the Moor.", source: "Iago, Othello, Act 1, Scene 3" },
       { text: "Hear, Nature, hear! Dear goddess, hear! Suspend thy purpose if thou didst intend to make this creature fruitful.", source: "King Lear, Act 1, Scene 4" },
       { text: "O, most wicked speed, to post with such dexterity to incestuous sheets!", source: "Hamlet, Act 1, Scene 2" }
     ],
