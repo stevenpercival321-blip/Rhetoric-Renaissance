@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
+import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 
@@ -25,13 +26,23 @@ export default function Landing() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 my-12">
           <Card className="bg-card/50 backdrop-blur border-stone-300">
             <CardHeader>
               <BookOpen className="w-10 h-10 mx-auto text-primary mb-2" />
               <CardTitle className="font-serif">200+ Figures</CardTitle>
               <CardDescription className="font-serif">
                 Comprehensive coverage from Henry Peacham's "Garden of Eloquence"
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card className="bg-card/50 backdrop-blur border-stone-300">
+            <CardHeader>
+              <Sparkles className="w-10 h-10 mx-auto text-amber-500 mb-2" />
+              <CardTitle className="font-serif">Diverse Examples</CardTitle>
+              <CardDescription className="font-serif">
+                From Shakespeare to Star Wars, politics to pop culture—something for everyone
               </CardDescription>
             </CardHeader>
           </Card>
@@ -101,8 +112,9 @@ export default function Landing() {
           <p className="text-sm text-muted-foreground mt-2 font-serif">— Ralph Waldo Emerson</p>
         </div>
 
-        <div className="mt-12 w-full max-w-2xl mx-auto">
+        <div className="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <FigureOfTheDay />
+          <Leaderboard />
         </div>
 
         <div className="mt-16 w-full max-w-5xl mx-auto">
