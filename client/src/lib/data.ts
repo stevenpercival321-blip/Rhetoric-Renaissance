@@ -4632,7 +4632,7 @@ export const figures: Figure[] = [
       { text: "To thine own self be true.", source: "Hamlet, Act 1, Scene 3" },
       { text: "Pride goeth before destruction.", source: "Proverbs 16:18 (KJV)" },
       { text: "Discretion is the better part of valour.", source: "Henry IV Part 1, Act 5, Scene 4" },
-      { text: "There's many a slip 'twixt the cup and the lip.", source: "Classical Proverb" }
+      { text: "There's many a slip 'twixt the cup and the lip.", source: "Traditional Saying" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
