@@ -91,7 +91,7 @@ export const figures: Figure[] = [
   },
   {
     id: "acyrologia",
-    name: "Acyrologia",
+    name: "Acyrologia (Malapropism)",
     pronunciation: "a-si-ruh-loh-jee-uh",
     definition: "An incorrect or unrefined use of words; malapropism. Peacham places this among vices of speech rather than ornaments, noting it occurreth when one useth an improper or unfit word for the proper and fit word, either through ignorance or for comic effect.",
     etymology: "Greek: a (not) + kyros (authority) + logos (word)",
@@ -1525,7 +1525,7 @@ export const figures: Figure[] = [
   },
   {
     id: "compar",
-    name: "Compar",
+    name: "Compar (Isocolon)",
     pronunciation: "kom-par",
     definition: "Balanced clauses or sentences of equal length, also known as Isocolon. Peacham places this among figures of sentence structure, noting it serveth when members of a period are of like length and measure, creating a pleasing symmetry that delighteth the ear and fixeth the matter in memory.",
     etymology: "Latin: compar (equal)",
@@ -1572,32 +1572,6 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
-    ]
-  },
-  {
-    id: "congeries",
-    name: "Congeries",
-    pronunciation: "kon-jeer-eez",
-    definition: "A heap or pile of words gathered together for amplification. Peacham notes this figure serveth to amplify by heaping together diverse words or phrases signifying the same or similar things, making the matter seem greater and more forceful than a single expression would allow.",
-    etymology: "Latin: congerere (to bring together)",
-    example: "Lies, damned lies, and statistics.",
-    exampleSource: "Attributed to Mark Twain / Benjamin Disraeli",
-    additionalExamples: [
-      { text: "Thane of Glamis, Thane of Cawdor, and shalt be What thou art promised.", source: "Macbeth, Act 1, Scene 5" },
-      { text: "Fire, famine, steel, and sword.", source: "King John, Act 2, Scene 1" },
-      { text: "Inconstancy, misfortune, melancholy.", source: "As You Like It, Act 3, Scene 2" },
-      { text: "Pomp, pride, and circumstance of glorious war!", source: "Othello, Act 3, Scene 3" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Scholar",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of amplification" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
     ]
   },
   {
@@ -2299,7 +2273,7 @@ export const figures: Figure[] = [
   },
   {
     id: "epiphora",
-    name: "Epiphora",
+    name: "Epiphora (Epistrophe)",
     pronunciation: "ih-pif-er-uh",
     definition: "Repetition of the same word or phrase at the end of successive clauses or sentences. Peacham places this among figures of repetition (also called Epistrophe), noting it is the contrary of Anaphora, ending rather than beginning clauses with the same word, creating emphasis and rhythmic force.",
     etymology: "Greek: epiphora (bringing to)",
@@ -2345,32 +2319,6 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
-    id: "epistrophe",
-    name: "Epistrophe",
-    pronunciation: "ih-pis-truh-fee",
-    definition: "Repetition of the same word or group of words at the ends of successive clauses. Peacham lists this among the principal figures of repetition, noting it is the contrary of Anaphora, wherein we end successive clauses with the same word, giving emphasis and memorable rhythm to our speech.",
-    etymology: "Greek: epi (upon) + strophe (turning)",
-    example: "I'll have my bond! Speak not against my bond! I have sworn an oath that I will have my bond!",
-    exampleSource: "The Merchant of Venice, Act 3, Scene 3",
-    additionalExamples: [
-      { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
-      { text: "To the living we owe respect, to the dead we owe only truth.", source: "Voltaire" },
-      { text: "Humanity has won the battle. Humanity must win the war.", source: "Political Rhetoric" },
-      { text: "What lies in our power to do, lies in our power not to do.", source: "Aristotle" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Scholar",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among principal figures of repetition" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
     ]
   },
   {
@@ -2682,32 +2630,6 @@ export const figures: Figure[] = [
       "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
     ]
   },
-  {
-    id: "gradatio",
-    name: "Gradatio",
-    pronunciation: "gruh-day-she-oh",
-    definition: "Climax; ascending order of intensity or importance. Peacham terms this figure 'Climax' and notes it serveth when the orator riseth by steps from lesser to greater, each clause building upon the last as a staircase to the summit of his argument, creating expectation and powerful conclusion.",
-    etymology: "Latin: gradatio (steps)",
-    example: "With malice toward none, with charity for all, with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in.",
-    exampleSource: "Abraham Lincoln, Second Inaugural Address",
-    additionalExamples: [
-      { text: "Veni, vidi, vici—I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
-      { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
-      { text: "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.", source: "Francis Bacon, Of Studies" },
-      { text: "By the pricking of my thumbs, something wicked this way comes.", source: "Macbeth, Act 4, Scene 1" }
-    ],
-    category: "Logic",
-    difficulty: "Scholar",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Climax' under figures of ascending intensity" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
-    ]
-  },
   // H
   {
     id: "hendiadys",
@@ -2737,7 +2659,7 @@ export const figures: Figure[] = [
   },
   {
     id: "homeoptoton",
-    name: "Homeoptoton",
+    name: "Homeoptoton (Omoeoptoton)",
     pronunciation: "hoh-mee-op-tuh-ton",
     definition: "Ending the last parts of words with the same syllable or letter (rhyme in prose). Peacham places this among figures of sound and iteration, noting it is a kind of rhyme in prose whereby words of like case endings are placed together, creating a pleasing musical quality that delighteth the ear.",
     etymology: "Greek: homoios (like) + ptotos (fallen/case)",
@@ -3133,32 +3055,6 @@ export const figures: Figure[] = [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
     ]
   },
-  {
-    id: "isocolon",
-    name: "Isocolon",
-    pronunciation: "eye-suh-koh-lon",
-    definition: "A series of similarly structured elements having the same length. Peacham places this among figures of balance, noting it giveth to clauses equal measure, creating a pleasing symmetry that delighteth the ear and fixeth the matter in memory.",
-    etymology: "Greek: isos (equal) + kolon (member)",
-    example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
-    exampleSource: "Richard III, Act 1, Scene 2",
-    additionalExamples: [
-      { text: "Ask not what your country can do for you; ask what you can do for your country.", source: "Classical Rhetoric" },
-      { text: "Easy come, easy go.", source: "Traditional Proverb" },
-      { text: "The bigger they are, the harder they fall.", source: "Traditional Proverb" },
-      { text: "Blessed are the merciful: for they shall obtain mercy.", source: "Matthew 5:7 (KJV)" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Scholar",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of balance and proportion" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
-    ]
-  },
   // K
   {
     id: "kenning",
@@ -3233,30 +3129,6 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
-    id: "malapropism",
-    name: "Malapropism",
-    pronunciation: "mal-uh-prop-iz-um",
-    definition: "Mistaken use of a word in place of a similar-sounding one. Though the term derives from Sheridan's Mrs. Malaprop (1775), Peacham treats this error under Acyrologia, noting it occurreth when an improper word is used for the proper one, whether through ignorance or for deliberate comic effect.",
-    etymology: "French: mal à propos (inappropriate)",
-    example: "Comparisons are odorous. (odious)",
-    exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
-    additionalExamples: [
-      { text: "Our watch, sir, have indeed comprehended two auspicious persons.", source: "Much Ado About Nothing, Act 3, Scene 5" },
-      { text: "He is the very pineapple of politeness. (pinnacle)", source: "Sheridan, The Rivals" },
-      { text: "Lead the way and we'll precede. (proceed)", source: "Common Malapropism" },
-      { text: "For all intensive purposes. (intents and purposes)", source: "Common Malapropism" }
-    ],
-    category: "Grammar",
-    difficulty: "Apprentice",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related concept in Acyrologia" },
-      { author: "Richard Brinsley Sheridan", work: "The Rivals", year: "1775", note: "Source of the term from character Mrs. Malaprop" }
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
@@ -3710,31 +3582,6 @@ export const figures: Figure[] = [
     ]
   },
   {
-    id: "omoeoptoton",
-    name: "Omoeoptoton",
-    pronunciation: "oh-mee-op-tuh-ton",
-    definition: "Similar case endings (see Homeoptoton). Peacham places this among figures of sound, noting it occurreth when words of like termination are placed together, as when verbs or nouns of the same grammatical ending follow one another, creating a pleasing harmony in the ear.",
-    etymology: "Greek: homoios (like)",
-    example: "Loving, moving, living.",
-    exampleSource: "Generic Example",
-    additionalExamples: [
-      { text: "Weeping, wailing, mourning.", source: "Classical Rhetoric" },
-      { text: "Singing, dancing, prancing.", source: "Elizabethan Poetry" },
-      { text: "Running, jumping, leaping.", source: "Renaissance Literature" },
-      { text: "Hoping, dreaming, scheming.", source: "Milton, Paradise Lost" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Master",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound and like endings" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
     id: "onedismus",
     name: "Onedismus",
     pronunciation: "on-uh-diz-mus",
@@ -3836,7 +3683,7 @@ export const figures: Figure[] = [
   // P
   {
     id: "palilogia",
-    name: "Palilogia",
+    name: "Palilogia (Repetition)",
     pronunciation: "pal-uh-loh-jee-uh",
     definition: "Repetition of a word for emphasis. Peacham places this among the figures of repetition, noting it serveth when we repeat the same word immediately for vehemence and passion, the doubling or trebling expressing the speaker's earnestness or deep emotion.",
     etymology: "Greek: palin (again) + logos (word)",
@@ -4288,32 +4135,6 @@ export const figures: Figure[] = [
     ]
   },
   {
-    id: "personification",
-    name: "Personification",
-    pronunciation: "per-son-uh-fi-kay-shun",
-    definition: "Attributing human qualities to an inanimate object. Peacham treats this under Prosopopoeia, noting it giveth life and action unto things without sense, making them speak and act as if they were living persons.",
-    etymology: "Latin: persona (mask/person) + facere (to make)",
-    example: "Arise, fair sun, and kill the envious moon, Who is already sick and pale with grief.",
-    exampleSource: "Romeo and Juliet, Act 2, Scene 2",
-    additionalExamples: [
-      { text: "Blow, winds, and crack your cheeks! rage! blow!", source: "King Lear, Act 3, Scene 2" },
-      { text: "The earth hath swallow'd all my hopes but she.", source: "Romeo and Juliet, Act 1, Scene 2" },
-      { text: "Death lies on her like an untimely frost.", source: "Romeo and Juliet, Act 4, Scene 5" },
-      { text: "The mountains shall bring peace to the people.", source: "Psalm 72:3 (KJV)" }
-    ],
-    category: "Pathos",
-    difficulty: "Apprentice",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Prosopopoeia'" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterfait in personation'" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Paxson, James J. The Poetics of Personification (1994)"
-    ]
-  },
-  {
     id: "philophronesis",
     name: "Philophronesis",
     pronunciation: "fil-oh-froh-nee-sis",
@@ -4543,7 +4364,7 @@ export const figures: Figure[] = [
   },
   {
     id: "prosopopoeia",
-    name: "Prosopopoeia",
+    name: "Prosopopoeia (Personification)",
     pronunciation: "pros-uh-poh-pee-uh",
     definition: "Personification; or introducing an imaginary or absent person as speaking. Peacham treats this as one of the most powerful figures of affection, noting it serveth when we feign a person and make them speak, or give voice to things without life, thereby moving the hearer with wonderful force as though the very walls or cities cried out.",
     etymology: "Greek: prosopon (person) + poiein (to make)",
@@ -4667,31 +4488,6 @@ export const figures: Figure[] = [
     ]
   },
   // R
-  {
-    id: "repetition",
-    name: "Repetition",
-    pronunciation: "rep-i-tish-uh n",
-    definition: "Repeating a word, phrase, or sentence to create emphasis. Peacham places repetition at the heart of rhetorical ornament, noting that the repeating of the same word or phrase serveth to imprint the matter more deeply in the hearer's mind, adding vehemence and passion to speech.",
-    etymology: "Latin: repetere (to repeat)",
-    example: "O, villain, villain, smiling, damned villain!",
-    exampleSource: "Hamlet, Act 1, Scene 5",
-    additionalExamples: [
-      { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
-      { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
-      { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" },
-      { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Apprentice",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Central among figures of words" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
   {
     id: "restrictio",
     name: "Restrictio",

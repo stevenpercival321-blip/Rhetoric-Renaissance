@@ -43,7 +43,7 @@ export default function Figures() {
           Complete Guide to Rhetorical Figures
         </h1>
         <p className="text-lg text-muted-foreground font-serif max-w-3xl mx-auto">
-          Explore over 200 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), 
+          Explore over 190 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), 
           the definitive Renaissance guide to the art of persuasion used by Shakespeare, 
           Marlowe, and the greatest writers of the Tudor era.
         </p>

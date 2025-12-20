@@ -30,7 +30,7 @@ export default function Landing() {
           <Card className="bg-card/50 backdrop-blur border-stone-300">
             <CardHeader>
               <BookOpen className="w-10 h-10 mx-auto text-primary mb-2" />
-              <CardTitle className="font-serif">200+ Figures</CardTitle>
+              <CardTitle className="font-serif">190+ Figures</CardTitle>
               <CardDescription className="font-serif">
                 Comprehensive coverage from Henry Peacham's "Garden of Eloquence"
               </CardDescription>

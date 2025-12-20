@@ -61,7 +61,7 @@ export default function Terms() {
         </CardHeader>
         <CardContent className="font-serif text-stone-700 space-y-4">
           <p>
-            <strong>Scholar's License:</strong> Our premium tier provides access to all 200+ 
+            <strong>Scholar's License:</strong> Our premium tier provides access to all 190+ 
             rhetorical figures, unlimited quiz questions, challenge mode, and advanced difficulty levels.
           </p>
           <p>
