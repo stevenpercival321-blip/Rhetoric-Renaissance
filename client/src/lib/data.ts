@@ -214,7 +214,10 @@ export const figures: Figure[] = [
       { text: "None but himself can be his parallel.", source: "Lewis Theobald, The Double Falsehood" },
       { text: "I saw her laid low in her kindred's vault.", source: "Romeo and Juliet, Act 5, Scene 3" },
       { text: "They went and told it unto the residue: neither believed they them.", source: "Mark 16:13 (KJV)" },
-      { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" }
+      { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" },
+      { text: "Flying planes can be dangerous.", source: "Classical Example (Are planes flying, or is someone flying them?)" },
+      { text: "The chicken is ready to eat.", source: "Classical Example (Will the chicken eat, or be eaten?)" },
+      { text: "I saw the man with the telescope.", source: "Classical Example (Who has the telescope?)" }
     ],
     category: "Grammar",
     difficulty: "Master",
