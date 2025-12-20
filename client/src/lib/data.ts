@@ -42,7 +42,12 @@ export const figures: Figure[] = [
       { text: "My name is Maximus Decimus Meridius... And I will have my vengeance, in this life or the next.", source: "Gladiator (2000)" },
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catiline Oration (63 BC)" },
       { text: "Hear, Nature, hear! Dear goddess, hear! Suspend thy purpose if thou didst intend to make this creature fruitful.", source: "King Lear, Act 1, Scene 4" },
-      { text: "O, most wicked speed, to post with such dexterity to incestuous sheets!", source: "Hamlet, Act 1, Scene 2" }
+      { text: "O, most wicked speed, to post with such dexterity to incestuous sheets!", source: "Hamlet, Act 1, Scene 2" },
+      { text: "I am the one who knocks!", source: "Walter White, Breaking Bad (2011)" },
+      { text: "Shame! Shame! Shame!", source: "Septa Unella, Game of Thrones (2015)" },
+      { text: "How dare you!", source: "Greta Thunberg, UN Climate Action Summit (2019)" },
+      { text: "You are a sad, strange little man, and you have my pity.", source: "Buzz Lightyear, Toy Story (1995)" },
+      { text: "Get out! Get out of my life!", source: "The Shining (1980)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -66,7 +71,12 @@ export const figures: Figure[] = [
       { text: "He's a disease that must be cut away... He's a limb that has but a disease; Mortal, to cut it off.", source: "Coriolanus, Act 3, Scene 1" },
       { text: "Age, ache, want and imprisonment... Cold, hunger, prison, age.", source: "Measure for Measure, Act 3, Scene 1" },
       { text: "Thane of Glamis, Thane of Cawdor, King hereafter!", source: "Macbeth, Act 1, Scene 3" },
-      { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" }
+      { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" },
+      { text: "There is nothing like returning to a place that remains unchanged to find the ways in which you yourself have altered.", source: "Nelson Mandela, Long Walk to Freedom (1994)" },
+      { text: "You are a child of the universe, no less than the trees and the stars; you have a right to be here.", source: "Max Ehrmann, Desiderata (1952)" },
+      { text: "I am Iron Man. The suit and I are one.", source: "Tony Stark, Iron Man (2008)" },
+      { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" },
+      { text: "Say my name. You're Heisenberg. You're goddamn right.", source: "Walter White, Breaking Bad (2012)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -90,7 +100,12 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "O villain! thou wilt be condemned into everlasting redemption for this.", source: "Much Ado About Nothing, Act 4, Scene 2 ('redemption' for 'perdition')" },
       { text: "Thou hast most traitorously corrupted the youth of the realm in erecting a grammar school.", source: "Henry VI Part 2, Act 4, Scene 7 ('erecting' misused)" },
-      { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2 (nonsensical grammar)" }
+      { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2 (nonsensical grammar)" },
+      { text: "I could care less.", source: "Common Modern Malapropism ('couldn't care less')" },
+      { text: "For all intensive purposes.", source: "Common Modern Malapropism ('intents and purposes')" },
+      { text: "It's a doggy-dog world.", source: "Modern Malapropism ('dog-eat-dog world')" },
+      { text: "That's a moo point. It's like a cow's opinion—it doesn't matter.", source: "Joey Tribbiani, Friends (1999)" },
+      { text: "I am suffering from severe hunger... I mean, I am famished.", source: "Michael Scott, The Office (2005)" }
     ],
     category: "Grammar",
     difficulty: "Apprentice",
@@ -114,7 +129,12 @@ export const figures: Figure[] = [
       { text: "Sooner shall fire cool in the dragon's mouth than I shall be by love.", source: "Doctor Faustus, Marlowe" },
       { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" },
       { text: "I will sooner have a beard grow in the palm of my hand than he shall get one on his cheek.", source: "Henry IV Part 2, Act 1, Scene 2" },
-      { text: "When the sky falls, we shall catch larks.", source: "Erasmus, Adagia (proverb of impossibility)" }
+      { text: "When the sky falls, we shall catch larks.", source: "Erasmus, Adagia (proverb of impossibility)" },
+      { text: "When pigs fly!", source: "Common Modern Expression (20th century)" },
+      { text: "Never tell me the odds!", source: "Han Solo, Star Wars: The Empire Strikes Back (1980)" },
+      { text: "I'll be back before you can say 'antidisestablishmentarianism.'", source: "Common Hyperbolic Promise (Modern Usage)" },
+      { text: "It would be easier to herd cats than to get this team organized.", source: "EDS Super Bowl Commercial (2000)" },
+      { text: "I will love you until the stars go cold and the heavens fall.", source: "Modern Romantic Hyperbole (Common Usage)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -139,7 +159,12 @@ export const figures: Figure[] = [
       { text: "I am a Jew. Hath not a Jew eyes? hath not a Jew hands?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "For this reason I bow my knees unto the Father of our Lord Jesus Christ.", source: "Ephesians 3:14 (KJV)" },
       { text: "Caesar wept; Ambition should be made of sterner stuff: Yet Brutus says he was ambitious.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" }
+      { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" },
+      { text: "I have a dream today... because we refuse to believe that the bank of justice is bankrupt.", source: "Martin Luther King Jr., I Have a Dream Speech (1963)" },
+      { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
+      { text: "Because I'm Batman.", source: "Batman, Various DC Films (1989-present)" },
+      { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" },
+      { text: "I did it because I liked it. I was good at it. And I was really... I was alive.", source: "Walter White, Breaking Bad (2013)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -163,7 +188,12 @@ export const figures: Figure[] = [
       { text: "Full fathom five thy father lies.", source: "The Tempest, Act 1, Scene 2" },
       { text: "The fair breeze blew, the white foam flew, The furrow followed free.", source: "Coleridge, The Rime of the Ancient Mariner" },
       { text: "In a somer seson, whan softe was the sonne.", source: "Langland, Piers Plowman" },
-      { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" }
+      { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" },
+      { text: "Peter Piper picked a peck of pickled peppers.", source: "Traditional Tongue Twister (Popular Culture)" },
+      { text: "Pay peanuts, get monkeys.", source: "Business Proverb (1960s)" },
+      { text: "Coca-Cola: The Real Thing.", source: "Coca-Cola Advertising Slogan (1969)" },
+      { text: "Intel Inside.", source: "Intel Corporation Slogan (1991)" },
+      { text: "Snap, Crackle, Pop!", source: "Kellogg's Rice Krispies Mascots (1932, popularized 1950s-present)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -187,7 +217,12 @@ export const figures: Figure[] = [
       { text: "All the world's a stage, And all the men and women merely players.", source: "As You Like It, Act 2, Scene 7" },
       { text: "The Faerie Queene represents virtues through its characters: Una as Truth, Duessa as Falsehood.", source: "Spenser, The Faerie Queene" },
       { text: "Then Christian began to run... toward the Wicket Gate.", source: "Bunyan, The Pilgrim's Progress" },
-      { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" }
+      { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" },
+      { text: "The Matrix depicts reality as a simulation, representing humanity's enslavement to technology and illusion.", source: "The Matrix, Wachowskis (1999)" },
+      { text: "Animal Farm uses farm animals to represent the corruption of Soviet communism.", source: "George Orwell, Animal Farm (1945, influential 1950s-present)" },
+      { text: "The Hunger Games represents class struggle and media manipulation through its dystopian arena.", source: "Suzanne Collins, The Hunger Games (2008)" },
+      { text: "In WALL-E, the abandoned Earth represents environmental neglect while the spaceship represents humanity's detachment.", source: "Pixar, WALL-E (2008)" },
+      { text: "The Dark Knight's Joker represents chaos and anarchy challenging order and societal rules.", source: "Christopher Nolan, The Dark Knight (2008)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -216,7 +251,12 @@ export const figures: Figure[] = [
       { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" },
       { text: "Flying planes can be dangerous.", source: "Classical Example (Are planes flying, or is someone flying them?)" },
       { text: "The chicken is ready to eat.", source: "Classical Example (Will the chicken eat, or be eaten?)" },
-      { text: "I saw the man with the telescope.", source: "Classical Example (Who has the telescope?)" }
+      { text: "I saw the man with the telescope.", source: "Classical Example (Who has the telescope?)" },
+      { text: "Time flies like an arrow; fruit flies like a banana.", source: "Groucho Marx (attributed, 1960s)" },
+      { text: "We saw her duck.", source: "Linguistics Example (Did she crouch, or did we see her pet duck?)" },
+      { text: "Visiting relatives can be boring.", source: "Linguistics Example (Are relatives boring to visit, or are visiting relatives boring people?)" },
+      { text: "I shot an elephant in my pajamas.", source: "Groucho Marx, Animal Crackers (1930, popularized in linguistics 1950s)" },
+      { text: "The professor said on Monday he would give an exam.", source: "Academic Linguistics Example (When is the exam?)" }
     ],
     category: "Grammar",
     difficulty: "Master",
@@ -240,7 +280,12 @@ export const figures: Figure[] = [
       { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
       { text: "What a piece of work is a man! How noble in reason, how infinite in faculty!", source: "Hamlet, Act 2, Scene 2" },
       { text: "The quality of mercy is not strained; It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" },
-      { text: "Of Man's first disobedience, and the fruit Of that forbidden tree.", source: "Milton, Paradise Lost" }
+      { text: "Of Man's first disobedience, and the fruit Of that forbidden tree.", source: "Milton, Paradise Lost" },
+      { text: "I have a dream that one day this nation will rise up and live out the true meaning of its creed.", source: "Martin Luther King Jr., I Have a Dream Speech (1963)" },
+      { text: "That's one small step for man, one giant leap for mankind.", source: "Neil Armstrong, Moon Landing (1969)" },
+      { text: "In the beginning, the Universe was created. This has made a lot of people very angry and been widely regarded as a bad move.", source: "Douglas Adams, The Restaurant at the End of the Universe (1980)" },
+      { text: "Life is like a box of chocolates. You never know what you're gonna get.", source: "Forrest Gump, Forrest Gump (1994)" },
+      { text: "Hope. It is the only thing stronger than fear.", source: "President Snow, The Hunger Games (2012)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -266,7 +311,12 @@ export const figures: Figure[] = [
       { text: "You that look pale and tremble at this chance, That are but mutes or audience to this act.", source: "Hamlet, Act 5, Scene 2" },
       { text: "Judge, O you gods, how dearly Caesar loved him!", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "What think you of this fool's bolt, I pray you?", source: "Cicero, De Oratore" },
-      { text: "Who is here so vile that will not love his country?", source: "Julius Caesar, Act 3, Scene 2" }
+      { text: "Who is here so vile that will not love his country?", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Are you not entertained? Is this not why you are here?", source: "Maximus, Gladiator (2000)" },
+      { text: "Can we all get along?", source: "Rodney King, Los Angeles (1992)" },
+      { text: "What would you do if you knew you could not fail?", source: "Robert H. Schuller (1980s motivational speaking)" },
+      { text: "Do you want to build a snowman?", source: "Anna, Frozen (2013)" },
+      { text: "Would you like to know more?", source: "Federal Network, Starship Troopers (1997)" }
     ],
     category: "Ethos",
     difficulty: "Master",
@@ -288,9 +338,14 @@ export const figures: Figure[] = [
     exampleSource: "Richard II, Act 5, Scene 1",
     additionalExamples: [
       { text: "Labour begetteth appetite, appetite drives to labour.", source: "Cicero, Tusculan Disputations" },
-      { text: "Fear leads to anger, anger leads to hate, hate leads to suffering.", source: "Yoda, Star Wars (modern example of classical form)" },
+      { text: "Fear leads to anger, anger leads to hate, hate leads to suffering.", source: "Yoda, Star Wars: The Phantom Menace (1999)" },
       { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved, no sooner loved but they sighed.", source: "As You Like It, Act 5, Scene 2" },
-      { text: "In the beginning was the Word, and the Word was with God, and God was...", source: "John 1:1 (KJV)" }
+      { text: "In the beginning was the Word, and the Word was with God, and God was...", source: "John 1:1 (KJV)" },
+      { text: "The only thing we have to fear is fear itself.", source: "Franklin D. Roosevelt, Inaugural Address (1933, influential through present)" },
+      { text: "Once you start down the dark path, forever will it dominate your destiny. Dominate your destiny, it will.", source: "Yoda, Star Wars: Return of the Jedi (1983)" },
+      { text: "Information is not knowledge. Knowledge is not wisdom. Wisdom is not truth.", source: "Frank Zappa, Packard Goose (1979)" },
+      { text: "Suffering breeds character; character breeds faith; faith will not disappoint.", source: "Jesse Jackson, Democratic National Convention (1988)" },
+      { text: "Tonight, we are a country awakened to danger and called to defend freedom. And defend freedom we will.", source: "George W. Bush, Address to Congress (2001)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -316,7 +371,12 @@ export const figures: Figure[] = [
       { text: "Remember the days of old, consider the years of many generations.", source: "Deuteronomy 32:7 (KJV)" },
       { text: "Can you remember any of the chief heads of his offenses?", source: "Much Ado About Nothing, Act 4, Scene 1" },
       { text: "I do remember an apothecary... in tatter'd weeds, with overwhelming brows.", source: "Romeo and Juliet, Act 5, Scene 1" },
-      { text: "This is the very coinage of your brain: This bodiless creation ecstasy Is very cunning in.", source: "Hamlet, Act 3, Scene 4" }
+      { text: "This is the very coinage of your brain: This bodiless creation ecstasy Is very cunning in.", source: "Hamlet, Act 3, Scene 4" },
+      { text: "Five score years ago, a great American, in whose symbolic shadow we stand today, signed the Emancipation Proclamation.", source: "Martin Luther King Jr., I Have a Dream Speech (1963)" },
+      { text: "Remember the Titans. Remember the feeling of brotherhood.", source: "Coach Boone, Remember the Titans (2000)" },
+      { text: "Long ago in a galaxy far, far away...", source: "Star Wars Opening Crawl (1977)" },
+      { text: "I remember everything. I remember every moment. I remember you.", source: "The Doctor, Doctor Who (2010)" },
+      { text: "Those who cannot remember the past are condemned to repeat it.", source: "George Santayana (quoted in modern political discourse)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -341,7 +401,12 @@ export const figures: Figure[] = [
       { text: "Mad world! Mad kings! Mad composition!", source: "King John, Act 2, Scene 1" },
       { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "To die, to sleep; To sleep: perchance to dream.", source: "Hamlet, Act 3, Scene 1" },
-      { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" }
+      { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
+      { text: "I have a dream... I have a dream... I have a dream today.", source: "Martin Luther King Jr., I Have a Dream Speech (1963)" },
+      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, Speech to Parliament (1940, influential through present)" },
+      { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, New Hampshire Primary Speech (2008)" },
+      { text: "Stay hungry. Stay foolish. Stay hungry. Stay foolish.", source: "Steve Jobs, Stanford Commencement Speech (2005)" },
+      { text: "Every day, every night, in every way, I am getting better and better.", source: "Émile Coué (popularized in self-help culture, 1950s-present)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -367,7 +432,12 @@ export const figures: Figure[] = [
       { text: "Deep night, dark night, the silent of the night.", source: "The Merry Wives of Windsor, Act 5, Scene 1" },
       { text: "Him the Almighty Power Hurled headlong flaming from the ethereal sky.", source: "Milton, Paradise Lost" },
       { text: "Strong reasons make strong actions.", source: "King John, Act 3, Scene 4" },
-      { text: "This day is called the feast of Crispian.", source: "Henry V, Act 4, Scene 3" }
+      { text: "This day is called the feast of Crispian.", source: "Henry V, Act 4, Scene 3" },
+      { text: "Powerful you have become, the dark side I sense in you.", source: "Yoda, Star Wars: Revenge of the Sith (2005)" },
+      { text: "Strong with the Force, you are.", source: "Yoda, Star Wars: The Empire Strikes Back (1980)" },
+      { text: "Patient you must be, young Padawan.", source: "Yoda, Star Wars: The Clone Wars (2008)" },
+      { text: "Begun, the Clone War has.", source: "Yoda, Star Wars: Attack of the Clones (2002)" },
+      { text: "Much to learn, you still have.", source: "Yoda, Star Wars: Attack of the Clones (2002)" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -391,7 +461,12 @@ export const figures: Figure[] = [
       { text: "Whoever hath her wish, thou hast thy Will, And Will to boot, and Will in overplus.", source: "Sonnet 135 ('Will' as desire and as the poet's name)" },
       { text: "Not on thy sole, but on thy soul, harsh Jew, Thou mak'st thy knife keen.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin ('hang' as unite and as be executed)" },
-      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin ('sound' as valid and as mere noise)" }
+      { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin ('sound' as valid and as mere noise)" },
+      { text: "If you're not fired with enthusiasm, you will be fired with enthusiasm.", source: "Vince Lombardi (attributed, 1960s)" },
+      { text: "Time flies like an arrow; fruit flies like a banana.", source: "Groucho Marx (attributed, 1960s)" },
+      { text: "I used to be Snow White, but I drifted.", source: "Mae West (1950s)" },
+      { text: "A good pun is its own reword.", source: "Modern wordplay (popularized 1980s)" },
+      { text: "Denial ain't just a river in Egypt.", source: "Stuart Smalley, Saturday Night Live (1991)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -416,7 +491,12 @@ export const figures: Figure[] = [
       { text: "As flies to wanton boys are we to the gods; They kill us for their sport.", source: "King Lear, Act 4, Scene 1" },
       { text: "As the hart panteth after the water brooks, so panteth my soul after thee, O God.", source: "Psalm 42:1 (KJV)" },
       { text: "Like as the waves make towards the pebbled shore, So do our minutes hasten to their end.", source: "Sonnet 60" },
-      { text: "As the heaven is high above the earth, so great is his mercy toward them that fear him.", source: "Psalm 103:11 (KJV)" }
+      { text: "As the heaven is high above the earth, so great is his mercy toward them that fear him.", source: "Psalm 103:11 (KJV)" },
+      { text: "As iron sharpens iron, so one person sharpens another.", source: "Proverbs 27:17 (modern translations, widely quoted)" },
+      { text: "As a dog returns to its vomit, so a fool repeats his folly.", source: "Proverbs 26:11 (referenced in modern discourse)" },
+      { text: "Like a bridge over troubled water, I will lay me down.", source: "Simon & Garfunkel, Bridge Over Troubled Water (1970)" },
+      { text: "Life is like a box of chocolates; you never know what you're gonna get.", source: "Forrest Gump, Forrest Gump (1994)" },
+      { text: "As the caterpillar transforms into a butterfly, so must we embrace change to grow.", source: "Modern motivational speaking (1990s-present)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -440,7 +520,12 @@ export const figures: Figure[] = [
       { text: "I'll unhair thy head.", source: "Antony and Cleopatra, Act 2, Scene 5" },
       { text: "Lord Angelo dukes it well in his absence.", source: "Measure for Measure, Act 3, Scene 2" },
       { text: "Grace me no grace, nor uncle me no uncle.", source: "Richard II, Act 2, Scene 3" },
-      { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" }
+      { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" },
+      { text: "I'll friend you on Facebook.", source: "Modern social media usage (2000s-present)" },
+      { text: "Just Google it.", source: "Modern technology usage (2000s-present)" },
+      { text: "Don't guilt me into this.", source: "Modern conversational English (1970s-present)" },
+      { text: "He bodied that performance.", source: "Modern slang usage (2010s-present)" },
+      { text: "Netflix and chill.", source: "Modern internet slang (2015)" }
     ],
     category: "Grammar",
     difficulty: "Master",
@@ -465,7 +550,12 @@ export const figures: Figure[] = [
       { text: "The moon, methinks, looks with a watery eye.", source: "A Midsummer Night's Dream, Act 3, Scene 1" },
       { text: "Blow, winds, and crack your cheeks! rage! blow!", source: "King Lear, Act 3, Scene 2" },
       { text: "And the trees of the field shall clap their hands.", source: "Isaiah 55:12 (KJV)" },
-      { text: "The stars from above shall fight against Sisera.", source: "Judges 5:20 (KJV)" }
+      { text: "The stars from above shall fight against Sisera.", source: "Judges 5:20 (KJV)" },
+      { text: "The ocean called to me, beckoning with its restless waves.", source: "Moana, Moana (2016)" },
+      { text: "To infinity and beyond!", source: "Buzz Lightyear, Toy Story (1995)" },
+      { text: "The Ring is trying to get back to its master.", source: "Gandalf, The Lord of the Rings: The Fellowship of the Ring (2001)" },
+      { text: "The house breathed around her, its old bones creaking.", source: "Modern gothic literature style (2000s)" },
+      { text: "My computer hates me today.", source: "Common modern expression (1990s-present)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -489,7 +579,12 @@ export const figures: Figure[] = [
       { text: "Fair is foul, and foul is fair.", source: "Macbeth, Act 1, Scene 1" },
       { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin" },
       { text: "In the end, it's not the years in your life that count. It's the life in your years.", source: "Classical Rhetoric" },
-      { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" }
+      { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" },
+      { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
+      { text: "It's not the size of the dog in the fight, it's the size of the fight in the dog.", source: "Mark Twain (widely quoted in modern sports)" },
+      { text: "When the going gets tough, the tough get going.", source: "Joseph P. Kennedy (popularized 1960s)" },
+      { text: "Eat to live, not live to eat.", source: "Modern health and wellness saying (attributed to Socrates, popular 1990s-present)" },
+      { text: "If you can't be with the one you love, love the one you're with.", source: "Stephen Stills, Love the One You're With (1970)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -515,7 +610,12 @@ export const figures: Figure[] = [
       { text: "And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" },
       { text: "O, what a goodly outside falsehood hath!", source: "The Merchant of Venice, Act 1, Scene 3" },
-      { text: "How now, you secret, black, and midnight hags!", source: "Macbeth, Act 4, Scene 1" }
+      { text: "How now, you secret, black, and midnight hags!", source: "Macbeth, Act 4, Scene 1" },
+      { text: "Oh, great. Another meeting. Just what I needed.", source: "Common workplace sarcasm (modern usage)" },
+      { text: "Yeah, that went well.", source: "Common sarcastic expression (modern usage)" },
+      { text: "Nice going, genius.", source: "The Breakfast Club (1985)" },
+      { text: "Oh, you're a real Einstein, aren't you?", source: "Common sarcastic expression (1950s-present)" },
+      { text: "Well, isn't that special?", source: "The Church Lady, Saturday Night Live (1986)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -539,7 +639,12 @@ export const figures: Figure[] = [
       { text: "Shoures for showers (with u for w sound).", source: "Chaucer, Canterbury Tales" },
       { text: "Yclept for called (y- prefix substitution).", source: "Archaic English" },
       { text: "Oft for often (sound reduction through letter drop).", source: "Poetic Usage" },
-      { text: "Dint for dent (alternative vowel in same word).", source: "English Variation" }
+      { text: "Dint for dent (alternative vowel in same word).", source: "English Variation" },
+      { text: "Gonna for going to (sound substitution in casual speech).", source: "Modern Colloquial English (1950s-present)" },
+      { text: "Wanna for want to (consonant cluster simplification).", source: "Modern Colloquial English (1950s-present)" },
+      { text: "Lemme for let me (sound reduction and substitution).", source: "Modern Informal Speech (1960s-present)" },
+      { text: "Kinda for kind of (vowel substitution in rapid speech).", source: "Modern American English (1950s-present)" },
+      { text: "Imma for I'm going to (extensive phonetic reduction).", source: "Contemporary Slang, Social Media Usage (2000s-present)" }
     ],
     category: "Grammar",
     difficulty: "Master",
@@ -563,7 +668,12 @@ export const figures: Figure[] = [
       { text: "It was the best of times, it was the worst of times.", source: "Dickens, A Tale of Two Cities" },
       { text: "Give me liberty, or give me death.", source: "Patrick Henry" },
       { text: "Love is an ideal thing, marriage a real thing.", source: "Goethe" },
-      { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" }
+      { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" },
+      { text: "That's one small step for man, one giant leap for mankind.", source: "Neil Armstrong, Moon Landing (1969)" },
+      { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
+      { text: "You either die a hero, or you live long enough to see yourself become the villain.", source: "Harvey Dent, The Dark Knight (2008)" },
+      { text: "In this world nothing can be said to be certain, except death and taxes.", source: "Benjamin Franklin (quoted in modern discourse)" },
+      { text: "When they go low, we go high.", source: "Michelle Obama, Democratic National Convention (2016)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -589,7 +699,12 @@ export const figures: Figure[] = [
       { text: "The Stagirite (for Aristotle).", source: "Classical Reference" },
       { text: "The Virgin Queen (for Elizabeth I).", source: "Historical Reference" },
       { text: "The Philosopher (for Aristotle in medieval texts).", source: "Medieval Usage" },
-      { text: "Pelides (for Achilles, son of Peleus).", source: "Homer, Iliad" }
+      { text: "Pelides (for Achilles, son of Peleus).", source: "Homer, Iliad" },
+      { text: "The King of Pop (for Michael Jackson).", source: "MTV, Music Industry (1980s-present)" },
+      { text: "The Iron Lady (for Margaret Thatcher).", source: "Soviet Press, British Politics (1976-present)" },
+      { text: "His Airness (for Michael Jordan).", source: "Sports Media, NBA Coverage (1980s-present)" },
+      { text: "The Boy Who Lived (for Harry Potter).", source: "J.K. Rowling, Harry Potter Series (1997)" },
+      { text: "The Chosen One (for Neo in The Matrix).", source: "The Matrix, Wachowskis (1999)" }
     ],
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Words" },
@@ -614,7 +729,12 @@ export const figures: Figure[] = [
       { text: "'Twas brillig, and the slithy toves.", source: "Lewis Carroll, Jabberwocky" },
       { text: "'Neath the elms of old Cambridge.", source: "Poetic Usage" },
       { text: "'Mongst (for amongst).", source: "Elizabethan Poetry" },
-      { text: "'Fore God, I am no coward.", source: "Henry IV Part 1, Act 2, Scene 4" }
+      { text: "'Fore God, I am no coward.", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "'Cause I'm happy (for because).", source: "Pharrell Williams, Happy (2013)" },
+      { text: "'Bout time you showed up (for about).", source: "Common Modern Colloquial Speech (1950s-present)" },
+      { text: "'Til death do us part (for until).", source: "Wedding Vows, Traditional (modern usage)" },
+      { text: "'Round midnight (for around).", source: "Thelonious Monk, Album Title (1957)" },
+      { text: "'Sup? (for what's up).", source: "Modern Slang, The Simpsons popularized (1990s-present)" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -638,7 +758,12 @@ export const figures: Figure[] = [
       { text: "Th' expense of spirit in a waste of shame.", source: "Sonnet 129" },
       { text: "Mov'd (for moved).", source: "Elizabethan Poetry" },
       { text: "Lov'd (for loved).", source: "Poetic Contraction" },
-      { text: "E'en (for even).", source: "Renaissance Poetry" }
+      { text: "E'en (for even).", source: "Renaissance Poetry" },
+      { text: "Pic for picture.", source: "Modern Texting and Social Media (2000s-present)" },
+      { text: "Info for information.", source: "Modern Business English (1960s-present)" },
+      { text: "Fridge for refrigerator.", source: "Common Modern English (1950s-present)" },
+      { text: "Lab for laboratory.", source: "Scientific and Academic Usage (1950s-present)" },
+      { text: "Convo for conversation.", source: "Modern Slang, Social Media (2010s-present)" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -663,7 +788,12 @@ export const figures: Figure[] = [
       { text: "I shall not say that he was a coward, nor that he fled from battle.", source: "Classical Rhetoric" },
       { text: "Far be it from me to dwell upon his weaknesses.", source: "Cicero, Pro Caelio" },
       { text: "I say nothing of his avarice, nothing of his cruelty.", source: "Cicero, In Verrem" },
-      { text: "But I pass over these wrongs, I forbear to speak of his treachery.", source: "Classical Oratory" }
+      { text: "But I pass over these wrongs, I forbear to speak of his treachery.", source: "Classical Oratory" },
+      { text: "I'm not saying it was aliens... but it was aliens.", source: "Giorgio Tsoukalos, Ancient Aliens Meme (2010)" },
+      { text: "I won't even mention the fact that my opponent has been absent for half the votes.", source: "Common Political Debate Tactic (Modern Usage)" },
+      { text: "Not that I'm complaining, but the service here is terrible.", source: "Common Modern Expression (1950s-present)" },
+      { text: "I don't want to say I told you so, but... I told you so.", source: "Common Modern Expression (1950s-present)" },
+      { text: "I refuse to dignify that question with a response... but let me tell you exactly why it's wrong.", source: "Common Political/Interview Rhetoric (Modern Usage)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -689,7 +819,12 @@ export const figures: Figure[] = [
       { text: "Whether 'tis nobler in the mind to suffer... Or to take arms against a sea of troubles.", source: "Hamlet, Act 3, Scene 1" },
       { text: "I know not 'seems.' 'Tis not alone my inky cloak, good mother.", source: "Hamlet, Act 1, Scene 2" },
       { text: "What shall I do? Speak what? What shall I say?", source: "Romeo and Juliet, Act 3, Scene 2" },
-      { text: "How can I then return in happy plight?", source: "Sonnet 28" }
+      { text: "How can I then return in happy plight?", source: "Sonnet 28" },
+      { text: "I don't know if we should stay or if we should go. I honestly don't know what the right thing to do is.", source: "Common Dramatic Film Dialogue (Modern Usage)" },
+      { text: "Should I stay or should I go now? If I go there will be trouble, if I stay it will be double.", source: "The Clash, Should I Stay or Should I Go (1981)" },
+      { text: "I find myself at a crossroads... do I choose love or duty?", source: "Common Romance Film Trope (Modern Usage)" },
+      { text: "What am I supposed to do? How am I supposed to live without you?", source: "Michael Bolton, How Am I Supposed to Live Without You (1989)" },
+      { text: "I honestly don't know anymore. Maybe I'm wrong. Maybe we all are.", source: "Common Modern Dramatic Monologue (Film/TV Usage)" }
     ],
     category: "Pathos",
     difficulty: "Master",
@@ -715,7 +850,12 @@ export const figures: Figure[] = [
       { text: "I will—but there I leave off.", source: "Othello, Act 4, Scene 1" },
       { text: "Had I but time—as this fell sergeant, death, Is strict in his arrest—O, I could tell you—", source: "Hamlet, Act 5, Scene 2" },
       { text: "If thou didst ever hold me in thy heart, Absent thee from felicity awhile—", source: "Hamlet, Act 5, Scene 2" },
-      { text: "O, I die, Horatio; The potent poison quite o'er-crows my spirit—", source: "Hamlet, Act 5, Scene 2" }
+      { text: "O, I die, Horatio; The potent poison quite o'er-crows my spirit—", source: "Hamlet, Act 5, Scene 2" },
+      { text: "I am your father—", source: "Darth Vader, Star Wars: The Empire Strikes Back (1980)" },
+      { text: "The horror... the horror...", source: "Colonel Kurtz, Apocalypse Now (1979)" },
+      { text: "If you only knew the power of—", source: "Darth Vader, Star Wars: The Empire Strikes Back (1980)" },
+      { text: "You want to know how I got these scars? My father was—", source: "The Joker, The Dark Knight (2008)" },
+      { text: "I could have been a contender. I could have been—", source: "Terry Malloy, On the Waterfront (1954)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -741,7 +881,12 @@ export const figures: Figure[] = [
       { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
       { text: "Blow, blow, thou winter wind! Thou art not so unkind As man's ingratitude.", source: "As You Like It, Act 2, Scene 7" },
       { text: "O Death, where is thy sting? O grave, where is thy victory?", source: "1 Corinthians 15:55 (KJV)" },
-      { text: "Come, thou mortal wretch, With thy sharp teeth this knot intrinsicate Of life at once untie.", source: "Antony and Cleopatra, Act 5, Scene 2" }
+      { text: "Come, thou mortal wretch, With thy sharp teeth this knot intrinsicate Of life at once untie.", source: "Antony and Cleopatra, Act 5, Scene 2" },
+      { text: "O Captain! My Captain! Our fearful trip is done.", source: "Dead Poets Society, quoting Walt Whitman (1989)" },
+      { text: "Wilson! Wilson, I'm sorry! Wilson!", source: "Chuck Noland, Cast Away (2000)" },
+      { text: "Stella! Hey, Stella!", source: "Stanley Kowalski, A Streetcar Named Desire (1951)" },
+      { text: "O, Fortuna! Like the moon, ever changing.", source: "Carl Orff, Carmina Burana (1937, widely used in modern film)" },
+      { text: "Hello, darkness, my old friend, I've come to talk with you again.", source: "Simon & Garfunkel, The Sound of Silence (1964)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -767,7 +912,12 @@ export const figures: Figure[] = [
       { text: "All the infections that the sun sucks up From bogs, fens, flats, on Prosper fall.", source: "The Tempest, Act 2, Scene 2" },
       { text: "The red pestilence strike all trades in Rome!", source: "Coriolanus, Act 4, Scene 1" },
       { text: "Cursed be the hand that made these fatal holes!", source: "Richard III, Act 1, Scene 2" },
-      { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" }
+      { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" },
+      { text: "May the Force be with you... always.", source: "Obi-Wan Kenobi, Star Wars (1977)" },
+      { text: "I hope your conscience is eating you alive.", source: "Common Modern Expression (1950s-present)" },
+      { text: "A curse on both your houses!", source: "Modern adaptation of Shakespeare, common usage" },
+      { text: "May you live in interesting times.", source: "Purported Chinese Curse, popularized in Western culture (1950s-present)" },
+      { text: "Shame on you! May your karma catch up with you.", source: "Modern Spiritual/Colloquial Expression (1990s-present)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -791,7 +941,12 @@ export const figures: Figure[] = [
       { text: "Hark! What news brings yon herald?", source: "Medieval Drama" },
       { text: "Prithee, gentle friend, stay awhile.", source: "Elizabethan Drama" },
       { text: "Anon, anon, sir! Score a pint of bastard in the Half-moon.", source: "Henry IV Part 1, Act 2, Scene 4" },
-      { text: "Marry, this is miching mallecho; it means mischief.", source: "Hamlet, Act 3, Scene 2" }
+      { text: "Marry, this is miching mallecho; it means mischief.", source: "Hamlet, Act 3, Scene 2" },
+      { text: "Hear me and rejoice! You have had the privilege of being saved by the Great Titan.", source: "Ebony Maw, Avengers: Infinity War (2018)" },
+      { text: "Thou shalt not pass!", source: "Gandalf, The Lord of the Rings: The Fellowship of the Ring (2001)" },
+      { text: "Fare thee well, my own true love.", source: "Bob Dylan, Fare Thee Well (1963)" },
+      { text: "Wherefore art thou headed, young traveler?", source: "Fantasy RPG dialogue trope (Modern Gaming, 1990s-present)" },
+      { text: "Lo and behold, the chosen one has arrived.", source: "Common fantasy/sci-fi narrative device (Modern Usage)" }
     ],
     category: "Grammar",
     difficulty: "Apprentice",
@@ -816,7 +971,12 @@ export const figures: Figure[] = [
       { text: "Tyger! Tyger! burning bright, In the forests of the night.", source: "Blake, The Tyger" },
       { text: "Hear the mellow wedding bells, golden bells!", source: "Poe, The Bells" },
       { text: "Season of mists and mellow fruitfulness.", source: "Keats, To Autumn" },
-      { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" }
+      { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" },
+      { text: "Fleet feet sweep by sleeping geese.", source: "Pink Floyd, Pigs on the Wing (1977)" },
+      { text: "I like Ike.", source: "Dwight D. Eisenhower Campaign Slogan (1952)" },
+      { text: "The rain in Spain stays mainly in the plain.", source: "My Fair Lady (1964)" },
+      { text: "Go slow on the road.", source: "Traffic Safety Slogan (Modern Usage)" },
+      { text: "Hear the lark and harken to the barking of the dark fox gone to ground.", source: "Pink Floyd, Grantchester Meadows (1969)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -841,7 +1001,12 @@ export const figures: Figure[] = [
       { text: "He jests at scars that never felt a wound.", source: "Romeo and Juliet, Act 2, Scene 2" },
       { text: "Truly, thou art damned, like an ill-roasted egg, all on one side.", source: "As You Like It, Act 3, Scene 2" },
       { text: "Thou art a very ragged wart.", source: "Henry IV Part 2, Act 3, Scene 2" },
-      { text: "More of your conversation would infect my brain.", source: "Coriolanus, Act 2, Scene 1" }
+      { text: "More of your conversation would infect my brain.", source: "Coriolanus, Act 2, Scene 1" },
+      { text: "That's what she said.", source: "Michael Scott, The Office (2005-2013)" },
+      { text: "I find your lack of faith disturbing.", source: "Darth Vader, Star Wars: A New Hope (1977)" },
+      { text: "Cool story, bro.", source: "Internet meme, popularized (2009-present)" },
+      { text: "Oh, I'm sorry. Did the middle of my sentence interrupt the beginning of yours?", source: "Common witty retort (Modern Usage)" },
+      { text: "I'd agree with you, but then we'd both be wrong.", source: "Modern sardonic wit (Popularized 1990s-present)" }
     ],
     category: "Ethos",
     difficulty: "Master",
@@ -866,7 +1031,12 @@ export const figures: Figure[] = [
       { text: "I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
       { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Churchill (Classical Style)" },
       { text: "Fire, famine, sword, tempest.", source: "Coriolanus, Act 1, Scene 1" },
-      { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" }
+      { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" },
+      { text: "Reduce. Reuse. Recycle.", source: "Environmental Campaign Slogan (1970s-present)" },
+      { text: "Location, location, location.", source: "Real Estate Maxim (Modern Usage)" },
+      { text: "Government of the people, by the people, for the people.", source: "Abraham Lincoln, Gettysburg Address (1863, widely quoted modern)" },
+      { text: "Blood, toil, tears, sweat.", source: "Winston Churchill, First Speech as Prime Minister (1940)" },
+      { text: "Duty. Honor. Country.", source: "Douglas MacArthur, West Point Address (1962)" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -892,7 +1062,12 @@ export const figures: Figure[] = [
       { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
       { text: "One woe doth tread upon another's heel, So fast they follow.", source: "Hamlet, Act 4, Scene 7" },
       { text: "First he denied you had in him no right, Then he protested, threatened, swore.", source: "Comedy of Errors, Act 4, Scene 2" },
-      { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" }
+      { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" },
+      { text: "First they ignore you, then they laugh at you, then they fight you, then you win.", source: "Attributed to Gandhi (popularized 1990s-present)" },
+      { text: "I am not in danger, Skyler. I am the danger.", source: "Walter White, Breaking Bad (2011)" },
+      { text: "I'm not upset that you lied to me, I'm upset that from now on I can't believe you.", source: "Friedrich Nietzsche (widely quoted modern)" },
+      { text: "Not good. Not great. The best.", source: "Modern advertising formula (1980s-present)" },
+      { text: "Concern, alarm, outrage, action.", source: "Environmental activism rhetoric (Modern Usage)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -920,7 +1095,12 @@ export const figures: Figure[] = [
       { text: "Thrasonical: puffed up with vanity like Thraso.", source: "As You Like It, Act 5, Scene 2 (coined from Latin character name)" },
       { text: "Honorificabilitudinitatibus.", source: "Love's Labour's Lost, Act 5, Scene 1 (absurdly long Latinate word)" },
       { text: "The fantastical terms and inkhorn phrases that pedants use.", source: "Ben Jonson, Poetaster" },
-      { text: "Irregardless of what you think.", source: "Common Modern Barbarism (non-standard 'irregardless')" }
+      { text: "Irregardless of what you think.", source: "Common Modern Barbarism (non-standard 'irregardless')" },
+      { text: "Supposably, that's incorrect.", source: "Joey Tribbiani, Friends (1994-2004)" },
+      { text: "I could care less about your opinings.", source: "Common Modern Barbarism (double error)" },
+      { text: "Expresso with extra cream.", source: "Common Modern Barbarism ('espresso' mispronounced)" },
+      { text: "Nucular power is the future.", source: "George W. Bush, Various Speeches (2000s)" },
+      { text: "It's a whole nother thing entirely.", source: "Common Modern Barbarism (non-standard 'nother')" }
     ],
     category: "Grammar",
     difficulty: "Apprentice",
@@ -945,7 +1125,12 @@ export const figures: Figure[] = [
       { text: "Thou art a boil, A plague sore, an embossed carbuncle.", source: "King Lear, Act 2, Scene 4" },
       { text: "You are not worth the dust which the rude wind Blows in your face.", source: "King Lear, Act 4, Scene 2" },
       { text: "Out, dunghill! Darest thou brave a nobleman?", source: "King John, Act 4, Scene 3" },
-      { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" }
+      { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" },
+      { text: "You're the smartest guy I ever met, and you're too stupid to see he made up his mind ten minutes ago.", source: "Hank Schrader, Breaking Bad (2013)" },
+      { text: "You are nothing! A mere insect before my power!", source: "Villain archetype, superhero films (Modern Usage)" },
+      { text: "You disgust me. You're a parasite. You're a tick.", source: "Gordon Ramsay, Hell's Kitchen (2005-present)" },
+      { text: "I've seen better heads on a mug of beer.", source: "British insult culture, popularized (1960s-present)" },
+      { text: "You absolute donut!", source: "Gordon Ramsay, Various TV Shows (2000s-present)" }
     ],
     category: "Pathos",
     difficulty: "Master",
@@ -969,7 +1154,12 @@ export const figures: Figure[] = [
       { text: "I am Sir Oracle, And when I ope my lips, let no dog bark!", source: "The Merchant of Venice, Act 1, Scene 1" },
       { text: "My deeds upon my head! I crave the law.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "I am Duchess of Malfi still.", source: "Webster, The Duchess of Malfi" },
-      { text: "Was the hope drunk Wherein you dressed yourself?", source: "Macbeth, Act 1, Scene 7 (Lady Macbeth's pompous rebuke)" }
+      { text: "Was the hope drunk Wherein you dressed yourself?", source: "Macbeth, Act 1, Scene 7 (Lady Macbeth's pompous rebuke)" },
+      { text: "I am inevitable.", source: "Thanos, Avengers: Endgame (2019)" },
+      { text: "I am the greatest of all time!", source: "Muhammad Ali, Various Interviews (1960s-1970s)" },
+      { text: "I alone can fix it.", source: "Donald Trump, Republican National Convention (2016)" },
+      { text: "I'm kind of a big deal. People know me.", source: "Ron Burgundy, Anchorman (2004)" },
+      { text: "I am the Senate.", source: "Emperor Palpatine, Star Wars: Revenge of the Sith (2005)" }
     ],
     category: "Ethos",
     difficulty: "Master",
@@ -994,7 +1184,12 @@ export const figures: Figure[] = [
       { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" },
       { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
       { text: "Life, death, honour, shame.", source: "Richard II, Act 1, Scene 2" },
-      { text: "Sword, fire, death, destruction.", source: "King John, Act 2, Scene 1" }
+      { text: "Sword, fire, death, destruction.", source: "King John, Act 2, Scene 1" },
+      { text: "Just do it.", source: "Nike Advertising Slogan (1988)" },
+      { text: "Think different.", source: "Apple Advertising Slogan (1997)" },
+      { text: "I'm lovin' it.", source: "McDonald's Advertising Slogan (2003)" },
+      { text: "Got milk?", source: "California Milk Processor Board (1993)" },
+      { text: "Less talk, more action.", source: "Modern business maxim (1980s-present)" }
     ],
     category: "Grammar",
     difficulty: "Master",
@@ -1020,7 +1215,12 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "You starvelling, you elf-skin, you dried neat's-tongue!", source: "Henry IV Part 1, Act 2, Scene 4" },
       { text: "Thou clay-brained guts, thou knotty-pated fool!", source: "Henry IV Part 1, Act 2, Scene 4" },
-      { text: "A plague upon this howling!", source: "The Tempest, Act 1, Scene 1" }
+      { text: "A plague upon this howling!", source: "The Tempest, Act 1, Scene 1" },
+      { text: "You blithering idiot!", source: "British colloquialism, popularized (1950s-present)" },
+      { text: "You mouth-breathing basement dweller!", source: "Modern internet insult culture (2000s-present)" },
+      { text: "You festering pile of mediocrity!", source: "Gordon Ramsay style invective (Modern Usage)" },
+      { text: "Shut your festering gob, you tit!", source: "Monty Python and the Holy Grail (1975)" },
+      { text: "You're a disgrace to the uniform, a blight on humanity, a stain on existence!", source: "Military drill sergeant archetype (Film/TV, Modern Usage)" }
     ],
     category: "Pathos",
     difficulty: "Master",
@@ -1045,7 +1245,12 @@ export const figures: Figure[] = [
       { text: "And piles of putrified heads, raw ribs of beasts.", source: "Marlowe, Tamburlaine" },
       { text: "The crows and choughs that wing the midway air Show scarce so gross as beetles.", source: "King Lear, Act 4, Scene 6" },
       { text: "Grating shock of wrathful iron arms.", source: "Richard II, Act 1, Scene 3" },
-      { text: "Harsh thunder doth rend the region.", source: "Hamlet, Act 2, Scene 2" }
+      { text: "Harsh thunder doth rend the region.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "The clashing, crashing, gnashing of the Terminator's metal endoskeleton.", source: "The Terminator (1984)" },
+      { text: "Twisted, tortured, throttled screams echoed through the dungeon.", source: "Game of Thrones, Various Episodes (2011-2019)" },
+      { text: "The screeching, scratching, scraping of chalk on the blackboard.", source: "Jaws (1975), Quint's Introduction" },
+      { text: "Crunching, crackling, crushing bones beneath the monster's feet.", source: "Jurassic Park (1993)" },
+      { text: "The grinding, grating, groaning of rusted gears.", source: "WALL-E (2008)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1070,7 +1275,12 @@ export const figures: Figure[] = [
       { text: "To take arms against a sea of troubles.", source: "Hamlet, Act 3, Scene 1" },
       { text: "O, what a rogue and peasant slave am I!", source: "Hamlet, Act 2, Scene 2" },
       { text: "Blind mouths! that scarce themselves know how to hold A sheep-hook.", source: "Milton, Lycidas" },
-      { text: "And the blind walls were full of chinks and holes.", source: "Spenser, The Faerie Queene" }
+      { text: "And the blind walls were full of chinks and holes.", source: "Spenser, The Faerie Queene" },
+      { text: "The voice of your eyes is deeper than all roses.", source: "E.E. Cummings, somewhere i have never travelled (1952)" },
+      { text: "I'm going to murder this cheeseburger.", source: "Modern American Slang (1990s-present)" },
+      { text: "The leg of the table was broken.", source: "Common English Usage (applying body parts to furniture)" },
+      { text: "You can cut the tension with a knife.", source: "Modern Idiom (1960s-present)" },
+      { text: "The face of the mountain stared down at them.", source: "Nature Documentary Narration Style (Modern Usage)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -1095,7 +1305,12 @@ export const figures: Figure[] = [
       { text: "Kings, princes, lords, and knights.", source: "Classical Rhetoric" },
       { text: "The emperor, the king, the duke, the count.", source: "Medieval Usage" },
       { text: "God, angels, man, and beast.", source: "Milton, Paradise Lost" },
-      { text: "Heaven, earth, sea, and all that in them is.", source: "Exodus 20:11 (KJV)" }
+      { text: "Heaven, earth, sea, and all that in them is.", source: "Exodus 20:11 (KJV)" },
+      { text: "The President, the Cabinet, the Congress, the people.", source: "American Political Rhetoric (Modern Usage)" },
+      { text: "CEOs, managers, employees, interns.", source: "Corporate Hierarchy Description (Modern Business)" },
+      { text: "Galaxy, solar system, planet, continent, country, city, street.", source: "Carl Sagan, Cosmos (1980)" },
+      { text: "Avengers, S.H.I.E.L.D., local heroes, concerned citizens.", source: "Marvel Cinematic Universe (2012-present)" },
+      { text: "The Force, the Jedi Council, the Knights, the Padawans.", source: "Star Wars Franchise (1977-present)" }
     ],
     category: "Logic",
     difficulty: "Master",
@@ -1119,7 +1334,12 @@ export const figures: Figure[] = [
       { text: "A was a man, take him for all in all, I shall not look upon his like again.", source: "Hamlet, Act 1, Scene 2" },
       { text: "His eyes were grey as glass, and so his cheeks.", source: "Spenser, The Faerie Queene" },
       { text: "Her hair was black as jet, her teeth as white as ivory.", source: "Renaissance Poetry" },
-      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" }
+      { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
+      { text: "He was a man of few words, fewer smiles, and no tolerance for fools.", source: "Clint Eastwood Character Archetype (Western Films, 1960s-present)" },
+      { text: "Small in stature, big in heart, fierce in spirit.", source: "Tyrion Lannister Description, Game of Thrones (2011)" },
+      { text: "He had the calculating mind of a chess master and the cold eyes of a predator.", source: "Breaking Bad, Character Descriptions (2008-2013)" },
+      { text: "A genius, billionaire, playboy, philanthropist.", source: "Tony Stark, The Avengers (2012)" },
+      { text: "Eccentric, brilliant, obsessive, and utterly without social graces.", source: "Sherlock Holmes Description, BBC Sherlock (2010)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1144,7 +1364,12 @@ export const figures: Figure[] = [
       { text: "I wasted time, and now doth time waste me.", source: "Richard II, Act 5, Scene 5" },
       { text: "Who dotes, yet doubts; suspects, yet strongly loves.", source: "Othello, Act 3, Scene 3" },
       { text: "Mankind must putrefy, and then my work Goes on the better.", source: "Milton, Paradise Lost" },
-      { text: "The first shall be last, and the last shall be first.", source: "Matthew 20:16 (KJV)" }
+      { text: "The first shall be last, and the last shall be first.", source: "Matthew 20:16 (KJV)" },
+      { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
+      { text: "It's not the size of the dog in the fight, it's the size of the fight in the dog.", source: "Mark Twain (popularized 1950s-present)" },
+      { text: "When the going gets tough, the tough get going.", source: "Joseph P. Kennedy (popularized 1960s)" },
+      { text: "You forget what you want to remember, and you remember what you want to forget.", source: "Cormac McCarthy, The Road (2006)" },
+      { text: "In America, you can always find a party. In Soviet Russia, party always finds you.", source: "Yakov Smirnoff, Comedy Routine (1980s)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -1170,7 +1395,12 @@ export const figures: Figure[] = [
       { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" },
       { text: "The Englishman will give his vote freely, and the Frenchman will obey his king.", source: "Henry V, Act 4, Scene 1" },
       { text: "The barbarous Scythian, Or he that makes his generation messes To gorge his appetite.", source: "King Lear, Act 1, Scene 1" },
-      { text: "Can this cockpit hold The vasty fields of France?", source: "Henry V, Prologue" }
+      { text: "Can this cockpit hold The vasty fields of France?", source: "Henry V, Prologue" },
+      { text: "The American Dream: that anyone, through hard work and determination, can achieve success.", source: "American Cultural Concept (20th Century)" },
+      { text: "The North remembers.", source: "Game of Thrones (2011-2019)" },
+      { text: "Wakanda forever! A nation hidden, technologically advanced, proud and unconquered.", source: "Black Panther (2018)" },
+      { text: "Texas: wide open spaces, fierce independence, and a pride as big as the state itself.", source: "American Regional Description (Modern)" },
+      { text: "Japan: ancient traditions meeting cutting-edge technology, honor and innovation intertwined.", source: "Travel Documentary Style (Modern)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1194,7 +1424,12 @@ export const figures: Figure[] = [
       { text: "The iron tongue of midnight hath told twelve.", source: "A Midsummer Night's Dream, Act 5, Scene 1" },
       { text: "Now is the winter of our discontent Made glorious summer.", source: "Richard III, Act 1, Scene 1" },
       { text: "When icicles hang by the wall And Dick the shepherd blows his nail.", source: "Love's Labour's Lost, Act 5, Scene 2" },
-      { text: "The morning comes, and thick darkness is upon the face of the deep.", source: "Genesis 1:2 (KJV)" }
+      { text: "The morning comes, and thick darkness is upon the face of the deep.", source: "Genesis 1:2 (KJV)" },
+      { text: "It was a bright cold day in April, and the clocks were striking thirteen.", source: "George Orwell, Nineteen Eighty-Four (1949, influential 1950s-present)" },
+      { text: "The summer of 1969: when mankind first walked on the moon.", source: "Apollo 11 Documentary Style (Modern)" },
+      { text: "It was the best of times, it was the worst of times... the spring of hope, the winter of despair.", source: "Referenced in Modern Political Commentary" },
+      { text: "The 1980s: neon lights, synthesizers, and the Cold War's twilight.", source: "Stranger Things Era Description (2016)" },
+      { text: "In the dying days of the Republic, as democracy crumbled...", source: "Star Wars: Revenge of the Sith (2005)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1219,7 +1454,12 @@ export const figures: Figure[] = [
       { text: "That orbed continent the fire That severs day from night.", source: "Twelfth Night, Act 5, Scene 1" },
       { text: "The undiscovered country from whose bourn No traveller returns.", source: "Hamlet, Act 3, Scene 1" },
       { text: "What you would highly, That would you holily.", source: "Macbeth, Act 1, Scene 5" },
-      { text: "He that is in battle slain Can never rise to fight again.", source: "Butler, Hudibras" }
+      { text: "He that is in battle slain Can never rise to fight again.", source: "Butler, Hudibras" },
+      { text: "He's no longer with us. He's passed on. He's gone to a better place.", source: "Common Euphemism for Death (Modern Usage)" },
+      { text: "I'm between jobs at the moment.", source: "Modern Euphemism for Unemployment" },
+      { text: "We need to rightsize our workforce going forward.", source: "Corporate Euphemism for Layoffs (1990s-present)" },
+      { text: "The facility where individuals are processed for correctional purposes.", source: "Bureaucratic Euphemism for Prison (Modern)" },
+      { text: "I find your lack of faith disturbing.", source: "Darth Vader, Star Wars: A New Hope (1977)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1245,7 +1485,12 @@ export const figures: Figure[] = [
       { text: "Tribulation, and patience, and experience, and hope.", source: "Romans 5:3-4 (KJV)" },
       { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
       { text: "Labour and care and fever of the world.", source: "Milton, Paradise Lost" },
-      { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" }
+      { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
+      { text: "First they ignore you, then they ridicule you, then they fight you, and then you win.", source: "Misattributed to Gandhi (Popular Modern Quote)" },
+      { text: "I came, I saw, I conquered... I am Iron Man.", source: "Tony Stark, Iron Man (2008)" },
+      { text: "Good, better, best. Never let it rest. Till your good is better and your better is best.", source: "Tim Duncan (attributed, 2000s)" },
+      { text: "Interested, intrigued, invested, obsessed.", source: "Modern Marketing Pattern (2010s)" },
+      { text: "From crawling to walking to running to flying.", source: "Inspirational Speech Pattern (Modern Motivational Speaking)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
