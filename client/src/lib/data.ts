@@ -2465,7 +2465,9 @@ export const figures: Figure[] = [
       { text: "What's in a name?", source: "Romeo and Juliet, Act 2, Scene 2" },
       { text: "If you prick us, do we not bleed?", source: "The Merchant of Venice, Act 3, Scene 1" },
       { text: "Who would fardels bear, To grunt and sweat under a weary life?", source: "Hamlet, Act 3, Scene 1" },
-      { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" }
+      { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" },
+      { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" },
+      { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -4741,32 +4743,6 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
-    id: "rhetorical_question",
-    name: "Rhetorical Question (Erotema)",
-    pronunciation: "ri-tor-i-kuh l kwes-chuh n",
-    definition: "Same as Erotema: asking a question not for an answer but to assert or deny something. This is the modern English term for what Peacham and classical rhetoricians call Erotema.",
-    etymology: "Greek: erotema (question)",
-    example: "If you prick us, do we not bleed?",
-    exampleSource: "The Merchant of Venice, Act 3, Scene 1",
-    additionalExamples: [
-      { text: "Who is here so base that would be a bondman?", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "What is a man, If his chief good and market of his time Be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
-      { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" },
-      { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" }
-    ],
-    category: "Pathos",
-    difficulty: "Apprentice",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Erotema' among figures of interrogation" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Questioner'" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
-      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
     ]
   },
   // S
