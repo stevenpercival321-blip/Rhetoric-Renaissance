@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
 import { playCelebrationSound } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,9 @@ export default function Quiz() {
   // Battle Mockup State
   const [opponentName, setOpponentName] = useState("Unknown Scholar");
   const [opponentAnswered, setOpponentAnswered] = useState(false);
+  
+  // Settings
+  const [showExplanations, setShowExplanations] = useState(true);
   
   // Get figures that are due for review (only for authenticated users)
   const dueFigureIds = useMemo(() => {
@@ -389,6 +393,21 @@ export default function Quiz() {
                 )}
             </div>
 
+            <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                    <Info className="w-4 h-4 text-muted-foreground" />
+                    <Label htmlFor="show-explanations" className="text-base font-serif cursor-pointer">
+                        Show explanations after each answer
+                    </Label>
+                </div>
+                <Switch
+                    id="show-explanations"
+                    checked={showExplanations}
+                    onCheckedChange={setShowExplanations}
+                    data-testid="switch-show-explanations"
+                />
+            </div>
+
             <Button size="lg" className="w-full text-lg font-serif h-12" onClick={startQuiz}>
                 Commence Challenge
             </Button>
@@ -539,9 +558,11 @@ export default function Quiz() {
                 <CardFooter className="bg-paper/80 border-t border-stone-200 p-4 flex-col gap-4 animate-in slide-in-from-bottom-2">
                     {selectedAnswer ? (
                         <div className="text-center space-y-4 w-full">
-                          <p className="text-stone-700 font-serif">
-                            <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
-                          </p>
+                          {showExplanations && (
+                            <p className="text-stone-700 font-serif">
+                              <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
+                            </p>
+                          )}
                           <Button 
                             onClick={goToNextQuestion}
                             className="font-serif"
