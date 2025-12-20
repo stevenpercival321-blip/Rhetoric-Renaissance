@@ -4781,7 +4781,7 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "I am a man More sinn'd against than sinning.", source: "King Lear, Act 3, Scene 2" },
-      { text: "O wonderful, wonderful, and most wonderful wonderful!", source: "As You Like It, Act 3, Scene 2" },
+      { text: "O, what a goodly outside falsehood hath!", source: "The Merchant of Venice, Act 1, Scene 3" },
       { text: "Et tu, Brute?", source: "Julius Caesar, Act 3, Scene 1" }
     ],
     category: "Ethos",
