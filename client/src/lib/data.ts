@@ -2667,9 +2667,9 @@ export const figures: Figure[] = [
     example: "Aesop's Fables",
     exampleSource: "Classical Tradition",
     additionalExamples: [
-      { text: "The Lion and the Mouse teaches that kindness is never wasted.", source: "Aesop's Fables" },
-      { text: "The Fox and the Grapes: 'They are probably sour anyway.'", source: "Aesop's Fables" },
-      { text: "The Tortoise and the Hare: slow and steady wins the race.", source: "Aesop's Fables" },
+      { text: "The Lion and the Mouse teaches that kindness is never wasted.", source: "Aesop (6th century BC)" },
+      { text: "The Fox and the Grapes: 'They are probably sour anyway.'", source: "Aesop (6th century BC)" },
+      { text: "The Tortoise and the Hare: slow and steady wins the race.", source: "Aesop (6th century BC)" },
       { text: "The belly and the members of the body fell into contention.", source: "Coriolanus, Act 1, Scene 1" }
     ],
     category: "Rhetoric",
