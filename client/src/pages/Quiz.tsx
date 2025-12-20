@@ -56,6 +56,9 @@ export default function Quiz() {
   // Settings
   const [showExplanations, setShowExplanations] = useState(true);
   
+  // Track randomly selected examples for each question
+  const [selectedExamples, setSelectedExamples] = useState<{text: string, source: string}[]>([]);
+  
   // Get figures that are due for review (only for authenticated users)
   const dueFigureIds = useMemo(() => {
     if (!isAuthenticated) return new Set<string>();
@@ -149,7 +152,17 @@ export default function Quiz() {
     // Shuffle the selected questions so due figures aren't all at the start
     const shuffledQuestions = selectedFigures.sort(() => 0.5 - Math.random());
     
+    // For each question, randomly select an example from main example + additionalExamples
+    const examples = shuffledQuestions.map(figure => {
+      const allExamples = [
+        { text: figure.example, source: figure.exampleSource },
+        ...(figure.additionalExamples || [])
+      ];
+      return allExamples[Math.floor(Math.random() * allExamples.length)];
+    });
+    
     setQuizQuestions(shuffledQuestions);
+    setSelectedExamples(examples);
     setCurrentQuestionIndex(0);
     setScore(0);
     setOpponentScore(0);
@@ -525,9 +538,9 @@ export default function Quiz() {
                 Which figure is used here?
               </CardTitle>
               <blockquote className="text-2xl md:text-3xl font-serif italic text-foreground leading-relaxed px-4 md:px-12">
-                "{currentFigure?.example}"
+                "{selectedExamples[currentQuestionIndex]?.text || currentFigure?.example}"
               </blockquote>
-              <p className="text-sm text-muted-foreground mt-6 font-medium">— {currentFigure?.exampleSource}</p>
+              <p className="text-sm text-muted-foreground mt-6 font-medium">— {selectedExamples[currentQuestionIndex]?.source || currentFigure?.exampleSource}</p>
             </CardHeader>
             
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-white/40">
