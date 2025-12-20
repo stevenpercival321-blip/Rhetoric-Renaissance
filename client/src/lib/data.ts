@@ -439,7 +439,7 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "I'll unhair thy head.", source: "Antony and Cleopatra, Act 2, Scene 5" },
       { text: "Lord Angelo dukes it well in his absence.", source: "Measure for Measure, Act 3, Scene 2" },
-      { text: "But me no buts.", source: "Traditional Rhetoric" },
+      { text: "Grace me no grace, nor uncle me no uncle.", source: "Richard II, Act 2, Scene 3" },
       { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" }
     ],
     category: "Grammar",
@@ -1817,7 +1817,7 @@ export const figures: Figure[] = [
       { text: "We was robbed!", source: "Boxing Manager Joe Jacobs, 1932" },
       { text: "Curiouser and curiouser!", source: "Alice's Adventures in Wonderland, Lewis Carroll" },
       { text: "I'll queen it no inch farther.", source: "The Winter's Tale, Act 4, Scene 4" },
-      { text: "But me no buts.", source: "Common Shakespearean construction" },
+      { text: "Grace me no grace, nor uncle me no uncle.", source: "Richard II, Act 2, Scene 3" },
       { text: "Got Milk?", source: "California Milk Processor Board, 1993 (omits auxiliary verb)" },
       { text: "Strong you are. Wise you have become.", source: "Yoda, Star Wars: Return of the Jedi" },
       { text: "We wants it, we needs it.", source: "Gollum, The Lord of the Rings" }
