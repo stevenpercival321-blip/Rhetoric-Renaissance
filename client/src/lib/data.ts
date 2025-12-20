@@ -31,7 +31,7 @@ export const figures: Figure[] = [
     id: "abominatio",
     name: "Abominatio",
     pronunciation: "uh-bom-uh-nay-she-oh",
-    definition: "A figure of speech expressing detestation or hatred of something or someone.",
+    definition: "A figure of speech expressing detestation or hatred of something or someone. Peacham classes this among the figures of exclamation, noting it serveth when the speaker is moved by strong indignation to express abhorrence of wickedness or villainy.",
     etymology: "Latin: abominari (to deprecate as an ill omen)",
     example: "Out, damned spot! out, I say!",
     exampleSource: "Macbeth, Act 5, Scene 1",
@@ -46,13 +46,20 @@ export const figures: Figure[] = [
       { text: "O, most wicked speed, to post with such dexterity to incestuous sheets!", source: "Hamlet, Act 1, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of exclamation expressing hatred" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "accumulation",
     name: "Accumulation (Congeries)",
     pronunciation: "uh-kyoo-myuh-lay-shun",
-    definition: "Heaping up praise or accusation to emphasize a point.",
+    definition: "Heaping up praise or accusation to emphasize a point by gathering many words or phrases of similar import together. Peacham terms this 'Congeries' and notes it serveth to amplify by heaping together diverse words signifying the same thing, making the matter seem greater than it is.",
     etymology: "Latin: accumulare (to heap up)",
     example: "A snapper-up of unconsidered trifles.",
     exampleSource: "The Winter's Tale, Act 4, Scene 3",
@@ -63,13 +70,21 @@ export const figures: Figure[] = [
       { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Congeries' under figures of amplification" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "acyrologia",
     name: "Acyrologia",
     pronunciation: "a-si-ruh-loh-jee-uh",
-    definition: "An incorrect or unrefined use of words; malapropism.",
+    definition: "An incorrect or unrefined use of words; malapropism. Peacham places this among vices of speech rather than ornaments, noting it occurreth when one useth an improper or unfit word for the proper and fit word, either through ignorance or for comic effect.",
     etymology: "Greek: a (not) + kyros (authority) + logos (word)",
     example: "Our watch, sir, have indeed comprehended two auspicious persons.",
     exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
@@ -79,13 +94,20 @@ export const figures: Figure[] = [
       { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2 (nonsensical grammar)" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed among vices of speech" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "adynaton",
     name: "Adynaton",
     pronunciation: "a-din-uh-ton",
-    definition: "A declaration of impossibility, usually in terms of exaggerated hyperbole.",
+    definition: "A declaration of impossibility, usually in terms of exaggerated hyperbole. This figure is related to Peacham's treatment of Hyperbole, being an extreme form thereof wherein the speaker declareth something utterly impossible to emphasize the point most forcefully.",
     etymology: "Greek: adynatos (impossible)",
     example: "I had rather be a toad, / And live upon the vapour of a dungeon...",
     exampleSource: "Othello, Act 3, Scene 3",
@@ -96,13 +118,21 @@ export const figures: Figure[] = [
       { text: "When the sky falls, we shall catch larks.", source: "Erasmus, Adagia (proverb of impossibility)" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Hyperbole as extreme exaggeration" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Curtius, Ernst Robert. European Literature and the Latin Middle Ages (1953)"
+    ]
   },
   {
     id: "aetiologia",
     name: "Aetiologia",
     pronunciation: "ee-tee-uh-loh-jee-uh",
-    definition: "Assigning a cause or reason for a statement or action.",
+    definition: "Assigning a cause or reason for a statement or action. Peacham notes this figure is used when we render a reason of that which we have said, and thereby confirm and strengthen our speech, making it more credible and persuasive.",
     etymology: "Greek: aitia (cause) + logos (description)",
     example: "I love thee not, therefore pursue me not.",
     exampleSource: "A Midsummer Night's Dream, Act 2, Scene 1",
@@ -113,13 +143,20 @@ export const figures: Figure[] = [
       { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reason and confirmation" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "alliteration",
     name: "Alliteration",
     pronunciation: "uh-lit-uh-ray-shun",
-    definition: "The repetition of the same initial consonant sound in successive words.",
+    definition: "The repetition of the same initial consonant sound in successive words. Peacham lists this among figures of sound, calling it Paroemion, and notes it serveth to give ornament and a pleasing cadence to speech.",
     etymology: "Latin: ad (to) + litera (letter)",
     example: "From forth the fatal loins of these two foes...",
     exampleSource: "Romeo and Juliet, Prologue",
@@ -143,7 +180,7 @@ export const figures: Figure[] = [
     id: "allegory",
     name: "Allegory",
     pronunciation: "al-uh-gawr-ee",
-    definition: "An extended metaphor in which characters and actions stand for abstract concepts.",
+    definition: "An extended metaphor in which characters and actions stand for abstract concepts. Peacham notes this figure is the continued use of Metaphor, whereby dark and hidden meanings may be conveyed under a fair and pleasant tale.",
     etymology: "Greek: allegoria (speaking otherwise)",
     example: "This royal throne of kings... This nurse, this teeming womb of royal kings...",
     exampleSource: "Richard II, Act 2, Scene 1 (The State as Mother/Garden)",
@@ -169,7 +206,7 @@ export const figures: Figure[] = [
     id: "amphibologia",
     name: "Amphibologia",
     pronunciation: "am-fi-buh-loh-jee-uh",
-    definition: "Ambiguity arising from grammatical construction.",
+    definition: "Ambiguity arising from grammatical construction, wherein the sense may be taken two ways. Peacham warns against this vice in earnest speech, but notes it may be employed purposefully by oracles and prophets to speak in doubtful terms.",
     etymology: "Greek: amphibolos (ambiguous)",
     example: "The Duke yet lives that Henry shall depose.",
     exampleSource: "Henry VI Part 2, Act 1, Scene 4",
@@ -180,13 +217,20 @@ export const figures: Figure[] = [
       { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of ambiguity" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "amplification",
     name: "Amplification",
     pronunciation: "am-pluh-fi-kay-shun",
-    definition: "Expanding an idea or statement to increase its rhetorical effect.",
+    definition: "Expanding an idea or statement to increase its rhetorical effect. Peacham devotes considerable attention to amplification as the very soul of eloquence, noting it serveth to make that which is small seem great, and that which is mean seem magnificent, moving the hearer to wonder and admiration.",
     etymology: "Latin: amplificare (to enlarge)",
     example: "Tears, idle tears, I know not what they mean, Tears from the depth of some divine despair...",
     exampleSource: "Tennyson (Classic Example)",
@@ -197,13 +241,22 @@ export const figures: Figure[] = [
       { text: "Of Man's first disobedience, and the fruit Of that forbidden tree.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Central to Peacham's treatment of eloquence" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "anacoenosis",
     name: "Anacoenosis",
     pronunciation: "an-uh-see-noh-sis",
-    definition: "Asking the opinion of the audience or judges, often implying a common interest.",
+    definition: "Asking the opinion of the audience or judges, often implying a common interest. Peacham describes this as a form of communication whereby the orator taketh counsel with his hearers, or seemeth to ask their opinion, thereby making them partners in his deliberation and winning their favour.",
     etymology: "Greek: ana (up/back) + koinos (common)",
     example: "Had you been there... what would you have done?",
     exampleSource: "Generic Rhetorical Example",
@@ -214,7 +267,14 @@ export const figures: Figure[] = [
       { text: "Who is here so vile that will not love his country?", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of communication" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "anadiplosis",
@@ -231,13 +291,22 @@ export const figures: Figure[] = [
       { text: "In the beginning was the Word, and the Word was with God, and God was...", source: "John 1:1 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Figures of Repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "anamnesis",
     name: "Anamnesis",
     pronunciation: "an-am-nee-sis",
-    definition: "Calling to memory past matters; citing a past author or event.",
+    definition: "Calling to memory past matters; citing a past author or event. Peacham lists this among figures of exclamation, noting it serveth when the orator calleth to remembrance matters past, whether his own or those of others, to stir the affections of his hearers.",
     etymology: "Greek: ana (back) + mimneskein (to remind)",
     example: "Remember March, the ides of March remember: Did not great Julius bleed for justice' sake?",
     exampleSource: "Julius Caesar, Act 4, Scene 3",
@@ -248,13 +317,20 @@ export const figures: Figure[] = [
       { text: "This is the very coinage of your brain: This bodiless creation ecstasy Is very cunning in.", source: "Hamlet, Act 3, Scene 4" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "anaphora",
     name: "Anaphora",
     pronunciation: "uh-naf-er-uh",
-    definition: "Repetition of a word or phrase at the beginning of successive clauses.",
+    definition: "Repetition of a word or phrase at the beginning of successive clauses. Peacham places this among the most powerful figures of repetition, noting it serveth both to beautify speech and to strike the hearer with a forceful impression.",
     etymology: "Greek: ana (back) + pherein (to bear)",
     example: "This royal throne of kings, this sceptered isle, This earth of majesty, this seat of Mars...",
     exampleSource: "Richard II, Act 2, Scene 1",
@@ -281,7 +357,7 @@ export const figures: Figure[] = [
     id: "anastrophe",
     name: "Anastrophe",
     pronunciation: "uh-nas-truh-fee",
-    definition: "Inversion of the natural or usual word order.",
+    definition: "Inversion of the natural or usual word order. Peacham treats this as a figure whereby words are set contrary to the common order of speech, noting it may add gravity or emphasis but warning against excess lest it obscure the sense.",
     etymology: "Greek: anastrephein (to turn back)",
     example: "Plots have I laid, inductions dangerous...",
     exampleSource: "Richard III, Act 1, Scene 1",
@@ -292,13 +368,20 @@ export const figures: Figure[] = [
       { text: "This day is called the feast of Crispian.", source: "Henry V, Act 4, Scene 3" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical variation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "antanaclasis",
     name: "Antanaclasis",
     pronunciation: "an-tuh-nak-luh-sis",
-    definition: "Repetition of a word in two different senses.",
+    definition: "Repetition of a word in two different senses. Peacham places this among figures of separation, noting it is a witty form of repetition wherein the same word is used first in one signification and then in another, creating a pleasing double meaning.",
     etymology: "Greek: anti (against) + anaklasis (reflection)",
     example: "Put out the light, and then put out the light.",
     exampleSource: "Othello, Act 5, Scene 2",
@@ -309,13 +392,21 @@ export const figures: Figure[] = [
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin ('sound' as valid and as mere noise)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Figures of Separation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "antapodosis",
     name: "Antapodosis",
     pronunciation: "an-tuh-pod-uh-sis",
-    definition: "A simile in which the objects compared correspond in several points.",
+    definition: "A simile in which the objects compared correspond in several points. Peacham relates this to the broader art of comparison, noting that a well-crafted simile should answer in all its parts, making the correspondence complete and the comparison illuminating.",
     etymology: "Greek: antapodosis (giving back in return)",
     example: "As the sun drives away the darkness, so does wisdom drive away folly.",
     exampleSource: "Generic Example",
@@ -326,13 +417,20 @@ export const figures: Figure[] = [
       { text: "As the heaven is high above the earth, so great is his mercy toward them that fear him.", source: "Psalm 103:11 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Similitudo" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "anthimeria",
     name: "Anthimeria",
     pronunciation: "an-thuh-meer-ee-uh",
-    definition: "Substitution of one part of speech for another (e.g., using a noun as a verb).",
+    definition: "Substitution of one part of speech for another (e.g., using a noun as a verb). Peacham treats this under figures of grammatical change, noting Shakespeare was particularly fond of this device, making nouns serve as verbs and adjectives as substantives to enliven his expression.",
     etymology: "Greek: anti (against) + meros (part)",
     example: "Grace me no grace, nor uncle me no uncle.",
     exampleSource: "Richard II, Act 2, Scene 3",
@@ -343,13 +441,21 @@ export const figures: Figure[] = [
       { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical change" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "anthropomorphism",
     name: "Anthropomorphism",
     pronunciation: "an-thruh-puh-mawr-fiz-um",
-    definition: "Attributing human characteristics to non-human entities (gods, animals).",
+    definition: "Attributing human characteristics to non-human entities (gods, animals). This figure is closely related to Peacham's treatment of Prosopopoeia, wherein we give human qualities and speech to things without life, stirring the imagination and affections of the hearer.",
     etymology: "Greek: anthropos (human) + morphe (form)",
     example: "The very stones prate of my whereabout.",
     exampleSource: "Macbeth, Act 2, Scene 1",
@@ -360,13 +466,20 @@ export const figures: Figure[] = [
       { text: "The stars from above shall fight against Sisera.", source: "Judges 5:20 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Prosopopoeia" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "antimetabole",
     name: "Antimetabole",
     pronunciation: "an-tee-muh-tab-uh-lee",
-    definition: "Repetition of words in successive clauses in reverse grammatical order.",
+    definition: "Repetition of words in successive clauses in reverse grammatical order. Peacham places this among the most memorable of figures, noting how the reversal of terms creates a striking counterchange that fixes itself in the memory and delights the understanding.",
     etymology: "Greek: anti (against) + metabole (turning about)",
     example: "I wasted time, and now doth time waste me.",
     exampleSource: "Richard II, Act 5, Scene 5",
@@ -377,13 +490,22 @@ export const figures: Figure[] = [
       { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "A principal figure of counterchange" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterchange'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "antiphrasis",
     name: "Antiphrasis",
     pronunciation: "an-tif-ruh-sis",
-    definition: "The use of a word in a sense opposite to its proper meaning; irony of one word.",
+    definition: "The use of a word in a sense opposite to its proper meaning; irony of one word. Peacham lists this among the tropes of sentences, noting it is a form of irony wherein we signify the contrary by one word alone, as when we call a cruel man 'gentle' in mockery.",
     etymology: "Greek: anti (against) + phrasis (diction)",
     example: "Here's a knock indeed! (said by the Porter regarding a gentle knock)",
     exampleSource: "Macbeth, Act 2, Scene 3",
@@ -394,13 +516,20 @@ export const figures: Figure[] = [
       { text: "How now, you secret, black, and midnight hags!", source: "Macbeth, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Sentences" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "antisthecon",
     name: "Antisthecon",
     pronunciation: "an-tis-thuh-kon",
-    definition: "Substitution of one sound or letter for another within a word; a type of metaplasmus.",
+    definition: "Substitution of one sound or letter for another within a word; a type of metaplasmus. Peacham discusses this among figures affecting the form of words, noting poets employ such changes for metre, rhyme, or to give archaic flavour to their verse.",
     etymology: "Greek: antistoichon (corresponding position)",
     example: "Pistol for Pistola (Italian word with letter substitution in English)",
     exampleSource: "Renaissance Borrowing",
@@ -411,13 +540,20 @@ export const figures: Figure[] = [
       { text: "Dint for dent (alternative vowel in same word).", source: "English Variation" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "antithesis",
     name: "Antithesis",
     pronunciation: "an-tith-uh-sis",
-    definition: "The juxtaposition of contrasting ideas in balanced phrases.",
+    definition: "The juxtaposition of contrasting ideas in balanced phrases. Peacham notes this figure serveth to set forth the diversity between things, persons, or matters, making each appear more notable by the comparison.",
     etymology: "Greek: anti (against) + tithenai (to place)",
     example: "To be, or not to be, that is the question.",
     exampleSource: "Hamlet, Act 3, Scene 1",
@@ -443,7 +579,7 @@ export const figures: Figure[] = [
     id: "antonomasia",
     name: "Antonomasia",
     pronunciation: "an-tuh-no-may-zhuh",
-    definition: "Substitution of a title or epithet for a proper name.",
+    definition: "Substitution of a title or epithet for a proper name. Peacham places this among the tropes of words, noting it serveth to express the nature or quality of a person by an epithet rather than using their proper name, as when we call a wise man 'a Solomon' or a tyrant 'a Nero'.",
     etymology: "Greek: anti (instead of) + onomazein (to name)",
     example: "The Bard (for Shakespeare)",
     exampleSource: "Common Usage",
@@ -453,6 +589,14 @@ export const figures: Figure[] = [
       { text: "The Philosopher (for Aristotle in medieval texts).", source: "Medieval Usage" },
       { text: "Pelides (for Achilles, son of Peleus).", source: "Homer, Iliad" }
     ],
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
     category: "Rhetoric",
     difficulty: "Apprentice"
   },
@@ -460,7 +604,7 @@ export const figures: Figure[] = [
     id: "aphaeresis",
     name: "Aphaeresis",
     pronunciation: "uh-feer-uh-sis",
-    definition: "Loss of a sound or syllable at the beginning of a word.",
+    definition: "Loss of a sound or syllable at the beginning of a word. Peacham places this among figures of metaplasmus, whereby a word is altered in its beginning for the sake of metre or to give it an antique or poetic flavour.",
     etymology: "Greek: aphairein (to take away)",
     example: "'Gainst (for Against)",
     exampleSource: "Poetic",
@@ -471,13 +615,20 @@ export const figures: Figure[] = [
       { text: "'Fore God, I am no coward.", source: "Henry IV Part 1, Act 2, Scene 4" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "apocope",
     name: "Apocope",
     pronunciation: "uh-pok-uh-pee",
-    definition: "Loss of a sound or syllable at the end of a word.",
+    definition: "Loss of a sound or syllable at the end of a word. Peacham lists this among figures of metaplasmus, noting poets employ such cutting off of final sounds for the better fitting of words unto the verse.",
     etymology: "Greek: apokope (cutting off)",
     example: "Oft (for Often)",
     exampleSource: "Poetic",
@@ -488,13 +639,21 @@ export const figures: Figure[] = [
       { text: "E'en (for even).", source: "Renaissance Poetry" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "apophasis",
     name: "Apophasis",
     pronunciation: "uh-pof-uh-sis",
-    definition: "Bringing up a subject by pretending to deny it or pass over it.",
+    definition: "Bringing up a subject by pretending to deny it or pass over it. Peacham treats this as a form of ironia, noting it serveth when the orator seemeth to pass by that which he would most have noted, thereby fixing it more deeply in the hearer's mind by the very act of denial.",
     etymology: "Greek: apophanai (to say no)",
     example: "I will not mention his many crimes, nor his theft, nor his lies...",
     exampleSource: "Cicero (Classic Example)",
@@ -505,13 +664,22 @@ export const figures: Figure[] = [
       { text: "But I pass over these wrongs, I forbear to speak of his treachery.", source: "Classical Oratory" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of irony and denial" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Passager'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Vickers, Brian. In Defence of Rhetoric (1988)"
+    ]
   },
   {
     id: "aporia",
     name: "Aporia",
     pronunciation: "uh-pawr-ee-uh",
-    definition: "Expression of doubt (often feigned) by which a speaker appears uncertain as to what he should think, say, or do.",
+    definition: "Expression of doubt (often feigned) by which a speaker appears uncertain as to what he should think, say, or do. Peacham places this among figures of affection, noting it is used when the orator, being as it were at his wit's end, showeth himself doubtful what to say or do, thereby moving the hearers to compassion or consideration.",
     etymology: "Greek: aporos (without passage)",
     example: "Then must I speak of one that loved not wisely but too well... of one whose hand... threw a pearl away.",
     exampleSource: "Othello, Act 5, Scene 2",
@@ -522,13 +690,22 @@ export const figures: Figure[] = [
       { text: "How can I then return in happy plight?", source: "Sonnet 28" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection expressing doubt" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Doubtfull'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "aposiopesis",
     name: "Aposiopesis",
     pronunciation: "ap-uh-sy-uh-pee-sis",
-    definition: "A sudden breaking off in the midst of a sentence, as if from inability or unwillingness to proceed.",
+    definition: "A sudden breaking off in the midst of a sentence, as if from inability or unwillingness to proceed. Peacham notes this figure is used when the speaker, through vehemence of affection or sudden disturbance of mind, breaketh off his speech ere it be fully ended, leaving the sentence imperfect but the passion perfectly understood.",
     etymology: "Greek: aposiopan (to be silent)",
     example: "I will have such revenges on you both... The things I will do—What they are, yet I know not.",
     exampleSource: "King Lear, Act 2, Scene 4",
@@ -539,13 +716,22 @@ export const figures: Figure[] = [
       { text: "O, I die, Horatio; The potent poison quite o'er-crows my spirit—", source: "Hamlet, Act 5, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interruption and silence" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Silence'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "apostrophe",
     name: "Apostrophe",
     pronunciation: "uh-pos-truh-fee",
-    definition: "A sudden turn from the general audience to address a specific group or personified abstraction.",
+    definition: "A sudden turn from the general audience to address a specific group or personified abstraction. Peacham places this among figures of passion, noting it serveth when the speaker, moved by vehement affection, turneth his speech to address the absent or the dead.",
     etymology: "Greek: apostrephein (to turn away)",
     example: "O, pardon me, thou bleeding piece of earth...",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
@@ -571,7 +757,7 @@ export const figures: Figure[] = [
     id: "ara",
     name: "Ara",
     pronunciation: "ahr-uh",
-    definition: "Cursing or invoking evil upon someone or something.",
+    definition: "Cursing or invoking evil upon someone or something. Peacham places this among figures of exclamation, calling it a form whereby the speaker, being moved by extreme passion, calleth down curses, plagues, or destruction upon his adversary, stirring in hearers both fear and indignation.",
     etymology: "Latin: ara (altar/pledge)",
     example: "A plague o' both your houses!",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
@@ -582,13 +768,20 @@ export const figures: Figure[] = [
       { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and imprecation" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "archaism",
     name: "Archaism",
     pronunciation: "ar-kay-iz-um",
-    definition: "Use of an obsolete or old-fashioned word or phrase.",
+    definition: "Use of an obsolete or old-fashioned word or phrase. Peacham notes that ancient and unusual words may lend gravity and majesty to speech, yet warns against excess, for words too far out of use may breed obscurity rather than dignity.",
     etymology: "Greek: archaios (ancient)",
     example: "Methinks, forsooth, thou art a knave.",
     exampleSource: "Generic Tudor Example",
@@ -599,13 +792,21 @@ export const figures: Figure[] = [
       { text: "Marry, this is miching mallecho; it means mischief.", source: "Hamlet, Act 3, Scene 2" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to proper diction" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "assonance",
     name: "Assonance",
     pronunciation: "as-uh-nuhns",
-    definition: "Repetition of similar vowel sounds, preceded and followed by different consonants.",
+    definition: "Repetition of similar vowel sounds, preceded and followed by different consonants. Peacham treats this under figures of sound, noting how the recurrence of like sounds delighteth the ear and bindeth verses together in pleasant harmony.",
     etymology: "Latin: adsonare (to respond to)",
     example: "Is crimson in thy lips and in thy cheeks...",
     exampleSource: "Romeo and Juliet, Act 5, Scene 3",
@@ -616,13 +817,21 @@ export const figures: Figure[] = [
       { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of sound and repetition" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Fussell, Paul. Poetic Meter and Poetic Form (1979)"
+    ]
   },
   {
     id: "asteismus",
     name: "Asteismus",
     pronunciation: "as-tee-iz-mus",
-    definition: "Facetious or mocking wit; a polite or genteel irony.",
+    definition: "Facetious or mocking wit; a polite or genteel irony. Peacham places this among figures of merry scoffing, noting it is an urbane and civil jesting whereby one giveth a witty answer or turneth another's words to a different meaning, after the manner of courtly speakers.",
     etymology: "Greek: asteios (of the city/witty)",
     example: "Whatever you may say, I will not believe it.",
     exampleSource: "Generic Example",
@@ -633,13 +842,21 @@ export const figures: Figure[] = [
       { text: "More of your conversation would infect my brain.", source: "Coriolanus, Act 2, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of merry scoffing" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Merry scoffe'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "asyndeton",
     name: "Asyndeton",
     pronunciation: "uh-sin-duh-ton",
-    definition: "Omission of conjunctions between coordinate phrases, clauses, or words.",
+    definition: "Omission of conjunctions between coordinate phrases, clauses, or words. Peacham notes this figure serveth to express haste, vehemence, or passionate enumeration, for by cutting off conjunctions the speech runneth more swiftly and striketh with greater force.",
     etymology: "Greek: a (not) + syndetos (bound together)",
     example: "Are all thy conquests, glories, triumphs, spoils, Shrunk to this little measure?",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
@@ -650,13 +867,22 @@ export const figures: Figure[] = [
       { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures affecting syntax" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "auxesis",
     name: "Auxesis",
     pronunciation: "awk-see-sis",
-    definition: "Gradual increase in intensity of meaning with words arranged in ascending order of importance.",
+    definition: "Gradual increase in intensity of meaning with words arranged in ascending order of importance. Peacham places this among figures of amplification, noting it serveth when words or clauses rise by degrees from the lesser to the greater, carrying the hearer's mind upward to the height of the matter.",
     etymology: "Greek: auxein (to increase)",
     example: "It is a sin to swear unto a sin, But greater sin to keep a sinful oath.",
     exampleSource: "Henry VI Part 2, Act 5, Scene 1",
@@ -667,14 +893,23 @@ export const figures: Figure[] = [
       { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Advauncer'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   // B
   {
     id: "barbarism",
     name: "Barbarism",
     pronunciation: "bar-buh-riz-um",
-    definition: "A mistake in the form of a word, or use of a foreign or non-standard word.",
+    definition: "A mistake in the form of a word, or use of a foreign or non-standard word. Peacham counts this among vices of speech rather than ornaments, noting it occurreth when one useth words corrupted from their true form, or foreign terms without necessity, offending against the purity of the language.",
     etymology: "Greek: barbarismos (foreign speech)",
     example: "He is too picked, too spruce, too affected, too odd, as it were, too peregrinate.",
     exampleSource: "Love's Labour's Lost, Act 5, Scene 1 (mocking affected foreign terms)",
@@ -686,13 +921,21 @@ export const figures: Figure[] = [
       { text: "Irregardless of what you think.", source: "Common Modern Barbarism (non-standard 'irregardless')" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "bdelygmia",
     name: "Bdelygmia",
     pronunciation: "del-ig-mee-uh",
-    definition: "Expression of hatred or abhorrence.",
+    definition: "Expression of hatred or abhorrence. Peacham places this among figures of exclamation, noting it is a vehement expression of loathing whereby the speaker poureth forth his detestation in words of extremity, moving the hearers to share in his abhorrence.",
     etymology: "Greek: bdelygma (abomination)",
     example: "You common cry of curs! whose breath I hate As reek o' the rotten fens...",
     exampleSource: "Coriolanus, Act 3, Scene 3",
@@ -703,13 +946,20 @@ export const figures: Figure[] = [
       { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation expressing loathing" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "bomphiologia",
     name: "Bomphiologia",
     pronunciation: "bom-fee-oh-loh-jee-uh",
-    definition: "Bombastic, pompous speech; bragging.",
+    definition: "Bombastic, pompous speech; bragging. Peacham counts this among vices of style, noting it is when one useth swelling words and boastful phrases beyond what the matter requireth, puffing up small things with great terms to appear more magnificent.",
     etymology: "Greek: bomphios (cocoon/swelling) + logos (word)",
     example: "I have done the state some service, and they know't.",
     exampleSource: "Othello, Act 5, Scene 2 (Othello's final defense)",
@@ -720,13 +970,21 @@ export const figures: Figure[] = [
       { text: "Was the hope drunk Wherein you dressed yourself?", source: "Macbeth, Act 1, Scene 7 (Lady Macbeth's pompous rebuke)" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of swelling style" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Bragging'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "brachylogia",
     name: "Brachylogia",
     pronunciation: "brak-uh-loh-jee-uh",
-    definition: "Brevity of diction; omitted conjunctions between single words.",
+    definition: "Brevity of diction; omitted conjunctions between single words. Peacham notes this figure serveth when the orator, aiming at force and swiftness, cutteth short his speech to bare essential words, leaving out connectives that would slow the pace and weaken the effect.",
     etymology: "Greek: brachys (short) + logos (word)",
     example: "Love, friendship, charity, are subjects all To envious and calumniating time.",
     exampleSource: "Troilus and Cressida, Act 3, Scene 3",
@@ -737,14 +995,23 @@ export const figures: Figure[] = [
       { text: "Sword, fire, death, destruction.", source: "King John, Act 2, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of brevity" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   // C
   {
     id: "cacemphaton",
     name: "Cacemphaton",
     pronunciation: "kak-em-fuh-ton",
-    definition: "An expression that is deliberately foul or ill-sounding.",
+    definition: "An expression that is deliberately foul or ill-sounding. Peacham places this among the vices of speech, noting it occurreth when words of ill sound or offensive meaning are used, whether through negligence or for deliberate effect of disgust or contempt.",
     etymology: "Greek: kakos (bad) + emphasis (diction)",
     example: "A foul-mouthed curse.",
     exampleSource: "Generic Example",
@@ -754,13 +1021,21 @@ export const figures: Figure[] = [
       { text: "A plague upon this howling!", source: "The Tempest, Act 1, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech involving ill-sounding words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "cacophony",
     name: "Cacophony",
     pronunciation: "kuh-kof-uh-nee",
-    definition: "Harsh, discordant sounds.",
+    definition: "Harsh, discordant sounds deliberately employed for rhetorical effect. Peacham warns against unintentional harshness of sound, but notes that skilled orators may employ such grating combinations purposefully to evoke feelings of discord, violence, or disorder in the hearer.",
     etymology: "Greek: kakos (bad) + phone (sound)",
     example: "I detest / The rascal yelps of such a common herd.",
     exampleSource: "Coriolanus (Adapted)",
@@ -771,7 +1046,15 @@ export const figures: Figure[] = [
       { text: "Harsh thunder doth rend the region.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to vices of sound and pronunciation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Preminger, Alex & T.V.F. Brogan. The New Princeton Encyclopedia of Poetry and Poetics (1993)"
+    ]
   },
   {
     id: "catachresis",
@@ -788,13 +1071,21 @@ export const figures: Figure[] = [
       { text: "And the blind walls were full of chinks and holes.", source: "Spenser, The Faerie Queene" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among abuses of tropes" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "catacosmesis",
     name: "Catacosmesis",
     pronunciation: "kat-uh-koz-mee-sis",
-    definition: "Ordering words from greatest to least in importance or dignity.",
+    definition: "Ordering words from greatest to least in importance or dignity. Peacham places this among figures of order, noting it serveth when the speaker arrangeth his matter descending from the highest to the lowest degree, as from king to subject, from heaven to earth.",
     etymology: "Greek: kata (down) + kosmesis (ordering)",
     example: "The King, the Lord, the peasant.",
     exampleSource: "Generic Example",
@@ -805,13 +1096,20 @@ export const figures: Figure[] = [
       { text: "Heaven, earth, sea, and all that in them is.", source: "Exodus 20:11 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of order and arrangement" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "characterismus",
     name: "Characterismus",
     pronunciation: "ka-rak-ter-iz-mus",
-    definition: "Description of the body or mind of a person.",
+    definition: "Description of the body or mind of a person. Peacham places this among the figures of description, noting it serveth to set forth the nature, manners, and qualities of a person so vividly that the hearer may perceive them as if present before his eyes.",
     etymology: "Greek: charakterismos (characterization)",
     example: "She is the fairies' midwife, and she comes In shape no bigger than an agate-stone...",
     exampleSource: "Romeo and Juliet, Act 1, Scene 4 (Queen Mab speech)",
@@ -822,13 +1120,21 @@ export const figures: Figure[] = [
       { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "chiasmus",
     name: "Chiasmus",
     pronunciation: "ky-az-muhs",
-    definition: "Two corresponding pairs arranged not in parallels (a-b-a-b) but in inverted order (a-b-b-a).",
+    definition: "Two corresponding pairs arranged not in parallels (a-b-a-b) but in inverted order (a-b-b-a). Peacham discusses this reversal of order as a form of elegant symmetry, wherein the crossing of words creates a memorable and pleasing balance.",
     etymology: "Greek: from the letter chi (X)",
     example: "Fair is foul, and foul is fair.",
     exampleSource: "Macbeth, Act 1, Scene 1",
@@ -854,7 +1160,7 @@ export const figures: Figure[] = [
     id: "chorographia",
     name: "Chorographia",
     pronunciation: "kor-uh-graf-ee-uh",
-    definition: "Description of a nation or group of people.",
+    definition: "Description of a nation, region, or group of people. Peacham places this among the figures of description alongside Topographia, noting it serveth to describe the nature, customs, and character of a people or country, moving the hearer to admiration or contempt.",
     etymology: "Greek: chora (land) + graphein (to write)",
     example: "This blessed plot, this earth, this realm, this England, This nurse, this teeming womb of royal kings...",
     exampleSource: "Richard II, Act 2, Scene 1 (John of Gaunt's speech on England)",
@@ -865,13 +1171,20 @@ export const figures: Figure[] = [
       { text: "Can this cockpit hold The vasty fields of France?", source: "Henry V, Prologue" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description with Topographia" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "chronographia",
     name: "Chronographia",
     pronunciation: "kron-oh-graf-ee-uh",
-    definition: "Vivid description of a specific time.",
+    definition: "Vivid description of a specific time, season, or period. Peacham places this among the figures of description, noting it serveth to paint before the hearer's imagination a particular time—whether morning, evening, winter, or summer—with such liveliness that they may feel themselves present in that moment.",
     etymology: "Greek: chronos (time) + graphein (to write)",
     example: "The grey-eyed morn smiles on the frowning night...",
     exampleSource: "Romeo and Juliet, Act 2, Scene 3",
@@ -882,13 +1195,21 @@ export const figures: Figure[] = [
       { text: "The morning comes, and thick darkness is upon the face of the deep.", source: "Genesis 1:2 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "circumlocution",
     name: "Circumlocution (Periphrasis)",
     pronunciation: "sir-kum-loh-kyoo-shun",
-    definition: "Talking around a subject; using more words than necessary.",
+    definition: "Talking around a subject; using more words than necessary to express an idea. Peacham terms this 'Periphrasis' and notes it serveth either to avoid speaking the thing plainly, to amplify by many words what might be said in few, or to beautify plain speech with ornament.",
     etymology: "Latin: circum (around) + loqui (to speak)",
     example: "The moist star upon whose influence Neptune's empire stands.",
     exampleSource: "Hamlet, Act 1, Scene 1",
@@ -899,13 +1220,22 @@ export const figures: Figure[] = [
       { text: "He that is in battle slain Can never rise to fight again.", source: "Butler, Hudibras" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Periphrasis' among tropes" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "climax",
     name: "Climax (Gradatio)",
     pronunciation: "kly-maks",
-    definition: "An arrangement of words, phrases, or clauses in an order of ascending importance, like a ladder. The effect is of building power, each step higher than the last, until the argument reaches its summit.",
+    definition: "An arrangement of words, phrases, or clauses in an order of ascending importance, like a ladder. Peacham terms this 'Gradatio' and notes it serveth when the orator proceedeth by degrees from the lesser to the greater, each step building upon the last until the argument attaineth its highest point and greatest force.",
     etymology: "Greek: klimax (ladder)",
     example: "My conscience hath a thousand several tongues, And every tongue brings in a several tale, And every tale condemns me for a villain.",
     exampleSource: "Richard III, Act 5, Scene 3",
@@ -916,13 +1246,22 @@ export const figures: Figure[] = [
       { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Gradatio' among figures of amplification" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "commoratio",
     name: "Commoratio",
     pronunciation: "kom-uh-rah-she-oh",
-    definition: "Dwelling on a point by repeating it in different words.",
+    definition: "Dwelling on a point by repeating it in different words. Peacham notes this figure serveth when the orator lingereth upon a single point of great weight, expressing it again and again in diverse terms to fix it firmly in the hearer's mind and stir their affections.",
     etymology: "Latin: commorari (to linger)",
     example: "He is deceased, he is dead, he is gone.",
     exampleSource: "Generic Rhetorical Example",
@@ -933,13 +1272,21 @@ export const figures: Figure[] = [
       { text: "I am hurt; I am slain; I am killed.", source: "Medieval Drama" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification through dwelling" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "compar",
     name: "Compar",
     pronunciation: "kom-par",
-    definition: "Balanced clauses or sentences of equal length (Isocolon).",
+    definition: "Balanced clauses or sentences of equal length, also known as Isocolon. Peacham places this among figures of sentence structure, noting it serveth when members of a period are of like length and measure, creating a pleasing symmetry that delighteth the ear and fixeth the matter in memory.",
     etymology: "Latin: compar (equal)",
     example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
     exampleSource: "Richard III, Act 1, Scene 2",
@@ -950,13 +1297,22 @@ export const figures: Figure[] = [
       { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sentence structure with Isocolon" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "conduplicatio",
     name: "Conduplicatio",
     pronunciation: "kon-doo-pluh-kay-she-oh",
-    definition: "Repetition of a key word over successive phrases.",
+    definition: "Repetition of a key word over successive phrases for emphasis and amplification. Peacham places this among figures of repetition, noting it serveth to express vehemence of affection when the speaker repeateth the same word in divers places of his speech, thereby impressing the matter more deeply upon the hearer's mind.",
     etymology: "Latin: conduplicare (to double)",
     example: "The strength of the constitution lies in the will of the people; the will of the people is the source of all power.",
     exampleSource: "Generic Political Example",
@@ -966,13 +1322,22 @@ export const figures: Figure[] = [
       { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition for vehemence" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "congeries",
     name: "Congeries",
     pronunciation: "kon-jeer-eez",
-    definition: "A heap or pile of words (Accumulation).",
+    definition: "A heap or pile of words gathered together for amplification. Peacham notes this figure serveth to amplify by heaping together diverse words or phrases signifying the same or similar things, making the matter seem greater and more forceful than a single expression would allow.",
     etymology: "Latin: congerere (to bring together)",
     example: "Lies, damned lies, and statistics.",
     exampleSource: "Attributed to Mark Twain / Benjamin Disraeli",
@@ -983,13 +1348,22 @@ export const figures: Figure[] = [
       { text: "Pomp, pride, and circumstance of glorious war!", source: "Othello, Act 3, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of amplification" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "consociatio",
     name: "Consociatio",
     pronunciation: "kon-soh-she-ay-she-oh",
-    definition: "The grouping together of related words or ideas that naturally belong together, creating unity through association. By naming things that are commonly found together, the speaker evokes a complete scene or concept.",
+    definition: "The grouping together of related words or ideas that naturally belong together, creating unity through association. Peacham relates this to figures of description, noting that by naming things commonly found together, the speaker evoketh a complete scene or concept in the hearer's imagination.",
     etymology: "Latin: consociare (to unite, associate together)",
     example: "Thunder and lightning, and the sulphurous pit.",
     exampleSource: "King Lear, Act 4, Scene 6",
@@ -1001,13 +1375,20 @@ export const figures: Figure[] = [
       { text: "Fire and brimstone shall rain upon the wicked.", source: "Psalm 11:6 (paraphrase)" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of association and description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "consonance",
     name: "Consonance",
     pronunciation: "kon-suh-nuhns",
-    definition: "Repetition of consonant sounds within or at the end of words.",
+    definition: "Repetition of consonant sounds within or at the end of words. Peacham discusses such sound-based figures under the heading of Paromoeon, noting how the repetition of like sounds delighteth the ear and bindeth words together in pleasing harmony.",
     etymology: "Latin: consonare (to sound together)",
     example: "A springful of larks in a rolling cloud...",
     exampleSource: "Dylan Thomas (Classic Example)",
@@ -1018,14 +1399,21 @@ export const figures: Figure[] = [
       { text: "Struts and frets his hour upon the stage.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Paromoeon under figures of sound" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // D
   {
     id: "dehortatio",
     name: "Dehortatio",
     pronunciation: "dee-hor-tay-she-oh",
-    definition: "Dissuasion; advice against doing something.",
+    definition: "Dissuasion; advice against doing something. Peacham places this among figures of counsel, noting it is the contrary of Exhortatio and serveth when we dissuade or counsel against some action, warning of dangers or ill consequences that may follow.",
     etymology: "Latin: dehortari (to dissuade)",
     example: "Neither a borrower nor a lender be.",
     exampleSource: "Hamlet, Act 1, Scene 3",
@@ -1036,13 +1424,20 @@ export const figures: Figure[] = [
       { text: "Trust not a horse's heel, nor a dog's tooth.", source: "King Lear, Act 3, Scene 6" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of counsel as contrary to Exhortatio" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "dendrographia",
     name: "Dendrographia",
     pronunciation: "den-droh-graf-ee-uh",
-    definition: "A vivid description of a tree, evoking its appearance, character, or atmosphere.",
+    definition: "A vivid description of a tree, evoking its appearance, character, or atmosphere. Peacham treats this among the figures of description, noting how such particular descriptions of natural things serve to paint a lively picture in the mind's eye of the hearer.",
     etymology: "Greek: dendron (tree) + graphein (to write)",
     example: "The murmuring pines and the hemlocks, Bearded with moss, and in garments green, indistinct in the twilight.",
     exampleSource: "Longfellow, Evangeline",
@@ -1053,13 +1448,20 @@ export const figures: Figure[] = [
       { text: "The great tree spread its gnarled branches like the arms of some ancient giant.", source: "Literary Description" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of vivid description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "diacope",
     name: "Diacope",
     pronunciation: "dy-ak-uh-pee",
-    definition: "Repetition of a word or phrase with one or two intervening words.",
+    definition: "Repetition of a word or phrase with one or two intervening words. Peacham relates this to figures of repetition, noting how the insertion of words between the repeated term creates a different effect than immediate repetition, adding variety while maintaining emphasis.",
     etymology: "Greek: diakopto (to cut in two)",
     example: "Put out the light, and then put out the light.",
     exampleSource: "Othello, Act 5, Scene 2",
@@ -1070,13 +1472,22 @@ export const figures: Figure[] = [
       { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of repetition with separation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "dialysis",
     name: "Dialysis",
     pronunciation: "dy-al-uh-sis",
-    definition: "Setting out arguments in an 'either/or' fashion.",
+    definition: "Setting out arguments in an 'either/or' fashion. Peacham treats this among figures of division, noting it serveth when we set forth contrary or alternative propositions, forcing the hearer to choose between the options presented.",
     etymology: "Greek: dialysis (separation)",
     example: "If you are honest, you will be hated by men; if you are dishonest, you will be hated by the gods.",
     exampleSource: "Aristotle (Classic Example)",
@@ -1087,13 +1498,21 @@ export const figures: Figure[] = [
       { text: "He that is not with me is against me.", source: "Matthew 12:30 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of division" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "diaphora",
     name: "Diaphora",
     pronunciation: "dy-af-er-uh",
-    definition: "Repetition of a common name so as to perform two logical functions: to designate an individual and to signify the qualities connoted by that name.",
+    definition: "Repetition of a common name so as to perform two logical functions: to designate an individual and to signify the qualities connoted by that name. Peacham notes this figure wherein the same word is repeated but with a difference in signification, moving from the particular to the general or vice versa.",
     etymology: "Greek: diaphora (difference)",
     example: "Boys will be boys.",
     exampleSource: "Common Proverb",
@@ -1104,13 +1523,20 @@ export const figures: Figure[] = [
       { text: "A man's a man for a' that.", source: "Robert Burns ('man' as individual and as essential quality)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition with varied signification" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "diatyposis",
     name: "Diatyposis",
     pronunciation: "dy-uh-ti-poh-sis",
-    definition: "Vivid description or advice given to someone.",
+    definition: "Vivid description or advice given to someone. Peacham treats this among figures of counsel, wherein the speaker setteth forth precepts and instructions for the hearer's benefit, often in memorable and particular terms.",
     etymology: "Greek: diatyposis (formation/instruction)",
     example: "Give every man thy ear, but few thy voice...",
     exampleSource: "Hamlet, Act 1, Scene 3 (Polonius's advice)",
@@ -1121,13 +1547,20 @@ export const figures: Figure[] = [
       { text: "Keep thy heart with all diligence; for out of it are the issues of life.", source: "Proverbs 4:23 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of counsel and instruction" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "diaeresis",
     name: "Diaeresis",
     pronunciation: "dy-air-uh-sis",
-    definition: "Pronouncing two adjacent vowels as separate syllables.",
+    definition: "Pronouncing two adjacent vowels as separate syllables. Peacham discusses such figures of pronunciation among the metaplasmus, noting how poets may divide syllables for the sake of meter or emphasis.",
     etymology: "Greek: diairesis (division)",
     example: "Naïve, Zoë",
     exampleSource: "Linguistic",
@@ -1138,13 +1571,20 @@ export const figures: Figure[] = [
       { text: "The Brontë sisters.", source: "Literary Reference" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of metaplasmus affecting pronunciation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "dicaeologia",
     name: "Dicaeologia",
     pronunciation: "dy-kee-uh-loh-jee-uh",
-    definition: "Defending one's words or acts with reasonable excuses.",
+    definition: "Defending one's words or acts with reasonable excuses. Peacham places this among figures of defense, noting it serveth when we render a just cause or reasonable excuse for that which we have said or done, thereby clearing ourselves of blame.",
     etymology: "Greek: dikaiologia (plea in defense)",
     example: "I did not see you, sir, and I was deep in thought.",
     exampleSource: "Generic Example",
@@ -1155,13 +1595,20 @@ export const figures: Figure[] = [
       { text: "If I have done wrong, it was in haste and not from malice.", source: "Cicero, Pro Milone" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of defense and excuse" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "dilemma",
     name: "Dilemma",
     pronunciation: "di-lem-uh",
-    definition: "Offering two choices, both of which are unfavorable.",
+    definition: "Offering two choices, both of which are unfavorable. Peacham treats this among figures of argumentation, noting it is a powerful form wherein the adversary is caught between two horns, neither of which offereth escape.",
     etymology: "Greek: di (two) + lemma (premise)",
     example: "If I speak, I am condemned; if I stay silent, I am damned.",
     exampleSource: "Generic Example",
@@ -1172,13 +1619,21 @@ export const figures: Figure[] = [
       { text: "If I must die, I will encounter darkness as a bride.", source: "Measure for Measure, Act 3, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of argumentation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "dirimens_copulatio",
     name: "Dirimens Copulatio",
     pronunciation: "di-ri-mens kop-yoo-lay-she-oh",
-    definition: "Mentioning a balancing or opposing fact to prevent the argument from being one-sided.",
+    definition: "Mentioning a balancing or opposing fact to prevent the argument from being one-sided. Peacham notes this figure of qualification serveth to present both sides of a matter, joining praise with dispraise or affirmation with denial, that the argument may seem more balanced and judicious.",
     etymology: "Latin: separating union",
     example: "The car is beautiful, but it runs poorly.",
     exampleSource: "Generic Example",
@@ -1189,13 +1644,20 @@ export const figures: Figure[] = [
       { text: "The speech was eloquent, but unconvincing.", source: "Cicero" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of qualification and balance" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "distinctio",
     name: "Distinctio",
     pronunciation: "dis-tink-she-oh",
-    definition: "Explicit definition of or elaboration upon the meaning or meanings of a particular word.",
+    definition: "Explicit definition of or elaboration upon the meaning or meanings of a particular word. Peacham places this among figures of explication, noting it serveth when we distinguish the sense of a word to prevent ambiguity or to direct the hearer to our intended meaning.",
     etymology: "Latin: distinctio (distinction)",
     example: "By 'virtue', I do not mean the absence of vice, but the presence of active good.",
     exampleSource: "Generic Example",
@@ -1206,13 +1668,21 @@ export const figures: Figure[] = [
       { text: "The word faith here signifies not mere belief, but active trust.", source: "Theological Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of explication and definition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "dysphemism",
     name: "Dysphemism",
     pronunciation: "dis-fuh-miz-um",
-    definition: "Substitution of a harsh or offensive expression for a neutral one (opposite of Euphemism).",
+    definition: "Substitution of a harsh or offensive expression for a neutral one (opposite of Euphemism). Peacham treats this as the contrary of Euphemismus, noting that speakers may employ harsh terms either from disdain, for satirical effect, or to express contempt.",
     etymology: "Greek: dys (bad) + pheme (speech)",
     example: "Snail mail (for postal service)",
     exampleSource: "Modern Usage",
@@ -1223,14 +1693,21 @@ export const figures: Figure[] = [
       { text: "Pushing up daisies.", source: "Colloquial Expression" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Euphemismus as its contrary" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // E
   {
     id: "ecphonesis",
     name: "Ecphonesis",
     pronunciation: "ek-foh-nee-sis",
-    definition: "An emotional exclamation.",
+    definition: "An emotional exclamation. Peacham places this among the principal figures of exclamation, noting it serveth when the speaker, moved by strong affection such as grief, wonder, or indignation, bursteth forth into passionate outcry.",
     etymology: "Greek: ekphonesis (exclamation)",
     example: "O, woe is me, To have seen what I have seen, see what I see!",
     exampleSource: "Hamlet, Act 3, Scene 1",
@@ -1241,13 +1718,21 @@ export const figures: Figure[] = [
       { text: "Alas, poor Yorick!", source: "Hamlet, Act 5, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among principal figures of exclamation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "ecthlipsis",
     name: "Ecthlipsis",
     pronunciation: "ek-thlip-sis",
-    definition: "Omission of a final syllable or consonant for the sake of meter.",
+    definition: "Omission of a final syllable or consonant for the sake of meter. Peacham lists this among figures of metaplasmus, noting that poets employ such contractions to fit their verse to the required measure.",
     etymology: "Greek: ekthlipsis (squeezing out)",
     example: "Th' (for the)",
     exampleSource: "Poetic Usage",
@@ -1258,13 +1743,20 @@ export const figures: Figure[] = [
       { text: "I' th' East my pleasure lies.", source: "Antony and Cleopatra, Act 2, Scene 3" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "effictio",
     name: "Effictio",
     pronunciation: "ef-fik-she-oh",
-    definition: "A detailed description of a person's physical attributes.",
+    definition: "A detailed description of a person's physical attributes. Peacham places this among figures of description, noting it serveth when we describe the form and feature of a person from head to foot, painting a lively portrait in words.",
     etymology: "Latin: effingere (to fashion)",
     example: "Her eyes were like stars, her lips like rubies...",
     exampleSource: "Generic Renaissance Poetry",
@@ -1275,13 +1767,21 @@ export const figures: Figure[] = [
       { text: "An eye like Mars, to threaten and command.", source: "Hamlet, Act 3, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of personal description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "ellipsis",
     name: "Ellipsis",
     pronunciation: "ih-lip-sis",
-    definition: "Omission of a word or words readily implied by context.",
+    definition: "Omission of a word or words readily implied by context. Peacham notes this figure of grammatical shortening serveth when we leave out words that may easily be supplied by the hearer's understanding, giving speed and force to speech.",
     etymology: "Greek: elleipsis (omission)",
     example: "And he to England shall along with you.",
     exampleSource: "Hamlet, Act 3, Scene 3 (omits 'go')",
@@ -1292,13 +1792,21 @@ export const figures: Figure[] = [
       { text: "I will to the king.", source: "Hamlet, Act 4, Scene 7 (omits 'go')" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical shortening" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "enallage",
     name: "Enallage",
     pronunciation: "en-al-uh-jee",
-    definition: "Substitution of one grammatical form for another (similar to Anthimeria).",
+    definition: "Substitution of one grammatical form for another (similar to Anthimeria). Peacham treats this among figures of grammatical change, noting it serveth when we exchange one part of speech for another, or one form of a word for another, to give novelty or force to expression.",
     etymology: "Greek: enallage (interchange)",
     example: "Is there not wars? Is there not employment?",
     exampleSource: "Henry IV Part 2, Act 1, Scene 2",
@@ -1313,13 +1821,22 @@ export const figures: Figure[] = [
       { text: "We wants it, we needs it.", source: "Gollum, The Lord of the Rings" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical change" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "enargia",
     name: "Enargia",
     pronunciation: "en-ar-jee-uh",
-    definition: "Vivid description that appeals to the senses.",
+    definition: "Vivid description that appeals to the senses. Peacham places this among the most powerful figures of description, noting it serveth to set forth a thing so evidently that it seemeth to be present before the hearer's eyes, moving the affections as if they beheld it themselves.",
     etymology: "Greek: enargeia (visible, palpable)",
     example: "The barge she sat in, like a burnish'd throne, Burn'd on the water: the poop was beaten gold...",
     exampleSource: "Antony and Cleopatra, Act 2, Scene 2",
@@ -1330,13 +1847,21 @@ export const figures: Figure[] = [
       { text: "See how she leans her cheek upon her hand! O, that I were a glove upon that hand.", source: "Romeo and Juliet, Act 2, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vivid description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "enthymeme",
     name: "Enthymeme",
     pronunciation: "en-thuh-meem",
-    definition: "A syllogism with one premise implied rather than expressed.",
+    definition: "A syllogism with one premise implied rather than expressed. Peacham treats this among figures of reasoning, noting it is a truncated syllogism most effective in oratory, where the hearer supplieth the missing premise from common knowledge.",
     etymology: "Greek: enthymema (thought/piece of reasoning)",
     example: "He is a man, therefore he is mortal. (Implied: All men are mortal)",
     exampleSource: "Aristotle (Classic Logic)",
@@ -1347,13 +1872,22 @@ export const figures: Figure[] = [
       { text: "She is a mother; therefore she loves her children.", source: "Aristotle, Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "enumeratio",
     name: "Enumeratio",
     pronunciation: "ee-noo-muh-ray-she-oh",
-    definition: "Partitioning a subject into its constituent parts.",
+    definition: "Partitioning a subject into its constituent parts. Peacham places this among figures of division, noting it serveth when we divide a whole into its parts or recount the particulars of a subject, making the matter more clear and memorable.",
     etymology: "Latin: enumerare (to count out)",
     example: "Much have I travell'd in the realms of gold, And many goodly states and kingdoms seen...",
     exampleSource: "Keats (Classic Example)",
@@ -1364,13 +1898,21 @@ export const figures: Figure[] = [
       { text: "The eye, the ear, the hand, the heart.", source: "Renaissance Poetry" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of division" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epanalepsis",
     name: "Epanalepsis",
     pronunciation: "ep-uh-nuh-lep-sis",
-    definition: "Repetition at the end of a clause of the word that occurred at the beginning of the clause.",
+    definition: "Repetition at the end of a clause of the word that occurred at the beginning of the clause. Peacham places this among figures of repetition, noting it serveth to create a circular structure that fixeth the word in memory and giveth a sense of completion.",
     etymology: "Greek: epi (upon) + analepsis (taking up again)",
     example: "Blood hath bought blood, and blows have answer'd blows.",
     exampleSource: "King John, Act 2, Scene 1",
@@ -1381,13 +1923,22 @@ export const figures: Figure[] = [
       { text: "Believing, we rejoice, and rejoicing, believe.", source: "Augustine (adapted)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "epanaphora",
     name: "Epanaphora",
     pronunciation: "ep-uh-naf-er-uh",
-    definition: "Same as Anaphora: Repetition at the beginning.",
+    definition: "Same as Anaphora: Repetition at the beginning. Peacham lists this as Anaphora among figures of repetition, noting it serveth when we begin successive clauses with the same word, thereby giving vehemence and emphasis to our speech.",
     etymology: "Greek: epanaphora (recurrence)",
     example: "Mad world! Mad kings! Mad composition!",
     exampleSource: "King John, Act 2, Scene 1",
@@ -1398,13 +1949,21 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as Anaphora among figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epanodos",
     name: "Epanodos",
     pronunciation: "ep-an-oh-dos",
-    definition: "Returning to the main terms of a subject to explain them in detail.",
+    definition: "Returning to the main terms of a subject to explain them in detail. Peacham treats this among figures of explication, noting it serveth when we first mention two or more things together, then return to explain each in particular order.",
     etymology: "Greek: epanodos (return)",
     example: "He saved the state and destroyed the tyrant; the state by his wisdom, the tyrant by his sword.",
     exampleSource: "Generic Example",
@@ -1415,13 +1974,20 @@ export const figures: Figure[] = [
       { text: "We need bread and circuses: bread to fill our bellies, circuses to distract our minds.", source: "Juvenal" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of explication and return" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epanorthosis",
     name: "Epanorthosis",
     pronunciation: "ep-an-or-thoh-sis",
-    definition: "Immediate rephrasing for emphasis or correction.",
+    definition: "Immediate rephrasing for emphasis or correction. Peacham places this among figures of correction, noting it serveth when the speaker correcteth what he hath said, as if the first expression were not strong enough, or not precise enough for his meaning.",
     etymology: "Greek: epanorthosis (correction)",
     example: "With a few, or rather with many...",
     exampleSource: "Generic Example",
@@ -1432,13 +1998,21 @@ export const figures: Figure[] = [
       { text: "It was a mistake—rather, it was a catastrophe.", source: "Modern Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of correction" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epanthodos",
     name: "Epanthodos",
     pronunciation: "ep-an-thoh-dos",
-    definition: "Return to a previous statement.",
+    definition: "Return to a previous statement. Peacham relates this to figures of transition, noting it serveth when the speaker returneth to resume a point or argument that was interrupted or left unfinished.",
     etymology: "Greek: variation of epanodos",
     example: "To return to my point...",
     exampleSource: "Generic Example",
@@ -1449,13 +2023,20 @@ export const figures: Figure[] = [
       { text: "To take up the matter we were discussing...", source: "Cicero, De Oratore" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of transition and resumption" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epicrisis",
     name: "Epicrisis",
     pronunciation: "ep-i-kry-sis",
-    definition: "Commenting on a passage just cited.",
+    definition: "Commenting on a passage just cited. Peacham notes this figure serveth when we add our own judgment or comment upon something quoted or related, thereby directing the hearer how to understand or evaluate it.",
     etymology: "Greek: epikrisis (determination)",
     example: "He said he would do it, which I very much doubt.",
     exampleSource: "Generic Example",
@@ -1466,13 +2047,20 @@ export const figures: Figure[] = [
       { text: "Cicero writes thus, and we must heed his wisdom.", source: "Academic Usage" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of commentary and judgment" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epiphonema",
     name: "Epiphonema",
     pronunciation: "ep-i-foh-nee-muh",
-    definition: "A striking summary or exclamation at the end of a passage.",
+    definition: "A striking summary or exclamation at the end of a passage. Peacham places this among figures of exclamation, noting it serveth to conclude a narration or argument with a brief and pithy sentence that summeth up the whole matter memorably.",
     etymology: "Greek: epiphonema (exclamation)",
     example: "So much for the first point.",
     exampleSource: "Generic Example",
@@ -1483,13 +2071,21 @@ export const figures: Figure[] = [
       { text: "Here ends the matter.", source: "Cicero" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and conclusion" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epiphora",
     name: "Epiphora",
     pronunciation: "ih-pif-er-uh",
-    definition: "Repetition of the same word or phrase at the end of successive clauses or sentences.",
+    definition: "Repetition of the same word or phrase at the end of successive clauses or sentences. Peacham places this among figures of repetition (also called Epistrophe), noting it is the contrary of Anaphora, ending rather than beginning clauses with the same word, creating emphasis and rhythmic force.",
     etymology: "Greek: epiphora (bringing to)",
     example: "I'll have my bond! Speak not against my bond! I have sworn an oath that I will have my bond!",
     exampleSource: "The Merchant of Venice, Act 3, Scene 3",
@@ -1500,13 +2096,21 @@ export const figures: Figure[] = [
       { text: "See how they run. See how they run.", source: "Nursery Rhyme" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as Epistrophe among figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epiplexis",
     name: "Epiplexis",
     pronunciation: "ep-i-plek-sis",
-    definition: "Asking questions to reproach or grieve rather than to elicit information.",
+    definition: "Asking questions to reproach or grieve rather than to elicit information. Peacham places this among figures of exclamation, noting it serveth when we ask not to learn but to rebuke, chide, or upbraid, expressing indignation through the form of questioning.",
     etymology: "Greek: epiplexis (rebuke)",
     example: "Have you no eyes? Have you no shame?",
     exampleSource: "Hamlet, Act 3, Scene 4",
@@ -1517,13 +2121,21 @@ export const figures: Figure[] = [
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and rebuke" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epistrophe",
     name: "Epistrophe",
     pronunciation: "ih-pis-truh-fee",
-    definition: "Repetition of the same word or group of words at the ends of successive clauses.",
+    definition: "Repetition of the same word or group of words at the ends of successive clauses. Peacham lists this among the principal figures of repetition, noting it is the contrary of Anaphora, wherein we end successive clauses with the same word, giving emphasis and memorable rhythm to our speech.",
     etymology: "Greek: epi (upon) + strophe (turning)",
     example: "I'll have my bond! Speak not against my bond! I have sworn an oath that I will have my bond!",
     exampleSource: "The Merchant of Venice, Act 3, Scene 3",
@@ -1534,13 +2146,22 @@ export const figures: Figure[] = [
       { text: "What lies in our power to do, lies in our power not to do.", source: "Aristotle" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among principal figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "epithet",
     name: "Epithet",
     pronunciation: "ep-i-thet",
-    definition: "Adjective or descriptive phrase expressing a quality characteristic of the person or thing mentioned.",
+    definition: "Adjective or descriptive phrase expressing a quality characteristic of the person or thing mentioned. Peacham treats this among the tropes, noting it is an adjunct that describeth the nature or quality of a thing and serveth to amplify, to praise, or to dispraise with a single added word.",
     etymology: "Greek: epithetos (added)",
     example: "Star-crossed lovers.",
     exampleSource: "Romeo and Juliet, Prologue",
@@ -1551,7 +2172,15 @@ export const figures: Figure[] = [
       { text: "Grey-eyed Athena.", source: "Homer, Iliad" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among the tropes of amplification" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "epizeuxis",
@@ -1569,13 +2198,21 @@ export const figures: Figure[] = [
       { text: "Then kill, kill, kill, kill, kill, kill!", source: "King Lear, Act 4, Scene 6" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vehement repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "erotema",
     name: "Erotema",
     pronunciation: "er-oh-tee-muh",
-    definition: "Rhetorical question.",
+    definition: "Rhetorical question. Peacham places this among the most powerful figures of speech, noting it is an interrogation not expecting an answer, for the answer is implied and evident, used to affirm or deny strongly, or to stir the hearer's emotions.",
     etymology: "Greek: erotema (question)",
     example: "Shall I compare thee to a summer's day?",
     exampleSource: "Sonnet 18",
@@ -1586,13 +2223,22 @@ export const figures: Figure[] = [
       { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among the most powerful figures of speech" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "ethopoeia",
     name: "Ethopoeia",
     pronunciation: "eth-oh-pee-uh",
-    definition: "Description and portrayal of a character's natural propensities, manners, and affections.",
+    definition: "Description and portrayal of a character's natural propensities, manners, and affections. Peacham places this among figures of description, noting it serveth to set forth the nature, disposition, and qualities of a person so lively that the hearer may seem to behold him present.",
     etymology: "Greek: ethos (character) + poiein (to make)",
     example: "He was a man, take him for all in all, I shall not look upon his like again.",
     exampleSource: "Hamlet, Act 1, Scene 2",
@@ -1603,13 +2249,21 @@ export const figures: Figure[] = [
       { text: "The envious man grows lean at the prosperity of his neighbor.", source: "Horace" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "eucharistia",
     name: "Eucharistia",
     pronunciation: "yoo-kuh-ris-tee-uh",
-    definition: "Giving thanks.",
+    definition: "Giving thanks. Peacham places this among figures of affection, noting it is an expression of gratitude whereby the speaker acknowledgeth benefits received, whether from God or man, moving the hearer to goodwill.",
     etymology: "Greek: eucharistia (gratitude)",
     example: "I thank my God for my humility.",
     exampleSource: "Richard III, Act 2, Scene 1",
@@ -1620,13 +2274,20 @@ export const figures: Figure[] = [
       { text: "Thanks be to God, which giveth us the victory.", source: "1 Corinthians 15:57 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection and gratitude" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "euphemism",
     name: "Euphemism",
     pronunciation: "yoo-fuh-miz-uhm",
-    definition: "Substitution of an agreeable or at least non-offensive expression for one whose plainer meaning might be harsh or unpleasant.",
+    definition: "Substitution of an agreeable or at least non-offensive expression for one whose plainer meaning might be harsh or unpleasant. Peacham places this among tropes of moderation, noting it serveth to cover matters unseemly or unpleasant with more civil and courteous terms, thereby avoiding offense while still conveying the sense intended.",
     etymology: "Greek: euphemismos (use of good words)",
     example: "I am one, sir, that comes to tell you your daughter and the Moor are now making the beast with two backs.",
     exampleSource: "Othello, Act 1, Scene 1",
@@ -1637,13 +2298,22 @@ export const figures: Figure[] = [
       { text: "He passed away (for died).", source: "Common Usage" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among tropes for softening harsh expressions" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of faire semblant'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Allan, Keith and Burridge, Kate. Euphemism and Dysphemism (1991)"
+    ]
   },
   {
     id: "eustathia",
     name: "Eustathia",
     pronunciation: "yoo-stay-thee-uh",
-    definition: "Promise of constancy or resolution.",
+    definition: "Promise of constancy or resolution. Peacham places this among figures of affirmation, noting it serveth when the speaker declareth his steadfast purpose and unmoveable resolution, thereby strengthening his ethos and assuring his hearers of his fidelity.",
     etymology: "Greek: eustatheia (stability)",
     example: "I will be true to thee, come what may.",
     exampleSource: "Generic Vow",
@@ -1654,13 +2324,20 @@ export const figures: Figure[] = [
       { text: "I am constant as the northern star.", source: "Julius Caesar, Act 3, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affirmation and promise" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "exergasia",
     name: "Exergasia",
     pronunciation: "ek-ser-gay-zhuh",
-    definition: "Repetition of the same idea, changing the words, to explain or elaborate.",
+    definition: "Repetition of the same idea, changing the words, to explain or elaborate. Peacham terms this a figure of amplification, noting it serveth when we express the same thing in diverse words, polishing and refining the matter as a workman finisheth his craft, making the sense more clear and forceful.",
     etymology: "Greek: exergasia (working out)",
     example: "He was a man of no virtue, a scoundrel, a knave, a rogue.",
     exampleSource: "Generic Example",
@@ -1671,13 +2348,22 @@ export const figures: Figure[] = [
       { text: "I am weary, exhausted, spent, utterly done.", source: "Poetic Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of amplification as polishing of matter" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "expeditio",
     name: "Expeditio",
     pronunciation: "eks-puh-dish-ee-oh",
-    definition: "Listing various possibilities and eliminating all but one.",
+    definition: "Listing various possibilities and eliminating all but one. Peacham notes this figure of logic serveth when the orator enumerateth several alternatives and rejecteth each in turn, leaving only one conclusion standing, thereby compelling assent through the process of elimination.",
     etymology: "Latin: expeditio (expedition/arrangement)",
     example: "We could do X, but it's too expensive. We could do Y, but it's too slow. Therefore, we must do Z.",
     exampleSource: "Generic Logic Example",
@@ -1688,13 +2374,21 @@ export const figures: Figure[] = [
       { text: "Not by land, not by sea, but by subtlety.", source: "Cicero" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning by elimination" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Cicero", work: "De Inventione", year: "c. 84 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "exuscitatio",
     name: "Exuscitatio",
     pronunciation: "eks-us-si-tay-she-oh",
-    definition: "Stirring up the audience's emotions.",
+    definition: "Stirring up the audience's emotions. Peacham places this among the most powerful figures of pathos, noting it serveth to rouse and awaken the affections of hearers from dullness, moving them to action or strong feeling through vehement speech and urgent exhortation.",
     etymology: "Latin: excitare (to wake up)",
     example: "Friends, Romans, countrymen, lend me your ears!",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -1705,14 +2399,22 @@ export const figures: Figure[] = [
       { text: "Haste, haste! for succour to King Henry's foes!", source: "Henry VI Part 3, Act 2, Scene 3" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and emotional arousal" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // F
   {
     id: "fable",
     name: "Fable",
     pronunciation: "fay-bul",
-    definition: "A short story, typically with animals as characters, conveying a moral.",
+    definition: "A short story, typically with animals as characters, conveying a moral. Peacham treats fable as a form of narration most fit for teaching, noting it serveth to instruct the simple by delightful example, clothing wisdom in pleasant tales wherein beasts and other creatures speak and act as men.",
     etymology: "Latin: fabula (story)",
     example: "Aesop's Fables",
     exampleSource: "Classical Tradition",
@@ -1723,14 +2425,23 @@ export const figures: Figure[] = [
       { text: "The belly and the members of the body fell into contention.", source: "Coriolanus, Act 1, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed as a form of instructive narration" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Zipes, Jack. The Irresistible Fairy Tale (2012)"
+    ]
   },
   // G
   {
     id: "gnome",
     name: "Gnome",
     pronunciation: "nohm",
-    definition: "A pithy saying or maxim; a proverb.",
+    definition: "A pithy saying or maxim; a proverb. Peacham places this among figures of sentence, noting it serveth when the orator useth a brief and weighty saying expressing some general truth of life or morals, thereby lending authority and wisdom to his discourse.",
     etymology: "Greek: gnome (opinion/judgment)",
     example: "All that glisters is not gold.",
     exampleSource: "The Merchant of Venice, Act 2, Scene 7",
@@ -1741,13 +2452,22 @@ export const figures: Figure[] = [
       { text: "Pride goeth before destruction, and an haughty spirit before a fall.", source: "Proverbs 16:18 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sentence as brief moral wisdom" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "gradatio",
     name: "Gradatio",
     pronunciation: "gruh-day-she-oh",
-    definition: "Climax; ascending order of intensity or importance.",
+    definition: "Climax; ascending order of intensity or importance. Peacham terms this figure 'Climax' and notes it serveth when the orator riseth by steps from lesser to greater, each clause building upon the last as a staircase to the summit of his argument, creating expectation and powerful conclusion.",
     etymology: "Latin: gradatio (steps)",
     example: "With malice toward none, with charity for all, with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in.",
     exampleSource: "Abraham Lincoln, Second Inaugural Address",
@@ -1758,14 +2478,23 @@ export const figures: Figure[] = [
       { text: "By the pricking of my thumbs, something wicked this way comes.", source: "Macbeth, Act 4, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Climax' under figures of ascending intensity" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   // H
   {
     id: "hendiadys",
     name: "Hendiadys",
     pronunciation: "hen-dy-uh-dis",
-    definition: "Use of two words connected by a conjunction, instead of subordinating one to the other, to express a single complex idea.",
+    definition: "Use of two words connected by a conjunction, instead of subordinating one to the other, to express a single complex idea. Peacham notes this figure occurreth when we express one thing by two, coupling words of like force with 'and' where grammar would have one modify the other, creating emphasis and rhythmic balance.",
     etymology: "Greek: hen dia duoin (one through two)",
     example: "It is a tale... full of sound and fury.",
     exampleSource: "Macbeth, Act 5, Scene 5",
@@ -1776,13 +2505,22 @@ export const figures: Figure[] = [
       { text: "Law and order (for orderly law).", source: "Political Rhetoric" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical variation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Servius", work: "Commentary on Virgil", year: "c. 400 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "homeoptoton",
     name: "Homeoptoton",
     pronunciation: "hoh-mee-op-tuh-ton",
-    definition: "Ending the last parts of words with the same syllable or letter (rhyme in prose).",
+    definition: "Ending the last parts of words with the same syllable or letter (rhyme in prose). Peacham places this among figures of sound and iteration, noting it is a kind of rhyme in prose whereby words of like case endings are placed together, creating a pleasing musical quality that delighteth the ear.",
     etymology: "Greek: homoios (like) + ptotos (fallen/case)",
     example: "In activity commendable, in commonwealth profitable.",
     exampleSource: "Euphues (John Lyly)",
@@ -1793,13 +2531,21 @@ export const figures: Figure[] = [
       { text: "Seeing, believing, understanding, knowing.", source: "Philosophical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of like endings" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "homeoteleuton",
     name: "Homeoteleuton",
     pronunciation: "hoh-mee-oh-tel-yoo-ton",
-    definition: "A series of words with the same or similar endings.",
+    definition: "A series of words with the same or similar endings. Peacham treats this as closely related to Homeoptoton, noting it serveth when several words end alike, whether in the same syllable or similar sound, creating harmony and emphasis that fixeth the matter in memory.",
     etymology: "Greek: homoios (like) + teleute (ending)",
     example: "He is a man of great agility, ability, and stability.",
     exampleSource: "Generic Example",
@@ -1810,13 +2556,21 @@ export const figures: Figure[] = [
       { text: "Reading, writing, reckoning.", source: "Renaissance Education" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of similar word endings" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "homonymia",
     name: "Homonymia",
     pronunciation: "hoh-moh-nim-ee-uh",
-    definition: "Words having the same sound but different meanings (Homonyms).",
+    definition: "Words having the same sound but different meanings (Homonyms). Peacham discusses this among matters of ambiguity, noting that such words of like sound but diverse signification may be employed for witty effect or may cause confusion if the speaker be not careful to make his meaning plain.",
     etymology: "Greek: homos (same) + onoma (name)",
     example: "Bark (of a tree) / Bark (of a dog)",
     exampleSource: "Grammar",
@@ -1827,13 +2581,20 @@ export const figures: Figure[] = [
       { text: "Grave (serious) / Grave (tomb).", source: "Romeo and Juliet, Act 3, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to ambiguity and wordplay" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "horismos",
     name: "Horismos",
     pronunciation: "hoh-riz-mos",
-    definition: "Defining a term by stating what it is not.",
+    definition: "Defining a term by stating what it is not. Peacham relates this to figures of definition, noting it serveth when we declare the nature of a thing by denial, excluding what it is not, thereby sharpening the understanding of what it truly is through the process of negation.",
     etymology: "Greek: horismos (marking out/definition)",
     example: "It is not a bird, it is not a plane...",
     exampleSource: "Superman radio series (1940s)",
@@ -1844,13 +2605,21 @@ export const figures: Figure[] = [
       { text: "Love is not love which alters when it alteration finds.", source: "Sonnet 116" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of definition by negation" },
+      { author: "Aristotle", work: "Topics", year: "c. 350 BC" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "hypallage",
     name: "Hypallage",
     pronunciation: "hy-pal-uh-jee",
-    definition: "Transferred epithet: an adjective grammatically modifies a noun other than the one it logically describes.",
+    definition: "Transferred epithet: an adjective grammatically modifies a noun other than the one it logically describes. Peacham notes this interchange of attribution serveth when we transfer an adjective from its proper subject to another in the same clause, creating a poetic displacement that enricheth expression and engageth the reader's imagination.",
     etymology: "Greek: hypallage (interchange)",
     example: "The ploughman homeward plods his weary way.",
     exampleSource: "Gray, Elegy Written in a Country Churchyard ('weary' describes the ploughman, not the way)",
@@ -1863,13 +2632,22 @@ export const figures: Figure[] = [
       { text: "The sun looked down from smiling skies.", source: "Poetic Usage (the sky seems cheerful, not literally smiling)" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical transference" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "hyperbaton",
     name: "Hyperbaton",
     pronunciation: "hy-pur-buh-ton",
-    definition: "Separation of words which belong together, often to emphasize the first of the separated words or to create a certain rhythm.",
+    definition: "Separation of words which belong together, often to emphasize the first of the separated words or to create a certain rhythm. Peacham places this among figures of order, noting it serveth when words are transposed from their natural position, either for emphasis, for metre, or to add weight and gravity to speech, though he warneth against excess lest it obscure the sense.",
     etymology: "Greek: hyperbatos (transposed)",
     example: "Size matters not. Look at me. Judge me by my size, do you?",
     exampleSource: "Yoda, The Empire Strikes Back",
@@ -1896,13 +2674,22 @@ export const figures: Figure[] = [
       { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of transposition and order" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Trespasser'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "hyperbole",
     name: "Hyperbole",
     pronunciation: "hy-pur-buh-lee",
-    definition: "Exaggeration for emphasis or for rhetorical effect.",
+    definition: "Exaggeration for emphasis or for rhetorical effect. Peacham places this among tropes of moderation and excess, noting it serveth when the truth is not great enough to represent the matter, and we enlarge it beyond bounds to move wonder in the hearer.",
     etymology: "Greek: hyper (over) + ballein (to throw)",
     example: "Will all great Neptune's ocean wash this blood Clean from my hand?",
     exampleSource: "Macbeth, Act 2, Scene 2",
@@ -1928,7 +2715,7 @@ export const figures: Figure[] = [
     id: "hypophora",
     name: "Hypophora",
     pronunciation: "hy-pof-er-uh",
-    definition: "Raising a question and then immediately answering it.",
+    definition: "Raising a question and then immediately answering it. Peacham places this among the figures of reasoning, noting it serveth when the orator propoundeth a question and forthwith answereth it himself, thereby anticipating objections and guiding the hearer's understanding.",
     etymology: "Greek: hypo (under) + pherein (to carry)",
     example: "What is honor? A word. What is in that word honor? What is that honor? Air.",
     exampleSource: "Henry IV Part 1, Act 5, Scene 1",
@@ -1939,13 +2726,22 @@ export const figures: Figure[] = [
       { text: "Am I a Jew? Am I not a man?", source: "The Merchant of Venice, Act 3, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning and confirmation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "hypozeuxis",
     name: "Hypozeuxis",
     pronunciation: "hy-poh-zook-sis",
-    definition: "Each clause in a series has its own verb, rather than sharing one verb across clauses (opposite of Zeugma).",
+    definition: "Each clause in a series has its own verb, rather than sharing one verb across clauses (opposite of Zeugma). Peacham notes this figure giveth to every clause its own verb, making each member complete in itself, which addeth weight and deliberation to the sentence.",
     etymology: "Greek: hypo (under) + zeugnynai (to yoke)",
     example: "Caesar conquered, Pompey fled, Brutus despaired.",
     exampleSource: "Roman History",
@@ -1956,13 +2752,20 @@ export const figures: Figure[] = [
       { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of construction, opposite to Zeugma" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "hysteron_proteron",
     name: "Hysteron Proteron",
     pronunciation: "his-ter-on pro-ter-on",
-    definition: "Disorder of time: putting the cart before the horse.",
+    definition: "Disorder of time: putting the cart before the horse. Peacham lists this among figures of disorder, noting it is when that which should follow is set before, either for emphasis or to create a striking effect upon the hearer's imagination.",
     etymology: "Greek: hysteron (later) + proteron (earlier)",
     example: "Th' Antoniad, the Egyptian admiral, With all their sixty, fly and turn the rudder.",
     exampleSource: "Antony and Cleopatra, Act 3, Scene 10",
@@ -1973,14 +2776,22 @@ export const figures: Figure[] = [
       { text: "Mort and damnation! The enemy approaches.", source: "Classical Drama" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of disorder in time" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Preposterous'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // I
   {
     id: "icon",
     name: "Icon",
     pronunciation: "eye-kon",
-    definition: "Painting a resemblance by imagery.",
+    definition: "Painting a resemblance by imagery. Peacham relates this to the art of similitude, noting it serveth to set forth a lively image before the eyes of the hearer, making the comparison vivid and memorable through sensory detail.",
     etymology: "Greek: eikon (image)",
     example: "He looks like a lion in the field.",
     exampleSource: "Generic Example",
@@ -1991,13 +2802,20 @@ export const figures: Figure[] = [
       { text: "He stood like an oak unmoved by the storm.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of similitude and comparison" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "inclusio",
     name: "Inclusio",
     pronunciation: "in-kloo-zee-oh",
-    definition: "Beginning and ending a passage with the same word or phrase (Epanalepsis at a larger scale).",
+    definition: "Beginning and ending a passage with the same word or phrase (Epanalepsis at a larger scale). Peacham treats this under figures of repetition, noting how the return to the opening words encloseth the speech as with a ring, giving it unity and completeness.",
     etymology: "Latin: inclusio (enclosure)",
     example: "Praise ye the Lord... Praise ye the Lord.",
     exampleSource: "Psalm 150 (KJV) — opens and closes with 'Hallelujah'",
@@ -2009,13 +2827,21 @@ export const figures: Figure[] = [
       { text: "It was the best of times, it was the worst of times... it is a far, far better thing that I do.", source: "A Tale of Two Cities, Dickens (novel-length inclusio)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Epanalepsis under figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Bullinger, E.W. Figures of Speech Used in the Bible (1898)"
+    ]
   },
   {
     id: "incrementum",
     name: "Incrementum",
     pronunciation: "in-kruh-men-tum",
-    definition: "Argumentative climax; ordering arguments from weakest to strongest.",
+    definition: "Argumentative climax; ordering arguments from weakest to strongest. Peacham places this among figures of amplification, noting it is a form of Climax whereby the orator ascendeth by degrees from lesser to greater matters, building to a powerful conclusion.",
     etymology: "Latin: incrementum (growth)",
     example: "He stole, he lied, he killed.",
     exampleSource: "Generic Example",
@@ -2026,13 +2852,22 @@ export const figures: Figure[] = [
       { text: "I asked, I pleaded, I demanded, I commanded.", source: "Classical Oratory" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification, related to Climax" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "interrogatio",
     name: "Interrogatio",
     pronunciation: "in-ter-uh-gah-she-oh",
-    definition: "Rhetorical question aimed at proving a point.",
+    definition: "Rhetorical question aimed at proving a point. Peacham notes this figure is most powerful in argument, for it demandeth an answer which the hearer must supply in his own mind, thereby compelling assent more forcibly than direct assertion.",
     etymology: "Latin: interrogare (to ask)",
     example: "Who is here so base that would be a bondman?",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -2043,13 +2878,21 @@ export const figures: Figure[] = [
       { text: "Wherefore rejoice? What conquest brings he home?", source: "Julius Caesar, Act 1, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of questioning" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Questioner'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "irony",
     name: "Irony",
     pronunciation: "eye-ruh-nee",
-    definition: "Expression of something which is contrary to the intended meaning.",
+    definition: "Expression of something which is contrary to the intended meaning. Peacham notes this figure speaketh one thing and meaneth the contrary, whether in mockery or in grave reproof, and is most powerful when delivered with a certain countenance and tone.",
     etymology: "Greek: eironeia (dissimulation)",
     example: "And Brutus is an honorable man.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -2075,7 +2918,7 @@ export const figures: Figure[] = [
     id: "isocolon",
     name: "Isocolon",
     pronunciation: "eye-suh-koh-lon",
-    definition: "A series of similarly structured elements having the same length.",
+    definition: "A series of similarly structured elements having the same length. Peacham places this among figures of balance, noting it giveth to clauses equal measure, creating a pleasing symmetry that delighteth the ear and fixeth the matter in memory.",
     etymology: "Greek: isos (equal) + kolon (member)",
     example: "Was ever woman in this humor wooed? Was ever woman in this humor won?",
     exampleSource: "Richard III, Act 1, Scene 2",
@@ -2086,14 +2929,23 @@ export const figures: Figure[] = [
       { text: "Blessed are the merciful: for they shall obtain mercy.", source: "Matthew 5:7 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of balance and proportion" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   // K
   {
     id: "kenning",
     name: "Kenning",
     pronunciation: "ken-ing",
-    definition: "A metaphorical compound word or phrase used as a synonym for a common noun.",
+    definition: "A metaphorical compound word or phrase used as a synonym for a common noun. Though this figure derives from Old Norse and Anglo-Saxon poetic tradition rather than classical rhetoric, it relates to Peacham's treatment of Periphrasis, wherein a thing is described by its attributes rather than named directly.",
     etymology: "Old Norse: kenna (to know/perceive)",
     example: "Whale-road (sea); Battle-sweat (blood)",
     exampleSource: "Beowulf (Old English Tradition)",
@@ -2104,14 +2956,22 @@ export const figures: Figure[] = [
       { text: "Helmet-bearer (warrior); mead-hall (banquet hall).", source: "Germanic Tradition" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related concept in Periphrasis" },
+      { author: "Snorri Sturluson", work: "Prose Edda", year: "c. 1220", note: "Principal source for kenning terminology" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Brodeur, Arthur. The Art of Beowulf (1959)"
+    ]
   },
   // L
   {
     id: "litotes",
     name: "Litotes",
     pronunciation: "ly-tuh-teez",
-    definition: "Understatement, for intensification, by denying the contrary of the thing being affirmed.",
+    definition: "Understatement, for intensification, by denying the contrary of the thing being affirmed. Peacham places this among figures of diminution, noting it expresseth much by seeming to say little, affirming a thing by denying its contrary, as when we say 'not unwise' for 'very wise'.",
     etymology: "Greek: litos (plain, small)",
     example: "I am not gamesome. I do lack some part of that quick spirit that is in Antony.",
     exampleSource: "Julius Caesar, Act 1, Scene 2",
@@ -2123,14 +2983,23 @@ export const figures: Figure[] = [
       { text: "Not bad, not bad at all.", source: "Common Understatement" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   // M
   {
     id: "macrologia",
     name: "Macrologia",
     pronunciation: "mak-roh-loh-jee-uh",
-    definition: "Long-winded speech; unnecessary detail.",
+    definition: "Long-winded speech; unnecessary detail. Peacham warns against this vice, noting it is a tedious manner of speech that wearies the hearer with superfluous words, though he acknowledges it may be used deliberately for comic effect, as Shakespeare employs it through Polonius.",
     etymology: "Greek: makros (long) + logos (speech)",
     example: "My liege, and madam, to expostulate What majesty should be, what duty is, Why day is day, night night, and time is time, Were nothing but to waste night, day and time. Therefore, since brevity is the soul of wit, And tediousness the limbs and outward flourishes, I will be brief: your noble son is mad.",
     exampleSource: "Polonius, Hamlet, Act 2, Scene 2 (ironically verbose while claiming brevity)",
@@ -2141,13 +3010,20 @@ export const figures: Figure[] = [
       { text: "Beware of entrance to a quarrel, but being in, bear't that the opposed may beware of thee.", source: "Polonius, Hamlet, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "malapropism",
     name: "Malapropism",
     pronunciation: "mal-uh-prop-iz-um",
-    definition: "Mistaken use of a word in place of a similar-sounding one.",
+    definition: "Mistaken use of a word in place of a similar-sounding one. Though the term derives from Sheridan's Mrs. Malaprop (1775), Peacham treats this error under Acyrologia, noting it occurreth when an improper word is used for the proper one, whether through ignorance or for deliberate comic effect.",
     etymology: "French: mal à propos (inappropriate)",
     example: "Comparisons are odorous. (odious)",
     exampleSource: "Much Ado About Nothing, Act 3, Scene 5",
@@ -2158,13 +3034,20 @@ export const figures: Figure[] = [
       { text: "For all intensive purposes. (intents and purposes)", source: "Common Malapropism" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related concept in Acyrologia" },
+      { author: "Richard Brinsley Sheridan", work: "The Rivals", year: "1775", note: "Source of the term from character Mrs. Malaprop" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "martyria",
     name: "Martyria",
     pronunciation: "mar-tir-ee-uh",
-    definition: "Confirming something by one's own experience.",
+    definition: "Confirming something by one's own experience. Peacham places this among figures of confirmation, noting it serveth to establish credibility when the speaker beareth witness from his own knowledge and experience, thereby making his testimony more compelling.",
     etymology: "Greek: martyria (testimony)",
     example: "I know this to be true, for I saw it with mine own eyes.",
     exampleSource: "Generic Example",
@@ -2175,13 +3058,20 @@ export const figures: Figure[] = [
       { text: "Mine eyes have seen the glory of the coming of the Lord.", source: "Julia Ward Howe, Battle Hymn" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of confirmation and testimony" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "meiosis",
     name: "Meiosis",
     pronunciation: "my-oh-sis",
-    definition: "Understatement to lessen the importance of something.",
+    definition: "Understatement to lessen the importance of something. Peacham places this among figures of diminution, noting it is the contrary of Hyperbole, wherein we make a thing less than it is, either to express modesty, to make light of danger, or to diminish an adversary.",
     etymology: "Greek: meiosis (lessening)",
     example: "A scratch, a scratch; marry, 'tis enough.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
@@ -2192,13 +3082,21 @@ export const figures: Figure[] = [
       { text: "We've had a spot of bother. (for a disaster)", source: "British Understatement" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution, opposite to Hyperbole" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Disabler'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "membrum",
     name: "Membrum",
     pronunciation: "mem-brum",
-    definition: "A clause or sentence that is part of a larger sentence.",
+    definition: "A clause or sentence that is part of a larger sentence. Peacham notes this term from classical rhetoric, wherein the period is divided into its members or cola, each being a distinct part that contributes to the whole, as limbs make up the body.",
     etymology: "Latin: membrum (limb)",
     example: "To be, or not to be...",
     exampleSource: "Hamlet, Act 3, Scene 1",
@@ -2209,13 +3107,21 @@ export const figures: Figure[] = [
       { text: "In the beginning was the Word.", source: "John 1:1 (KJV)" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to sentence structure" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Cicero", work: "De Oratore", year: "55 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "mesarchia",
     name: "Mesarchia",
     pronunciation: "mes-ar-kee-uh",
-    definition: "Repetition of the same word at the beginning and middle of a sentence.",
+    definition: "Repetition of the same word at the beginning and middle of a sentence. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
     example: "Love makes the world go round, for love conquers all obstacles.",
     exampleSource: "Classical Rhetoric",
@@ -2226,13 +3132,20 @@ export const figures: Figure[] = [
       { text: "Truth will out, for truth cannot long be hidden.", source: "Classical Proverb" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "mesodiplosis",
     name: "Mesodiplosis",
     pronunciation: "mes-oh-di-ploh-sis",
-    definition: "Repetition of the same word in the middle of successive sentences.",
+    definition: "Repetition of the same word in the middle of successive sentences. Peacham notes this figure among those of repetition, wherein a word is doubled in the midst of clauses, creating a rhythmic pattern that reinforceth the central idea.",
     etymology: "Greek: mesos (middle) + diplosis (doubling)",
     example: "We are troubled on every side, yet not distressed; we are perplexed, but not in despair.",
     exampleSource: "2 Corinthians 4:8",
@@ -2243,13 +3156,20 @@ export const figures: Figure[] = [
       { text: "In youth and age, in life and death.", source: "Religious Poetry" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "metalepsis",
     name: "Metalepsis",
     pronunciation: "met-uh-lep-sis",
-    definition: "Referencing one thing through another remotely related thing; a double metonymy.",
+    definition: "Referencing one thing through another remotely related thing; a double metonymy. Peacham treats this as a trope whereby we pass from one thing to another by degrees, each step being connected by association, so that the final reference is remote from but related to the original.",
     etymology: "Greek: metalepsis (participation)",
     example: "Was this the face that launched a thousand ships?",
     exampleSource: "Doctor Faustus (Marlowe)",
@@ -2260,7 +3180,15 @@ export const figures: Figure[] = [
       { text: "Lead (referring to bullets).", source: "Military Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among tropes of words as a form of remote substitution" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Farfetcht'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "metaphor",
@@ -2292,7 +3220,7 @@ export const figures: Figure[] = [
     id: "metaplasmus",
     name: "Metaplasmus",
     pronunciation: "met-uh-plaz-mus",
-    definition: "Alteration of the spelling of a word.",
+    definition: "Alteration of the spelling of a word. Peacham places this among the figures affecting the form of words, noting it is a general term for any change made in a word by adding, subtracting, or transposing letters or syllables, whether for metre, emphasis, or the pleasantness of sound.",
     etymology: "Greek: metaplasmos (remodeling)",
     example: "'Tis (for It is)",
     exampleSource: "Common Poetic Usage",
@@ -2303,13 +3231,21 @@ export const figures: Figure[] = [
       { text: "'Twas the night before Christmas.", source: "Clement Clarke Moore" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as a general term for figures affecting word form" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "metastasis",
     name: "Metastasis",
     pronunciation: "muh-tas-tuh-sis",
-    definition: "Passing over an issue quickly; or turning back an objection against the one who made it.",
+    definition: "Passing over an issue quickly; or turning back an objection against the one who made it. Peacham notes this figure serveth when the orator removeth the blame from himself and casteth it upon another, or when he passeth swiftly over a matter he would not have examined too closely.",
     etymology: "Greek: metastasis (removal)",
     example: "You say I am a sinner? You are the greater sinner!",
     exampleSource: "Generic Argument",
@@ -2320,13 +3256,21 @@ export const figures: Figure[] = [
       { text: "Why beholdest thou the mote in thy brother's eye?", source: "Matthew 7:3 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of evasion and deflection" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "metonymy",
     name: "Metonymy",
     pronunciation: "muh-ton-uh-mee",
-    definition: "Substitution of some attributive or suggestive word for what is actually meant.",
+    definition: "Substitution of some attributive or suggestive word for what is actually meant. Peacham places this among the principal tropes, noting it nameth one thing by another that is near unto it, as the cause for the effect, the container for the thing contained.",
     etymology: "Greek: meta (change) + onoma (name)",
     example: "The pen is mightier than the sword.",
     exampleSource: "Bulwer-Lytton",
@@ -2352,7 +3296,7 @@ export const figures: Figure[] = [
     id: "mimesis",
     name: "Mimesis",
     pronunciation: "mi-mee-sis",
-    definition: "Imitation of another person's speech or gestures.",
+    definition: "Imitation of another person's speech or gestures. Peacham relates this to the art of impersonation, noting it serveth when the orator counterfeiteth another's manner of speaking or behaving, whether for mockery, instruction, or to bring the absent person vividly before the audience.",
     etymology: "Greek: mimesis (imitation)",
     example: "Falstaff imitating the King.",
     exampleSource: "Henry IV Part 1",
@@ -2363,13 +3307,22 @@ export const figures: Figure[] = [
       { text: "Life imitates Art far more than Art imitates Life.", source: "Oscar Wilde" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of impersonation" },
+      { author: "Aristotle", work: "Poetics", year: "c. 335 BC" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Auerbach, Erich. Mimesis: The Representation of Reality in Western Literature (1946)"
+    ]
   },
   {
     id: "mycterismus",
     name: "Mycterismus",
     pronunciation: "mik-ter-iz-mus",
-    definition: "A subtle mock or sneer.",
+    definition: "A subtle mock or sneer. Peacham places this among the figures of scorn, noting it is a secret scoff or privy taunt whereby we mock another under pretence of praise, the meaning being contrary to the words, and detected by the speaker's manner or tone.",
     etymology: "Greek: mykterizein (to sneer)",
     example: "You are a very worthy gentleman... (said sarcastically)",
     exampleSource: "Generic Example",
@@ -2380,14 +3333,21 @@ export const figures: Figure[] = [
       { text: "A fine friend you turned out to be.", source: "Common Sarcasm" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of scorn and mockery" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Fleering Frumpe'" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // N
   {
     id: "neologia",
     name: "Neologia",
     pronunciation: "nee-oh-loh-jee-uh",
-    definition: "Coining a new word.",
+    definition: "Coining a new word. Peacham treats this under figures of grammatical invention, noting that poets and orators may forge new words when necessity requireth, either by compounding existing words, borrowing from other tongues, or creating fresh terms to express novel ideas.",
     etymology: "Greek: neos (new) + logos (word)",
     example: "Eyeball, assassination, lonely (all coined by Shakespeare).",
     exampleSource: "Shakespeare's Works",
@@ -2398,13 +3358,21 @@ export const figures: Figure[] = [
       { text: "Hurry, bump, lonely (all Shakespearean).", source: "Shakespeare's Works" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of grammatical invention" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "noema",
     name: "Noema",
     pronunciation: "noh-ee-muh",
-    definition: "Speech that is obscure or subtle.",
+    definition: "Speech that is obscure or subtle. Peacham notes this figure occurreth when the orator speaketh darkly, so that his meaning is not easily perceived by the common hearer, but requireth wit and understanding to penetrate, as in riddles, prophecies, and philosophical utterances.",
     etymology: "Greek: noema (thought)",
     example: "Out of the eater came forth meat, and out of the strong came forth sweetness.",
     exampleSource: "Judges 14:14 (KJV) - Samson's riddle",
@@ -2415,14 +3383,21 @@ export const figures: Figure[] = [
       { text: "The quality of mercy is not strain'd, It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of obscure speech" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // O
   {
     id: "objurgatio",
     name: "Objurgatio",
     pronunciation: "ob-jur-gay-she-oh",
-    definition: "Scolding or rebuking someone.",
+    definition: "Scolding or rebuking someone. Peacham places this among figures of vehement affection, noting it serveth when the speaker is moved by righteous anger to reprove and chide another for their faults, using sharp and bitter words to correct wickedness.",
     etymology: "Latin: objurgare (to chide)",
     example: "Get thee to a nunnery!",
     exampleSource: "Hamlet, Act 3, Scene 1",
@@ -2433,13 +3408,20 @@ export const figures: Figure[] = [
       { text: "Hence, horrible shadow! Unreal mockery, hence!", source: "Macbeth, Act 3, Scene 4" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vehement affection" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "obsecratio",
     name: "Obsecratio",
     pronunciation: "ob-seh-kray-she-oh",
-    definition: "Beseeching or imploring.",
+    definition: "Beseeching or imploring. Peacham notes this figure is employed when the orator doth earnestly entreat and beseech, often calling upon sacred things or invoking heaven itself to witness the sincerity of his petition, moving the hearer to compassion.",
     etymology: "Latin: obsecrare (to beseech)",
     example: "I do beseech you...",
     exampleSource: "Othello, Act 3, Scene 3",
@@ -2450,13 +3432,20 @@ export const figures: Figure[] = [
       { text: "Have mercy upon me, O Lord, for I am weak.", source: "Psalm 6:2 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of supplication" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "obtestatio",
     name: "Obtestatio",
     pronunciation: "ob-tes-tay-she-oh",
-    definition: "Calling upon God or others as witnesses.",
+    definition: "Calling upon God or others as witnesses. Peacham places this among figures of confirmation, noting it serveth when the speaker protesteth his truth by calling upon God, heaven, or sacred things to witness the verity of his words, thereby adding weight and solemnity to his speech.",
     etymology: "Latin: obtestari (to call as witness)",
     example: "As God is my witness!",
     exampleSource: "Generic Vow",
@@ -2467,13 +3456,21 @@ export const figures: Figure[] = [
       { text: "I call heaven and earth to record this day against you.", source: "Deuteronomy 30:19 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of confirmation and oath" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "ominasio",
     name: "Ominasio",
     pronunciation: "om-i-nay-she-oh",
-    definition: "Predicting a bad outcome to dissuade someone.",
+    definition: "Predicting a bad outcome to dissuade someone. Peacham notes this figure serveth when the orator prophesieth evil to come if certain actions be taken or avoided not, using the fear of ill consequence to dissuade or warn, as do prophets and counselors.",
     etymology: "Latin: ominari (to presage)",
     example: "If you go, you will surely die.",
     exampleSource: "Generic Warning",
@@ -2484,13 +3481,20 @@ export const figures: Figure[] = [
       { text: "Mark me well: this path leads only to destruction.", source: "Marlowe, Doctor Faustus" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of warning and prophecy" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "omoeoptoton",
     name: "Omoeoptoton",
     pronunciation: "oh-mee-op-tuh-ton",
-    definition: "Similar case endings (see Homeoptoton).",
+    definition: "Similar case endings (see Homeoptoton). Peacham places this among figures of sound, noting it occurreth when words of like termination are placed together, as when verbs or nouns of the same grammatical ending follow one another, creating a pleasing harmony in the ear.",
     etymology: "Greek: homoios (like)",
     example: "Loving, moving, living.",
     exampleSource: "Generic Example",
@@ -2501,13 +3505,21 @@ export const figures: Figure[] = [
       { text: "Hoping, dreaming, scheming.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound and like endings" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "onedismus",
     name: "Onedismus",
     pronunciation: "on-uh-diz-mus",
-    definition: "Reproaching someone for their ingratitude or impiety.",
+    definition: "Reproaching someone for their ingratitude or impiety. Peacham notes this figure serveth when the speaker upbraideth another for ingratitude, recounting benefits bestowed and kindness shown, only to be repaid with unkindness, thereby moving the hearer to indignation against the ungrateful party.",
     etymology: "Greek: oneidismos (reproach)",
     example: "I gave you life, and you give me death.",
     exampleSource: "King Lear (Thematic)",
@@ -2518,13 +3530,20 @@ export const figures: Figure[] = [
       { text: "Is this the promised end? Or image of that horror?", source: "King Lear, Act 5, Scene 3" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reproach" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "onomatopoeia",
     name: "Onomatopoeia",
     pronunciation: "on-uh-mat-uh-pee-uh",
-    definition: "Use of words whose sound echoes the sense.",
+    definition: "Use of words whose sound echoes the sense. Peacham places this among figures of sound, noting it is when words are so formed that their very sound doth imitate the thing signified, as 'buzz' for the bee's noise, or 'crash' for the sound of breaking.",
     etymology: "Greek: onoma (name) + poiein (to make)",
     example: "Bow-wow. The watch-dogs bark! Bow-wow.",
     exampleSource: "The Tempest, Act 1, Scene 2",
@@ -2535,13 +3554,21 @@ export const figures: Figure[] = [
       { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "optatio",
     name: "Optatio",
     pronunciation: "op-tay-she-oh",
-    definition: "Expressing a wish or desire.",
+    definition: "Expressing a wish or desire. Peacham places this among figures of exclamation, noting it is a passionate expression of desire wherein the speaker wisheth for something ardently, often beginning with 'O that' or 'Would that,' moving the hearer by the vehemence of longing.",
     etymology: "Latin: optare (to wish)",
     example: "O that this too too solid flesh would melt...",
     exampleSource: "Hamlet, Act 1, Scene 2",
@@ -2552,13 +3579,20 @@ export const figures: Figure[] = [
       { text: "Oh that my tongue were in the thunder's mouth!", source: "King John, Act 3, Scene 4" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and desire" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "oxymoron",
     name: "Oxymoron",
     pronunciation: "ok-si-mawr-on",
-    definition: "A figure of speech in which apparently contradictory terms appear in conjunction.",
+    definition: "A figure of speech in which apparently contradictory terms appear in conjunction. Peacham notes this figure yokes together words of contrary signification, creating a witty and paradoxical expression that arrests the hearer's attention.",
     etymology: "Greek: oxus (sharp) + moros (foolish)",
     example: "Parting is such sweet sorrow.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
@@ -2585,7 +3619,7 @@ export const figures: Figure[] = [
     id: "palilogia",
     name: "Palilogia",
     pronunciation: "pal-uh-loh-jee-uh",
-    definition: "Repetition of a word for emphasis.",
+    definition: "Repetition of a word for emphasis. Peacham places this among the figures of repetition, noting it serveth when we repeat the same word immediately for vehemence and passion, the doubling or trebling expressing the speaker's earnestness or deep emotion.",
     etymology: "Greek: palin (again) + logos (word)",
     example: "Hamlet, Hamlet! (Ghost calling)",
     exampleSource: "Hamlet",
@@ -2596,13 +3630,21 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "parable",
     name: "Parable",
     pronunciation: "par-uh-bul",
-    definition: "A simple story used to illustrate a moral or spiritual lesson.",
+    definition: "A simple story used to illustrate a moral or spiritual lesson. Peacham relates this to figures of comparison, noting that a parable is an extended similitude wherein a feigned or real history is used to teach some moral truth, after the manner of the prophets and wise teachers.",
     etymology: "Greek: parabole (comparison)",
     example: "The Parable of the Sower",
     exampleSource: "Biblical",
@@ -2613,13 +3655,20 @@ export const figures: Figure[] = [
       { text: "A sower went out to sow his seed: and as he sowed, some fell by the way side.", source: "Luke 8:5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of comparison and similitude" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "paradiastole",
     name: "Paradiastole",
     pronunciation: "par-uh-dy-as-tuh-lee",
-    definition: "Reframing a vice as a virtue (e.g., calling rashness 'bravery').",
+    definition: "Reframing a vice as a virtue (e.g., calling rashness 'bravery'). Peacham notes this figure is employed when we excuse a fault by giving it a fairer name, or distinguish between things that seem alike, putting the best construction upon another's actions for the sake of charity or persuasion.",
     etymology: "Greek: paradiastole (distinction)",
     example: "He is not miserly, he is prudent.",
     exampleSource: "Generic Example",
@@ -2630,13 +3679,22 @@ export const figures: Figure[] = [
       { text: "Not cruelty, but justice moves my hand.", source: "Renaissance Tragedy" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of distinction" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Curry-favell'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Skinner, Quentin. Reason and Rhetoric in the Philosophy of Hobbes (1996)"
+    ]
   },
   {
     id: "paradox",
     name: "Paradox",
     pronunciation: "par-uh-doks",
-    definition: "An assertion seemingly opposed to common sense, but that may yet have some truth in it.",
+    definition: "An assertion seemingly opposed to common sense, but that may yet have some truth in it. Peacham notes this figure is used when an orator affirmeth somewhat that seemeth absurd and contrary to received opinion, yet upon examination proveth to contain hidden truth, thereby sharpening the wit of the hearer.",
     etymology: "Greek: para (beyond) + doxa (opinion)",
     example: "Cowards die many times before their deaths; The valiant never taste of death but once.",
     exampleSource: "Julius Caesar, Act 2, Scene 2",
@@ -2647,13 +3705,22 @@ export const figures: Figure[] = [
       { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of assertion" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Wonderer'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Colie, Rosalie. Paradoxia Epidemica: The Renaissance Tradition of Paradox (1966)"
+    ]
   },
   {
     id: "paragoge",
     name: "Paragoge",
     pronunciation: "par-uh-goh-jee",
-    definition: "Adding a letter or syllable to the end of a word.",
+    definition: "Adding a letter or syllable to the end of a word. Peacham lists this among figures of metaplasmus, noting it is the addition of a letter or syllable to the end of a word, often employed by poets for metre or to give archaic flavour to their verse.",
     etymology: "Greek: paragoge (leading past)",
     example: "Withouten (for without)",
     exampleSource: "Archaic Usage",
@@ -2664,13 +3731,20 @@ export const figures: Figure[] = [
       { text: "Amongen (for among).", source: "Chaucer, Canterbury Tales" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "paralipsis",
     name: "Paralipsis",
     pronunciation: "par-uh-lip-sis",
-    definition: "Stating and drawing attention to something in the very act of pretending to pass it over.",
+    definition: "Stating and drawing attention to something in the very act of pretending to pass it over. Peacham notes this figure is a cunning device wherein the orator saith he will not speak of something, and yet in so saying doth speak of it, thereby making the matter more notable by seeming to omit it.",
     etymology: "Greek: paraleipein (to omit)",
     example: "Have patience, gentle friends, I must not read it; It is not meet you know how Caesar loved you.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -2681,13 +3755,21 @@ export const figures: Figure[] = [
       { text: "Far be it from me to mention his crimes.", source: "Classical Oratory" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of omission" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Passager'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "parallelism",
     name: "Parallelism",
     pronunciation: "par-uh-lel-iz-um",
-    definition: "Similarity of structure in a pair or series of related words, phrases, or clauses.",
+    definition: "Similarity of structure in a pair or series of related words, phrases, or clauses. Peacham treats this principle under several figures, noting that placing like forms together in balanced construction giveth force and beauty to speech, making it easier to remember and more pleasing to the ear.",
     etymology: "Greek: parallelos (beside one another)",
     example: "She loved me for the dangers I had passed, And I loved her that she did pity them.",
     exampleSource: "Othello, Act 1, Scene 3",
@@ -2698,13 +3780,22 @@ export const figures: Figure[] = [
       { text: "Blessed are the meek: for they shall inherit the earth.", source: "Matthew 5:5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Parison and Isocolon" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "paramythia",
     name: "Paramythia",
     pronunciation: "par-uh-mith-ee-uh",
-    definition: "Consoling or encouraging someone in distress.",
+    definition: "Consoling or encouraging someone in distress. Peacham places this among figures of comfort, noting it serveth when the orator offereth words of solace to one that is grieved or afflicted, assuaging sorrow by sweet persuasion and the promise of better things to come.",
     etymology: "Greek: paramythia (consolation)",
     example: "Be not afraid; the isle is full of noises, Sounds and sweet airs, that give delight and hurt not.",
     exampleSource: "Caliban, The Tempest, Act 3, Scene 2",
@@ -2717,13 +3808,20 @@ export const figures: Figure[] = [
       { text: "To-morrow, and to-morrow, and to-morrow... it is a tale told by an idiot, full of sound and fury, signifying nothing.", source: "Macbeth, Act 5, Scene 5 (dark consolation)" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of comfort and consolation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "parenthesis",
     name: "Parenthesis",
     pronunciation: "puh-ren-thuh-sis",
-    definition: "Insertion of a verbal unit that interrupts the flow of the sentence.",
+    definition: "Insertion of a verbal unit that interrupts the flow of the sentence. Peacham notes this figure serveth when we interpose a clause or sentence in the midst of our speech, which though it might be left out without harm to the grammatical construction, yet it addeth force, explanation, or feeling to what we say.",
     etymology: "Greek: para (beside) + en (in) + tithenai (to place)",
     example: "I kiss thy hand, but not in flattery, Caesar; Desiring thee that Publius Cimber may Have an immediate freedom of repeal.",
     exampleSource: "Julius Caesar, Act 3, Scene 1",
@@ -2734,13 +3832,21 @@ export const figures: Figure[] = [
       { text: "She (I mean Juliet) speaks like an angel.", source: "Renaissance Usage" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interruption" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "pareuresis",
     name: "Pareuresis",
     pronunciation: "par-yoo-ree-sis",
-    definition: "Offering an excuse or pretext.",
+    definition: "Offering an excuse or pretext. Peacham places this among figures of excuse, noting it serveth when the orator allegeth some reasonable cause or pretence to justify or excuse his action, thereby mitigating blame or deflecting censure through the semblance of necessity.",
     etymology: "Greek: pareuresis (pretext)",
     example: "I would have come, but...",
     exampleSource: "Generic Excuse",
@@ -2751,13 +3857,20 @@ export const figures: Figure[] = [
       { text: "My poverty, but not my will, consents.", source: "Romeo and Juliet, Act 5, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of excuse and mitigation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "parison",
     name: "Parison",
     pronunciation: "par-uh-son",
-    definition: "Corresponding structure in a series of clauses (often used with Isocolon).",
+    definition: "Corresponding structure in a series of clauses (often used with Isocolon). Peacham notes this figure is a kind of even measure wherein clauses are framed in like number of words and similar construction, so that they answer one another in balanced proportion, delighting the ear with their symmetry.",
     etymology: "Greek: parisos (evenly balanced)",
     example: "O, she doth teach the torches to burn bright!",
     exampleSource: "Romeo and Juliet, Act 1, Scene 5",
@@ -2768,13 +3881,21 @@ export const figures: Figure[] = [
       { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of balance and symmetry" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "paroemion",
     name: "Paroemion",
     pronunciation: "puh-ree-mee-on",
-    definition: "Excessive alliteration.",
+    definition: "Excessive alliteration. Peacham places this among figures of words, noting it is a repetition of the same letter at the beginning of several words in succession, creating a pleasing similitude of sound, though warning that excess may render speech affected or ridiculous.",
     etymology: "Greek: paroimoios (nearly like)",
     example: "The preyful princess pierced and prick'd a pretty pleasing pricket.",
     exampleSource: "Love's Labour's Lost, Act 4, Scene 2",
@@ -2785,13 +3906,20 @@ export const figures: Figure[] = [
       { text: "Behemoth, biggest born of earth, upheaved His vastness.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of words for sound repetition" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "paromoiosis",
     name: "Paromoiosis",
     pronunciation: "par-oh-moy-oh-sis",
-    definition: "Parallelism of sound between the words of adjacent clauses (rhyme or assonance).",
+    definition: "Parallelism of sound between the words of adjacent clauses (rhyme or assonance). Peacham notes this figure is an assimilation or likeness of sound between members of a sentence, whether at their beginnings or endings, creating a musical quality that helpeth the memory and delighteth the ear.",
     etymology: "Greek: paromoiosis (assimilation)",
     example: "Veni, vidi, vici.",
     exampleSource: "Julius Caesar (I came, I saw, I conquered — parallel 'v' sounds and '-i' endings)",
@@ -2803,13 +3931,21 @@ export const figures: Figure[] = [
       { text: "Haste makes waste.", source: "English Proverb (rhyming parallel)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound similarity" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "paronomasia",
     name: "Paronomasia",
     pronunciation: "par-uh-no-may-zhuh",
-    definition: "Pun or wordplay.",
+    definition: "Pun or wordplay on words that sound alike but differ in meaning. Peacham places this among the figures of words, noting it is a pleasant kind of allusion whereby we play upon the sound of words, making sport with their double significations to delight the ear and sharpen the wit.",
     etymology: "Greek: para (beside) + onoma (name)",
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
@@ -2820,13 +3956,22 @@ export const figures: Figure[] = [
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of words for witty allusion" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "parrhesia",
     name: "Parrhesia",
     pronunciation: "par-ree-zhuh",
-    definition: "Frankness of speech; speaking one's mind boldly.",
+    definition: "Frankness of speech; speaking one's mind boldly without fear of consequence. Peacham places this among figures of liberty, noting it is used when the orator speaketh boldly and freely what he thinketh, without respect of persons, thereby establishing his sincerity and winning trust through honest counsel.",
     etymology: "Greek: pan (all) + rhesis (speech)",
     example: "I must be cruel, only to be kind.",
     exampleSource: "Hamlet, Act 3, Scene 4",
@@ -2837,13 +3982,22 @@ export const figures: Figure[] = [
       { text: "I dare do all that may become a man.", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of liberty and bold speech" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Foucault, Michel. Fearless Speech (2001)"
+    ]
   },
   {
     id: "pathopoeia",
     name: "Pathopoeia",
     pronunciation: "path-oh-pee-uh",
-    definition: "Arousing passion or emotion.",
+    definition: "Arousing passion or emotion through vivid description or affecting speech. Peacham places this among the most powerful figures of affection, noting it serveth to move the hearts of hearers to any passion, whether of pity, love, fear, hatred, or indignation, by setting before their eyes the very image and feeling of the matter.",
     etymology: "Greek: pathos (suffering) + poiein (to make)",
     example: "If we fail, then the whole world, including all that we have known and cared for, will sink into the abyss of a new Dark Age made more sinister, and perhaps more protracted, by the lights of perverted science.",
     exampleSource: "Winston Churchill, 'Their Finest Hour' (1940)",
@@ -2854,13 +4008,22 @@ export const figures: Figure[] = [
       { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection for moving the passions" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "periphrasis",
     name: "Periphrasis",
     pronunciation: "puh-rif-ruh-sis",
-    definition: "Substitution of a descriptive word or phrase for a proper name or of a proper name for a quality associated with the name.",
+    definition: "Substitution of a descriptive word or phrase for a proper name, or the use of many words where fewer would suffice to describe something with greater elegance or emphasis. Peacham notes this figure serveth when we express a thing not by its proper name but by some circumstance or description belonging unto it, thereby amplifying the dignity or diminishing the baseness of our subject.",
     etymology: "Greek: peri (around) + phrazein (to declare)",
     example: "When that the general is not like the hive To whom the foragers shall all repair...",
     exampleSource: "Troilus and Cressida, Act 1, Scene 3",
@@ -2871,13 +4034,21 @@ export const figures: Figure[] = [
       { text: "That orbed maiden with white fire laden (for the moon).", source: "Shelley, The Cloud" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Words as circumlocution" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Ambage'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "perissologia",
     name: "Perissologia",
     pronunciation: "puh-ris-uh-loh-jee-uh",
-    definition: "Superfluity of words; pleonasm.",
+    definition: "Superfluity of words; pleonasm. Peacham warns against this vice in speech, noting it is a heaping together of many words to small purpose, using more than necessary to express a thing, thereby tiring the hearer and obscuring the sense with needless abundance.",
     etymology: "Greek: perissos (excessive) + logos (word)",
     example: "I saw it with my own eyes.",
     exampleSource: "Generic Example",
@@ -2888,13 +4059,20 @@ export const figures: Figure[] = [
       { text: "Return back again.", source: "Common Usage" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of excess in speech" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "personification",
     name: "Personification",
     pronunciation: "per-son-uh-fi-kay-shun",
-    definition: "Attributing human qualities to an inanimate object.",
+    definition: "Attributing human qualities to an inanimate object. Peacham treats this under Prosopopoeia, noting it giveth life and action unto things without sense, making them speak and act as if they were living persons.",
     etymology: "Latin: persona (mask/person) + facere (to make)",
     example: "Arise, fair sun, and kill the envious moon, Who is already sick and pale with grief.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
@@ -2920,7 +4098,7 @@ export const figures: Figure[] = [
     id: "philophronesis",
     name: "Philophronesis",
     pronunciation: "fil-oh-froh-nee-sis",
-    definition: "Pacifying someone with gentle speech.",
+    definition: "Pacifying someone with gentle speech. Peacham places this among figures of mildness, noting it serveth to appease one that is angry or offended by using gentle, courteous, and friendly words, thereby winning favour through sweet persuasion rather than force of argument.",
     etymology: "Greek: philophronesis (friendliness)",
     example: "Good night, sweet prince.",
     exampleSource: "Hamlet, Act 5, Scene 2",
@@ -2931,13 +4109,20 @@ export const figures: Figure[] = [
       { text: "Sweet prince, now sleep in peace.", source: "Renaissance Drama" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of mildness and appeasement" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "pleonasm",
     name: "Pleonasm",
     pronunciation: "plee-uh-naz-um",
-    definition: "Use of more words than necessary to convey meaning.",
+    definition: "Use of more words than necessary to convey meaning, whether for emphasis or through redundancy. Peacham lists this among figures that add fullness to speech, noting that while excess may be a vice in common speech, the orator may employ it purposefully for emphasis, as when we say 'I saw it with mine own eyes' to strengthen the testimony.",
     etymology: "Greek: pleonasmos (excess)",
     example: "This was the most unkindest cut of all.",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -2948,13 +4133,21 @@ export const figures: Figure[] = [
       { text: "Burning fire.", source: "Classical Poetry" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of fullness and redundancy" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "ploce",
     name: "Ploce",
     pronunciation: "ploh-see",
-    definition: "Repetition of a word with a new or specified sense, or with pregnant reference to its special significance.",
+    definition: "Repetition of a word with a new or specified sense, or with pregnant reference to its special significance. Peacham places this among figures of repetition, noting it is a form of doubling wherein the same word is repeated but with an emphatic or intensified meaning, weaving the repeated term more tightly into the fabric of discourse.",
     etymology: "Greek: ploke (weaving)",
     example: "Put out the light, and then put out the light.",
     exampleSource: "Othello, Act 5, Scene 2",
@@ -2965,13 +4158,22 @@ export const figures: Figure[] = [
       { text: "The quality of mercy is not strained... mercy seasons justice.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition with intensified meaning" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "polyptoton",
     name: "Polyptoton",
     pronunciation: "pol-ip-toh-ton",
-    definition: "Repetition of words derived from the same root.",
+    definition: "Repetition of words derived from the same root but in different grammatical forms or cases. Peacham places this among figures of words, noting it is an elegant kind of repetition wherein words of the same stock and kindred are varied in their terminations, as when we say 'love' and 'lover,' or 'judge' and 'judgment,' thereby strengthening the bond between related ideas.",
     etymology: "Greek: poly (many) + ptotos (falling/case)",
     example: "With eager feeding food doth choke the feeder.",
     exampleSource: "Richard II, Act 2, Scene 1",
@@ -2982,13 +4184,22 @@ export const figures: Figure[] = [
       { text: "Beggar that I am, I am even poor in thanks.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of words for varied repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "polysyndeton",
     name: "Polysyndeton",
     pronunciation: "pol-ee-sin-di-ton",
-    definition: "The use of several conjunctions in close succession, especially where some might be omitted.",
+    definition: "The use of several conjunctions in close succession, especially where some might be omitted. Peacham notes this figure is contrary to Asyndeton, and serveth to make speech slow and weighty, binding each part to the next with deliberate force, as though each item in the catalogue deserves its own moment of attention and emphasis.",
     etymology: "Greek: poly (many) + syndeton (bound together)",
     example: "If there be cords, or knives, Poison, or fire, or suffocating streams, I'll not endure it.",
     exampleSource: "Othello, Act 3, Scene 3",
@@ -2999,13 +4210,22 @@ export const figures: Figure[] = [
       { text: "Sins and crimes and follies and misfortunes and errors.", source: "Classical Rhetoric" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as contrary to Asyndeton among figures of connection" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "pragmatographia",
     name: "Pragmatographia",
     pronunciation: "prag-mat-uh-graf-ee-uh",
-    definition: "Vivid description of an action or event.",
+    definition: "Vivid description of an action or event. Peacham places this among figures of description, noting it serveth when we set forth an action in such lively manner that the hearer seemeth not to hear but to see it performed before his eyes, thereby moving the affections most powerfully.",
     etymology: "Greek: pragma (deed) + graphein (to write)",
     example: "Once more unto the breach, dear friends, once more; Or close the wall up with our English dead! In peace there's nothing so becomes a man As modest stillness and humility: But when the blast of war blows in our ears, Then imitate the action of the tiger.",
     exampleSource: "Henry V, Act 3, Scene 1",
@@ -3016,13 +4236,21 @@ export const figures: Figure[] = [
       { text: "The multitudinous seas incarnadine, Making the green one red.", source: "Macbeth, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description for actions" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "procatalepsis",
     name: "Procatalepsis",
     pronunciation: "proh-kat-uh-lep-sis",
-    definition: "Anticipating an objection and answering it.",
+    definition: "Anticipating an objection and answering it. Peacham places this among figures of preoccupation, noting it serveth when the orator foreseeth what may be objected against him and answereth it before it be spoken, thereby removing obstacles and strengthening his argument against assault.",
     etymology: "Greek: prokatalepsis (anticipation)",
     example: "You may say I am a dreamer, but I am not the only one.",
     exampleSource: "John Lennon, 'Imagine' (1971)",
@@ -3033,13 +4261,22 @@ export const figures: Figure[] = [
       { text: "Thou wilt say then, The branches were broken off.", source: "Romans 11:19 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of preoccupation and anticipation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "prolepsis",
     name: "Prolepsis",
     pronunciation: "proh-lep-sis",
-    definition: "Speaking of something future as if already done or existing.",
+    definition: "Speaking of something future as if already done or existing. Peacham notes this figure is an anticipation whereby we represent that which is to come as though it were already present or past, thereby expressing certainty of expectation or the inevitability of what must follow.",
     etymology: "Greek: prolepsis (anticipation)",
     example: "I am dead, Horatio.",
     exampleSource: "Hamlet, Act 5, Scene 2 (before he is actually dead)",
@@ -3050,13 +4287,21 @@ export const figures: Figure[] = [
       { text: "Tomorrow we celebrate our victory.", source: "Renaissance Drama" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of anticipation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "prosopographia",
     name: "Prosopographia",
     pronunciation: "pros-uh-poh-graf-ee-uh",
-    definition: "Description of a person's face or looks.",
+    definition: "Description of a person's face or looks. Peacham places this among figures of description, noting it serveth to portray the outward appearance and countenance of a person with such particularity that the hearer may behold their very form and feature as if painted before the eyes.",
     etymology: "Greek: prosopon (face) + graphein (to write)",
     example: "The barge she sat in, like a burnish'd throne, Burn'd on the water... For her own person, It beggar'd all description: she did lie In her pavilion, cloth-of-gold of tissue, O'erpicturing that Venus where we see The fancy outwork nature.",
     exampleSource: "Shakespeare, Antony and Cleopatra, Act 2, Scene 2",
@@ -3067,13 +4312,21 @@ export const figures: Figure[] = [
       { text: "His face was as the sun, and his feet as pillars of fire.", source: "Revelation 10:1 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description for persons" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "prosopopoeia",
     name: "Prosopopoeia",
     pronunciation: "pros-uh-poh-pee-uh",
-    definition: "Personification; or introducing an imaginary or absent person as speaking.",
+    definition: "Personification; or introducing an imaginary or absent person as speaking. Peacham treats this as one of the most powerful figures of affection, noting it serveth when we feign a person and make them speak, or give voice to things without life, thereby moving the hearer with wonderful force as though the very walls or cities cried out.",
     etymology: "Greek: prosopon (person) + poiein (to make)",
     example: "If our country could speak...",
     exampleSource: "Cicero (Classic Example)",
@@ -3084,13 +4337,22 @@ export const figures: Figure[] = [
       { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection as most powerful" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterfait in personation'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Paxson, James J. The Poetics of Personification (1994)"
+    ]
   },
   {
     id: "prosthesis",
     name: "Prosthesis",
     pronunciation: "pros-thuh-sis",
-    definition: "Adding a letter or syllable to the beginning of a word.",
+    definition: "Adding a letter or syllable to the beginning of a word. Peacham lists this among figures of metaplasmus, noting it is the addition of a letter or syllable to the beginning of a word, often employed by poets for the sake of metre or to give archaic dignity to their verse.",
     etymology: "Greek: prosthesis (addition)",
     example: "Beweep (for weep)",
     exampleSource: "Sonnet 29",
@@ -3101,13 +4363,20 @@ export const figures: Figure[] = [
       { text: "Avaunt (for vaunt/advance).", source: "Elizabethan Drama" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "proverb",
     name: "Proverb",
     pronunciation: "pro-verb",
-    definition: "A short popular saying, usually of unknown and ancient origin, that expresses effectively some common truth or useful thought.",
+    definition: "A short popular saying, usually of unknown and ancient origin, that expresses effectively some common truth or useful thought. Peacham values proverbs highly among rhetorical ornaments, noting they carry the weight of ancient wisdom and common experience, lending authority to speech through their venerable age and universal acceptance.",
     etymology: "Latin: proverbium (proverb)",
     example: "All's well that ends well.",
     exampleSource: "All's Well That Ends Well",
@@ -3118,13 +4387,22 @@ export const figures: Figure[] = [
       { text: "There's many a slip 'twixt the cup and the lip.", source: "Classical Proverb" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Sententia and Gnome" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Erasmus", work: "Adagia", year: "1500" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Mieder, Wolfgang. Proverbs: A Handbook (2004)"
+    ]
   },
   {
     id: "pun",
     name: "Pun (Paronomasia)",
     pronunciation: "pun",
-    definition: "Use of similar sounding words to create a double meaning.",
+    definition: "Use of similar sounding words to create a double meaning. Peacham treats this under Paronomasia, noting it is a pleasant kind of allusion whereby we play upon the sound of words that differ but little, making sport with their double significations to sharpen the wit and delight the understanding.",
     etymology: "Greek: para (beside) + onoma (name)",
     example: "Ask for me tomorrow, and you shall find me a grave man.",
     exampleSource: "Romeo and Juliet, Act 3, Scene 1",
@@ -3135,13 +4413,21 @@ export const figures: Figure[] = [
       { text: "Here I and sorrows sit; Here is my throne, bid kings come bow to it.", source: "King John, Act 3, Scene 1 ('here' repeated with emphasis)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Paronomasia under figures of words" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "pysma",
     name: "Pysma",
     pronunciation: "piz-muh",
-    definition: "Asking a series of questions requiring diverse answers.",
+    definition: "Asking a series of questions requiring diverse answers. Peacham places this among figures of interrogation, noting it serveth when the orator putteth forth many questions together, demanding answer to each, thereby pressing the matter home with accumulated force of inquiry.",
     etymology: "Greek: pysma (question)",
     example: "Wherefore? To what end? By whose motion?",
     exampleSource: "Generic Interrogation",
@@ -3152,14 +4438,21 @@ export const figures: Figure[] = [
       { text: "Art thou afeard To be the same in thine own act and valour?", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interrogation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // R
   {
     id: "repetition",
     name: "Repetition",
     pronunciation: "rep-i-tish-uh n",
-    definition: "Repeating a word, phrase, or sentence to create emphasis.",
+    definition: "Repeating a word, phrase, or sentence to create emphasis. Peacham places repetition at the heart of rhetorical ornament, noting that the repeating of the same word or phrase serveth to imprint the matter more deeply in the hearer's mind, adding vehemence and passion to speech.",
     etymology: "Latin: repetere (to repeat)",
     example: "O, villain, villain, smiling, damned villain!",
     exampleSource: "Hamlet, Act 1, Scene 5",
@@ -3170,13 +4463,21 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Central among figures of words" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "restrictio",
     name: "Restrictio",
     pronunciation: "ree-strik-she-oh",
-    definition: "Making an exception to a previously made statement.",
+    definition: "Making an exception to a previously made statement. Peacham notes this figure serveth when, having spoken generally, we limit or restrain what we have said by adding an exception, thereby refining our meaning and showing precision of thought.",
     etymology: "Latin: restrictio (restriction)",
     example: "I will do anything for love, but I won't do that.",
     exampleSource: "Meat Loaf (Modern Classic)",
@@ -3187,13 +4488,20 @@ export const figures: Figure[] = [
       { text: "Give me my robe, put on my crown; I have Immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of qualification and exception" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "rhetorical_question",
     name: "Rhetorical Question",
     pronunciation: "ri-tor-i-kuh l kwes-chuh n",
-    definition: "Asking a question, not for the purpose of eliciting an answer but to assert or deny something obliquely.",
+    definition: "Asking a question, not for the purpose of eliciting an answer but to assert or deny something obliquely. Peacham treats this under Erotema, noting it is a questioning figure wherein we ask not to learn but to move the affections, the answer being so manifest that the hearer cannot but confess the truth we would have him see.",
     etymology: "Greek: erotema (question)",
     example: "If you prick us, do we not bleed?",
     exampleSource: "The Merchant of Venice, Act 3, Scene 1",
@@ -3204,14 +4512,23 @@ export const figures: Figure[] = [
       { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Erotema' among figures of interrogation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Questioner'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   // S
   {
     id: "sarcasmus",
     name: "Sarcasmus",
     pronunciation: "sar-kaz-mus",
-    definition: "Bitter and mocking irony.",
+    definition: "Bitter and mocking irony. Peacham places this among figures of bitter taunting, noting it is a scornful gibe or biting jest whereby we rend and tear the reputation of our adversary with sharp and bitter words, the very name signifying to tear flesh like dogs.",
     etymology: "Greek: sarkazein (to tear flesh)",
     example: "Excellent! I smell a rat.",
     exampleSource: "Generic Example",
@@ -3222,13 +4539,21 @@ export const figures: Figure[] = [
       { text: "Et tu, Brute?", source: "Julius Caesar, Act 3, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of bitter taunting" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Bitter Taunt'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "schesis_onomaton",
     name: "Schesis Onomaton",
     pronunciation: "skee-sis on-uh-may-ton",
-    definition: "A sentence constructed only of nouns and adjectives (typically omitting the verb).",
+    definition: "A sentence constructed only of nouns and adjectives (typically omitting the verb). Peacham notes this figure is a heaping up of substantives and adjectives without any verb expressed, used in moments of high emotion when the speaker is so moved that complete sentences give way to passionate exclamation.",
     etymology: "Greek: schesis (state) + onoma (name)",
     example: "A horse! a horse! my kingdom for a horse!",
     exampleSource: "Richard III, Act 5, Scene 4",
@@ -3239,13 +4564,20 @@ export const figures: Figure[] = [
       { text: "Blood! blood! the deed is done!", source: "Renaissance Tragedy" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical omission" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "sententia",
     name: "Sententia",
     pronunciation: "sen-ten-she-uh",
-    definition: "Quoting a maxim or wise saying to apply a general truth to the situation.",
+    definition: "Quoting a maxim or wise saying to apply a general truth to the situation. Peacham esteems this figure highly among ornaments of speech, noting it is the utterance of a general truth drawn from the common experience of mankind, lending weight and authority to our discourse by invoking the wisdom of ages.",
     etymology: "Latin: sententia (opinion)",
     example: "The quality of mercy is not strain'd.",
     exampleSource: "The Merchant of Venice, Act 4, Scene 1",
@@ -3256,13 +4588,23 @@ export const figures: Figure[] = [
       { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of wisdom and moral authority" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Sage Sayer'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
+      { author: "Erasmus", work: "Adagia", year: "1500" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "sermocinatio",
     name: "Sermocinatio",
     pronunciation: "ser-moh-sin-ay-she-oh",
-    definition: "The speaker answers the remarks or questions of a pretended person.",
+    definition: "The speaker answers the remarks or questions of a pretended person. Peacham places this among figures of dialogue, noting it serveth when the orator putteth words into the mouth of another and answereth them himself, thereby anticipating objections and making his discourse more lively and persuasive.",
     etymology: "Latin: sermocinari (to discourse)",
     example: "You will ask, 'Why did you do it?' I answer...",
     exampleSource: "Generic Example",
@@ -3273,13 +4615,21 @@ export const figures: Figure[] = [
       { text: "'Art thou the King of the Jews?' Jesus answered, 'Thou sayest it.'", source: "Luke 23:3 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of dialogue and impersonation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "simile",
     name: "Simile",
     pronunciation: "sim-uh-lee",
-    definition: "Explicit comparison between two things using 'like' or 'as'.",
+    definition: "Explicit comparison between two things using 'like' or 'as'. Peacham places this among figures of similitude, noting it serveth to make plain a thing obscure, or to amplify and beautify the matter by comparing it to something more excellent.",
     etymology: "Latin: similis (like)",
     example: "My bounty is as boundless as the sea, My love as deep.",
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
@@ -3305,7 +4655,7 @@ export const figures: Figure[] = [
     id: "solecism",
     name: "Solecism",
     pronunciation: "sol-uh-siz-um",
-    definition: "Grammatical mistake or absurdity.",
+    definition: "Grammatical mistake or absurdity. Peacham classes this among vices of speech, noting it is a fault in construction whereby the parts of speech are incongruously joined, though poets and dramatists may employ such solecisms for effect or to characterize unlettered speakers.",
     etymology: "Greek: soloikos (speaking incorrectly)",
     example: "This was the most unkindest cut of all (Double Superlative).",
     exampleSource: "Julius Caesar, Act 3, Scene 2",
@@ -3316,13 +4666,21 @@ export const figures: Figure[] = [
       { text: "He don't know nothing.", source: "Common Usage (Double Negative)" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of construction" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "sorites",
     name: "Sorites",
     pronunciation: "suh-ry-teez",
-    definition: "A chain of syllogisms.",
+    definition: "A chain of syllogisms wherein the conclusion of each is the premise of the next. Peacham relates this to figures of logical progression, noting such concatenation of arguments serveth to lead the hearer step by step to an inevitable conclusion, making the reasoning appear irresistible.",
     etymology: "Greek: soros (heap)",
     example: "A leads to B, B leads to C, C leads to D, therefore A leads to D.",
     exampleSource: "Generic Logic",
@@ -3333,13 +4691,22 @@ export const figures: Figure[] = [
       { text: "Fear leads to anger, anger leads to hate.", source: "Classical Philosophy" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of logical connection" },
+      { author: "Aristotle", work: "Prior Analytics", year: "c. 350 BC" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "stichomythia",
     name: "Stichomythia",
     pronunciation: "stik-uh-mith-ee-uh",
-    definition: "Dialogue in which two characters speak alternate lines of verse.",
+    definition: "Dialogue in which two characters speak alternate lines of verse. Peacham notes this manner of disputation in single lines was much esteemed by the ancient dramatists, creating a rapid exchange that heightens tension and displays the wit of the speakers in their verbal combat.",
     etymology: "Greek: stichos (row/line) + mythos (speech)",
     example: "QUEEN: Hamlet, thou hast thy father much offended. / HAMLET: Mother, you have my father much offended.",
     exampleSource: "Hamlet, Act 3, Scene 4",
@@ -3350,13 +4717,22 @@ export const figures: Figure[] = [
       { text: "KING LEAR: Who is it that can tell me who I am? / FOOL: Lear's shadow.", source: "King Lear, Act 1, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to dramatic dialogue forms" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Aristotle", work: "Poetics", year: "c. 335 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Vickers, Brian. In Defence of Rhetoric (1988)"
+    ]
   },
   {
     id: "syllepsis",
     name: "Syllepsis",
     pronunciation: "si-lep-sis",
-    definition: "A word (usually a verb) is applied to two other words in different senses (a type of Zeugma).",
+    definition: "A word (usually a verb) is applied to two other words in different senses (a type of Zeugma). Peacham distinguishes this from simple zeugma, noting that syllepsis yoketh words together wherein the governing word must be understood in different significations, creating a witty incongruity that delights the hearer.",
     etymology: "Greek: syllepsis (taking together)",
     example: "He lost his coat and his temper.",
     exampleSource: "Generic Example",
@@ -3367,13 +4743,22 @@ export const figures: Figure[] = [
       { text: "He held his tongue and his peace.", source: "Elizabethan Usage" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures related to Zeugma" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "symbolism",
     name: "Symbolism",
     pronunciation: "sim-buh-liz-uhm",
-    definition: "Use of symbols to represent ideas or qualities.",
+    definition: "Use of symbols to represent ideas or qualities. Peacham treats symbolic representation under the broader category of allegory and significant imagery, noting that symbols serve to represent invisible and abstract truths through visible tokens, making the matter more memorable and affecting to the hearer.",
     etymology: "Greek: symbolon (token)",
     example: "Yorick's skull representing death.",
     exampleSource: "Hamlet, Act 5, Scene 1",
@@ -3384,13 +4769,21 @@ export const figures: Figure[] = [
       { text: "The olive branch as symbol of peace.", source: "Classical Literature" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to allegorical and significative figures" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Fletcher, Angus. Allegory: The Theory of a Symbolic Mode (1964)"
+    ]
   },
   {
     id: "symploce",
     name: "Symploce",
     pronunciation: "sim-ploh-see",
-    definition: "Combination of anaphora and epistrophe: repetition of one word or phrase at the beginning and another at the end of successive clauses.",
+    definition: "Combination of anaphora and epistrophe: repetition of one word or phrase at the beginning and another at the end of successive clauses. Peacham calls this 'Complexio' and notes it is the knitting together of both figures of repetition, creating a double ornament whereby the beginning and ending are both repeated, producing a most forceful effect.",
     etymology: "Greek: symploke (interweaving)",
     example: "Most true that I must fair Fidessa love, / Most true that fair Fidessa cannot love.",
     exampleSource: "Sonnet 142 (adapted)",
@@ -3401,13 +4794,22 @@ export const figures: Figure[] = [
       { text: "In peace there's nothing so becomes a man; In war the god of war is let loose.", source: "Henry V, Act 3, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Called 'Complexio' under figures of repetition" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   {
     id: "synathroesmus",
     name: "Synathroesmus",
     pronunciation: "sin-ath-reez-mus",
-    definition: "Piling up of adjectives.",
+    definition: "Piling up of adjectives or descriptive terms to amplify praise or blame. Peacham relates this to Congeries, noting it is a heaping together of words expressing qualities, whereby the orator doth accumulate epithets to make the description more forceful and the matter seem greater to the hearer.",
     etymology: "Greek: synathroismos (collection)",
     example: "He is a proud, arrogant, haughty, supercilious man.",
     exampleSource: "Generic Example",
@@ -3418,13 +4820,21 @@ export const figures: Figure[] = [
       { text: "A knave, a rascal, an eater of broken meats.", source: "King Lear, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Congeries under figures of amplification" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "synchoresis",
     name: "Synchoresis",
     pronunciation: "sin-koh-ree-sis",
-    definition: "The speaker gives the audience or opponent leave to judge him.",
+    definition: "The speaker gives the audience or opponent leave to judge him. Peacham places this among figures of permission, noting the orator doth submit the matter to the judgement of his hearers, thereby showing confidence in his cause and winning their goodwill through this apparent humility and trust.",
     etymology: "Greek: synchoresis (concession)",
     example: "Judge for yourselves.",
     exampleSource: "Generic Example",
@@ -3435,7 +4845,15 @@ export const figures: Figure[] = [
       { text: "I submit myself to your judgement.", source: "Cicero, Pro Milone" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of permission and concession" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "synecdoche",
@@ -3467,7 +4885,7 @@ export const figures: Figure[] = [
     id: "synonymia",
     name: "Synonymia",
     pronunciation: "sin-uh-nim-ee-uh",
-    definition: "Use of several synonyms together to amplify or explain a given subject or term.",
+    definition: "Use of several synonyms together to amplify or explain a given subject or term. Peacham treats this under figures of interpretation, noting it serveth when we express one thing by many words of the same signification, thereby making the matter more plain or more forceful through the accumulation of like terms.",
     etymology: "Greek: synonymia (synonymy)",
     example: "He is a tyrant, a despot, an oppressor.",
     exampleSource: "Generic Example",
@@ -3478,13 +4896,21 @@ export const figures: Figure[] = [
       { text: "Peace, tranquility, quiet, and repose.", source: "Classical Literature" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of interpretation and amplification" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "systrophe",
     name: "Systrophe",
     pronunciation: "sis-troh-fee",
-    definition: "The listing of many qualities or descriptions of someone or something, without providing an explicit definition.",
+    definition: "The listing of many qualities or descriptions of someone or something, without providing an explicit definition. Peacham relates this to methods of description, noting it is a turning together of many particulars to paint a picture of the subject, leaving the hearer to gather the whole from the accumulated parts.",
     etymology: "Greek: systrophe (turning together)",
     example: "What a piece of work is a man! How noble in reason, how infinite in faculty...",
     exampleSource: "Hamlet, Act 2, Scene 2",
@@ -3495,14 +4921,22 @@ export const figures: Figure[] = [
       { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of description and accumulation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   // T
   {
     id: "tapinosis",
     name: "Tapinosis",
     pronunciation: "tap-i-noh-sis",
-    definition: "Undignified language that debases a person or thing.",
+    definition: "Undignified language that debases a person or thing. Peacham treats this as the opposite of amplification, noting it is a diminishing of the dignity of a high matter by the baseness of a word, employed either to express contempt or to humble that which others esteem too highly.",
     etymology: "Greek: tapeinosis (humiliation)",
     example: "Calling a doctor a 'quack'.",
     exampleSource: "Generic Example",
@@ -3513,13 +4947,21 @@ export const figures: Figure[] = [
       { text: "Thou lump of foul deformity!", source: "Richard III, Act 1, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution opposite to amplification" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Abbaser'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "tasis",
     name: "Tasis",
     pronunciation: "tay-sis",
-    definition: "Sustaining the pronunciation of a word or phrase.",
+    definition: "Sustaining the pronunciation of a word or phrase. Peacham notes this stretching or drawing out of sounds serveth to express strong emotion, whether grief, wonder, or exclamation, making the utterance more passionate and affecting to the ear of the hearer.",
     etymology: "Greek: tasis (stretching)",
     example: "Drawled speech.",
     exampleSource: "Generic Example",
@@ -3530,13 +4972,20 @@ export const figures: Figure[] = [
       { text: "Alaaaaas!", source: "Elizabethan Stage" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of pronunciation and delivery" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "tautologia",
     name: "Tautologia",
     pronunciation: "taw-toh-loh-jee-uh",
-    definition: "Repetition of the same idea in different words; redundancy.",
+    definition: "Repetition of the same idea in different words; redundancy. Peacham classes this among vices of speech when used carelessly, noting that idle repetition of the same sense wearies the hearer, though deliberate tautology may serve for emphasis or clarification when the orator perceiveth his meaning was not understood.",
     etymology: "Greek: tauto (same) + logos (word)",
     example: "I went there personally myself.",
     exampleSource: "Generic Example",
@@ -3547,13 +4996,21 @@ export const figures: Figure[] = [
       { text: "End result.", source: "Common Usage" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of redundancy" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "tmesis",
     name: "Tmesis",
     pronunciation: "tuh-mee-sis",
-    definition: "Interjecting a word or phrase between parts of a compound word.",
+    definition: "Interjecting a word or phrase between parts of a compound word. Peacham treats this as a figure of separation, noting the cutting asunder of a word to insert another serveth for emphasis or metrical necessity, though in excess it may obscure the sense and should be used with discretion.",
     etymology: "Greek: tmesis (cutting)",
     example: "Un-freaking-believable.",
     exampleSource: "Modern Colloquialism (Ancient Concept)",
@@ -3564,13 +5021,21 @@ export const figures: Figure[] = [
       { text: "Where-so-ever thou goest.", source: "Ruth 1:16 (KJV)" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of separation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "topographia",
     name: "Topographia",
     pronunciation: "top-uh-graf-ee-uh",
-    definition: "Description of a place.",
+    definition: "Description of a place. Peacham esteems this figure among those that bring matters vividly before the eyes, noting it serveth to set forth a place with such particularity that the hearer seemeth to behold it present, stirring the imagination and making the discourse more delightful and memorable.",
     etymology: "Greek: topos (place) + graphein (to write)",
     example: "All the world's a stage, And all the men and women merely players; They have their exits and their entrances, And one man in his time plays many parts, His acts being seven ages. At first, the infant... Then the whining school-boy... And then the justice, In fair round belly with good capon lined... The sixth age shifts into the lean and slippered pantaloon... Last scene of all, that ends this strange eventful history, Is second childishness and mere oblivion.",
     exampleSource: "As You Like It, Act 2, Scene 7 (Jacques' speech describing the world as a stage and life's stages)",
@@ -3581,13 +5046,21 @@ export const figures: Figure[] = [
       { text: "A blasted heath. Enter three witches.", source: "Macbeth, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vivid description" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'Counterfait Place'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
   },
   {
     id: "traductio",
     name: "Traductio",
     pronunciation: "truh-duk-she-oh",
-    definition: "Repeating the same word in different grammatical forms (Transplacement).",
+    definition: "Repeating the same word in different grammatical forms (Transplacement). Peacham notes this figure of repetition with variation serveth to play upon a word by turning it into several forms, delighting the ear through the change while reinforcing the meaning through the repetition of the root.",
     etymology: "Latin: traducere (to transfer)",
     example: "Judge not, that ye be not judged.",
     exampleSource: "Matthew 7:1 (KJV)",
@@ -3598,13 +5071,22 @@ export const figures: Figure[] = [
       { text: "But love is blind, and lovers cannot see.", source: "The Merchant of Venice, Act 2, Scene 6" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of repetition with variation" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Tranlacer'" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   },
   {
     id: "tricolon",
     name: "Tricolon",
     pronunciation: "try-koh-lon",
-    definition: "Three parallel elements of the same length occurring together in a series.",
+    definition: "Three parallel elements of the same length occurring together in a series. Peacham relates this to the broader principle of parallelism, noting that the grouping of members in threes hath a natural completeness pleasing to the ear, and is much used by orators to give weight and memorability to their pronouncements.",
     etymology: "Greek: tri (three) + kolon (member)",
     example: "Veni, vidi, vici. (I came, I saw, I conquered)",
     exampleSource: "Julius Caesar (Historical)",
@@ -3615,14 +5097,23 @@ export const figures: Figure[] = [
       { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of parallelism and isocolon" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ]
   },
   // Z
   {
     id: "zeugma",
     name: "Zeugma",
     pronunciation: "zoog-muh",
-    definition: "Use of a single word to apply to two parts of a sentence in different senses, often creating an incongruous or witty effect.",
+    definition: "Use of a single word to apply to two parts of a sentence in different senses, often creating an incongruous or witty effect. Peacham treats this as a principal figure of grammar, noting the yoking together of diverse words under one governing term serveth for brevity and wit, though the disproportion may produce either elegant surprise or ludicrous incongruity depending on the orator's intention.",
     etymology: "Greek: zeugnynai (to yoke together)",
     example: "He lost his coat and his temper.",
     exampleSource: "Classical Wit",
@@ -3633,7 +5124,17 @@ export const figures: Figure[] = [
       { text: "You held your breath and the door for me.", source: "Alanis Morissette, Head Over Feet" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "A principal figure under grammatical schemes" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Single Supply'" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ]
   }
 ];
 
