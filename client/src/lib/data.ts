@@ -193,7 +193,7 @@ export const figures: Figure[] = [
       { text: "Pay peanuts, get monkeys.", source: "Business Proverb (1960s)" },
       { text: "Coca-Cola: The Real Thing.", source: "Coca-Cola Advertising Slogan (1969)" },
       { text: "Intel Inside.", source: "Intel Corporation Slogan (1991)" },
-      { text: "Snap, Crackle, Pop!", source: "Kellogg's Rice Krispies Mascots (1932, popularized 1950s-present)" }
+      { text: "Best Buy: Big Brands, Better Prices.", source: "Best Buy Advertising (Modern Usage)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
