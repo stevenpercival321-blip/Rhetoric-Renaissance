@@ -1937,7 +1937,7 @@ export const figures: Figure[] = [
       { text: "Worm food (for a corpse).", source: "Colloquial Usage" },
       { text: "Bone-box (for coffin).", source: "Historical Slang" },
       { text: "To croak (for to die).", source: "Common Slang" },
-      { text: "Pushing up daisies.", source: "Colloquial Expression" }
+      { text: "Pig (for police officer).", source: "Slang Usage" }
     ],
     category: "Ethos",
     difficulty: "Apprentice",
@@ -2542,6 +2542,7 @@ export const figures: Figure[] = [
       { text: "He has gone to his reward (for died).", source: "Common Usage" },
       { text: "She is in the family way (for pregnant).", source: "Victorian Usage" },
       { text: "He fell asleep in the Lord (for died).", source: "Biblical Euphemism" },
+      { text: "Pushing up daisies (for dead and buried).", source: "Colloquial Expression" },
       { text: "He passed away (for died).", source: "Common Usage" }
     ],
     category: "Ethos",
