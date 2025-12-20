@@ -4881,7 +4881,7 @@ export const figures: Figure[] = [
     exampleSource: "Romeo and Juliet, Act 2, Scene 2",
     additionalExamples: [
       { text: "As flies to wanton boys are we to the gods.", source: "King Lear, Act 4, Scene 1" },
-      { text: "O, she doth teach the torches to burn bright! It seems she hangs upon the cheek of night, beauty too rich for use, for earth too dear.", source: "Romeo and Juliet, Act 1, Scene 5" },
+      { text: "Death lies on her like an untimely frost upon the sweetest flower of all the field.", source: "Romeo and Juliet, Act 4, Scene 5" },
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
     ],
