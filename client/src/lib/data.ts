@@ -1100,7 +1100,7 @@ export const figures: Figure[] = [
       { text: "I could care less about your opinings.", source: "Common Modern Barbarism (double error)" },
       { text: "Expresso with extra cream.", source: "Common Modern Barbarism ('espresso' mispronounced)" },
       { text: "Nucular power is the future.", source: "George W. Bush, Various Speeches (2000s)" },
-      { text: "It's a whole nother thing entirely.", source: "Common Modern Barbarism (non-standard 'nother')" }
+      { text: "It's a whole nother thing entirely.", source: "Common Usage" }
     ],
     category: "Grammar",
     difficulty: "Apprentice",
