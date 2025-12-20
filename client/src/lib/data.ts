@@ -1937,7 +1937,7 @@ export const figures: Figure[] = [
       { text: "Worm food (for a corpse).", source: "Colloquial Usage" },
       { text: "Bone-box (for coffin).", source: "Historical Slang" },
       { text: "To croak (for to die).", source: "Common Slang" },
-      { text: "Pig (for police officer).", source: "Slang Usage" }
+      { text: "Kick the bucket (for to die).", source: "Colloquial Usage" }
     ],
     category: "Ethos",
     difficulty: "Apprentice",
