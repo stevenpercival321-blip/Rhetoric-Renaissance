@@ -390,23 +390,19 @@ export const figures: Figure[] = [
   },
   {
     id: "anaphora",
-    name: "Anaphora",
+    name: "Anaphora (Epanaphora)",
     pronunciation: "uh-naf-er-uh",
-    definition: "Repetition of a word or phrase at the beginning of successive clauses. Peacham places this among the most powerful figures of repetition, noting it serveth both to beautify speech and to strike the hearer with a forceful impression.",
+    definition: "Repetition of a word or phrase at the beginning of successive clauses. Peacham places this among the most powerful figures of repetition, noting it serveth both to beautify speech and to strike the hearer with a forceful impression. Also called Epanaphora.",
     etymology: "Greek: ana (back) + pherein (to bear)",
     example: "This royal throne of kings, this sceptered isle, This earth of majesty, this seat of Mars...",
     exampleSource: "Richard II, Act 2, Scene 1",
     additionalExamples: [
-      { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", source: "Henry Stanley Haskins, Meditations in Wall Street (often misattributed to Emerson)" },
+      { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", source: "Henry Stanley Haskins, Meditations in Wall Street" },
       { text: "Mad world! Mad kings! Mad composition!", source: "King John, Act 2, Scene 1" },
-      { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "To die, to sleep; To sleep: perchance to dream.", source: "Hamlet, Act 3, Scene 1" },
+      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, 1940" },
+      { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" },
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
-      { text: "I have a dream... I have a dream... I have a dream today.", source: "Martin Luther King Jr., I Have a Dream Speech (1963)" },
-      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, Speech to Parliament (1940, influential through present)" },
-      { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, New Hampshire Primary Speech (2008)" },
-      { text: "Stay hungry. Stay foolish. Stay hungry. Stay foolish.", source: "Steve Jobs, Stanford Commencement Speech (2005)" },
-      { text: "Every day, every night, in every way, I am getting better and better.", source: "Émile Coué (popularized in self-help culture, 1950s-present)" }
+      { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -2177,31 +2173,6 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
-    ]
-  },
-  {
-    id: "epanaphora",
-    name: "Epanaphora",
-    pronunciation: "ep-uh-naf-er-uh",
-    definition: "Same as Anaphora: Repetition at the beginning. Peacham lists this as Anaphora among figures of repetition, noting it serveth when we begin successive clauses with the same word, thereby giving vehemence and emphasis to our speech.",
-    etymology: "Greek: epanaphora (recurrence)",
-    example: "Mad world! Mad kings! Mad composition!",
-    exampleSource: "King John, Act 2, Scene 1",
-    additionalExamples: [
-      { text: "This blessed plot, this earth, this realm, this England.", source: "Richard II, Act 2, Scene 1" },
-      { text: "If you wrong us, shall we not revenge? If you tickle us, do we not laugh? If you poison us, do we not die?", source: "The Merchant of Venice, Act 3, Scene 1" },
-      { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, 1940" },
-      { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" }
-    ],
-    category: "Rhetoric",
-    difficulty: "Apprentice",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as Anaphora among figures of repetition" },
-      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
-      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
     ]
   },
   {
