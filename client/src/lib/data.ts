@@ -971,11 +971,10 @@ export const figures: Figure[] = [
       { text: "Hear the mellow wedding bells, golden bells!", source: "Poe, The Bells" },
       { text: "Season of mists and mellow fruitfulness.", source: "Keats, To Autumn" },
       { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" },
-      { text: "Fleet feet sweep by sleeping geese.", source: "Pink Floyd, Pigs on the Wing (1977)" },
+      { text: "Hear the lark and harken to the barking of the dark fox gone to ground.", source: "Pink Floyd, Grantchester Meadows (1969)" },
       { text: "I like Ike.", source: "Dwight D. Eisenhower Campaign Slogan (1952)" },
       { text: "The rain in Spain stays mainly in the plain.", source: "My Fair Lady (1964)" },
-      { text: "Go slow on the road.", source: "Traffic Safety Slogan (Modern Usage)" },
-      { text: "Hear the lark and harken to the barking of the dark fox gone to ground.", source: "Pink Floyd, Grantchester Meadows (1969)" }
+      { text: "Go slow on the road.", source: "Traffic Safety Slogan (Modern Usage)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
