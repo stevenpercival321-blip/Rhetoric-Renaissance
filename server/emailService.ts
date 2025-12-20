@@ -81,12 +81,12 @@ export async function sendReminderEmail({ to, firstName, dueCount, figureNames }
               ${figureListHtml}
               <p>Regular review strengthens your mastery of these eloquent devices. Take a few minutes to cultivate your knowledge.</p>
               <p style="text-align: center;">
-                <a href="https://witandword.co.uk/flashcards" class="cta">Review Now</a>
+                <a href="https://www.witandword.co.uk/flashcards" class="cta">Review Now</a>
               </p>
             </div>
             <div class="footer">
               <p>You received this email because you enabled review reminders in the Garden of Eloquence.</p>
-              <p>To unsubscribe, visit your <a href="https://witandword.co.uk/settings">settings page</a>.</p>
+              <p>To unsubscribe, visit your <a href="https://www.witandword.co.uk/settings">settings page</a>.</p>
             </div>
           </div>
         </body>
