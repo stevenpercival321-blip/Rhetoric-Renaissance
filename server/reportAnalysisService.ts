@@ -2,7 +2,7 @@ import { storage } from "./storage";
 import { sendReportAlertEmail } from "./emailService";
 
 const REPORT_THRESHOLD = 3;
-const ADMIN_EMAIL = "scholar@witandword.co.uk";
+const ADMIN_EMAIL = process.env.ADMIN_ALERT_EMAIL || "admin@example.com";
 
 interface ReportSummary {
   figureId: string;
