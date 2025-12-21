@@ -28,6 +28,7 @@ export default function SuggestQuote({ figureId, figureName, className }: Sugges
   const [open, setOpen] = useState(false);
   const [quoteText, setQuoteText] = useState("");
   const [quoteSource, setQuoteSource] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: examplesData, isLoading: loadingExamples } = useQuery({
@@ -68,6 +69,7 @@ export default function SuggestQuote({ figureId, figureName, className }: Sugges
       setQuoteText("");
       setQuoteSource("");
       setOpen(false);
+      setSubmitted(true);
       queryClient.invalidateQueries({ queryKey: ["figure-examples", figureId] });
     },
     onError: (error: Error) => {
@@ -97,6 +99,21 @@ export default function SuggestQuote({ figureId, figureName, className }: Sugges
   }
 
   const slotsRemaining = TARGET_EXAMPLES_PER_FIGURE - (examplesData?.approvedCount || 0);
+
+  if (submitted) {
+    return (
+      <Button
+        variant="outline"
+        size="sm"
+        disabled
+        className={className}
+        data-testid="button-suggestion-submitted"
+      >
+        <Check className="w-4 h-4 mr-1 text-emerald-600" />
+        <span className="text-emerald-600">Suggestion Sent</span>
+      </Button>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
