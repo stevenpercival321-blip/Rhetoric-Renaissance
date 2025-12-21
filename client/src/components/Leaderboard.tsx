@@ -1,16 +1,19 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Trophy, Medal, Award } from "lucide-react";
+import { Trophy, Medal, Award, Loader2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
 
-const fakeLeaderboard = [
-  { rank: 1, username: "WillOfStratford", score: 847, streak: 12 },
-  { rank: 2, username: "QueenBess1558", score: 792, streak: 8 },
-  { rank: 3, username: "FrancisB_Verulam", score: 756, streak: 15 },
-  { rank: 4, username: "MarloweMuse", score: 698, streak: 6 },
-  { rank: 5, username: "SirPhilipS", score: 654, streak: 9 },
-  { rank: 6, username: "BenJonson1616", score: 621, streak: 4 },
-  { rank: 7, username: "EdmundSpenser", score: 589, streak: 7 },
-  { rank: 8, username: "LadyMontague", score: 567, streak: 5 },
-];
+interface LeaderboardEntry {
+  rank: number;
+  username: string;
+  score: number;
+  userId: string;
+}
+
+interface LeaderboardData {
+  leaderboard: LeaderboardEntry[];
+  userRank: { rank: number; score: number } | null;
+}
 
 function getRankIcon(rank: number) {
   switch (rank) {
@@ -26,6 +29,21 @@ function getRankIcon(rank: number) {
 }
 
 export default function Leaderboard() {
+  const { user } = useAuth();
+  
+  const { data, isLoading } = useQuery({
+    queryKey: ["leaderboard"],
+    queryFn: async () => {
+      const res = await fetch("/api/leaderboard");
+      if (!res.ok) throw new Error("Failed to fetch leaderboard");
+      return res.json() as Promise<LeaderboardData>;
+    },
+    staleTime: 60000,
+  });
+
+  const leaderboard = data?.leaderboard || [];
+  const userRank = data?.userRank;
+
   return (
     <Card className="bg-card/50 backdrop-blur border-stone-300" data-testid="card-leaderboard">
       <CardHeader className="text-center pb-2">
@@ -33,35 +51,70 @@ export default function Leaderboard() {
           <Trophy className="w-5 h-5 text-gold" />
           Top Scholars
         </CardTitle>
-        <p className="text-sm text-muted-foreground font-serif">This Week's Masters of Eloquence</p>
+        <p className="text-sm text-muted-foreground font-serif">Masters of Eloquence</p>
       </CardHeader>
       <CardContent className="px-4 pb-4">
-        <div className="space-y-2">
-          {fakeLeaderboard.map((entry) => (
-            <div
-              key={entry.rank}
-              className={`flex items-center gap-3 p-2 rounded-lg transition-colors ${
-                entry.rank <= 3 ? "bg-primary/5" : "hover:bg-primary/5"
-              }`}
-              data-testid={`leaderboard-entry-${entry.rank}`}
-            >
+        {isLoading ? (
+          <div className="flex justify-center py-8">
+            <Loader2 className="w-6 h-6 animate-spin text-primary" />
+          </div>
+        ) : leaderboard.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-muted-foreground font-serif text-sm">
+              No scores yet. Be the first to take a quiz!
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {leaderboard.map((entry) => (
+              <div
+                key={entry.rank}
+                className={`flex items-center gap-3 p-2 rounded-lg transition-colors ${
+                  entry.rank <= 3 ? "bg-primary/5" : "hover:bg-primary/5"
+                } ${user && entry.userId === user.id ? "ring-2 ring-primary/30" : ""}`}
+                data-testid={`leaderboard-entry-${entry.rank}`}
+              >
+                <div className="flex-shrink-0 w-6 flex justify-center">
+                  {getRankIcon(entry.rank)}
+                </div>
+                <div className="flex-grow min-w-0">
+                  <p className={`font-serif truncate ${entry.rank <= 3 ? "font-semibold" : ""}`}>
+                    {entry.username}
+                    {user && entry.userId === user.id && (
+                      <span className="ml-2 text-xs text-primary">(You)</span>
+                    )}
+                  </p>
+                </div>
+                <div className="flex-shrink-0 text-right">
+                  <p className="font-serif font-bold text-primary">{entry.score.toLocaleString()}</p>
+                  <p className="text-xs text-muted-foreground">points</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        
+        {userRank && !leaderboard.find(e => e.userId === user?.id) && (
+          <div className="mt-4 pt-4 border-t border-stone-200">
+            <div className="flex items-center gap-3 p-2 rounded-lg bg-primary/5 ring-2 ring-primary/30">
               <div className="flex-shrink-0 w-6 flex justify-center">
-                {getRankIcon(entry.rank)}
+                <span className="text-sm font-bold text-muted-foreground">#{userRank.rank}</span>
               </div>
               <div className="flex-grow min-w-0">
-                <p className={`font-serif truncate ${entry.rank <= 3 ? "font-semibold" : ""}`}>
-                  {entry.username}
+                <p className="font-serif truncate">
+                  You
                 </p>
               </div>
               <div className="flex-shrink-0 text-right">
-                <p className="font-serif font-bold text-primary">{entry.score}</p>
-                <p className="text-xs text-muted-foreground">{entry.streak} day streak</p>
+                <p className="font-serif font-bold text-primary">{userRank.score.toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">points</p>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        )}
+
         <p className="text-xs text-center text-muted-foreground mt-4 font-serif italic">
-          Sign in and take quizzes to join the leaderboard
+          {user ? "Take quizzes to climb the leaderboard!" : "Sign in and take quizzes to join the leaderboard"}
         </p>
       </CardContent>
     </Card>

@@ -557,6 +557,60 @@ export class DatabaseStorage implements IStorage {
       .where(eq(figureExamples.figureId, figureId));
     return examples.length;
   }
+
+  // Leaderboard operations
+  async getLeaderboard(limit: number = 10): Promise<Array<{ rank: number; username: string; score: number; userId: string }>> {
+    // Get all quiz results with user info
+    const results = await db
+      .select({
+        userId: quizResults.userId,
+        score: quizResults.score,
+        difficulty: quizResults.difficulty,
+        username: users.username,
+      })
+      .from(quizResults)
+      .innerJoin(users, eq(quizResults.userId, users.id));
+
+    // Calculate points per user with difficulty multipliers
+    const userScores: Record<string, { username: string; points: number }> = {};
+    
+    for (const result of results) {
+      const multiplier = 
+        result.difficulty === "Master" ? 2 :
+        result.difficulty === "Scholar" ? 1.5 : 1;
+      
+      const points = Math.round(result.score * 10 * multiplier);
+      
+      if (!userScores[result.userId]) {
+        userScores[result.userId] = { 
+          username: result.username || `Scholar #${result.userId.slice(-4)}`, 
+          points: 0 
+        };
+      }
+      userScores[result.userId].points += points;
+    }
+
+    // Sort and rank
+    const sorted = Object.entries(userScores)
+      .map(([userId, data]) => ({ userId, ...data }))
+      .sort((a, b) => b.points - a.points)
+      .slice(0, limit)
+      .map((entry, index) => ({
+        rank: index + 1,
+        username: entry.username,
+        score: entry.points,
+        userId: entry.userId,
+      }));
+
+    return sorted;
+  }
+
+  async getUserRank(userId: string): Promise<{ rank: number; score: number } | null> {
+    const leaderboard = await this.getLeaderboard(1000); // Get more to find user
+    const userEntry = leaderboard.find(e => e.userId === userId);
+    if (!userEntry) return null;
+    return { rank: userEntry.rank, score: userEntry.score };
+  }
 }
 
 export const storage = new DatabaseStorage();

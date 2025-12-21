@@ -897,5 +897,23 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Leaderboard endpoint
+  app.get('/api/leaderboard', async (req: any, res) => {
+    try {
+      const leaderboard = await storage.getLeaderboard(10);
+      const userId = getUserId(req);
+      
+      let userRank = null;
+      if (userId) {
+        userRank = await storage.getUserRank(userId);
+      }
+      
+      res.json({ leaderboard, userRank });
+    } catch (error) {
+      console.error("Error fetching leaderboard:", error);
+      res.status(500).json({ message: "Failed to fetch leaderboard" });
+    }
+  });
+
   return httpServer;
 }
