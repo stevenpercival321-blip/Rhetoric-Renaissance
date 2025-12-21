@@ -20,9 +20,13 @@ function InviteFriendSection() {
   };
 
   const copyLink = async () => {
-    await navigator.clipboard.writeText(`${inviteText} ${siteUrl}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(`${inviteText} ${siteUrl}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
   };
 
   return (
