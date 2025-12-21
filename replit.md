@@ -87,6 +87,20 @@ Preferred communication style: Simple, everyday language.
   - `PUT /api/users/username` - Set username (premium only)
 - **Expiration**: Challenges expire after 7 days
 
+### User Content Reporting System
+- **Location**: `client/src/components/ReportFigure.tsx`
+- **Schema**: `figure_reports` table for individual reports, `figure_report_insights` for aggregated analysis
+- **Report Types**: wrong_answer, unclear_definition, bad_example, other
+- **UI**: Flag icon appears on Quiz (after answering) and individual Figure pages
+- **Automated Analysis**:
+  - Threshold: 3+ reports triggers email alert to admin
+  - Email sent to scholar@witandword.co.uk with figure name, report count, dominant issue, sample comments
+  - Service: `server/reportAnalysisService.ts` handles aggregation and alerting
+- **Admin API Endpoints** (premium users only):
+  - `GET /api/admin/report-insights` - View all flagged figures
+  - `POST /api/admin/report-insights/:figureId/status` - Update review status
+  - `POST /api/admin/run-analysis` - Manually trigger full analysis
+
 ## External Dependencies
 
 ### Third-Party Services
