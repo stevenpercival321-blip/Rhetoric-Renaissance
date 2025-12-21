@@ -27,6 +27,11 @@ export default function Settings() {
 
   const { data: leaderboardData } = useQuery<LeaderboardData>({
     queryKey: ["leaderboard"],
+    queryFn: async () => {
+      const res = await fetch("/api/leaderboard", { credentials: "include" });
+      if (!res.ok) throw new Error("Failed to fetch leaderboard");
+      return res.json();
+    },
     enabled: !!user,
   });
 
