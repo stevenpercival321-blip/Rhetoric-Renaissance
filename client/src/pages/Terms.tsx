@@ -70,7 +70,7 @@ export default function Terms() {
           </p>
           <p>
             <strong>Refunds:</strong> We offer a 14-day money-back guarantee for premium purchases. 
-            Contact us at steve@witandword.co.uk if you're not satisfied.
+            Contact us at admin@witandword.co.uk if you're not satisfied.
           </p>
         </CardContent>
       </Card>
@@ -149,7 +149,7 @@ export default function Terms() {
             If you have any questions about these Terms, please contact us at:
           </p>
           <p>
-            Email: <a href="mailto:steve@witandword.co.uk" className="text-primary underline hover:text-primary/80">steve@witandword.co.uk</a>
+            Email: <a href="mailto:admin@witandword.co.uk" className="text-primary underline hover:text-primary/80">admin@witandword.co.uk</a>
           </p>
         </CardContent>
       </Card>
