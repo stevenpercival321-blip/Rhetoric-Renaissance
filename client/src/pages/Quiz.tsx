@@ -458,9 +458,11 @@ export default function Quiz() {
         </div>
 
         <div className="p-4 bg-paper border border-stone-300 rounded-lg max-w-md mx-auto italic text-stone-600">
-           {score === quizQuestions.length ? "Truly a Master of Rhetoric!" : 
-           score > quizQuestions.length / 2 ? "A Scholar in the making." : 
-           "An Apprentice with much to learn."}
+           {score === quizQuestions.length ? "Truly a Master of Rhetoric! Peacham himself would applaud." : 
+           score >= quizQuestions.length * 0.7 ? "A Scholar in the making — thy eloquence grows stronger!" : 
+           score >= quizQuestions.length * 0.5 ? "Well begun! The path to mastery awaits." :
+           score > 0 ? "Every great orator started here. Practice makes perfect!" :
+           "The first step on a noble journey. Try again, brave scholar!"}
         </div>
 
         <div className="mt-6">
