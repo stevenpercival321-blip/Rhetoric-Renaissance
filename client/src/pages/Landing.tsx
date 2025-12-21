@@ -9,7 +9,7 @@ import { useState } from "react";
 
 function InviteFriendSection() {
   const [copied, setCopied] = useState(false);
-  const siteUrl = "https://witandword.co.uk";
+  const siteUrl = "https://www.witandword.co.uk";
   const inviteText = "I've been learning Renaissance rhetoric on Wit and Word! Test your knowledge of Shakespeare's persuasion techniques and see if you can beat my score.";
   
   const shareLinks = {

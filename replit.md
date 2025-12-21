@@ -1,6 +1,6 @@
 # Wit and Word - The Garden of Eloquence
 
-**Domain:** witandword.com (planned)
+**Domain:** www.witandword.co.uk (live)
 
 ## Overview
 
@@ -17,6 +17,8 @@ A gamified educational web application for learning rhetorical figures from Tudo
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+**IMPORTANT - URL Format:** Always use `https://www.witandword.co.uk` (with www.) for all external links, social sharing, meta tags, and canonical URLs. Never use the non-www version as it causes security warnings for users.
 
 ## System Architecture
 
