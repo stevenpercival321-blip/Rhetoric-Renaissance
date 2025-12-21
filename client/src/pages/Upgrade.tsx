@@ -26,8 +26,13 @@ export default function Upgrade() {
 
   const prices = productsData?.data || [];
   
-  const monthlyPrice = prices.find(p => p.unit_amount === 499);
-  const lifetimePrice = prices.find(p => p.unit_amount === 1299);
+  // Prefer GBP prices, fallback to USD
+  const monthlyPrice = prices.find(p => p.unit_amount === 399 && p.currency === 'gbp') || 
+                       prices.find(p => p.unit_amount === 499);
+  const lifetimePrice = prices.find(p => p.unit_amount === 999 && p.currency === 'gbp') || 
+                        prices.find(p => p.unit_amount === 1299);
+  
+  const getCurrencySymbol = (currency: string) => currency === 'gbp' ? '£' : '$';
 
   const handleCheckout = async (priceId: string, isSubscription: boolean) => {
     setLoading(priceId);
@@ -82,7 +87,7 @@ export default function Upgrade() {
             <CardHeader>
               <CardTitle className="text-xl text-amber-900 font-serif">Free Apprentice</CardTitle>
               <CardDescription>Your current access</CardDescription>
-              <div className="text-3xl font-bold text-amber-600 mt-4">$0</div>
+              <div className="text-3xl font-bold text-amber-600 mt-4">£0</div>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
@@ -169,7 +174,7 @@ export default function Upgrade() {
                         {loading === lifetimePrice.price_id ? (
                           <Loader2 className="h-5 w-5 animate-spin mr-2" />
                         ) : null}
-                        ${(lifetimePrice.unit_amount / 100).toFixed(2)} — Lifetime Access
+                        {getCurrencySymbol(lifetimePrice.currency)}{(lifetimePrice.unit_amount / 100).toFixed(2)} — Lifetime Access
                       </Button>
                     )}
                     {monthlyPrice && (
@@ -183,7 +188,7 @@ export default function Upgrade() {
                         {loading === monthlyPrice.price_id ? (
                           <Loader2 className="h-5 w-5 animate-spin mr-2" />
                         ) : null}
-                        ${(monthlyPrice.unit_amount / 100).toFixed(2)}/month
+                        {getCurrencySymbol(monthlyPrice.currency)}{(monthlyPrice.unit_amount / 100).toFixed(2)}/month
                       </Button>
                     )}
                     {error && (
