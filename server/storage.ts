@@ -5,6 +5,8 @@ import {
   challenges,
   figureReports,
   figureReportInsights,
+  figureExampleSuggestions,
+  figureExamples,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -17,6 +19,10 @@ import {
   type FigureReport,
   type InsertFigureReport,
   type FigureReportInsight,
+  type FigureExampleSuggestion,
+  type InsertFigureExampleSuggestion,
+  type FigureExample,
+  type InsertFigureExample,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or } from "drizzle-orm";
@@ -65,6 +71,18 @@ export interface IStorage {
   getFigureReportInsights(status?: string): Promise<FigureReportInsight[]>;
   updateInsightStatus(figureId: string, status: string): Promise<FigureReportInsight | undefined>;
   updateInsightNotifiedAt(figureId: string): Promise<void>;
+  
+  // Quote suggestion operations
+  createQuoteSuggestion(suggestion: InsertFigureExampleSuggestion): Promise<FigureExampleSuggestion>;
+  getQuoteSuggestions(status?: string): Promise<FigureExampleSuggestion[]>;
+  getQuoteSuggestionById(id: string): Promise<FigureExampleSuggestion | undefined>;
+  updateSuggestionStatus(id: string, status: string, moderatorNotes?: string): Promise<FigureExampleSuggestion | undefined>;
+  getUserDailySuggestionCount(userId: string): Promise<number>;
+  
+  // Approved examples operations
+  createApprovedExample(example: InsertFigureExample): Promise<FigureExample>;
+  getApprovedExamplesByFigure(figureId: string): Promise<FigureExample[]>;
+  getApprovedExampleCount(figureId: string): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -454,6 +472,90 @@ export class DatabaseStorage implements IStorage {
       .update(figureReportInsights)
       .set({ lastNotifiedAt: new Date(), updatedAt: new Date() })
       .where(eq(figureReportInsights.figureId, figureId));
+  }
+
+  // Quote suggestion operations
+  async createQuoteSuggestion(suggestion: InsertFigureExampleSuggestion): Promise<FigureExampleSuggestion> {
+    const [created] = await db
+      .insert(figureExampleSuggestions)
+      .values(suggestion)
+      .returning();
+    return created;
+  }
+
+  async getQuoteSuggestions(status?: string): Promise<FigureExampleSuggestion[]> {
+    if (status) {
+      return db
+        .select()
+        .from(figureExampleSuggestions)
+        .where(eq(figureExampleSuggestions.status, status))
+        .orderBy(desc(figureExampleSuggestions.createdAt));
+    }
+    return db
+      .select()
+      .from(figureExampleSuggestions)
+      .orderBy(desc(figureExampleSuggestions.createdAt));
+  }
+
+  async getQuoteSuggestionById(id: string): Promise<FigureExampleSuggestion | undefined> {
+    const [suggestion] = await db
+      .select()
+      .from(figureExampleSuggestions)
+      .where(eq(figureExampleSuggestions.id, id));
+    return suggestion;
+  }
+
+  async updateSuggestionStatus(id: string, status: string, moderatorNotes?: string): Promise<FigureExampleSuggestion | undefined> {
+    const [updated] = await db
+      .update(figureExampleSuggestions)
+      .set({ 
+        status, 
+        moderatorNotes: moderatorNotes || null,
+        reviewedAt: new Date(),
+      })
+      .where(eq(figureExampleSuggestions.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getUserDailySuggestionCount(userId: string): Promise<number> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const suggestions = await db
+      .select()
+      .from(figureExampleSuggestions)
+      .where(and(
+        eq(figureExampleSuggestions.submitterId, userId),
+        lte(figureExampleSuggestions.createdAt, new Date())
+      ));
+    
+    return suggestions.filter(s => s.createdAt && s.createdAt >= today).length;
+  }
+
+  // Approved examples operations
+  async createApprovedExample(example: InsertFigureExample): Promise<FigureExample> {
+    const [created] = await db
+      .insert(figureExamples)
+      .values(example)
+      .returning();
+    return created;
+  }
+
+  async getApprovedExamplesByFigure(figureId: string): Promise<FigureExample[]> {
+    return db
+      .select()
+      .from(figureExamples)
+      .where(eq(figureExamples.figureId, figureId))
+      .orderBy(desc(figureExamples.createdAt));
+  }
+
+  async getApprovedExampleCount(figureId: string): Promise<number> {
+    const examples = await db
+      .select()
+      .from(figureExamples)
+      .where(eq(figureExamples.figureId, figureId));
+    return examples.length;
   }
 }
 
