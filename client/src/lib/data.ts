@@ -4499,7 +4499,7 @@ export const figures: Figure[] = [
       { text: "I love you all, save one.", source: "King Lear, Act 1, Scene 1" },
       { text: "All's well that ends well, still the fine's the crown.", source: "All's Well That Ends Well, Act 4, Scene 4" },
       { text: "All things are lawful unto me, but all things are not expedient.", source: "1 Corinthians 6:12 (KJV)" },
-      { text: "Give me my robe, put on my crown; I have Immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" }
+      { text: "I could be bounded in a nutshell, and count myself a king of infinite space, were it not that I have bad dreams.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Logic",
     difficulty: "Apprentice",
