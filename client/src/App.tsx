@@ -74,7 +74,7 @@ function Router() {
         {canAccess && <Route path="/garden" component={Garden} />}
         {canAccess && <Route path="/flashcards" component={Flashcards} />}
         {canAccess && <Route path="/quiz" component={Quiz} />}
-        {isAuthenticated && <Route path="/upgrade" component={Upgrade} />}
+        <Route path="/upgrade" component={Upgrade} />
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}
         {isAuthenticated && <Route path="/challenge" component={Challenge} />}
