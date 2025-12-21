@@ -19,6 +19,7 @@ import SocialShare from "@/components/SocialShare";
 import { saveGuestQuizResult } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import ReportFigure from "@/components/ReportFigure";
+import ExpertTip from "@/components/ExpertTip";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -306,6 +307,8 @@ export default function Quiz() {
           <h2 className="text-4xl font-serif font-bold text-primary">Prepare Thy Wit</h2>
           <p className="text-xl text-muted-foreground font-serif">Configure your rhetorical challenge.</p>
         </div>
+
+        <ExpertTip />
 
         {isGuest && (
           <div className="bg-gradient-to-r from-primary/5 via-amber-50/50 to-primary/5 border border-primary/20 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">

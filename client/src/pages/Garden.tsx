@@ -4,6 +4,7 @@ import FigureCard from "@/components/FigureCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
+import ExpertTip from "@/components/ExpertTip";
 
 export default function Garden() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -35,6 +36,8 @@ export default function Garden() {
           />
         </div>
       </div>
+
+      <ExpertTip className="max-w-2xl" />
 
       <div className="flex flex-wrap gap-2">
         {categories.map((category) => (
