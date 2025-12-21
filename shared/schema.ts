@@ -186,3 +186,26 @@ export const submitFigureReportSchema = z.object({
 });
 
 export type SubmitFigureReport = z.infer<typeof submitFigureReportSchema>;
+
+// Figure report insights - aggregated analysis of reports for content review
+export const figureReportInsights = pgTable("figure_report_insights", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  figureId: varchar("figure_id").notNull().unique(),
+  figureName: varchar("figure_name").notNull(),
+  totalReports: integer("total_reports").notNull().default(0),
+  wrongAnswerCount: integer("wrong_answer_count").notNull().default(0),
+  unclearDefinitionCount: integer("unclear_definition_count").notNull().default(0),
+  badExampleCount: integer("bad_example_count").notNull().default(0),
+  otherCount: integer("other_count").notNull().default(0),
+  sampleComments: text("sample_comments"), // JSON array of up to 3 recent comments
+  status: varchar("status").notNull().default("pending_review"), // pending_review, under_review, resolved
+  firstReportAt: timestamp("first_report_at"),
+  lastReportAt: timestamp("last_report_at"),
+  lastNotifiedAt: timestamp("last_notified_at"),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type FigureReportInsight = typeof figureReportInsights.$inferSelect;
+export type InsertFigureReportInsight = typeof figureReportInsights.$inferInsert;

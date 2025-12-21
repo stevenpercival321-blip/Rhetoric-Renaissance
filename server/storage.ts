@@ -4,6 +4,7 @@ import {
   userProgress,
   challenges,
   figureReports,
+  figureReportInsights,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -15,6 +16,7 @@ import {
   type InsertChallenge,
   type FigureReport,
   type InsertFigureReport,
+  type FigureReportInsight,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or } from "drizzle-orm";
@@ -56,6 +58,13 @@ export interface IStorage {
   // Figure report operations
   createFigureReport(report: InsertFigureReport): Promise<FigureReport>;
   getFigureReports(): Promise<FigureReport[]>;
+  getReportsByFigureId(figureId: string): Promise<FigureReport[]>;
+  
+  // Figure report insights operations
+  upsertFigureReportInsight(insight: Partial<FigureReportInsight> & { figureId: string; figureName: string }): Promise<FigureReportInsight>;
+  getFigureReportInsights(status?: string): Promise<FigureReportInsight[]>;
+  updateInsightStatus(figureId: string, status: string): Promise<FigureReportInsight | undefined>;
+  updateInsightNotifiedAt(figureId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -384,6 +393,67 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(figureReports)
       .orderBy(desc(figureReports.createdAt));
+  }
+
+  async getReportsByFigureId(figureId: string): Promise<FigureReport[]> {
+    return db
+      .select()
+      .from(figureReports)
+      .where(eq(figureReports.figureId, figureId))
+      .orderBy(desc(figureReports.createdAt));
+  }
+
+  // Figure report insights operations
+  async upsertFigureReportInsight(insight: Partial<FigureReportInsight> & { figureId: string; figureName: string }): Promise<FigureReportInsight> {
+    const [result] = await db
+      .insert(figureReportInsights)
+      .values({
+        ...insight,
+        updatedAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: figureReportInsights.figureId,
+        set: {
+          ...insight,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return result;
+  }
+
+  async getFigureReportInsights(status?: string): Promise<FigureReportInsight[]> {
+    if (status) {
+      return db
+        .select()
+        .from(figureReportInsights)
+        .where(eq(figureReportInsights.status, status))
+        .orderBy(desc(figureReportInsights.totalReports));
+    }
+    return db
+      .select()
+      .from(figureReportInsights)
+      .orderBy(desc(figureReportInsights.totalReports));
+  }
+
+  async updateInsightStatus(figureId: string, status: string): Promise<FigureReportInsight | undefined> {
+    const [updated] = await db
+      .update(figureReportInsights)
+      .set({ 
+        status, 
+        updatedAt: new Date(),
+        resolvedAt: status === "resolved" ? new Date() : null,
+      })
+      .where(eq(figureReportInsights.figureId, figureId))
+      .returning();
+    return updated;
+  }
+
+  async updateInsightNotifiedAt(figureId: string): Promise<void> {
+    await db
+      .update(figureReportInsights)
+      .set({ lastNotifiedAt: new Date(), updatedAt: new Date() })
+      .where(eq(figureReportInsights.figureId, figureId));
   }
 }
 
