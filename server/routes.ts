@@ -677,9 +677,18 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  // Admin routes for report insights
-  app.get('/api/admin/report-insights', async (req: any, res) => {
+  // Admin routes for report insights (requires premium user as admin proxy)
+  app.get('/api/admin/report-insights', isAuthenticated, async (req: any, res) => {
     try {
+      // Only premium users can access admin features
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const status = req.query.status as string | undefined;
       const insights = await storage.getFigureReportInsights(status);
       res.json(insights);
@@ -689,8 +698,16 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  app.post('/api/admin/report-insights/:figureId/status', async (req: any, res) => {
+  app.post('/api/admin/report-insights/:figureId/status', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const { figureId } = req.params;
       const { status } = req.body;
       
@@ -706,8 +723,16 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  app.post('/api/admin/run-analysis', async (req: any, res) => {
+  app.post('/api/admin/run-analysis', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const result = await runFullAnalysis();
       res.json({ message: "Analysis complete", ...result });
     } catch (error) {
