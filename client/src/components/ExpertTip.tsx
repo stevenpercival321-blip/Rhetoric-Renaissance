@@ -40,9 +40,9 @@ const expertTips: ExpertTipData[] = [
     era: "1564–1616"
   },
   {
-    quote: "Repetition is the mother of all learning.",
-    author: "Proverb",
-    era: "Classical"
+    quote: "Repetition is the mother of memory, the father of action, and the architect of accomplishment.",
+    author: "Zig Ziglar",
+    era: "Modern"
   },
   {
     quote: "Figures are the flowers of rhetoric; without them, language is bare.",
@@ -125,9 +125,9 @@ const expertTips: ExpertTipData[] = [
     era: "1688–1744"
   },
   {
-    quote: "More matter, with less art.",
-    author: "William Shakespeare",
-    era: "Hamlet, 1600"
+    quote: "Make every word tell.",
+    author: "William Strunk Jr.",
+    era: "1869–1946"
   }
 ];
 
