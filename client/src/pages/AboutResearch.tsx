@@ -115,15 +115,16 @@ export default function AboutResearch() {
           <Card className="bg-gradient-to-br from-amber-50 to-stone-50 border-amber-200">
             <CardHeader>
               <ScrollText className="w-8 h-8 text-amber-700 mb-2" />
-              <CardTitle className="font-serif text-lg">Johannes Susenbrotus</CardTitle>
+              <CardTitle className="font-serif text-lg">Quintilian</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="font-serif text-stone-700 font-semibold">
-                Epitome Troporum ac Schematum (1540)
+                Institutio Oratoria (c. 95 AD)
               </p>
               <p className="font-serif text-stone-600 text-sm">
-                A Latin schoolbook widely used in Tudor grammar schools, including Shakespeare's Stratford. 
-                A direct influence on Peacham's categorisation system.
+                The foundational Roman treatise on rhetoric and education. Quintilian's systematic 
+                classification of figures influenced all subsequent rhetorical handbooks, including 
+                the Tudor sources we draw upon.
               </p>
             </CardContent>
           </Card>
@@ -135,19 +136,13 @@ export default function AboutResearch() {
         
         <Card className="bg-paper/60 border-stone-300">
           <CardContent className="p-6">
+            <p className="font-serif text-stone-600 text-sm mb-4 italic">Directly cited in our figure definitions:</p>
             <ul className="space-y-4 font-serif text-stone-700">
               <li className="flex items-start gap-3">
                 <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
                 <div>
-                  <strong>Silva Rhetoricae</strong> — Dr. Gideon Burton, Brigham Young University
-                  <p className="text-sm text-stone-500">Comprehensive online rhetoric resource with scholarly definitions and examples</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <div>
                   <strong>A Handlist of Rhetorical Terms</strong> — Richard Lanham (2nd ed., 1991)
-                  <p className="text-sm text-stone-500">Standard reference work for rhetorical terminology</p>
+                  <p className="text-sm text-stone-500">Standard reference work for rhetorical terminology, cited throughout our definitions</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -157,11 +152,33 @@ export default function AboutResearch() {
                   <p className="text-sm text-stone-500">Foundational textbook connecting classical rhetoric to modern application</p>
                 </div>
               </li>
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-stone-50/50 border-stone-200">
+          <CardContent className="p-6">
+            <p className="font-serif text-stone-600 text-sm mb-4 italic">Additional works consulted during research:</p>
+            <ul className="space-y-4 font-serif text-stone-700">
               <li className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                <BookOpen className="w-5 h-5 text-stone-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <strong>Silva Rhetoricae</strong> — Dr. Gideon Burton, Brigham Young University
+                  <p className="text-sm text-stone-500">Comprehensive online rhetoric resource for cross-referencing definitions</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <BookOpen className="w-5 h-5 text-stone-400 mt-0.5 flex-shrink-0" />
                 <div>
                   <strong>Shakespeare's Use of the Arts of Language</strong> — Sister Miriam Joseph (1947)
-                  <p className="text-sm text-stone-500">Definitive study of rhetorical figures in Shakespeare's works</p>
+                  <p className="text-sm text-stone-500">Definitive study informing our selection of Shakespearean examples</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <BookOpen className="w-5 h-5 text-stone-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <strong>Epitome Troporum ac Schematum</strong> — Johannes Susenbrotus (1540)
+                  <p className="text-sm text-stone-500">Latin schoolbook that influenced Peacham's categorisation system</p>
                 </div>
               </li>
             </ul>
