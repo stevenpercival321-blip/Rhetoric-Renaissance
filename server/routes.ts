@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replit_integrations/auth";
-import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema, submitFigureReportSchema } from "@shared/schema";
+import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema, submitFigureReportSchema, submitQuoteSuggestionSchema, TARGET_EXAMPLES_PER_FIGURE } from "@shared/schema";
 import { processNewReport, runFullAnalysis } from "./reportAnalysisService";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
@@ -738,6 +738,162 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error running analysis:", error);
       res.status(500).json({ message: "Failed to run analysis" });
+    }
+  });
+
+  // Quote Suggestion Endpoints
+  
+  // Get example count and examples for a figure
+  app.get('/api/figures/:figureId/examples', async (req, res) => {
+    try {
+      const { figureId } = req.params;
+      const approvedExamples = await storage.getApprovedExamplesByFigure(figureId);
+      const count = approvedExamples.length;
+      
+      res.json({
+        figureId,
+        approvedCount: count,
+        targetCount: TARGET_EXAMPLES_PER_FIGURE,
+        canSuggest: count < TARGET_EXAMPLES_PER_FIGURE,
+        examples: approvedExamples,
+      });
+    } catch (error) {
+      console.error("Error fetching figure examples:", error);
+      res.status(500).json({ message: "Failed to fetch examples" });
+    }
+  });
+
+  // Submit a quote suggestion (requires authentication)
+  app.post('/api/figures/:figureId/examples/suggest', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Please sign in to suggest quotes" });
+      
+      const user = await storage.getUser(userId);
+      
+      // Rate limiting: max 5 suggestions per day
+      const dailyCount = await storage.getUserDailySuggestionCount(userId);
+      if (dailyCount >= 5) {
+        return res.status(429).json({ message: "You've reached the daily limit of 5 suggestions. Please try again tomorrow." });
+      }
+      
+      // Check if figure has reached target
+      const { figureId } = req.params;
+      const currentCount = await storage.getApprovedExampleCount(figureId);
+      if (currentCount >= TARGET_EXAMPLES_PER_FIGURE) {
+        return res.status(400).json({ message: "This figure already has enough examples. Thank you for your interest!" });
+      }
+      
+      // Validate request body
+      const validation = submitQuoteSuggestionSchema.safeParse({
+        ...req.body,
+        figureId,
+      });
+      
+      if (!validation.success) {
+        return res.status(400).json({ message: validation.error.errors[0].message });
+      }
+      
+      const suggestion = await storage.createQuoteSuggestion({
+        figureId: validation.data.figureId,
+        figureName: validation.data.figureName,
+        quoteText: validation.data.quoteText,
+        quoteSource: validation.data.quoteSource,
+        submitterId: userId,
+        submitterEmail: user?.email || null,
+      });
+      
+      res.status(201).json({ message: "Thank you for your suggestion! It will be reviewed shortly.", suggestion });
+    } catch (error) {
+      console.error("Error submitting quote suggestion:", error);
+      res.status(500).json({ message: "Failed to submit suggestion" });
+    }
+  });
+
+  // Admin: Get all pending suggestions
+  app.get('/api/admin/quote-suggestions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      const status = req.query.status as string | undefined;
+      const suggestions = await storage.getQuoteSuggestions(status);
+      res.json(suggestions);
+    } catch (error) {
+      console.error("Error fetching quote suggestions:", error);
+      res.status(500).json({ message: "Failed to fetch suggestions" });
+    }
+  });
+
+  // Admin: Approve a suggestion
+  app.post('/api/admin/quote-suggestions/:id/approve', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const suggestion = await storage.getQuoteSuggestionById(id);
+      
+      if (!suggestion) {
+        return res.status(404).json({ message: "Suggestion not found" });
+      }
+      
+      // Check if figure has reached target before approving
+      const currentCount = await storage.getApprovedExampleCount(suggestion.figureId);
+      if (currentCount >= TARGET_EXAMPLES_PER_FIGURE) {
+        await storage.updateSuggestionStatus(id, "rejected", "Figure has reached target example count");
+        return res.status(400).json({ message: "Figure already has maximum examples" });
+      }
+      
+      // Create approved example
+      await storage.createApprovedExample({
+        figureId: suggestion.figureId,
+        quoteText: suggestion.quoteText,
+        quoteSource: suggestion.quoteSource,
+        contributorId: suggestion.submitterId,
+        isCanonical: 0,
+      });
+      
+      // Update suggestion status
+      await storage.updateSuggestionStatus(id, "approved", req.body.notes);
+      
+      res.json({ message: "Suggestion approved and added to figure examples" });
+    } catch (error) {
+      console.error("Error approving suggestion:", error);
+      res.status(500).json({ message: "Failed to approve suggestion" });
+    }
+  });
+
+  // Admin: Reject a suggestion
+  app.post('/api/admin/quote-suggestions/:id/reject', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user?.isPremium) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const { notes } = req.body;
+      
+      await storage.updateSuggestionStatus(id, "rejected", notes);
+      
+      res.json({ message: "Suggestion rejected" });
+    } catch (error) {
+      console.error("Error rejecting suggestion:", error);
+      res.status(500).json({ message: "Failed to reject suggestion" });
     }
   });
 
