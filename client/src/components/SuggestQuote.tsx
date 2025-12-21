@@ -15,7 +15,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { TARGET_EXAMPLES_PER_FIGURE } from "@shared/schema";
+
+const TARGET_EXAMPLES_PER_FIGURE = 20;
 
 interface SuggestQuoteProps {
   figureId: string;

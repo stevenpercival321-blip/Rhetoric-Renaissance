@@ -33,6 +33,7 @@ import WhyRhetoric from "@/pages/WhyRhetoric";
 import WhoBenefits from "@/pages/WhoBenefits";
 import AboutResearch from "@/pages/AboutResearch";
 import Friends from "@/pages/Friends";
+import Admin from "@/pages/Admin";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -79,6 +80,7 @@ function Router() {
         {isAuthenticated && <Route path="/challenge" component={Challenge} />}
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
+        {isAuthenticated && <Route path="/admin" component={Admin} />}
         <Route component={NotFound} />
       </Switch>
       <CookieConsent />
