@@ -101,6 +101,21 @@ Preferred communication style: Simple, everyday language.
   - `POST /api/admin/report-insights/:figureId/status` - Update review status
   - `POST /api/admin/run-analysis` - Manually trigger full analysis
 
+### User Quote Suggestion System
+- **Location**: `client/src/components/SuggestQuote.tsx`, `client/src/pages/Admin.tsx`
+- **Schema**: `figure_example_suggestions` for pending submissions, `figure_examples` for approved quotes
+- **Target**: 20 examples per figure (button auto-hides when reached)
+- **Flow**: User clicks "Suggest Quote" → enters quote + source → submits for review → admin approves/rejects
+- **Rate Limiting**: Maximum 5 suggestions per user per day
+- **UI**: "Suggest Quote" button on figure detail pages (Examples section)
+- **Admin Page**: `/admin` - Review pending suggestions, approve/reject with one click
+- **API Endpoints**:
+  - `GET /api/figures/:id/examples` - Get approved examples and suggestion availability
+  - `POST /api/figures/:id/examples/suggest` - Submit new suggestion (auth required)
+  - `GET /api/admin/quote-suggestions` - List all suggestions (premium only)
+  - `POST /api/admin/quote-suggestions/:id/approve` - Approve suggestion (premium only)
+  - `POST /api/admin/quote-suggestions/:id/reject` - Reject suggestion (premium only)
+
 ## External Dependencies
 
 ### Third-Party Services
