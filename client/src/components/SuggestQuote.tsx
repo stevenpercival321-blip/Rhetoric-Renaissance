@@ -58,6 +58,9 @@ export default function SuggestQuote({ figureId, figureName, className }: Sugges
       });
 
       if (!response.ok) {
+        if (response.status === 401) {
+          throw new Error("Please sign in to suggest quotes");
+        }
         const error = await response.json();
         throw new Error(error.message || "Failed to submit suggestion");
       }
