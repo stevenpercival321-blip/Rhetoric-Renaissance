@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Share2, Twitter, Facebook, Linkedin, Link, Check } from "lucide-react";
+import { Share2, Twitter, Facebook, Linkedin, Link, Check, Mail, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import {
   DropdownMenu,
@@ -34,6 +34,8 @@ export default function SocialShare({
     twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}&hashtags=${hashtagString}`,
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(text)}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${text} ${shareUrl}`)}`,
+    email: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n\n${shareUrl}`)}`,
   };
 
   const copyToClipboard = async () => {
@@ -116,6 +118,28 @@ export default function SocialShare({
           >
             <Linkedin className="w-4 h-4" />
             LinkedIn
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <a 
+            href={shareLinks.whatsapp} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 cursor-pointer"
+            data-testid="link-share-whatsapp"
+          >
+            <MessageCircle className="w-4 h-4" />
+            WhatsApp
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <a 
+            href={shareLinks.email} 
+            className="flex items-center gap-2 cursor-pointer"
+            data-testid="link-share-email"
+          >
+            <Mail className="w-4 h-4" />
+            Email
           </a>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={copyToClipboard} className="flex items-center gap-2 cursor-pointer" data-testid="button-copy-link">

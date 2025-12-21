@@ -1,10 +1,81 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
+import { useState } from "react";
+
+function InviteFriendSection() {
+  const [copied, setCopied] = useState(false);
+  const siteUrl = "https://witandword.co.uk";
+  const inviteText = "I've been learning Renaissance rhetoric on Wit and Word! Test your knowledge of Shakespeare's persuasion techniques and see if you can beat my score.";
+  
+  const shareLinks = {
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${inviteText} ${siteUrl}`)}`,
+    email: `mailto:?subject=${encodeURIComponent("Challenge: Can you master the art of eloquence?")}&body=${encodeURIComponent(`${inviteText}\n\n${siteUrl}`)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(siteUrl)}&quote=${encodeURIComponent(inviteText)}`,
+    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(inviteText)}&url=${encodeURIComponent(siteUrl)}&hashtags=Rhetoric,Shakespeare,Quiz`,
+  };
+
+  const copyLink = async () => {
+    await navigator.clipboard.writeText(`${inviteText} ${siteUrl}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="mt-12 w-full max-w-2xl mx-auto">
+      <Card className="bg-gradient-to-r from-amber-50 via-paper to-amber-50 border-amber-200/50" data-testid="card-invite-friend">
+        <CardContent className="py-6 px-6 text-center">
+          <Share2 className="w-10 h-10 mx-auto text-primary mb-3" />
+          <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2">
+            Invite a Friend to the Garden
+          </h3>
+          <p className="font-serif text-stone-600 mb-5 text-sm">
+            Share the joy of Renaissance rhetoric — challenge your friends to master the art of eloquence!
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" size="sm" className="font-serif border-green-500/50 text-green-700 hover:bg-green-50" data-testid="button-invite-whatsapp">
+                <MessageCircle className="w-4 h-4 mr-2" />
+                WhatsApp
+              </Button>
+            </a>
+            <a href={shareLinks.email}>
+              <Button variant="outline" size="sm" className="font-serif border-stone-400/50 hover:bg-stone-50" data-testid="button-invite-email">
+                <Mail className="w-4 h-4 mr-2" />
+                Email
+              </Button>
+            </a>
+            <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" size="sm" className="font-serif border-blue-500/50 text-blue-700 hover:bg-blue-50" data-testid="button-invite-facebook">
+                <Facebook className="w-4 h-4 mr-2" />
+                Facebook
+              </Button>
+            </a>
+            <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" size="sm" className="font-serif border-sky-500/50 text-sky-700 hover:bg-sky-50" data-testid="button-invite-twitter">
+                <Twitter className="w-4 h-4 mr-2" />
+                Twitter
+              </Button>
+            </a>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="font-serif" 
+              onClick={copyLink}
+              data-testid="button-invite-copy"
+            >
+              {copied ? "Copied!" : "Copy Link"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
 export default function Landing() {
   const { user, enterGuestMode } = useAuth();
@@ -116,6 +187,8 @@ export default function Landing() {
           <FigureOfTheDay />
           <Leaderboard />
         </div>
+
+        <InviteFriendSection />
 
         <div className="mt-16 w-full max-w-5xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">
