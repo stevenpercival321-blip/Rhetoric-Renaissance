@@ -1534,7 +1534,7 @@ export const figures: Figure[] = [
       { text: "He hath honoured me of late; and I have bought Golden opinions from all sorts of people.", source: "Macbeth, Act 1, Scene 7" },
       { text: "Veni, vidi, vici.", source: "Julius Caesar" },
       { text: "I came, I saw, I conquered.", source: "Julius Caesar (Translated)" },
-      { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" }
+      { text: "Easy come, easy go.", source: "Traditional Proverb" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -3942,7 +3942,6 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "His life was gentle, and the elements / So mix'd in him that Nature might stand up.", source: "Julius Caesar, Act 5, Scene 5" },
       { text: "The eye of man hath not heard, the ear of man hath not seen.", source: "A Midsummer Night's Dream, Act 4, Scene 1" },
-      { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" },
       { text: "Reading maketh a full man; conference a ready man; and writing an exact man.", source: "Francis Bacon, Of Studies" }
     ],
     category: "Rhetoric",
