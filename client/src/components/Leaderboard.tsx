@@ -68,7 +68,7 @@ export default function Leaderboard() {
           <div className="space-y-2">
             {leaderboard.map((entry) => (
               <div
-                key={entry.rank}
+                key={entry.userId}
                 className={`flex items-center gap-3 p-2 rounded-lg transition-colors ${
                   entry.rank <= 3 ? "bg-primary/5" : "hover:bg-primary/5"
                 } ${user && entry.userId === user.id ? "ring-2 ring-primary/30" : ""}`}
