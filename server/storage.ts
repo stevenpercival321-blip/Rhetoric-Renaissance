@@ -560,6 +560,18 @@ export class DatabaseStorage implements IStorage {
 
   // Leaderboard operations
   async getLeaderboard(limit: number = 10): Promise<Array<{ rank: number; username: string; score: number; userId: string }>> {
+    // Placeholder scholars to fill leaderboard when few real users exist
+    const placeholderScholars = [
+      { username: "WillShakespeare", score: 2450, userId: "placeholder_shakespeare" },
+      { username: "FrancisBacon", score: 2180, userId: "placeholder_bacon" },
+      { username: "BenJonson", score: 1920, userId: "placeholder_jonson" },
+      { username: "ChristoMarlowe", score: 1755, userId: "placeholder_marlowe" },
+      { username: "PhilipSidney", score: 1640, userId: "placeholder_sidney" },
+      { username: "EdmundSpenser", score: 1480, userId: "placeholder_spenser" },
+      { username: "JohnDonne", score: 1350, userId: "placeholder_donne" },
+      { username: "MaryWroth", score: 1220, userId: "placeholder_wroth" },
+    ];
+
     // Get all quiz results with user info
     const results = await db
       .select({
@@ -590,10 +602,28 @@ export class DatabaseStorage implements IStorage {
       userScores[result.userId].points += points;
     }
 
-    // Sort and rank
-    const sorted = Object.entries(userScores)
-      .map(([userId, data]) => ({ userId, ...data }))
-      .sort((a, b) => b.points - a.points)
+    // Combine real users with placeholders
+    const allEntries = [
+      ...Object.entries(userScores).map(([userId, data]) => ({ 
+        userId, 
+        username: data.username, 
+        points: data.points,
+        isPlaceholder: false 
+      })),
+      ...placeholderScholars.map(p => ({ 
+        userId: p.userId, 
+        username: p.username, 
+        points: p.score,
+        isPlaceholder: true 
+      })),
+    ];
+
+    // Sort and rank, keeping real users above placeholders with same score
+    const sorted = allEntries
+      .sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        return a.isPlaceholder ? 1 : -1; // Real users rank higher
+      })
       .slice(0, limit)
       .map((entry, index) => ({
         rank: index + 1,
