@@ -68,6 +68,12 @@ Preferred communication style: Simple, everyday language.
 - **Schema Fields**: `easeFactor`, `interval`, `nextReviewDate`, `repetitions` on userProgress table
 - **API Endpoints**: `GET /api/flashcards/due`, `POST /api/flashcards/review`
 - **UI**: Flashcards page with "Spaced Repetition" toggle showing due cards
+- **Email Reminders**:
+  - Daily cron checks for users with due flashcards and `emailReminders: true`
+  - Maximum 1 email per 24 hours (tracked via `lastReminderSentAt` field)
+  - One-click unsubscribe via HMAC-signed token (30-day expiry, uses SESSION_SECRET)
+  - Endpoint: `GET /api/unsubscribe/:token` - verifies signature and disables reminders
+  - Settings page toggle for manual preference management
 
 ### Figure of the Day
 - **Location**: `client/src/components/FigureOfTheDay.tsx`
