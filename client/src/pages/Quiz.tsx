@@ -18,6 +18,7 @@ import { trackEvent } from "@/lib/analytics";
 import SocialShare from "@/components/SocialShare";
 import { saveGuestQuizResult } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
+import ReportFigure from "@/components/ReportFigure";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -577,13 +578,23 @@ export default function Quiz() {
                               <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
                             </p>
                           )}
-                          <Button 
-                            onClick={goToNextQuestion}
-                            className="font-serif"
-                            data-testid="button-next-question"
-                          >
-                            {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
-                          </Button>
+                          <div className="flex items-center justify-center gap-4">
+                            <Button 
+                              onClick={goToNextQuestion}
+                              className="font-serif"
+                              data-testid="button-next-question"
+                            >
+                              {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
+                            </Button>
+                            {currentFigure && (
+                              <ReportFigure
+                                figureId={currentFigure.id}
+                                figureName={currentFigure.name}
+                                variant="text"
+                                className="text-muted-foreground hover:text-foreground"
+                              />
+                            )}
+                          </div>
                         </div>
                     ) : (
                         <p className="text-stone-500 font-serif italic text-sm flex items-center gap-2">
