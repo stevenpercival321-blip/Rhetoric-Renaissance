@@ -3,6 +3,7 @@ import {
   quizResults,
   userProgress,
   challenges,
+  figureReports,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -12,6 +13,8 @@ import {
   type FlashcardReview,
   type Challenge,
   type InsertChallenge,
+  type FigureReport,
+  type InsertFigureReport,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or } from "drizzle-orm";
@@ -49,6 +52,10 @@ export interface IStorage {
   acceptChallenge(code: string, opponentId: string): Promise<Challenge>;
   submitCreatorScore(code: string, score: number): Promise<Challenge>;
   submitOpponentScore(code: string, score: number): Promise<Challenge>;
+  
+  // Figure report operations
+  createFigureReport(report: InsertFigureReport): Promise<FigureReport>;
+  getFigureReports(): Promise<FigureReport[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -361,6 +368,22 @@ export class DatabaseStorage implements IStorage {
       .where(eq(challenges.code, code))
       .returning();
     return updated;
+  }
+
+  // Figure report operations
+  async createFigureReport(report: InsertFigureReport): Promise<FigureReport> {
+    const [created] = await db
+      .insert(figureReports)
+      .values(report)
+      .returning();
+    return created;
+  }
+
+  async getFigureReports(): Promise<FigureReport[]> {
+    return db
+      .select()
+      .from(figureReports)
+      .orderBy(desc(figureReports.createdAt));
   }
 }
 

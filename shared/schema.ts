@@ -154,3 +154,35 @@ export const requestMagicLinkSchema = z.object({
 });
 
 export type RequestMagicLink = z.infer<typeof requestMagicLinkSchema>;
+
+// Figure reports table - for user-submitted corrections
+export const figureReports = pgTable("figure_reports", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  figureId: varchar("figure_id").notNull(),
+  figureName: varchar("figure_name").notNull(),
+  reportType: varchar("report_type").notNull(), // "wrong_answer" | "unclear_definition" | "bad_example" | "other"
+  comment: text("comment"),
+  userEmail: varchar("user_email"),
+  userId: varchar("user_id"),
+  status: varchar("status").notNull().default("pending"), // pending, reviewed, fixed, dismissed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertFigureReportSchema = createInsertSchema(figureReports).omit({
+  id: true,
+  status: true,
+  createdAt: true,
+});
+
+export type InsertFigureReport = z.infer<typeof insertFigureReportSchema>;
+export type FigureReport = typeof figureReports.$inferSelect;
+
+// Schema for submitting a figure report
+export const submitFigureReportSchema = z.object({
+  figureId: z.string(),
+  figureName: z.string(),
+  reportType: z.enum(["wrong_answer", "unclear_definition", "bad_example", "other"]),
+  comment: z.string().optional(),
+});
+
+export type SubmitFigureReport = z.infer<typeof submitFigureReportSchema>;
