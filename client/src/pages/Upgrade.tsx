@@ -138,6 +138,21 @@ export default function Upgrade() {
                 </li>
               </ul>
 
+              {/* Show pricing header */}
+              {!productsLoading && lifetimePrice && (
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-bold text-amber-900">
+                    {getCurrencySymbol(lifetimePrice.currency)}{(lifetimePrice.unit_amount / 100).toFixed(2)}
+                  </div>
+                  <p className="text-amber-600 text-sm">one-time payment</p>
+                  {monthlyPrice && (
+                    <p className="text-amber-500 text-xs mt-1">
+                      or {getCurrencySymbol(monthlyPrice.currency)}{(monthlyPrice.unit_amount / 100).toFixed(2)}/month
+                    </p>
+                  )}
+                </div>
+              )}
+
               <div className="space-y-3">
                 {!user ? (
                   <>
