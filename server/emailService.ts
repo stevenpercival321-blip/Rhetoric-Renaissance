@@ -2,6 +2,7 @@
 // Uses Replit Resend connector integration
 
 import { Resend } from 'resend';
+import crypto from 'crypto';
 
 async function getCredentials() {
   // Use RESEND_API_KEY environment variable
@@ -29,13 +30,48 @@ interface ReminderEmailData {
   firstName?: string;
   dueCount: number;
   figureNames?: string[];
+  userId: string;
 }
 
-export async function sendReminderEmail({ to, firstName, dueCount, figureNames }: ReminderEmailData): Promise<boolean> {
+function getUnsubscribeSecret(): string {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    throw new Error('SESSION_SECRET environment variable is required for secure unsubscribe tokens');
+  }
+  return secret;
+}
+
+function generateUnsubscribeToken(userId: string): string {
+  const secret = getUnsubscribeSecret();
+  const tokenData = { id: userId, ts: Date.now() };
+  const payload = Buffer.from(JSON.stringify(tokenData)).toString('base64url');
+  const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  return `${payload}.${signature}`;
+}
+
+export function verifyUnsubscribeToken(token: string): { id: string; ts: number } | null {
+  try {
+    const secret = getUnsubscribeSecret();
+    const [payload, signature] = token.split('.');
+    if (!payload || !signature) return null;
+    
+    const expectedSig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+    if (signature !== expectedSig) return null;
+    
+    const tokenData = JSON.parse(Buffer.from(payload, 'base64url').toString());
+    return tokenData;
+  } catch {
+    return null;
+  }
+}
+
+export async function sendReminderEmail({ to, firstName, dueCount, figureNames, userId }: ReminderEmailData): Promise<boolean> {
   try {
     const { client, fromEmail } = await getResendClient();
     
     const name = firstName || 'Scholar';
+    const unsubscribeToken = generateUnsubscribeToken(userId);
+    const unsubscribeUrl = `https://www.witandword.co.uk/api/unsubscribe/${unsubscribeToken}`;
     
     const figureListHtml = figureNames && figureNames.length > 0
       ? `
@@ -86,7 +122,7 @@ export async function sendReminderEmail({ to, firstName, dueCount, figureNames }
             </div>
             <div class="footer">
               <p>You received this email because you enabled review reminders in the Garden of Eloquence.</p>
-              <p>To unsubscribe, visit your <a href="https://www.witandword.co.uk/settings">settings page</a>.</p>
+              <p><a href="${unsubscribeUrl}">Unsubscribe with one click</a> | <a href="https://www.witandword.co.uk/settings">Manage preferences</a></p>
             </div>
           </div>
         </body>

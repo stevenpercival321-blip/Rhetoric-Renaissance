@@ -32,6 +32,7 @@ async function sendDueReminders() {
           firstName: user.firstName || undefined,
           dueCount: user.dueCount,
           figureNames,
+          userId: user.userId,
         });
         
         // Mark reminder as sent to prevent duplicate emails

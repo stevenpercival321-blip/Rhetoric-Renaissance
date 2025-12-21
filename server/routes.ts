@@ -6,7 +6,7 @@ import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema
 import { processNewReport, runFullAnalysis } from "./reportAnalysisService";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
-import { sendMagicLinkEmail } from "./emailService";
+import { sendMagicLinkEmail, verifyUnsubscribeToken } from "./emailService";
 import crypto from "crypto";
 import { figures } from "../client/src/lib/data";
 import { db } from "./db";
@@ -39,6 +39,35 @@ function escapeHtml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+function unsubscribeHtml(success: boolean, message: string): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${success ? 'Unsubscribed' : 'Error'} - Garden of Eloquence</title>
+  <style>
+    body { font-family: Georgia, serif; line-height: 1.6; color: #1c1917; background-color: #faf5e6; margin: 0; padding: 40px 20px; }
+    .container { max-width: 500px; margin: 0 auto; text-align: center; }
+    .card { background: #fffbeb; border: 1px solid #d4c5a9; border-radius: 8px; padding: 40px; }
+    h1 { color: #78350f; margin-bottom: 20px; }
+    .icon { font-size: 48px; margin-bottom: 20px; }
+    a { color: #78350f; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="icon">${success ? '✓' : '⚠'}</div>
+      <h1>${success ? 'Unsubscribed' : 'Oops!'}</h1>
+      <p>${escapeHtml(message)}</p>
+      <p style="margin-top: 30px;"><a href="https://www.witandword.co.uk">Return to Wit and Word</a></p>
+    </div>
+  </div>
+</body>
+</html>`;
 }
 
 function generateSocialBotHtml(figure: typeof figures[0]): string {
@@ -449,6 +478,29 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error updating email reminders:", error);
       res.status(500).json({ message: "Failed to update email reminders" });
+    }
+  });
+
+  // One-click unsubscribe endpoint (no auth required - uses HMAC-signed token)
+  app.get('/api/unsubscribe/:token', async (req: Request, res: Response) => {
+    try {
+      const tokenData = verifyUnsubscribeToken(req.params.token);
+      
+      if (!tokenData || !tokenData.id) {
+        return res.status(400).send(unsubscribeHtml(false, "Invalid unsubscribe link. The link may have been tampered with."));
+      }
+
+      // Token expires after 30 days
+      const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+      if (tokenData.ts && Date.now() - tokenData.ts > thirtyDaysMs) {
+        return res.status(400).send(unsubscribeHtml(false, "This link has expired. Please visit Settings to manage your email preferences."));
+      }
+
+      await storage.updateEmailReminders(tokenData.id, false);
+      res.send(unsubscribeHtml(true, "You have been unsubscribed from email reminders."));
+    } catch (error) {
+      console.error("Error processing unsubscribe:", error);
+      res.status(400).send(unsubscribeHtml(false, "Invalid unsubscribe link"));
     }
   });
 
