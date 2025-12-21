@@ -3,6 +3,7 @@ import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replit_integrations/auth";
 import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema, submitFigureReportSchema } from "@shared/schema";
+import { processNewReport, runFullAnalysis } from "./reportAnalysisService";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 import { sendMagicLinkEmail } from "./emailService";
@@ -664,10 +665,54 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         userId: userId || null,
       });
       
+      // Trigger analysis in background (don't await to keep response fast)
+      processNewReport(validatedData.figureId, validatedData.figureName).catch(err => {
+        console.error("Error processing report analysis:", err);
+      });
+      
       res.status(201).json({ message: "Thank you! Your report has been submitted.", report });
     } catch (error) {
       console.error("Error submitting figure report:", error);
       res.status(500).json({ message: "Failed to submit report" });
+    }
+  });
+
+  // Admin routes for report insights
+  app.get('/api/admin/report-insights', async (req: any, res) => {
+    try {
+      const status = req.query.status as string | undefined;
+      const insights = await storage.getFigureReportInsights(status);
+      res.json(insights);
+    } catch (error) {
+      console.error("Error fetching report insights:", error);
+      res.status(500).json({ message: "Failed to fetch insights" });
+    }
+  });
+
+  app.post('/api/admin/report-insights/:figureId/status', async (req: any, res) => {
+    try {
+      const { figureId } = req.params;
+      const { status } = req.body;
+      
+      if (!["pending_review", "under_review", "resolved"].includes(status)) {
+        return res.status(400).json({ message: "Invalid status" });
+      }
+      
+      const updated = await storage.updateInsightStatus(figureId, status);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating insight status:", error);
+      res.status(500).json({ message: "Failed to update status" });
+    }
+  });
+
+  app.post('/api/admin/run-analysis', async (req: any, res) => {
+    try {
+      const result = await runFullAnalysis();
+      res.json({ message: "Analysis complete", ...result });
+    } catch (error) {
+      console.error("Error running analysis:", error);
+      res.status(500).json({ message: "Failed to run analysis" });
     }
   });
 

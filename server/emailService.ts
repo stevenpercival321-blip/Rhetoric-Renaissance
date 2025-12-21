@@ -179,7 +179,95 @@ export async function sendMagicLinkEmail({ to, token, baseUrl }: MagicLinkEmailD
   }
 }
 
+interface ReportAlertEmailData {
+  to: string;
+  figureName: string;
+  figureId: string;
+  totalReports: number;
+  dominantIssue: string;
+  sampleComments: string[];
+}
+
+export async function sendReportAlertEmail({ to, figureName, figureId, totalReports, dominantIssue, sampleComments }: ReportAlertEmailData): Promise<boolean> {
+  try {
+    const { client, fromEmail } = await getResendClient();
+    
+    const figureUrl = `https://www.witandword.co.uk/figure/${figureId}`;
+    
+    const commentsHtml = sampleComments.length > 0
+      ? `
+        <div style="margin: 20px 0; padding: 15px; background: #fef3c7; border-radius: 6px;">
+          <p style="margin: 0 0 10px 0; font-weight: bold; color: #92400e;">Recent user comments:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #78350f;">
+            ${sampleComments.map(c => `<li style="margin: 4px 0; font-style: italic;">"${c}"</li>`).join('')}
+          </ul>
+        </div>
+      `
+      : '';
+
+    const { error } = await client.emails.send({
+      from: fromEmail || 'Garden of Eloquence <noreply@witandword.co.uk>',
+      to: [to],
+      subject: `Content Review Needed: ${figureName} (${totalReports} reports)`,
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Georgia, serif; line-height: 1.6; color: #1c1917; background-color: #faf5e6; }
+            .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+            .header { text-align: center; border-bottom: 2px solid #dc2626; padding-bottom: 20px; margin-bottom: 30px; }
+            .header h1 { color: #dc2626; font-size: 24px; margin: 0; }
+            .content { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 30px; }
+            .highlight { font-size: 48px; color: #dc2626; text-align: center; font-weight: bold; }
+            .figure-name { font-size: 24px; color: #78350f; text-align: center; font-weight: bold; margin: 10px 0; }
+            .issue { background: #fee2e2; padding: 12px; border-radius: 6px; text-align: center; margin: 15px 0; }
+            .cta { display: inline-block; background: #78350f; color: white; padding: 12px 32px; text-decoration: none; border-radius: 6px; margin-top: 20px; }
+            .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #78716c; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>Content Review Alert</h1>
+            </div>
+            <div class="content">
+              <p class="highlight">${totalReports}</p>
+              <p style="text-align: center; margin: 0; color: #78716c;">reports received</p>
+              <p class="figure-name">${figureName}</p>
+              <div class="issue">
+                <strong>Primary concern:</strong> ${dominantIssue}
+              </div>
+              ${commentsHtml}
+              <p style="text-align: center;">
+                <a href="${figureUrl}" class="cta">Review Figure</a>
+              </p>
+            </div>
+            <div class="footer">
+              <p>Wit and Word - Content Quality Monitoring</p>
+              <p>This alert was triggered when the figure crossed the ${totalReports}-report threshold.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+    });
+
+    if (error) {
+      console.error('Error sending report alert email:', error);
+      return false;
+    }
+
+    console.log(`Report alert email sent to ${to} for figure: ${figureName}`);
+    return true;
+  } catch (error) {
+    console.error('Failed to send report alert email:', error);
+    return false;
+  }
+}
+
 export const emailService = {
   sendReminderEmail,
   sendMagicLinkEmail,
+  sendReportAlertEmail,
 };
