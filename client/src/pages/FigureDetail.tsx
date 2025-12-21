@@ -4,6 +4,7 @@ import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll, Libra
 import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
 import ReportFigure from "@/components/ReportFigure";
+import SuggestQuote from "@/components/SuggestQuote";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-5 h-5" />,
@@ -121,7 +122,10 @@ export default function FigureDetail() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-primary">Examples</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-serif font-bold text-primary">Examples</h2>
+          <SuggestQuote figureId={figure.id} figureName={figure.name} />
+        </div>
         
         <Card className="bg-paper/60 border-stone-300">
           <CardContent className="p-6">
