@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll, Library } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
+import ReportFigure from "@/components/ReportFigure";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-5 h-5" />,
@@ -86,6 +87,14 @@ export default function FigureDetail() {
           }`}>
             {figure.difficulty}
           </span>
+          <div className="ml-auto">
+            <ReportFigure
+              figureId={figure.id}
+              figureName={figure.name}
+              variant="text"
+              className="text-muted-foreground hover:text-foreground"
+            />
+          </div>
         </div>
         
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
