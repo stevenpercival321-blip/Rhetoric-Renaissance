@@ -209,3 +209,56 @@ export const figureReportInsights = pgTable("figure_report_insights", {
 
 export type FigureReportInsight = typeof figureReportInsights.$inferSelect;
 export type InsertFigureReportInsight = typeof figureReportInsights.$inferInsert;
+
+// User-suggested quotes/examples for figures
+export const figureExampleSuggestions = pgTable("figure_example_suggestions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  figureId: varchar("figure_id").notNull(),
+  figureName: varchar("figure_name").notNull(),
+  quoteText: text("quote_text").notNull(),
+  quoteSource: varchar("quote_source").notNull(),
+  submitterId: varchar("submitter_id").references(() => users.id, { onDelete: "set null" }),
+  submitterEmail: varchar("submitter_email"),
+  status: varchar("status").notNull().default("pending"), // pending, approved, rejected
+  moderatorNotes: text("moderator_notes"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertFigureExampleSuggestionSchema = createInsertSchema(figureExampleSuggestions).omit({
+  id: true,
+  status: true,
+  moderatorNotes: true,
+  reviewedAt: true,
+  createdAt: true,
+});
+
+export type InsertFigureExampleSuggestion = z.infer<typeof insertFigureExampleSuggestionSchema>;
+export type FigureExampleSuggestion = typeof figureExampleSuggestions.$inferSelect;
+
+// Schema for submitting a quote suggestion
+export const submitQuoteSuggestionSchema = z.object({
+  figureId: z.string(),
+  figureName: z.string(),
+  quoteText: z.string().min(10, "Quote must be at least 10 characters").max(500, "Quote must be under 500 characters"),
+  quoteSource: z.string().min(3, "Please provide a source").max(200, "Source must be under 200 characters"),
+});
+
+export type SubmitQuoteSuggestion = z.infer<typeof submitQuoteSuggestionSchema>;
+
+// Approved examples stored in database (supplements static data)
+export const figureExamples = pgTable("figure_examples", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  figureId: varchar("figure_id").notNull(),
+  quoteText: text("quote_text").notNull(),
+  quoteSource: varchar("quote_source").notNull(),
+  contributorId: varchar("contributor_id"),
+  isCanonical: integer("is_canonical").default(0), // 1 = original/seeded, 0 = user-contributed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type FigureExample = typeof figureExamples.$inferSelect;
+export type InsertFigureExample = typeof figureExamples.$inferInsert;
+
+// Target number of examples per figure
+export const TARGET_EXAMPLES_PER_FIGURE = 20;
