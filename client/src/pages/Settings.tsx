@@ -5,15 +5,10 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Bell, Mail, User, Crown, Swords, Lock, Check, Trophy } from "lucide-react";
+import { Bell, Mail, User, Crown, Swords, Lock, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import type { User as UserType } from "@shared/schema";
-
-interface LeaderboardData {
-  leaderboard: Array<{ rank: number; username: string; score: number; userId: string }>;
-  userRank: { rank: number; score: number } | null;
-}
 
 export default function Settings() {
   const { toast } = useToast();
@@ -23,16 +18,6 @@ export default function Settings() {
   
   const { data: user, isLoading } = useQuery<UserType>({
     queryKey: ["/api/auth/user"],
-  });
-
-  const { data: leaderboardData } = useQuery<LeaderboardData>({
-    queryKey: ["leaderboard"],
-    queryFn: async () => {
-      const res = await fetch("/api/leaderboard", { credentials: "include" });
-      if (!res.ok) throw new Error("Failed to fetch leaderboard");
-      return res.json();
-    },
-    enabled: !!user,
   });
 
   const usernameMutation = useMutation({
@@ -148,49 +133,6 @@ export default function Settings() {
               </p>
             </div>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-serif flex items-center gap-2">
-            <Trophy className="w-5 h-5" />
-            Leaderboard
-          </CardTitle>
-          <CardDescription>Your ranking among fellow scholars</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {leaderboardData?.userRank ? (
-            <div className="flex items-center justify-between py-2">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-lg font-bold text-primary">#{leaderboardData.userRank.rank}</span>
-                </div>
-                <div>
-                  <Label className="text-sm font-medium">Your Rank</Label>
-                  <p className="text-2xl font-serif font-bold text-primary">
-                    {leaderboardData.userRank.score.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">points</span>
-                  </p>
-                </div>
-              </div>
-              <Link href="/">
-                <Button variant="outline" className="font-serif" data-testid="button-view-leaderboard">
-                  View Leaderboard
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="py-2">
-              <p className="text-sm text-muted-foreground">
-                Take a quiz to appear on the leaderboard!
-              </p>
-              <Link href="/quiz">
-                <Button className="mt-2 font-serif" data-testid="button-start-quiz-leaderboard">
-                  Start a Quiz
-                </Button>
-              </Link>
-            </div>
-          )}
         </CardContent>
       </Card>
 

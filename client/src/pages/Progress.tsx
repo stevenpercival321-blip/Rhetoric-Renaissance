@@ -2,9 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { figures } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
-import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock } from "lucide-react";
+import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown } from "lucide-react";
 import type { UserProgress, QuizResult } from "@shared/schema";
 import SocialShare from "@/components/SocialShare";
+
+interface LeaderboardData {
+  leaderboard: Array<{ rank: number; username: string; score: number; userId: string }>;
+  userRank: { rank: number; score: number } | null;
+}
 
 export default function Progress() {
   const { data: progressData, isLoading: progressLoading } = useQuery<UserProgress[]>({
@@ -13,6 +18,15 @@ export default function Progress() {
 
   const { data: quizResults, isLoading: quizLoading } = useQuery<QuizResult[]>({
     queryKey: ["/api/quiz-results"],
+  });
+
+  const { data: leaderboardData } = useQuery<LeaderboardData>({
+    queryKey: ["leaderboard"],
+    queryFn: async () => {
+      const res = await fetch("/api/leaderboard", { credentials: "include" });
+      if (!res.ok) throw new Error("Failed to fetch leaderboard");
+      return res.json();
+    },
   });
 
   if (progressLoading || quizLoading) {
@@ -111,6 +125,35 @@ export default function Progress() {
           </CardContent>
         </Card>
       </div>
+
+      {leaderboardData?.userRank && (
+        <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-amber-200">
+          <CardHeader className="pb-2">
+            <CardTitle className="font-serif flex items-center gap-2 text-amber-800">
+              <Crown className="w-5 h-5 text-amber-500" />
+              Your Leaderboard Rank
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center border-2 border-amber-300">
+                  <span className="text-xl font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
+                </div>
+                <div>
+                  <p className="text-3xl font-serif font-bold text-amber-800">
+                    {leaderboardData.userRank.score.toLocaleString()}
+                  </p>
+                  <p className="text-sm text-amber-600">total points earned</p>
+                </div>
+              </div>
+              <a href="/" className="px-4 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-sm">
+                View Full Leaderboard
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
