@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replit_integrations/auth";
-import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema } from "@shared/schema";
+import { insertQuizResultSchema, insertUserProgressSchema, flashcardReviewSchema, createChallengeSchema, submitChallengeScoreSchema, requestMagicLinkSchema, submitFigureReportSchema } from "@shared/schema";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 import { sendMagicLinkEmail } from "./emailService";
@@ -638,6 +638,36 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error submitting challenge score:", error);
       res.status(500).json({ message: "Failed to submit challenge score" });
+    }
+  });
+
+  // Figure report routes
+  app.post('/api/figure-reports', async (req: any, res) => {
+    try {
+      const validatedData = submitFigureReportSchema.parse(req.body);
+      
+      // Get user info if logged in
+      const userId = getUserId(req);
+      let userEmail: string | undefined;
+      
+      if (userId) {
+        const user = await storage.getUser(userId);
+        userEmail = user?.email || undefined;
+      }
+      
+      const report = await storage.createFigureReport({
+        figureId: validatedData.figureId,
+        figureName: validatedData.figureName,
+        reportType: validatedData.reportType,
+        comment: validatedData.comment || null,
+        userEmail: userEmail || null,
+        userId: userId || null,
+      });
+      
+      res.status(201).json({ message: "Thank you! Your report has been submitted.", report });
+    } catch (error) {
+      console.error("Error submitting figure report:", error);
+      res.status(500).json({ message: "Failed to submit report" });
     }
   });
 
