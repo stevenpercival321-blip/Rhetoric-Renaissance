@@ -27,12 +27,17 @@ async function sendDueReminders() {
           .map(id => getFigureName(id))
           .filter((name): name is string => name !== undefined);
         
-        await emailService.sendReminderEmail({
+        const sent = await emailService.sendReminderEmail({
           to: user.email,
           firstName: user.firstName || undefined,
           dueCount: user.dueCount,
           figureNames,
         });
+        
+        // Mark reminder as sent to prevent duplicate emails
+        if (sent) {
+          await storage.markReminderSent(user.userId);
+        }
       } catch (error) {
         console.error(`[Reminder Cron] Failed to send email to ${user.email}:`, error);
       }

@@ -130,6 +130,7 @@ export class DatabaseStorage implements IStorage {
 
   async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>> {
     const now = new Date();
+    const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     
     const usersWithReminders = await db
       .select()
@@ -140,6 +141,11 @@ export class DatabaseStorage implements IStorage {
     
     for (const user of usersWithReminders) {
       if (!user.email) continue;
+      
+      // Skip if reminder was sent in last 24 hours
+      if (user.lastReminderSentAt && user.lastReminderSentAt > twentyFourHoursAgo) {
+        continue;
+      }
       
       const dueCards = await db
         .select()
@@ -161,6 +167,13 @@ export class DatabaseStorage implements IStorage {
     }
     
     return results;
+  }
+
+  async markReminderSent(userId: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ lastReminderSentAt: new Date() })
+      .where(eq(users.id, userId));
   }
 
   // Quiz results operations

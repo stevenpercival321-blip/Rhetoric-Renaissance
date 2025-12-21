@@ -33,6 +33,7 @@ export const users = pgTable("users", {
   isPremium: integer("is_premium").default(0),
   stripeCustomerId: varchar("stripe_customer_id"),
   emailReminders: integer("email_reminders").default(0),
+  lastReminderSentAt: timestamp("last_reminder_sent_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
