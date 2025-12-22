@@ -2838,7 +2838,8 @@ export const figures: Figure[] = [
       { text: "Love is not love Which alters when it alteration finds.", source: "Sonnet 116" },
       { text: "Please, if you please; Please you, we'll not displease.", source: "Classical Rhetoric" },
       { text: "Judge not, that ye be not judged.", source: "Matthew 7:1 (KJV)" },
-      { text: "Beggar that I am, I am even poor in thanks.", source: "Hamlet, Act 2, Scene 2" }
+      { text: "Beggar that I am, I am even poor in thanks.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "We may encounter many defeats but we must not be defeated.", source: "Maya Angelou" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
