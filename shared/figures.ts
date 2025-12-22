@@ -395,7 +395,10 @@ export const figures: Figure[] = [
       { text: "Give me liberty, or give me death.", source: "Patrick Henry" },
       { text: "Love is an ideal thing, marriage a real thing.", source: "Goethe" },
       { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" },
-      { text: "In the midst of winter, I found there was within me, an invincible summer.", source: "Albert Camus, Return to Tipasa" }
+      { text: "In the midst of winter, I found there was within me, an invincible summer.", source: "Albert Camus, Return to Tipasa" },
+      { text: "Do not pray for easy lives. Pray to be stronger men.", source: "Phillips Brooks (1886), quoted by JFK (1963)" },
+      { text: "Waiting insistently in front of a tightly closed door is unfair to all of the open doors!", source: "Mehmet Murat İldan" },
+      { text: "Some people look for a beautiful place. Others make a place beautiful.", source: "Hazrat Inayat Khan" }
     ],
     category: "Logic",
     difficulty: "Scholar"
@@ -1417,7 +1420,8 @@ export const figures: Figure[] = [
       { text: "So falls the house of Priam. So ends the glory of Troy.", source: "Classical Drama" },
       { text: "Thus conscience does make cowards of us all.", source: "Hamlet, Act 3, Scene 1" },
       { text: "So shines a good deed in a naughty world.", source: "The Merchant of Venice, Act 5, Scene 1" },
-      { text: "Here ends the matter.", source: "Cicero" }
+      { text: "Here ends the matter.", source: "Cicero" },
+      { text: "I tremble for my country when I reflect that God is just; that his justice cannot sleep forever.", source: "Thomas Jefferson, Notes on the State of Virginia (1784)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
@@ -2839,7 +2843,8 @@ export const figures: Figure[] = [
       { text: "Please, if you please; Please you, we'll not displease.", source: "Classical Rhetoric" },
       { text: "Judge not, that ye be not judged.", source: "Matthew 7:1 (KJV)" },
       { text: "Beggar that I am, I am even poor in thanks.", source: "Hamlet, Act 2, Scene 2" },
-      { text: "We may encounter many defeats but we must not be defeated.", source: "Maya Angelou" }
+      { text: "We may encounter many defeats but we must not be defeated.", source: "Maya Angelou" },
+      { text: "The man who has confidence in himself gains the confidence of others.", source: "Hasidic Proverb" }
     ],
     category: "Rhetoric",
     difficulty: "Master"
@@ -2941,7 +2946,8 @@ export const figures: Figure[] = [
       { text: "Death speaks: 'I will come for all men.'", source: "Medieval Drama" },
       { text: "What would Rome say if she could see us now?", source: "Cicero, Philippics" },
       { text: "Let Wisdom speak her ancient truths.", source: "Proverbs 8:1 (KJV)" },
-      { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" }
+      { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" },
+      { text: "Happiness often sneaks in through a door you didn't know you left open.", source: "John Barrymore" }
     ],
     category: "Pathos",
     difficulty: "Master"
@@ -3454,7 +3460,8 @@ export const figures: Figure[] = [
       { text: "Life, liberty, and the pursuit of happiness.", source: "Declaration of Independence" },
       { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
       { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
-      { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" }
+      { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
+      { text: "Do what you can, with what you have, where you are.", source: "Squire Bill Widener (quoted in Roosevelt's Autobiography, 1913)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar"
