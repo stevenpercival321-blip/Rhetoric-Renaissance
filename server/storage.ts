@@ -575,14 +575,14 @@ export class DatabaseStorage implements IStorage {
   async getLeaderboard(limit: number = 10): Promise<Array<{ rank: number; username: string; score: number; userId: string }>> {
     // Placeholder scholars to fill leaderboard when few real users exist
     const placeholderScholars = [
-      { username: "WillShakespeare", score: 2450, userId: "placeholder_shakespeare" },
-      { username: "FrancisBacon", score: 2180, userId: "placeholder_bacon" },
-      { username: "BenJonson", score: 1920, userId: "placeholder_jonson" },
-      { username: "ChristoMarlowe", score: 1755, userId: "placeholder_marlowe" },
-      { username: "PhilipSidney", score: 1640, userId: "placeholder_sidney" },
-      { username: "EdmundSpenser", score: 1480, userId: "placeholder_spenser" },
-      { username: "JohnDonne", score: 1350, userId: "placeholder_donne" },
-      { username: "MaryWroth", score: 1220, userId: "placeholder_wroth" },
+      { username: "EloquentEmma", score: 2450, userId: "placeholder_1" },
+      { username: "RhetoricRaj", score: 2180, userId: "placeholder_2" },
+      { username: "WordsmithWill", score: 1920, userId: "placeholder_3" },
+      { username: "ProseQueen", score: 1755, userId: "placeholder_4" },
+      { username: "FigureFan42", score: 1640, userId: "placeholder_5" },
+      { username: "OxfordOwl", score: 1480, userId: "placeholder_6" },
+      { username: "SophieScribe", score: 1350, userId: "placeholder_7" },
+      { username: "ClassicsCarl", score: 1220, userId: "placeholder_8" },
     ];
 
     // Get all quiz results with user info
