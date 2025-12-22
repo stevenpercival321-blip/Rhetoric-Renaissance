@@ -394,7 +394,8 @@ export const figures: Figure[] = [
       { text: "It was the best of times, it was the worst of times.", source: "Dickens, A Tale of Two Cities" },
       { text: "Give me liberty, or give me death.", source: "Patrick Henry" },
       { text: "Love is an ideal thing, marriage a real thing.", source: "Goethe" },
-      { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" }
+      { text: "Many are called, but few are chosen.", source: "Matthew 22:14 (KJV)" },
+      { text: "In the midst of winter, I found there was within me, an invincible summer.", source: "Albert Camus, Return to Tipasa" }
     ],
     category: "Logic",
     difficulty: "Scholar"
