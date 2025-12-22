@@ -1,0 +1,86 @@
+what do i do with the old dollar prices
+Ok shall i publish the app and try to test it
+•
+Free
+•
+Publish
+Published your App
+how can i test the live site for payment. Will you temporarily remove scholar membership for didgdman1@yahoo.co.uk and stevenpercival321@gmail.com so that i can try to pay again.
+i stil seem to have access as a scholar so can't test it?
+i Have logged out and it still shows as premium
+test on development preview
+Your premium status has been removed in development. Can you try going to the Upgrade page and see if you can test the payment flow?
+Worked for 34 seconds
+i got the following message in the preview pane when i tried to pay 500: {"message":"Failed to create checkout session","error":"The payment method type "paypal" is invalid. Please ensure the provided type is activated in your dashboard (https://dashboard.stripe.com/account/payments/settings) and your account is enabled for any preview features that you are trying to use.","type":"StripeInvalidRequestError"}
+I've removed PayPal from the payment options. Can you try the upgrade button again?
+Update payment settings to only accept card payments
+Worked for 46 seconds
+the link has taken me to rhetoric renaissance sandbox but it seems to have worked
+I want to also use apple pay
+•
+Free
+•
+Publish
+Published your App
+whats the easiest way to see who my subscribers are
+Make the quiz outcome commentary a little more encouraging than "an apprentice with much to learn"
+Worked for 4 seconds
+Sorry what did you do? I have been charged but there seems to be no action
+Improve quiz feedback messages to be more encouraging
+Worked for 1 minute
+Do you think lifetime membership is the best way to go with this?
+do you have any suggestions to allow users, paid or not, to invite friends to challenge them via WhattsApp, email, Facebook etc. The idea initially would just be to drive traffic to the website
+both please
+I've added WhatsApp and Email sharing options, plus a prominent "Invite a Friend" section on the landing page. Can you see it appearing nicely on the homepage?
+Saved progress at the end of the loop
+Worked for 3 minutes
+Integrate "Expert Tips" from renowned rhetoricians or literary figures, appearing randomly.
+I'll add "Expert Tips" featuring wisdom from famous rhetoricians that appear randomly throughout the app.
+Update website links to include www. for consistent access
+Worked for 1 minute
+•
+Free
+•
+Publish
+Published your App
+I have a strange situation. When i try to add www.witandword.co.uk to url inspection in google search console, it says the url not in property. When i navigate to my website, the home page reads witandword.co.uk, without the www. Do i need to fix this?
+Let me add domain first
+what address to i put for the domain?
+I have done that now but google is still saying url not in property
+I now have 2 separate properties in google search console, witandword domain property and www.witandword.co.uk should i delete one?
+give me the first 10 pages to submit
+for the domain. Should i use www
+would the fact that i didn't have it registered as a domain have affected how quickly google indexed pages, and the pages it could find?
+at a later date would it make sense to delet the url prefix?
+How do i use it as my primary?
+any feedback or subscriptions yet
+what about the suggestions/ quote box
+Update open graph image used for social sharing
+Worked for 38 seconds
+can you make any sort of estimagtion about how much an app like this could make per month
+do those figures reflect one time membership?
+since i have changed from url property to domain in google analytics, do i need to get a new code to track visitors
+since creating domain in google search console my event count has gone to 0 in google analytics which makes me wonder if somehow things aren't joined up
+is the cookie banner working?
+Can you see the cookie consent banner at the bottom of the screen? (It only appears if you haven't already accepted/rejected it - try opening the site in an incognito/private window)
+Worked for 39 seconds
+yes i can see it but i am not showing in google analytics when i visit the site
+Update site preview image for social sharing
+Worked for 1 minute
+•
+Free
+•
+Publish
+Published your App
+i have republished, opened an incognito window but still not seen in analytics
+Embed analytics tracking ID directly into the code for consistent reporting
+Worked for 1 minute
+•
+Free
+•
+Publish
+Published your App
+incognito block cookies so how does that help?
+yes its working now
+is there any benefit to having a physical website rather than an app on say the app store? presumably, as subscribers increase, this will mean more traffic visitng the website daily. How can this be taken advantage of, besiides subscriptions? Shop, affiliates etc
+What about a special offer for the first so many customers who get lifetime membership? Then it would move to an annual subscription model?
