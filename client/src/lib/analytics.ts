@@ -13,16 +13,13 @@ export const hasAnalyticsConsent = (): boolean => {
 
 let gaInitialized = false;
 
+const GA_MEASUREMENT_ID = 'G-01SXFSJDWE';
+
 export const initGA = () => {
   if (gaInitialized) return;
   if (!hasAnalyticsConsent()) return;
 
-  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-
-  if (!measurementId) {
-    console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
-    return;
-  }
+  const measurementId = GA_MEASUREMENT_ID;
 
   const script1 = document.createElement('script');
   script1.async = true;
@@ -44,10 +41,7 @@ export const initGA = () => {
 export const trackPageView = (url: string) => {
   if (typeof window === 'undefined' || !window.gtag) return;
   
-  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-  if (!measurementId) return;
-  
-  window.gtag('config', measurementId, {
+  window.gtag('config', GA_MEASUREMENT_ID, {
     page_path: url
   });
 };
