@@ -475,6 +475,54 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Stripe Customer Portal for subscription management
+  app.post('/api/billing-portal', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user || !user.stripeCustomerId) {
+        return res.status(400).json({ message: "No billing account found" });
+      }
+
+      const returnUrl = `${req.protocol}://${req.get('host')}/settings`;
+      const session = await stripeService.createBillingPortalSession(user.stripeCustomerId, returnUrl);
+      
+      res.json({ url: session.url });
+    } catch (error) {
+      console.error("Error creating billing portal session:", error);
+      res.status(500).json({ message: "Failed to open billing portal" });
+    }
+  });
+
+  // Get subscription status
+  app.get('/api/subscription-status', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!user || !user.stripeCustomerId) {
+        return res.json({ hasSubscription: false, subscription: null });
+      }
+
+      const subscription = await stripeService.getActiveSubscription(user.stripeCustomerId) as any;
+      
+      res.json({ 
+        hasSubscription: !!subscription,
+        subscription: subscription ? {
+          status: subscription.status,
+          currentPeriodEnd: subscription.current_period_end,
+          cancelAtPeriodEnd: subscription.cancel_at_period_end,
+        } : null
+      });
+    } catch (error) {
+      console.error("Error getting subscription status:", error);
+      res.status(500).json({ message: "Failed to get subscription status" });
+    }
+  });
+
   // Email reminder settings
   app.put('/api/settings/email-reminders', isAuthenticated, async (req: any, res) => {
     try {

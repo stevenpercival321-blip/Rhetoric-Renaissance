@@ -5,10 +5,19 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Bell, Mail, User, Crown, Swords, Lock, Check } from "lucide-react";
+import { Bell, Mail, User, Crown, Swords, Lock, Check, CreditCard, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import type { User as UserType } from "@shared/schema";
+
+interface SubscriptionStatus {
+  hasSubscription: boolean;
+  subscription: {
+    status: string;
+    currentPeriodEnd: number;
+    cancelAtPeriodEnd: boolean;
+  } | null;
+}
 
 export default function Settings() {
   const { toast } = useToast();
@@ -18,6 +27,32 @@ export default function Settings() {
   
   const { data: user, isLoading } = useQuery<UserType>({
     queryKey: ["/api/auth/user"],
+  });
+
+  const { data: subscriptionData } = useQuery<SubscriptionStatus>({
+    queryKey: ["/api/subscription-status"],
+    enabled: !!user?.isPremium,
+  });
+
+  const billingPortalMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/billing-portal", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to open billing portal");
+      return response.json();
+    },
+    onSuccess: (data) => {
+      window.location.href = data.url;
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to open billing portal. Please try again.",
+        variant: "destructive",
+      });
+    },
   });
 
   const usernameMutation = useMutation({
@@ -135,6 +170,62 @@ export default function Settings() {
           </div>
         </CardContent>
       </Card>
+
+      {user?.isPremium && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-serif flex items-center gap-2">
+              <CreditCard className="w-5 h-5" />
+              Subscription
+            </CardTitle>
+            <CardDescription>Manage your Scholar's License subscription</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between py-2">
+              <div>
+                <Label className="text-sm font-medium">Status</Label>
+                <p className="text-sm text-muted-foreground flex items-center gap-1">
+                  <Crown className="w-4 h-4 text-amber-500" />
+                  {subscriptionData?.hasSubscription ? (
+                    subscriptionData.subscription?.cancelAtPeriodEnd ? (
+                      <span>
+                        Cancelling on {new Date(subscriptionData.subscription.currentPeriodEnd * 1000).toLocaleDateString()}
+                      </span>
+                    ) : (
+                      <span>
+                        Active (renews {new Date(subscriptionData.subscription!.currentPeriodEnd * 1000).toLocaleDateString()})
+                      </span>
+                    )
+                  ) : (
+                    "Lifetime Access"
+                  )}
+                </p>
+              </div>
+            </div>
+            {subscriptionData?.hasSubscription && (
+              <div className="pt-2">
+                <Button
+                  variant="outline"
+                  onClick={() => billingPortalMutation.mutate()}
+                  disabled={billingPortalMutation.isPending}
+                  className="font-serif"
+                  data-testid="button-manage-subscription"
+                >
+                  {billingPortalMutation.isPending ? (
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary mr-2" />
+                  ) : (
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                  )}
+                  Manage Subscription
+                </Button>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Update payment method, view invoices, or cancel subscription
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

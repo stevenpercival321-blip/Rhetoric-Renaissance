@@ -101,6 +101,24 @@ export class StripeService {
     const stripe = await getUncachableStripeClient();
     return await stripe.prices.update(priceId, { active: false });
   }
+
+  async createBillingPortalSession(customerId: string, returnUrl: string) {
+    const stripe = await getUncachableStripeClient();
+    return await stripe.billingPortal.sessions.create({
+      customer: customerId,
+      return_url: returnUrl,
+    });
+  }
+
+  async getActiveSubscription(customerId: string) {
+    const stripe = await getUncachableStripeClient();
+    const subscriptions = await stripe.subscriptions.list({
+      customer: customerId,
+      status: 'active',
+      limit: 1,
+    });
+    return subscriptions.data[0] || null;
+  }
 }
 
 export const stripeService = new StripeService();
