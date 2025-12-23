@@ -202,24 +202,35 @@ export default function Settings() {
                 </p>
               </div>
             </div>
-            {subscriptionData?.hasSubscription && (
-              <div className="pt-2">
-                <Button
-                  variant="outline"
-                  onClick={() => billingPortalMutation.mutate()}
-                  disabled={billingPortalMutation.isPending}
-                  className="font-serif"
-                  data-testid="button-manage-subscription"
-                >
-                  {billingPortalMutation.isPending ? (
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary mr-2" />
-                  ) : (
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                  )}
-                  Manage Subscription
-                </Button>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Update payment method, view invoices, or cancel subscription
+            {(subscriptionData?.hasSubscription || !subscriptionData?.hasSubscription) && (
+              <div className="pt-2 space-y-3">
+                <div className="flex gap-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => billingPortalMutation.mutate()}
+                    disabled={billingPortalMutation.isPending}
+                    className="font-serif"
+                    data-testid="button-manage-subscription"
+                  >
+                    {billingPortalMutation.isPending ? (
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary mr-2" />
+                    ) : (
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                    )}
+                    Manage Billing
+                  </Button>
+                  <Link href="/cancel-subscription">
+                    <Button
+                      variant="ghost"
+                      className="font-serif text-muted-foreground"
+                      data-testid="button-cancel-subscription"
+                    >
+                      Cancel Subscription
+                    </Button>
+                  </Link>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Update payment method or view invoices
                 </p>
               </div>
             )}

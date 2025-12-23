@@ -7,6 +7,7 @@ import {
   figureReportInsights,
   figureExampleSuggestions,
   figureExamples,
+  cancellationFeedback,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -84,6 +85,9 @@ export interface IStorage {
   createApprovedExample(example: InsertFigureExample): Promise<FigureExample>;
   getApprovedExamplesByFigure(figureId: string): Promise<FigureExample[]>;
   getApprovedExampleCount(figureId: string): Promise<number>;
+  
+  // Cancellation feedback
+  saveCancellationFeedback(userId: string, reason: string | null, feedback: string | null): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -671,6 +675,15 @@ export class DatabaseStorage implements IStorage {
     const userEntry = leaderboard.find(e => e.userId === userId);
     if (!userEntry) return null;
     return { rank: userEntry.rank, score: userEntry.score };
+  }
+
+  // Cancellation feedback
+  async saveCancellationFeedback(userId: string, reason: string | null, feedback: string | null): Promise<void> {
+    await db.insert(cancellationFeedback).values({
+      userId,
+      reason,
+      feedback,
+    });
   }
 }
 

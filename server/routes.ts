@@ -486,6 +486,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.status(400).json({ message: "No billing account found" });
       }
 
+      // Store cancellation feedback if provided
+      const { reason, feedback } = req.body;
+      if (reason || feedback) {
+        await storage.saveCancellationFeedback(userId, reason, feedback);
+      }
+
       const returnUrl = `${req.protocol}://${req.get('host')}/settings`;
       const session = await stripeService.createBillingPortalSession(user.stripeCustomerId, returnUrl);
       

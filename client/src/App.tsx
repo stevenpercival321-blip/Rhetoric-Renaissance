@@ -35,6 +35,7 @@ import AboutResearch from "@/pages/AboutResearch";
 import Friends from "@/pages/Friends";
 import Admin from "@/pages/Admin";
 import Educators from "@/pages/Educators";
+import CancelSubscription from "@/pages/CancelSubscription";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -80,6 +81,7 @@ function Router() {
         <Route path="/upgrade" component={Upgrade} />
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}
+        {isAuthenticated && <Route path="/cancel-subscription" component={CancelSubscription} />}
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
         {isAuthenticated && <Route path="/admin" component={Admin} />}

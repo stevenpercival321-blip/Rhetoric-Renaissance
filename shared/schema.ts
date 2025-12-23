@@ -263,3 +263,14 @@ export type InsertFigureExample = typeof figureExamples.$inferInsert;
 
 // Target number of examples per figure
 export const TARGET_EXAMPLES_PER_FIGURE = 20;
+
+// Cancellation feedback from subscribers
+export const cancellationFeedback = pgTable("cancellation_feedback", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  reason: varchar("reason"),
+  feedback: text("feedback"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type CancellationFeedback = typeof cancellationFeedback.$inferSelect;
