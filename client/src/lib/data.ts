@@ -3436,7 +3436,7 @@ export const figures: Figure[] = [
       { text: "The cold within him froze his old features", source: "A Christmas Carol, Stave 1" },
       { text: "Satan's signature upon a face", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1" },
       { text: "O, beware, my lord, of jealousy; It is the green-eyed monster which doth mock the meat it feeds on", source: "Othello, Act 3, Scene 3" },
-      { text: "So we beat on, boats against the current, borne back ceaselessly into the past", source: "The Great Gatsby, Final line" }
+      { text: "Her voice is full of money.", source: "The Great Gatsby, Chapter 7" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
