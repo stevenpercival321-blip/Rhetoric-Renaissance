@@ -71,6 +71,7 @@ function Router() {
         <Route path="/about-research" component={AboutResearch} />
         <Route path="/friends" component={Friends} />
         <Route path="/educators" component={Educators} />
+        <Route path="/challenge" component={Challenge} />
         <Route path="/" component={Landing} />
         {canAccess && <Route path="/home" component={Home} />}
         {canAccess && <Route path="/garden" component={Garden} />}
@@ -79,7 +80,6 @@ function Router() {
         <Route path="/upgrade" component={Upgrade} />
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}
-        <Route path="/challenge" component={Challenge} />
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
         {isAuthenticated && <Route path="/admin" component={Admin} />}
