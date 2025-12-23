@@ -10,6 +10,8 @@ export interface PrimarySource {
   note?: string;
 }
 
+export type ExamLevel = "GCSE Core" | "GCSE Higher" | "A-Level" | "Advanced";
+
 export interface Figure {
   id: string;
   name: string;
@@ -21,6 +23,7 @@ export interface Figure {
   additionalExamples?: AdditionalExample[];
   category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
+  examLevel?: ExamLevel;
   primarySources?: PrimarySource[];
   modernReferences?: string[];
 }
@@ -51,6 +54,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of exclamation expressing hatred" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -80,6 +84,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Congeries' under figures of amplification" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -109,6 +114,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed among vices of speech" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -138,6 +144,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Hyperbole as extreme exaggeration" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -168,6 +175,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reason and confirmation" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -196,6 +204,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Words as 'Paroemion'" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -225,6 +234,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Aligoria' under Tropes of Sentences" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -259,6 +269,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of ambiguity" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -288,6 +299,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Central to Peacham's treatment of eloquence" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -319,6 +331,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of communication" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -348,6 +361,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Figures of Repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -379,6 +393,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -405,6 +420,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Words" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -436,6 +452,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical variation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -464,6 +481,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Figures of Separation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -494,6 +512,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Similitudo" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -523,6 +542,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical change" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -553,6 +573,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Prosopopoeia" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -582,6 +603,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "A principal figure of counterchange" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterchange'" },
@@ -613,6 +635,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Sentences" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -642,6 +665,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -671,6 +695,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Contentio'" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Quarreller'" },
@@ -709,7 +734,8 @@ export const figures: Figure[] = [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced",
   },
   {
     id: "aphaeresis",
@@ -732,6 +758,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -761,6 +788,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -791,6 +819,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of irony and denial" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Passager'" },
@@ -822,6 +851,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection expressing doubt" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Doubtfull'" },
@@ -853,6 +883,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interruption and silence" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Silence'" },
@@ -884,6 +915,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Figures of Sentences" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Turne tale'" },
@@ -915,6 +947,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and imprecation" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -944,6 +977,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to proper diction" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -973,6 +1007,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of sound and repetition" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1003,6 +1038,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of merry scoffing" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Merry scoffe'" },
@@ -1033,6 +1069,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures affecting syntax" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1064,6 +1101,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Advauncer'" },
@@ -1097,6 +1135,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1127,6 +1166,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation expressing loathing" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -1156,6 +1196,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of swelling style" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Bragging'" },
@@ -1186,6 +1227,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of brevity" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1217,6 +1259,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech involving ill-sounding words" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1247,6 +1290,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to vices of sound and pronunciation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1277,6 +1321,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among abuses of tropes" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1307,6 +1352,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of order and arrangement" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -1336,6 +1382,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1366,6 +1413,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Related to 'Antimetabole'" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterchange'" },
@@ -1397,6 +1445,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description with Topographia" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1426,6 +1475,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1456,6 +1506,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Periphrasis' among tropes" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1487,6 +1538,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as 'Gradatio' among figures of amplification" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1513,6 +1565,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification through dwelling" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1538,6 +1591,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sentence structure with Isocolon" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1563,6 +1617,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition for vehemence" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1590,6 +1645,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of association and description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1614,6 +1670,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Paromoeon under figures of sound" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1639,6 +1696,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of counsel as contrary to Exhortatio" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -1663,6 +1721,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of vivid description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1687,6 +1746,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of repetition with separation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1713,6 +1773,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of division" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
@@ -1738,6 +1799,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition with varied signification" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1762,6 +1824,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of counsel and instruction" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -1786,6 +1849,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of metaplasmus affecting pronunciation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1810,6 +1874,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of defense and excuse" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -1834,6 +1899,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of argumentation" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
@@ -1859,6 +1925,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of qualification and balance" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -1883,6 +1950,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of explication and definition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -1908,6 +1976,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Euphemismus as its contrary" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1933,6 +2002,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among principal figures of exclamation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -1958,6 +2028,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -1982,6 +2053,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of personal description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2007,6 +2079,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical shortening" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2036,6 +2109,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical change" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2062,6 +2136,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vivid description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2087,6 +2162,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning" },
       { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" },
@@ -2113,6 +2189,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of division" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -2138,6 +2215,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2164,6 +2242,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of explication and return" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -2188,6 +2267,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of correction" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2213,6 +2293,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of transition and resumption" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -2237,6 +2318,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of commentary and judgment" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -2261,6 +2343,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and conclusion" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2286,6 +2369,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as Epistrophe among figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -2311,6 +2395,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and rebuke" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2336,6 +2421,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among the tropes of amplification" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2362,6 +2448,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vehement repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -2389,6 +2476,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among the most powerful figures of speech" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2415,6 +2503,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2440,6 +2529,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection and gratitude" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -2465,6 +2555,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among tropes for softening harsh expressions" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of faire semblant'" },
@@ -2491,6 +2582,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affirmation and promise" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -2515,6 +2607,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of amplification as polishing of matter" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -2541,6 +2634,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning by elimination" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
@@ -2566,6 +2660,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and emotional arousal" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2592,6 +2687,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed as a form of instructive narration" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2619,6 +2715,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sentence as brief moral wisdom" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2646,6 +2743,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical variation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2672,6 +2770,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of like endings" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -2697,6 +2796,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of similar word endings" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2722,6 +2822,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to ambiguity and wordplay" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -2746,6 +2847,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of definition by negation" },
       { author: "Aristotle", work: "Topics", year: "c. 350 BC" },
@@ -2773,6 +2875,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical transference" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2815,6 +2918,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of transposition and order" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Trespasser'" },
@@ -2841,6 +2945,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Sentences" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Overreacher' or 'Loud Liar'" },
@@ -2867,6 +2972,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reasoning and confirmation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -2893,6 +2999,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of construction, opposite to Zeugma" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -2917,6 +3024,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of disorder in time" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Preposterous'" },
@@ -2943,6 +3051,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of similitude and comparison" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -2968,6 +3077,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Epanalepsis under figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -2993,6 +3103,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of amplification, related to Climax" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
@@ -3019,6 +3130,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of questioning" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Questioner'" },
@@ -3044,6 +3156,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Sentences as 'Ironia'" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the dry mock'" },
@@ -3071,6 +3184,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related concept in Periphrasis" },
       { author: "Snorri Sturluson", work: "Prose Edda", year: "c. 1220", note: "Principal source for kenning terminology" }
@@ -3098,6 +3212,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3125,6 +3240,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of speech" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3149,6 +3265,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of confirmation and testimony" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -3173,6 +3290,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution, opposite to Hyperbole" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Disabler'" },
@@ -3198,6 +3316,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Discussed in relation to sentence structure" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" },
@@ -3223,6 +3342,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3247,6 +3367,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3271,6 +3392,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among tropes of words as a form of remote substitution" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Farfetcht'" },
@@ -3296,6 +3418,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as first of the Tropes of Words" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3322,6 +3445,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as a general term for figures affecting word form" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -3347,6 +3471,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of evasion and deflection" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3372,6 +3497,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Words" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Misnamer'" },
@@ -3398,6 +3524,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of impersonation" },
       { author: "Aristotle", work: "Poetics", year: "c. 335 BC" },
@@ -3424,6 +3551,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of scorn and mockery" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Fleering Frumpe'" }
@@ -3449,6 +3577,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of grammatical invention" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3474,6 +3603,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of obscure speech" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3499,6 +3629,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vehement affection" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3523,6 +3654,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of supplication" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3547,6 +3679,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of confirmation and oath" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -3572,6 +3705,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of warning and prophecy" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3596,6 +3730,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reproach" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3620,6 +3755,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3645,6 +3781,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and desire" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3669,6 +3806,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3696,6 +3834,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -3721,6 +3860,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of comparison and similitude" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -3745,6 +3885,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of distinction" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Curry-favell'" },
@@ -3771,6 +3912,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of assertion" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Wonderer'" },
@@ -3797,6 +3939,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -3821,6 +3964,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of omission" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Passager'" },
@@ -3846,6 +3990,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Parison and Isocolon" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -3874,6 +4019,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of comfort and consolation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3898,6 +4044,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interruption" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -3923,6 +4070,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of excuse and mitigation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3946,6 +4094,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of balance and symmetry" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -3971,6 +4120,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of words for sound repetition" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -3996,6 +4146,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of sound similarity" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4021,6 +4172,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of words for witty allusion" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4047,6 +4199,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of liberty and bold speech" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4073,6 +4226,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection for moving the passions" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4099,6 +4253,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Tropes of Words as circumlocution" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Ambage'" },
@@ -4124,6 +4279,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of excess in speech" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -4148,6 +4304,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of mildness and appeasement" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4172,6 +4329,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of fullness and redundancy" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4197,6 +4355,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition with intensified meaning" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4223,6 +4382,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of words for varied repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4249,6 +4409,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed as contrary to Asyndeton among figures of connection" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4275,6 +4436,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description for actions" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4300,6 +4462,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of preoccupation and anticipation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4326,6 +4489,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of anticipation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4351,6 +4515,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of description for persons" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4376,6 +4541,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Master",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of affection as most powerful" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterfait in personation'" },
@@ -4402,6 +4568,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -4426,6 +4593,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Sententia and Gnome" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4452,6 +4620,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Paronomasia under figures of words" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4477,6 +4646,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interrogation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4502,6 +4672,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of qualification and exception" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
@@ -4527,6 +4698,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of bitter taunting" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Bitter Taunt'" },
@@ -4552,6 +4724,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of grammatical omission" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4576,6 +4749,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of wisdom and moral authority" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Sage Sayer'" },
@@ -4603,6 +4777,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of dialogue and impersonation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4628,6 +4803,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed as 'Similitudo' under Tropes" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'Resemblance'" },
@@ -4654,6 +4830,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of construction" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4679,6 +4856,7 @@ export const figures: Figure[] = [
     ],
     category: "Logic",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of logical connection" },
       { author: "Aristotle", work: "Prior Analytics", year: "c. 350 BC" },
@@ -4705,6 +4883,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to dramatic dialogue forms" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4731,6 +4910,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures related to Zeugma" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4757,6 +4937,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to allegorical and significative figures" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4782,6 +4963,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Called 'Complexio' under figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4808,6 +4990,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to Congeries under figures of amplification" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4833,6 +5016,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of permission and concession" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4858,6 +5042,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "GCSE Higher",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Listed under Tropes of Words" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Quick Conceite'" },
@@ -4884,6 +5069,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of interpretation and amplification" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
@@ -4909,6 +5095,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of description and accumulation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -4935,6 +5122,7 @@ export const figures: Figure[] = [
     ],
     category: "Ethos",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of diminution opposite to amplification" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Abbaser'" },
@@ -4960,6 +5148,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of pronunciation and delivery" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
@@ -4984,6 +5173,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Apprentice",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of redundancy" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -5009,6 +5199,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of separation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -5034,6 +5225,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vivid description" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'Counterfait Place'" },
@@ -5059,6 +5251,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Master",
+    examLevel: "Advanced",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of repetition with variation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Tranlacer'" },
@@ -5085,6 +5278,7 @@ export const figures: Figure[] = [
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
+    examLevel: "GCSE Core",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of parallelism and isocolon" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
@@ -5112,6 +5306,7 @@ export const figures: Figure[] = [
     ],
     category: "Grammar",
     difficulty: "Master",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "A principal figure under grammatical schemes" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Single Supply'" },

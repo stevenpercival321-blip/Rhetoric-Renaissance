@@ -76,7 +76,7 @@ export default function FigureDetail() {
       </nav>
 
       <header className="space-y-4 border-b border-stone-300 pb-8">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <span className="p-2 bg-primary/10 rounded-lg text-primary">
             {categoryIcons[figure.category]}
           </span>
@@ -88,6 +88,16 @@ export default function FigureDetail() {
           }`}>
             {figure.difficulty}
           </span>
+          {figure.examLevel && (
+            <span className={`text-xs px-2 py-1 rounded font-serif ${
+              figure.examLevel === "GCSE Core" ? "bg-green-100 text-green-700 border border-green-200" :
+              figure.examLevel === "GCSE Higher" ? "bg-blue-100 text-blue-700 border border-blue-200" :
+              figure.examLevel === "A-Level" ? "bg-purple-100 text-purple-700 border border-purple-200" :
+              "bg-stone-100 text-stone-600 border border-stone-200"
+            }`}>
+              {figure.examLevel}
+            </span>
+          )}
           <div className="ml-auto">
             <ReportFigure
               figureId={figure.id}
