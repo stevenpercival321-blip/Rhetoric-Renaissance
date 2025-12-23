@@ -30,16 +30,31 @@ export default function FigureCard({ figure, index }: FigureCardProps) {
             <Badge variant="outline" className="font-serif text-xs bg-paper border-stone-400 text-stone-600">
               {figure.category}
             </Badge>
-            <Badge 
-              variant="secondary" 
-              className={`font-serif text-xs ${
-                figure.difficulty === 'Master' ? 'bg-amber-100 text-amber-800 border-amber-200' :
-                figure.difficulty === 'Scholar' ? 'bg-stone-200 text-stone-700 border-stone-300' :
-                'bg-emerald-100 text-emerald-800 border-emerald-200'
-              }`}
-            >
-              {figure.difficulty}
-            </Badge>
+            <div className="flex gap-1.5">
+              {figure.examLevel && (
+                <Badge 
+                  variant="secondary" 
+                  className={`font-serif text-xs ${
+                    figure.examLevel === 'GCSE Core' ? 'bg-green-100 text-green-800 border-green-200' :
+                    figure.examLevel === 'GCSE Higher' ? 'bg-blue-100 text-blue-800 border-blue-200' :
+                    figure.examLevel === 'A-Level' ? 'bg-purple-100 text-purple-800 border-purple-200' :
+                    'bg-stone-100 text-stone-600 border-stone-200'
+                  }`}
+                >
+                  {figure.examLevel}
+                </Badge>
+              )}
+              <Badge 
+                variant="secondary" 
+                className={`font-serif text-xs ${
+                  figure.difficulty === 'Master' ? 'bg-amber-100 text-amber-800 border-amber-200' :
+                  figure.difficulty === 'Scholar' ? 'bg-stone-200 text-stone-700 border-stone-300' :
+                  'bg-emerald-100 text-emerald-800 border-emerald-200'
+                }`}
+              >
+                {figure.difficulty}
+              </Badge>
+            </div>
           </div>
           <CardTitle className="font-serif text-2xl text-primary group-hover:text-primary/80 transition-colors">
             {figure.name}
