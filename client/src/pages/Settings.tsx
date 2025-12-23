@@ -202,7 +202,7 @@ export default function Settings() {
                 </p>
               </div>
             </div>
-            {(subscriptionData?.hasSubscription || !subscriptionData?.hasSubscription) && (
+            {subscriptionData?.hasSubscription && (
               <div className="pt-2 space-y-3">
                 <div className="flex gap-3">
                   <Button
