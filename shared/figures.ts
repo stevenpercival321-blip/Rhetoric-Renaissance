@@ -10,6 +10,8 @@ export interface PrimarySource {
   note?: string;
 }
 
+export type ExamLevel = "GCSE Core" | "GCSE Higher" | "A-Level" | "Advanced";
+
 export interface Figure {
   id: string;
   name: string;
@@ -21,6 +23,7 @@ export interface Figure {
   additionalExamples?: AdditionalExample[];
   category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
+  examLevel?: ExamLevel;
   primarySources?: PrimarySource[];
   modernReferences?: string[];
 }
@@ -42,7 +45,8 @@ export const figures: Figure[] = [
       { text: "You blocks, you stones, you worse than senseless things!", source: "Julius Caesar, Act 1, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "accumulation",
@@ -59,7 +63,8 @@ export const figures: Figure[] = [
       { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "acyrologia",
@@ -75,7 +80,8 @@ export const figures: Figure[] = [
       { text: "A soldier is better accommodated than with a wife.", source: "Henry IV Part 2, Act 3, Scene 2" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "adynaton",
@@ -92,7 +98,8 @@ export const figures: Figure[] = [
       { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "aetiologia",
@@ -109,7 +116,8 @@ export const figures: Figure[] = [
       { text: "Since there's no help, come let us kiss and part.", source: "Michael Drayton, Idea" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "alliteration",
@@ -126,7 +134,8 @@ export const figures: Figure[] = [
       { text: "Behemoth, biggest born of earth.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "allegory",
@@ -143,7 +152,8 @@ export const figures: Figure[] = [
       { text: "So spake the Son, and into terror changed His countenance.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "amphibologia",
@@ -160,7 +170,8 @@ export const figures: Figure[] = [
       { text: "The boy stood on the burning deck... whence all but he had fled.", source: "Felicia Hemans, Casabianca" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "amplification",
@@ -177,7 +188,8 @@ export const figures: Figure[] = [
       { text: "Of Man's first disobedience, and the fruit Of that forbidden tree.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "anacoenosis",
@@ -194,7 +206,8 @@ export const figures: Figure[] = [
       { text: "Who is here so vile that will not love his country?", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "anadiplosis",
@@ -211,7 +224,8 @@ export const figures: Figure[] = [
       { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved.", source: "As You Like It, Act 5, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "anamnesis",
@@ -228,7 +242,8 @@ export const figures: Figure[] = [
       { text: "This is the very coinage of your brain: This bodiless creation ecstasy Is very cunning in.", source: "Hamlet, Act 3, Scene 4" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "anaphora",
@@ -245,7 +260,8 @@ export const figures: Figure[] = [
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "anastrophe",
@@ -262,7 +278,8 @@ export const figures: Figure[] = [
       { text: "This day is called the feast of Crispian.", source: "Henry V, Act 4, Scene 3" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "antanaclasis",
@@ -279,7 +296,8 @@ export const figures: Figure[] = [
       { text: "Your argument is sound, nothing but sound.", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "antapodosis",
@@ -296,7 +314,8 @@ export const figures: Figure[] = [
       { text: "As the heaven is high above the earth, so great is his mercy toward them that fear him.", source: "Psalm 103:11 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "anthimeria",
@@ -313,7 +332,8 @@ export const figures: Figure[] = [
       { text: "Season your admiration for awhile.", source: "Hamlet, Act 1, Scene 2" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "anthropomorphism",
@@ -330,7 +350,8 @@ export const figures: Figure[] = [
       { text: "The stars from above shall fight against Sisera.", source: "Judges 5:20 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "antimetabole",
@@ -347,7 +368,8 @@ export const figures: Figure[] = [
       { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "antiphrasis",
@@ -364,7 +386,8 @@ export const figures: Figure[] = [
       { text: "How now, you secret, black, and midnight hags!", source: "Macbeth, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "antisthecon",
@@ -380,7 +403,8 @@ export const figures: Figure[] = [
       { text: "Ye olde (for the old).", source: "Archaic English" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "antithesis",
@@ -401,7 +425,8 @@ export const figures: Figure[] = [
       { text: "Some people look for a beautiful place. Others make a place beautiful.", source: "Hazrat Inayat Khan" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "antonomasia",
@@ -418,7 +443,8 @@ export const figures: Figure[] = [
       { text: "Pelides (for Achilles, son of Peleus).", source: "Homer, Iliad" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "aphaeresis",
@@ -435,7 +461,8 @@ export const figures: Figure[] = [
       { text: "'Fore God, I am no coward.", source: "Henry IV Part 1, Act 2, Scene 4" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "apocope",
@@ -452,7 +479,8 @@ export const figures: Figure[] = [
       { text: "E'en (for even).", source: "Renaissance Poetry" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "apophasis",
@@ -469,7 +497,8 @@ export const figures: Figure[] = [
       { text: "But I pass over these wrongs, I forbear to speak of his treachery.", source: "Classical Oratory" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "aporia",
@@ -486,7 +515,8 @@ export const figures: Figure[] = [
       { text: "How can I then return in happy plight?", source: "Sonnet 28" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "aposiopesis",
@@ -503,7 +533,8 @@ export const figures: Figure[] = [
       { text: "O, I die, Horatio; The potent poison quite o'er-crows my spirit—", source: "Hamlet, Act 5, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "apostrophe",
@@ -520,7 +551,8 @@ export const figures: Figure[] = [
       { text: "Come, thou mortal wretch, With thy sharp teeth this knot intrinsicate Of life at once untie.", source: "Antony and Cleopatra, Act 5, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "ara",
@@ -537,7 +569,8 @@ export const figures: Figure[] = [
       { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "archaism",
@@ -554,7 +587,8 @@ export const figures: Figure[] = [
       { text: "Marry, this is miching mallecho; it means mischief.", source: "Hamlet, Act 3, Scene 2" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "assonance",
@@ -571,7 +605,8 @@ export const figures: Figure[] = [
       { text: "Deep into that darkness peering, long I stood there wondering, fearing.", source: "Poe, The Raven" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "asteismus",
@@ -588,7 +623,8 @@ export const figures: Figure[] = [
       { text: "More of your conversation would infect my brain.", source: "Coriolanus, Act 2, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "asyndeton",
@@ -605,7 +641,8 @@ export const figures: Figure[] = [
       { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "auxesis",
@@ -622,7 +659,8 @@ export const figures: Figure[] = [
       { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // B
   {
@@ -640,7 +678,8 @@ export const figures: Figure[] = [
       { text: "Inkhorn terms and outlandish phrases.", source: "Renaissance Criticism" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "bdelygmia",
@@ -657,7 +696,8 @@ export const figures: Figure[] = [
       { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "bomphiologia",
@@ -674,7 +714,8 @@ export const figures: Figure[] = [
       { text: "What a piece of work is a man!", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "brachylogia",
@@ -691,7 +732,8 @@ export const figures: Figure[] = [
       { text: "Sword, fire, death, destruction.", source: "King John, Act 2, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // C
   {
@@ -708,7 +750,8 @@ export const figures: Figure[] = [
       { text: "A plague upon this howling!", source: "The Tempest, Act 1, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "cacophony",
@@ -725,7 +768,8 @@ export const figures: Figure[] = [
       { text: "Harsh thunder doth rend the region.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "catachresis",
@@ -742,7 +786,8 @@ export const figures: Figure[] = [
       { text: "And the blind walls were full of chinks and holes.", source: "Spenser, The Faerie Queene" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "catacosmesis",
@@ -759,7 +804,8 @@ export const figures: Figure[] = [
       { text: "Heaven, earth, sea, and all that in them is.", source: "Exodus 20:11 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "characterismus",
@@ -776,7 +822,8 @@ export const figures: Figure[] = [
       { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "chiasmus",
@@ -793,7 +840,8 @@ export const figures: Figure[] = [
       { text: "The first shall be last, and the last shall be first.", source: "Matthew 20:16 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "chorographia",
@@ -810,7 +858,8 @@ export const figures: Figure[] = [
       { text: "The barbarous Scythian, Or he that makes his generation messes.", source: "King Lear, Act 1, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "chronographia",
@@ -827,7 +876,8 @@ export const figures: Figure[] = [
       { text: "The morning comes, and thick darkness is upon the face of the deep.", source: "Genesis 1:2 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "circumlocution",
@@ -844,7 +894,8 @@ export const figures: Figure[] = [
       { text: "He that is in battle slain Can never rise to fight again.", source: "Butler, Hudibras" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "climax",
@@ -861,7 +912,8 @@ export const figures: Figure[] = [
       { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "commoratio",
@@ -878,7 +930,8 @@ export const figures: Figure[] = [
       { text: "I am hurt; I am slain; I am killed.", source: "Medieval Drama" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "compar",
@@ -895,7 +948,8 @@ export const figures: Figure[] = [
       { text: "We few, we happy few, we band of brothers.", source: "Henry V, Act 4, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "conduplicatio",
@@ -911,7 +965,8 @@ export const figures: Figure[] = [
       { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "congeries",
@@ -928,7 +983,8 @@ export const figures: Figure[] = [
       { text: "Pomp, pride, and circumstance of glorious war!", source: "Othello, Act 3, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "consociatio",
@@ -945,7 +1001,8 @@ export const figures: Figure[] = [
       { text: "Thunder and lightning, and the sulphurous pit.", source: "King Lear, Act 4, Scene 6" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "consonance",
@@ -962,7 +1019,8 @@ export const figures: Figure[] = [
       { text: "Struts and frets his hour upon the stage.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   // D
   {
@@ -980,7 +1038,8 @@ export const figures: Figure[] = [
       { text: "Trust not a horse's heel, nor a dog's tooth.", source: "King Lear, Act 3, Scene 6" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "dendrographia",
@@ -997,7 +1056,8 @@ export const figures: Figure[] = [
       { text: "A goodly tree, whereof the branches spread Full broad.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "diacope",
@@ -1014,7 +1074,8 @@ export const figures: Figure[] = [
       { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "dialysis",
@@ -1031,7 +1092,8 @@ export const figures: Figure[] = [
       { text: "He that is not with me is against me.", source: "Matthew 12:30 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "diaphora",
@@ -1048,7 +1110,8 @@ export const figures: Figure[] = [
       { text: "War is war.", source: "Common Expression" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "diatyposis",
@@ -1065,7 +1128,8 @@ export const figures: Figure[] = [
       { text: "Keep thy heart with all diligence; for out of it are the issues of life.", source: "Proverbs 4:23 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "diaeresis",
@@ -1082,7 +1146,8 @@ export const figures: Figure[] = [
       { text: "The Brontë sisters.", source: "Literary Reference" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "dicaeologia",
@@ -1099,7 +1164,8 @@ export const figures: Figure[] = [
       { text: "If I have done wrong, it was in haste and not from malice.", source: "Cicero, Pro Milone" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "dilemma",
@@ -1116,7 +1182,8 @@ export const figures: Figure[] = [
       { text: "If I must die, I will encounter darkness as a bride.", source: "Measure for Measure, Act 3, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "dirimens_copulatio",
@@ -1133,7 +1200,8 @@ export const figures: Figure[] = [
       { text: "The speech was eloquent, but unconvincing.", source: "Cicero" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "distinctio",
@@ -1150,7 +1218,8 @@ export const figures: Figure[] = [
       { text: "The word faith here signifies not mere belief, but active trust.", source: "Theological Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "dysphemism",
@@ -1167,7 +1236,8 @@ export const figures: Figure[] = [
       { text: "Pushing up daisies.", source: "Colloquial Expression" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "A-Level"
   },
   // E
   {
@@ -1185,7 +1255,8 @@ export const figures: Figure[] = [
       { text: "Alas, poor Yorick!", source: "Hamlet, Act 5, Scene 1" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "ecthlipsis",
@@ -1202,7 +1273,8 @@ export const figures: Figure[] = [
       { text: "I' th' East my pleasure lies.", source: "Antony and Cleopatra, Act 2, Scene 3" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "effictio",
@@ -1219,7 +1291,8 @@ export const figures: Figure[] = [
       { text: "An eye like Mars, to threaten and command.", source: "Hamlet, Act 3, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "ellipsis",
@@ -1236,7 +1309,8 @@ export const figures: Figure[] = [
       { text: "Some to dance, [some] to sing, [some] to make merry.", source: "Medieval Drama" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "A-Level"
   },
   {
     id: "enallage",
@@ -1253,7 +1327,8 @@ export const figures: Figure[] = [
       { text: "The army have their orders.", source: "British English" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "enargia",
@@ -1270,7 +1345,8 @@ export const figures: Figure[] = [
       { text: "See how she leans her cheek upon her hand! O, that I were a glove upon that hand.", source: "Romeo and Juliet, Act 2, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "enthymeme",
@@ -1287,7 +1363,8 @@ export const figures: Figure[] = [
       { text: "She is a mother; therefore she loves her children.", source: "Aristotle, Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "enumeratio",
@@ -1304,7 +1381,8 @@ export const figures: Figure[] = [
       { text: "The eye, the ear, the hand, the heart.", source: "Renaissance Poetry" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "epanalepsis",
@@ -1321,7 +1399,8 @@ export const figures: Figure[] = [
       { text: "Power begets power.", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "epanaphora",
@@ -1338,7 +1417,8 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "epanodos",
@@ -1355,7 +1435,8 @@ export const figures: Figure[] = [
       { text: "We need bread and circuses: bread to fill our bellies, circuses to distract our minds.", source: "Juvenal" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "epanorthosis",
@@ -1372,7 +1453,8 @@ export const figures: Figure[] = [
       { text: "It was a mistake—rather, it was a catastrophe.", source: "Modern Rhetoric" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "epanthodos",
@@ -1389,7 +1471,8 @@ export const figures: Figure[] = [
       { text: "To take up the matter we were discussing...", source: "Cicero, De Oratore" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "epicrisis",
@@ -1406,7 +1489,8 @@ export const figures: Figure[] = [
       { text: "Cicero writes thus, and we must heed his wisdom.", source: "Academic Usage" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "epiphonema",
@@ -1424,7 +1508,8 @@ export const figures: Figure[] = [
       { text: "I tremble for my country when I reflect that God is just; that his justice cannot sleep forever.", source: "Thomas Jefferson, Notes on the State of Virginia (1784)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "epiphora",
@@ -1441,7 +1526,8 @@ export const figures: Figure[] = [
       { text: "See how they run. See how they run.", source: "Nursery Rhyme" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "epiplexis",
@@ -1458,7 +1544,8 @@ export const figures: Figure[] = [
       { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catilinarian Oration" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "epistrophe",
@@ -1475,7 +1562,8 @@ export const figures: Figure[] = [
       { text: "What lies in our power to do, lies in our power not to do.", source: "Aristotle" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   {
     id: "epithet",
@@ -1492,7 +1580,8 @@ export const figures: Figure[] = [
       { text: "Grey-eyed Athena.", source: "Homer, Iliad" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "epizeuxis",
@@ -1509,7 +1598,8 @@ export const figures: Figure[] = [
       { text: "Then kill, kill, kill, kill, kill, kill!", source: "King Lear, Act 4, Scene 6" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Core"
   },
   {
     id: "erotema",
@@ -1526,7 +1616,8 @@ export const figures: Figure[] = [
       { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "ethopoeia",
@@ -1543,7 +1634,8 @@ export const figures: Figure[] = [
       { text: "The envious man grows lean at the prosperity of his neighbor.", source: "Horace" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "eucharistia",
@@ -1560,7 +1652,8 @@ export const figures: Figure[] = [
       { text: "Thanks be to God, which giveth us the victory.", source: "1 Corinthians 15:57 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "euphemism",
@@ -1577,7 +1670,8 @@ export const figures: Figure[] = [
       { text: "He passed away (for died).", source: "Common Usage" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "A-Level"
   },
   {
     id: "eustathia",
@@ -1594,7 +1688,8 @@ export const figures: Figure[] = [
       { text: "I am constant as the northern star.", source: "Julius Caesar, Act 3, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "exergasia",
@@ -1611,7 +1706,8 @@ export const figures: Figure[] = [
       { text: "I am weary, exhausted, spent, utterly done.", source: "Poetic Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "expeditio",
@@ -1628,7 +1724,8 @@ export const figures: Figure[] = [
       { text: "Not by land, not by sea, but by subtlety.", source: "Cicero" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "exuscitatio",
@@ -1645,7 +1742,8 @@ export const figures: Figure[] = [
       { text: "Haste, haste! for succour to King Henry's foes!", source: "Henry VI Part 3, Act 2, Scene 3" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   // F
   {
@@ -1663,7 +1761,8 @@ export const figures: Figure[] = [
       { text: "The belly and the members of the body fell into contention.", source: "Coriolanus, Act 1, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   // G
   {
@@ -1681,7 +1780,8 @@ export const figures: Figure[] = [
       { text: "Pride goeth before destruction, and an haughty spirit before a fall.", source: "Proverbs 16:18 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "gradatio",
@@ -1698,7 +1798,8 @@ export const figures: Figure[] = [
       { text: "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.", source: "Francis Bacon, Of Studies" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   // H
   {
@@ -1716,7 +1817,8 @@ export const figures: Figure[] = [
       { text: "Law and order (for orderly law).", source: "Political Rhetoric" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "homeoptoton",
@@ -1733,7 +1835,8 @@ export const figures: Figure[] = [
       { text: "Seeing, believing, understanding, knowing.", source: "Philosophical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "homeoteleuton",
@@ -1750,7 +1853,8 @@ export const figures: Figure[] = [
       { text: "Reading, writing, reckoning.", source: "Renaissance Education" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "homonymia",
@@ -1767,7 +1871,8 @@ export const figures: Figure[] = [
       { text: "Grave (serious) / Grave (tomb).", source: "Romeo and Juliet, Act 3, Scene 1" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "horismos",
@@ -1784,7 +1889,8 @@ export const figures: Figure[] = [
       { text: "Love is not love which alters when it alteration finds.", source: "Sonnet 116" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "hypallage",
@@ -1801,7 +1907,8 @@ export const figures: Figure[] = [
       { text: "Her pale cheeks spoke her grief.", source: "Classical Poetry" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "hyperbaton",
@@ -1818,7 +1925,8 @@ export const figures: Figure[] = [
       { text: "Object there was none. Passion there was none.", source: "Poe, The Tell-Tale Heart" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "hyperbole",
@@ -1835,7 +1943,8 @@ export const figures: Figure[] = [
       { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "hypophora",
@@ -1852,7 +1961,8 @@ export const figures: Figure[] = [
       { text: "Am I a Jew? Am I not a man?", source: "The Merchant of Venice, Act 3, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "hypozeuxis",
@@ -1869,7 +1979,8 @@ export const figures: Figure[] = [
       { text: "The father builds, the son inherits, the grandson squanders.", source: "Traditional Proverb" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "hysteron_proteron",
@@ -1886,7 +1997,8 @@ export const figures: Figure[] = [
       { text: "Mort and damnation! The enemy approaches.", source: "Classical Drama" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // I
   {
@@ -1904,7 +2016,8 @@ export const figures: Figure[] = [
       { text: "He stood like an oak unmoved by the storm.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Higher"
   },
   {
     id: "inclusio",
@@ -1921,7 +2034,8 @@ export const figures: Figure[] = [
       { text: "Alpha and Omega, the beginning and the ending.", source: "Revelation 1:8 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "incrementum",
@@ -1938,7 +2052,8 @@ export const figures: Figure[] = [
       { text: "I asked, I pleaded, I demanded, I commanded.", source: "Classical Oratory" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "interrogatio",
@@ -1955,7 +2070,8 @@ export const figures: Figure[] = [
       { text: "Wherefore rejoice? What conquest brings he home?", source: "Julius Caesar, Act 1, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "irony",
@@ -1972,7 +2088,8 @@ export const figures: Figure[] = [
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "A-Level"
   },
   {
     id: "isocolon",
@@ -1989,7 +2106,8 @@ export const figures: Figure[] = [
       { text: "Blessed are the merciful: for they shall obtain mercy.", source: "Matthew 5:7 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   // K
   {
@@ -2007,7 +2125,8 @@ export const figures: Figure[] = [
       { text: "Helmet-bearer (warrior); mead-hall (banquet hall).", source: "Germanic Tradition" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   // L
   {
@@ -2025,7 +2144,8 @@ export const figures: Figure[] = [
       { text: "Not bad, not bad at all.", source: "Common Understatement" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   // M
   {
@@ -2043,7 +2163,8 @@ export const figures: Figure[] = [
       { text: "Though this be madness, yet there is method in't.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "malapropism",
@@ -2060,7 +2181,8 @@ export const figures: Figure[] = [
       { text: "For all intensive purposes. (intents and purposes)", source: "Common Malapropism" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "martyria",
@@ -2077,7 +2199,8 @@ export const figures: Figure[] = [
       { text: "Mine eyes have seen the glory of the coming of the Lord.", source: "Julia Ward Howe, Battle Hymn" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "meiosis",
@@ -2094,7 +2217,8 @@ export const figures: Figure[] = [
       { text: "We've had a spot of bother. (for a disaster)", source: "British Understatement" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "membrum",
@@ -2111,7 +2235,8 @@ export const figures: Figure[] = [
       { text: "In the beginning was the Word.", source: "John 1:1 (KJV)" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "mesarchia",
@@ -2128,7 +2253,8 @@ export const figures: Figure[] = [
       { text: "Grace to grace, mercy to mercy.", source: "Religious Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "mesodiplosis",
@@ -2145,7 +2271,8 @@ export const figures: Figure[] = [
       { text: "In youth and age, in life and death.", source: "Religious Poetry" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "metalepsis",
@@ -2162,7 +2289,8 @@ export const figures: Figure[] = [
       { text: "Lead (referring to bullets).", source: "Military Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "metaphor",
@@ -2179,7 +2307,8 @@ export const figures: Figure[] = [
       { text: "Hope is the thing with feathers.", source: "Emily Dickinson" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "metaplasmus",
@@ -2196,7 +2325,8 @@ export const figures: Figure[] = [
       { text: "'Twas the night before Christmas.", source: "Clement Clarke Moore" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "metastasis",
@@ -2213,7 +2343,8 @@ export const figures: Figure[] = [
       { text: "Why beholdest thou the mote in thy brother's eye?", source: "Matthew 7:3 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "metonymy",
@@ -2230,7 +2361,8 @@ export const figures: Figure[] = [
       { text: "All hands on deck. (for sailors)", source: "Nautical Usage" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "mimesis",
@@ -2247,7 +2379,8 @@ export const figures: Figure[] = [
       { text: "Life imitates Art far more than Art imitates Life.", source: "Oscar Wilde" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "mycterismus",
@@ -2264,7 +2397,8 @@ export const figures: Figure[] = [
       { text: "A fine friend you turned out to be.", source: "Common Sarcasm" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // N
   {
@@ -2282,7 +2416,8 @@ export const figures: Figure[] = [
       { text: "Hurry, bump, lonely (all Shakespearean).", source: "Shakespeare's Works" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "noema",
@@ -2299,7 +2434,8 @@ export const figures: Figure[] = [
       { text: "There are more things in heaven and earth, Horatio.", source: "Hamlet, Act 1, Scene 5" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // O
   {
@@ -2317,7 +2453,8 @@ export const figures: Figure[] = [
       { text: "Hence, horrible shadow! Unreal mockery, hence!", source: "Macbeth, Act 3, Scene 4" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "obsecratio",
@@ -2334,7 +2471,8 @@ export const figures: Figure[] = [
       { text: "Have mercy upon me, O Lord, for I am weak.", source: "Psalm 6:2 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "obtestatio",
@@ -2351,7 +2489,8 @@ export const figures: Figure[] = [
       { text: "I call heaven and earth to record this day against you.", source: "Deuteronomy 30:19 (KJV)" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "ominasio",
@@ -2368,7 +2507,8 @@ export const figures: Figure[] = [
       { text: "Mark me well: this path leads only to destruction.", source: "Marlowe, Doctor Faustus" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "omoeoptoton",
@@ -2385,7 +2525,8 @@ export const figures: Figure[] = [
       { text: "Hoping, dreaming, scheming.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "onedismus",
@@ -2402,7 +2543,8 @@ export const figures: Figure[] = [
       { text: "Is this the promised end? Or image of that horror?", source: "King Lear, Act 5, Scene 3" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "onomatopoeia",
@@ -2419,7 +2561,8 @@ export const figures: Figure[] = [
       { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Higher"
   },
   {
     id: "optatio",
@@ -2436,7 +2579,8 @@ export const figures: Figure[] = [
       { text: "Oh that my tongue were in the thunder's mouth!", source: "King John, Act 3, Scene 4" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "oxymoron",
@@ -2453,7 +2597,8 @@ export const figures: Figure[] = [
       { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher"
   },
   // P
   {
@@ -2471,7 +2616,8 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "parable",
@@ -2488,7 +2634,8 @@ export const figures: Figure[] = [
       { text: "A sower went out to sow his seed: and as he sowed, some fell by the way side.", source: "Luke 8:5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "paradiastole",
@@ -2505,7 +2652,8 @@ export const figures: Figure[] = [
       { text: "Not cruelty, but justice moves my hand.", source: "Renaissance Tragedy" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "paradox",
@@ -2522,7 +2670,8 @@ export const figures: Figure[] = [
       { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Logic",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "paragoge",
@@ -2539,7 +2688,8 @@ export const figures: Figure[] = [
       { text: "Amongen (for among).", source: "Chaucer, Canterbury Tales" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "paralipsis",
@@ -2556,7 +2706,8 @@ export const figures: Figure[] = [
       { text: "Far be it from me to mention his crimes.", source: "Classical Oratory" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "parallelism",
@@ -2573,7 +2724,8 @@ export const figures: Figure[] = [
       { text: "Blessed are the meek: for they shall inherit the earth.", source: "Matthew 5:5 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "paramythia",
@@ -2590,7 +2742,8 @@ export const figures: Figure[] = [
       { text: "All shall be well, and all manner of thing shall be well.", source: "Julian of Norwich" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "parenthesis",
@@ -2607,7 +2760,8 @@ export const figures: Figure[] = [
       { text: "She (I mean Juliet) speaks like an angel.", source: "Renaissance Usage" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Higher"
   },
   {
     id: "pareuresis",
@@ -2624,7 +2778,8 @@ export const figures: Figure[] = [
       { text: "My poverty, but not my will, consents.", source: "Romeo and Juliet, Act 5, Scene 1" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "parison",
@@ -2641,7 +2796,8 @@ export const figures: Figure[] = [
       { text: "The quality of mercy is not strained.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "paroemion",
@@ -2658,7 +2814,8 @@ export const figures: Figure[] = [
       { text: "Behemoth, biggest born of earth, upheaved His vastness.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "paromoiosis",
@@ -2675,7 +2832,8 @@ export const figures: Figure[] = [
       { text: "Ask, and it shall be given you; seek, and ye shall find.", source: "Matthew 7:7 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "paronomasia",
@@ -2692,7 +2850,8 @@ export const figures: Figure[] = [
       { text: "Your argument is sound, nothing but sound.", source: "Benjamin Franklin (attributed)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "parrhesia",
@@ -2709,7 +2868,8 @@ export const figures: Figure[] = [
       { text: "I dare do all that may become a man.", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "pathopoeia",
@@ -2726,7 +2886,8 @@ export const figures: Figure[] = [
       { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Pathos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Core"
   },
   {
     id: "periphrasis",
@@ -2743,7 +2904,8 @@ export const figures: Figure[] = [
       { text: "That orbed maiden with white fire laden (for the moon).", source: "Shelley, The Cloud" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "perissologia",
@@ -2760,7 +2922,8 @@ export const figures: Figure[] = [
       { text: "Return back again.", source: "Common Usage" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "personification",
@@ -2777,7 +2940,8 @@ export const figures: Figure[] = [
       { text: "The mountains shall bring peace to the people.", source: "Psalm 72:3 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "philophronesis",
@@ -2794,7 +2958,8 @@ export const figures: Figure[] = [
       { text: "Sweet prince, now sleep in peace.", source: "Renaissance Drama" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "pleonasm",
@@ -2811,7 +2976,8 @@ export const figures: Figure[] = [
       { text: "Burning fire.", source: "Classical Poetry" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "A-Level"
   },
   {
     id: "ploce",
@@ -2828,7 +2994,8 @@ export const figures: Figure[] = [
       { text: "A king of shreds and patches.", source: "Hamlet, Act 3, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "polyptoton",
@@ -2847,7 +3014,8 @@ export const figures: Figure[] = [
       { text: "The man who has confidence in himself gains the confidence of others.", source: "Hasidic Proverb" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "polysyndeton",
@@ -2864,7 +3032,8 @@ export const figures: Figure[] = [
       { text: "Sins and crimes and follies and misfortunes and errors.", source: "Classical Rhetoric" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "GCSE Higher"
   },
   {
     id: "pragmatographia",
@@ -2881,7 +3050,8 @@ export const figures: Figure[] = [
       { text: "See how these mighty towers fell to the ground.", source: "Milton, Paradise Lost" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "procatalepsis",
@@ -2898,7 +3068,8 @@ export const figures: Figure[] = [
       { text: "Thou wilt say then, The branches were broken off.", source: "Romans 11:19 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "prolepsis",
@@ -2915,7 +3086,8 @@ export const figures: Figure[] = [
       { text: "Tomorrow we celebrate our victory.", source: "Renaissance Drama" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "prosopographia",
@@ -2932,7 +3104,8 @@ export const figures: Figure[] = [
       { text: "His face was as the sun, and his feet as pillars of fire.", source: "Revelation 10:1 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "prosopopoeia",
@@ -2950,7 +3123,8 @@ export const figures: Figure[] = [
       { text: "Happiness often sneaks in through a door you didn't know you left open.", source: "John Barrymore" }
     ],
     category: "Pathos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "GCSE Core"
   },
   {
     id: "prosthesis",
@@ -2967,7 +3141,8 @@ export const figures: Figure[] = [
       { text: "Avaunt (for vaunt/advance).", source: "Elizabethan Drama" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "proverb",
@@ -2984,7 +3159,8 @@ export const figures: Figure[] = [
       { text: "There's many a slip 'twixt the cup and the lip.", source: "Classical Proverb" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "pun",
@@ -3001,7 +3177,8 @@ export const figures: Figure[] = [
       { text: "Golden lads and girls all must, As chimney-sweepers, come to dust.", source: "Cymbeline, Act 4, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "pysma",
@@ -3018,7 +3195,8 @@ export const figures: Figure[] = [
       { text: "Art thou afeard To be the same in thine own act and valour?", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // R
   {
@@ -3036,7 +3214,8 @@ export const figures: Figure[] = [
       { text: "Tomorrow, and tomorrow, and tomorrow.", source: "Macbeth, Act 5, Scene 5" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "restrictio",
@@ -3053,7 +3232,8 @@ export const figures: Figure[] = [
       { text: "Give me my robe, put on my crown; I have Immortal longings in me.", source: "Antony and Cleopatra, Act 5, Scene 2" }
     ],
     category: "Logic",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "rhetorical_question",
@@ -3070,7 +3250,8 @@ export const figures: Figure[] = [
       { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" }
     ],
     category: "Pathos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   // S
   {
@@ -3088,7 +3269,8 @@ export const figures: Figure[] = [
       { text: "Et tu, Brute?", source: "Julius Caesar, Act 3, Scene 1" }
     ],
     category: "Ethos",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "schesis_onomaton",
@@ -3105,7 +3287,8 @@ export const figures: Figure[] = [
       { text: "Blood! blood! the deed is done!", source: "Renaissance Tragedy" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "sententia",
@@ -3122,7 +3305,8 @@ export const figures: Figure[] = [
       { text: "Brevity is the soul of wit.", source: "Hamlet, Act 2, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "sermocinatio",
@@ -3139,7 +3323,8 @@ export const figures: Figure[] = [
       { text: "'Art thou the King of the Jews?' Jesus answered, 'Thou sayest it.'", source: "Luke 23:3 (KJV)" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "simile",
@@ -3156,7 +3341,8 @@ export const figures: Figure[] = [
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core"
   },
   {
     id: "solecism",
@@ -3173,7 +3359,8 @@ export const figures: Figure[] = [
       { text: "He don't know nothing.", source: "Common Usage (Double Negative)" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "sorites",
@@ -3190,7 +3377,8 @@ export const figures: Figure[] = [
       { text: "Fear leads to anger, anger leads to hate.", source: "Classical Philosophy" }
     ],
     category: "Logic",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "stichomythia",
@@ -3207,7 +3395,8 @@ export const figures: Figure[] = [
       { text: "KING LEAR: Who is it that can tell me who I am? / FOOL: Lear's shadow.", source: "King Lear, Act 1, Scene 4" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "syllepsis",
@@ -3224,7 +3413,8 @@ export const figures: Figure[] = [
       { text: "He held his tongue and his peace.", source: "Elizabethan Usage" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   },
   {
     id: "symbolism",
@@ -3241,7 +3431,8 @@ export const figures: Figure[] = [
       { text: "The olive branch as symbol of peace.", source: "Classical Literature" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "symploce",
@@ -3258,7 +3449,8 @@ export const figures: Figure[] = [
       { text: "In peace there's nothing so becomes a man; In war the god of war is let loose.", source: "Henry V, Act 3, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "synathroesmus",
@@ -3275,7 +3467,8 @@ export const figures: Figure[] = [
       { text: "A knave, a rascal, an eater of broken meats.", source: "King Lear, Act 2, Scene 2" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "synchoresis",
@@ -3292,7 +3485,8 @@ export const figures: Figure[] = [
       { text: "I submit myself to your judgement.", source: "Cicero, Pro Milone" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "synecdoche",
@@ -3309,7 +3503,8 @@ export const figures: Figure[] = [
       { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "GCSE Higher"
   },
   {
     id: "synonymia",
@@ -3326,7 +3521,8 @@ export const figures: Figure[] = [
       { text: "Peace, tranquility, quiet, and repose.", source: "Classical Literature" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "systrophe",
@@ -3343,7 +3539,8 @@ export const figures: Figure[] = [
       { text: "This England never did, nor never shall, Lie at the proud foot of a conqueror.", source: "King John, Act 5, Scene 7" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   // T
   {
@@ -3361,7 +3558,8 @@ export const figures: Figure[] = [
       { text: "Thou lump of foul deformity!", source: "Richard III, Act 1, Scene 2" }
     ],
     category: "Ethos",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "tasis",
@@ -3378,7 +3576,8 @@ export const figures: Figure[] = [
       { text: "Alaaaaas!", source: "Elizabethan Stage" }
     ],
     category: "Rhetoric",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "tautologia",
@@ -3395,7 +3594,8 @@ export const figures: Figure[] = [
       { text: "End result.", source: "Common Usage" }
     ],
     category: "Grammar",
-    difficulty: "Apprentice"
+    difficulty: "Apprentice",
+    examLevel: "Advanced"
   },
   {
     id: "tmesis",
@@ -3412,7 +3612,8 @@ export const figures: Figure[] = [
       { text: "Where-so-ever thou goest.", source: "Ruth 1:16 (KJV)" }
     ],
     category: "Grammar",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "topographia",
@@ -3429,7 +3630,8 @@ export const figures: Figure[] = [
       { text: "A blasted heath... So foul and fair a day.", source: "Macbeth, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "Advanced"
   },
   {
     id: "traductio",
@@ -3446,7 +3648,8 @@ export const figures: Figure[] = [
       { text: "With eager feeding food doth choke the feeder.", source: "Richard II, Act 2, Scene 1" }
     ],
     category: "Rhetoric",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "Advanced"
   },
   {
     id: "tricolon",
@@ -3464,7 +3667,8 @@ export const figures: Figure[] = [
       { text: "Do what you can, with what you have, where you are.", source: "Squire Bill Widener (quoted in Roosevelt's Autobiography, 1913)" }
     ],
     category: "Rhetoric",
-    difficulty: "Scholar"
+    difficulty: "Scholar",
+    examLevel: "GCSE Core"
   },
   // Z
   {
@@ -3482,7 +3686,8 @@ export const figures: Figure[] = [
       { text: "The farmer sowed his fields and his wild oats.", source: "Classical Proverb" }
     ],
     category: "Grammar",
-    difficulty: "Master"
+    difficulty: "Master",
+    examLevel: "A-Level"
   }
 ];
 
