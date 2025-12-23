@@ -278,7 +278,7 @@ export default function Landing() {
               <ul className="font-serif text-sm text-stone-600 space-y-1 mb-5">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                  Examples from Macbeth, Romeo & Juliet, An Inspector Calls
+                  Examples from Macbeth, Romeo & Juliet, A Christmas Carol
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-500 rounded-full"></span>

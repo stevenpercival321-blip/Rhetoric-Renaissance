@@ -417,7 +417,7 @@ export const figures: Figure[] = [
       { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" },
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
       { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" },
-      { text: "We are responsible for each other. And I tell you, the time will soon come when...if men will not learn that lesson...", source: "An Inspector Calls, Act 3" },
+      { text: "It is a far, far better thing that I do, than I have ever done; it is a far, far better rest that I go to, than I have ever known.", source: "A Tale of Two Cities, Charles Dickens" },
       { text: "I will honour Christmas in my heart, and try to keep it all the year. I will live in the Past, the Present, and the Future.", source: "A Christmas Carol, Stave 4" },
       { text: "In every cry of every Man, In every Infant's cry of fear, In every voice, in every ban", source: "Blake, London" }
     ],
@@ -2560,7 +2560,7 @@ export const figures: Figure[] = [
       { text: "He fell asleep in the Lord (for died).", source: "Biblical Euphemism" },
       { text: "Pushing up daisies (for dead and buried).", source: "Colloquial Expression" },
       { text: "He passed away (for died).", source: "Common Usage" },
-      { text: "Particicution", source: "The Handmaid's Tale (euphemism for group execution)" }
+      { text: "The final solution (for genocide).", source: "Historical Euphemism, WWII" }
     ],
     category: "Ethos",
     difficulty: "Apprentice",
@@ -3224,7 +3224,7 @@ export const figures: Figure[] = [
       { text: "I was not born yesterday.", source: "Common Expression" },
       { text: "It is no small thing to cross the ocean.", source: "Classical Rhetoric" },
       { text: "Not bad, not bad at all.", source: "Common Understatement" },
-      { text: "We were not each other's, anymore. Instead, I was his", source: "The Handmaid's Tale, Chapter 14" }
+      { text: "I am not unmindful that some of you have come here out of great trials and tribulations.", source: "Martin Luther King Jr., I Have a Dream (1963)" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -5339,7 +5339,7 @@ export const figures: Figure[] = [
       { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
       { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
       { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
-      { text: "If we are all responsible for everything we do, then we are all responsible for her death, Sheila and you and I", source: "An Inspector Calls, Act 3" },
+      { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "Oh! But he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!", source: "A Christmas Carol, Stave 1" }
     ],
     category: "Rhetoric",

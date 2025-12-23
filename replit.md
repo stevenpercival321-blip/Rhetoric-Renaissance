@@ -20,6 +20,29 @@ Preferred communication style: Simple, everyday language.
 
 **IMPORTANT - URL Format:** Always use `https://www.witandword.co.uk` (with www.) for all external links, social sharing, meta tags, and canonical URLs. Never use the non-www version as it causes security warnings for users.
 
+## Copyright Policy for Literary Examples
+
+**Rule:** Prefer works that are public domain in BOTH UK and US jurisdictions. Short educational quotes (1-2 sentences) from copyrighted works are acceptable under fair use/fair dealing.
+
+**Safe Sources (Public Domain in Both UK & US):**
+- Shakespeare, Dickens, Keats, Blake, Milton, Donne, Austen
+- King James Bible (1611)
+- The Great Gatsby (Fitzgerald, 1925) - US public domain since 2021
+- Works by authors who died before 1954 (UK: life+70, US: published before 1928)
+
+**Avoid (Extended Copyrighted Excerpts):**
+- George Orwell (1984, Animal Farm) - US copyright until 2045
+- J.B. Priestley (An Inspector Calls) - UK copyright until 2054
+- Margaret Atwood (The Handmaid's Tale) - actively copyrighted
+
+**Fair Use Exception (Short Quotes Acceptable):**
+- Short quotes (1-2 sentences) with attribution for educational commentary qualify as fair use/fair dealing
+- Churchill wartime speeches - short excerpts for rhetoric education
+- MLK "I Have a Dream" - brief excerpts for rhetoric education
+- Modern political speeches (Obama, etc.) - brief educational citations
+
+**Set Text Examples:** Focus on Macbeth, Romeo & Juliet, A Christmas Carol, Othello, King Lear, The Great Gatsby
+
 ## System Architecture
 
 ### Frontend Architecture
