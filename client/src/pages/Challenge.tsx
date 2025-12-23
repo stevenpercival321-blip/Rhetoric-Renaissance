@@ -265,6 +265,36 @@ export default function Challenge() {
     (!isCreator && currentChallenge.opponentScore !== null)
   );
 
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-2xl mx-auto mt-8 space-y-8 text-center">
+        <div className="space-y-4">
+          <Swords className="w-16 h-16 mx-auto text-primary" />
+          <h1 className="text-4xl font-serif font-bold text-primary">Challenge a Friend</h1>
+          <p className="text-xl text-muted-foreground font-serif">
+            Challenge your friends to rhetorical duels and see who truly masters the art of eloquence.
+          </p>
+        </div>
+        <Card className="p-6 space-y-4">
+          <p className="text-muted-foreground font-serif">
+            Sign in to create challenges, compete with friends, and track your victories.
+          </p>
+          <div className="flex gap-4 justify-center">
+            <Link href="/login">
+              <Button size="lg" className="font-serif" data-testid="button-sign-in-challenge">
+                <Scroll className="w-4 h-4 mr-2" />
+                Sign In to Challenge
+              </Button>
+            </Link>
+          </div>
+          <p className="text-sm text-muted-foreground font-serif">
+            Already have a challenge code? Sign in first, then enter it here.
+          </p>
+        </Card>
+      </div>
+    );
+  }
+
   if (!isPremium) {
     return (
       <div className="max-w-2xl mx-auto mt-8 space-y-8 text-center">

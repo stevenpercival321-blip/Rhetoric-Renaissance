@@ -79,7 +79,7 @@ function Router() {
         <Route path="/upgrade" component={Upgrade} />
         {isAuthenticated && <Route path="/progress" component={Progress} />}
         {isAuthenticated && <Route path="/settings" component={Settings} />}
-        {isAuthenticated && <Route path="/challenge" component={Challenge} />}
+        <Route path="/challenge" component={Challenge} />
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
         {isAuthenticated && <Route path="/admin" component={Admin} />}
