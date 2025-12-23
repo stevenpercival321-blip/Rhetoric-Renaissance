@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { figures, categories } from "@/lib/data";
-import FigureCard from "@/components/FigureCard";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { Search, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
 import ExpertTip from "@/components/ExpertTip";
 
 export default function Garden() {
@@ -33,6 +32,7 @@ export default function Garden() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="bg-transparent border-none focus:outline-none text-sm w-full md:w-48 placeholder:text-muted-foreground/50"
+            data-testid="input-search-figures"
           />
         </div>
       </div>
@@ -50,16 +50,66 @@ export default function Garden() {
                 ? "bg-primary text-primary-foreground hover:bg-primary/90" 
                 : "bg-transparent text-stone-600 border-stone-300 hover:bg-primary/5 hover:text-primary hover:border-primary/30"
             }`}
+            data-testid={`button-category-${category.toLowerCase()}`}
           >
             {category}
           </Button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredFigures.length > 0 ? (
-          filteredFigures.map((figure, index) => (
-            <FigureCard key={figure.id} figure={figure} index={index} />
+          filteredFigures.map((figure) => (
+            <Link 
+              key={figure.id} 
+              href={`/figure/${figure.id}`}
+              className="group block"
+            >
+              <article 
+                className="p-4 border border-stone-200 rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all h-full"
+                data-testid={`card-figure-${figure.id}`}
+              >
+                <div className="flex justify-between items-start">
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-serif font-semibold text-primary group-hover:underline">
+                      {figure.name}
+                    </h3>
+                    <p className="text-xs text-muted-foreground font-serif italic">
+                      ({figure.pronunciation})
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-1 items-end">
+                    {figure.examLevel && (
+                      <span className={`text-xs px-2 py-0.5 rounded font-serif ${
+                        figure.examLevel === "GCSE Core" ? "bg-green-100 text-green-700 border border-green-200" :
+                        figure.examLevel === "GCSE Higher" ? "bg-blue-100 text-blue-700 border border-blue-200" :
+                        figure.examLevel === "A-Level" ? "bg-purple-100 text-purple-700 border border-purple-200" :
+                        "bg-stone-100 text-stone-600 border border-stone-200"
+                      }`}>
+                        {figure.examLevel}
+                      </span>
+                    )}
+                    <span className={`text-xs px-2 py-0.5 rounded font-mono ${
+                      figure.difficulty === "Apprentice" ? "bg-emerald-100 text-emerald-700" :
+                      figure.difficulty === "Scholar" ? "bg-blue-100 text-blue-700" :
+                      "bg-amber-100 text-amber-700"
+                    }`}>
+                      {figure.difficulty}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-sm text-stone-600 font-serif mt-2 line-clamp-2">
+                  {figure.definition}
+                </p>
+                <p className="text-xs text-muted-foreground font-serif mt-2 italic line-clamp-1">
+                  "{figure.example}"
+                </p>
+                <div className="flex items-center gap-1 text-xs text-primary mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span>Learn more</span>
+                  <ChevronRight className="w-3 h-3" />
+                </div>
+              </article>
+            </Link>
           ))
         ) : (
           <div className="col-span-full text-center py-20 text-muted-foreground font-serif italic">
