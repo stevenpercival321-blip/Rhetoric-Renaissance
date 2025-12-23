@@ -34,6 +34,7 @@ import WhoBenefits from "@/pages/WhoBenefits";
 import AboutResearch from "@/pages/AboutResearch";
 import Friends from "@/pages/Friends";
 import Admin from "@/pages/Admin";
+import Educators from "@/pages/Educators";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -69,6 +70,7 @@ function Router() {
         <Route path="/who-benefits" component={WhoBenefits} />
         <Route path="/about-research" component={AboutResearch} />
         <Route path="/friends" component={Friends} />
+        <Route path="/educators" component={Educators} />
         <Route path="/" component={Landing} />
         {canAccess && <Route path="/home" component={Home} />}
         {canAccess && <Route path="/garden" component={Garden} />}
