@@ -24,6 +24,7 @@ import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import { Link } from "wouter";
 import { trackEvent } from "@/lib/analytics";
 import { updateGuestFlashcardProgress, getGuestFlashcardProgress } from "@/lib/guestStorage";
+import ExpertTip from "@/components/ExpertTip";
 
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 
@@ -223,6 +224,8 @@ export default function Flashcards() {
           </a>
         </div>
       )}
+
+      <ExpertTip />
 
       {user && (
         <div className="flex justify-center gap-2">

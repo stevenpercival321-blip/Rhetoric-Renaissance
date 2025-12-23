@@ -83,6 +83,56 @@ const expertTips: ExpertTipData[] = [
     quote: "Make every word tell.",
     author: "William Strunk Jr.",
     source: "The Elements of Style, 1918"
+  },
+  {
+    quote: "Eloquence is the power to translate a truth into language perfectly intelligible to the person to whom you speak.",
+    author: "Ralph Waldo Emerson",
+    source: "Letters and Social Aims, 1876"
+  },
+  {
+    quote: "Words are, of course, the most powerful drug used by mankind.",
+    author: "Rudyard Kipling",
+    source: "Speech, 1923"
+  },
+  {
+    quote: "The difference between the almost right word and the right word is the difference between lightning bug and lightning.",
+    author: "Mark Twain",
+    source: "Letter to George Bainton, 1888"
+  },
+  {
+    quote: "Rhetoric is the art of ruling the minds of men.",
+    author: "Plato",
+    source: "Phaedrus"
+  },
+  {
+    quote: "Memory is the treasury and guardian of all things.",
+    author: "Cicero",
+    source: "De Oratore"
+  },
+  {
+    quote: "All speech is vain and empty unless it be accompanied by action.",
+    author: "Demosthenes",
+    source: "Olynthiacs"
+  },
+  {
+    quote: "He who wishes to persuade should put his trust not in the right argument, but in the right word.",
+    author: "Joseph Conrad",
+    source: "A Personal Record, 1912"
+  },
+  {
+    quote: "To speak and to speak well are two things. A fool may talk, but a wise man speaks.",
+    author: "Ben Jonson",
+    source: "Timber, 1640"
+  },
+  {
+    quote: "Read over your compositions, and wherever you meet with a passage which you think is particularly fine, strike it out.",
+    author: "Samuel Johnson",
+    source: "Boswell's Life of Johnson"
+  },
+  {
+    quote: "One ought to speak not merely to be understood, but so that one cannot possibly be misunderstood.",
+    author: "Quintilian",
+    source: "Institutio Oratoria, Book VIII"
   }
 ];
 
