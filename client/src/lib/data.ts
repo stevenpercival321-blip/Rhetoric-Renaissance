@@ -416,7 +416,8 @@ export const figures: Figure[] = [
       { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Winston Churchill, 1940" },
       { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" },
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
-      { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" }
+      { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" },
+      { text: "We are responsible for each other. And I tell you, the time will soon come when...if men will not learn that lesson...", source: "An Inspector Calls, Act 3" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -691,7 +692,9 @@ export const figures: Figure[] = [
       { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
       { text: "You either die a hero, or you live long enough to see yourself become the villain.", source: "Harvey Dent, The Dark Knight (2008)" },
       { text: "In this world nothing can be said to be certain, except death and taxes.", source: "Benjamin Franklin (quoted in modern discourse)" },
-      { text: "When they go low, we go high.", source: "Michelle Obama, Democratic National Convention (2016)" }
+      { text: "When they go low, we go high.", source: "Michelle Obama, Democratic National Convention (2016)" },
+      { text: "Fair is foul, and foul is fair", source: "Macbeth, Act 1, Scene 1" },
+      { text: "All animals are equal, but some animals are more equal than others", source: "Animal Farm, Chapter 10" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -1065,7 +1068,8 @@ export const figures: Figure[] = [
       { text: "Location, location, location.", source: "Real Estate Maxim (Modern Usage)" },
       { text: "Government of the people, by the people, for the people.", source: "Abraham Lincoln, Gettysburg Address (1863, widely quoted modern)" },
       { text: "Blood, toil, tears, sweat.", source: "Winston Churchill, First Speech as Prime Minister (1940)" },
-      { text: "Duty. Honor. Country.", source: "Douglas MacArthur, West Point Address (1962)" }
+      { text: "Duty. Honor. Country.", source: "Douglas MacArthur, West Point Address (1962)" },
+      { text: "Vaulting ambition, which o'erleaps itself", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -2472,7 +2476,8 @@ export const figures: Figure[] = [
       { text: "Who would fardels bear, To grunt and sweat under a weary life?", source: "Hamlet, Act 3, Scene 1" },
       { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" },
       { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" },
-      { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" }
+      { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" },
+      { text: "What is a man, if his chief good and market of his time be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -2941,7 +2946,9 @@ export const figures: Figure[] = [
       { text: "I loved Ophelia: forty thousand brothers Could not, with all their quantity of love, Make up my sum.", source: "Hamlet, Act 5, Scene 1" },
       { text: "All the perfumes of Arabia will not sweeten this little hand.", source: "Macbeth, Act 5, Scene 1" },
       { text: "Not all the water in the rough rude sea Can wash the balm off from an anointed king.", source: "Richard II, Act 3, Scene 2" },
-      { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" }
+      { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" },
+      { text: "Will all great Neptune's ocean wash this blood clean from my hand?", source: "Macbeth, Act 2, Scene 2" },
+      { text: "I'll love you till China and Africa meet", source: "W.H. Auden, As I Walked Out One Evening" }
     ],
     category: "Pathos",
     difficulty: "Apprentice",
@@ -3414,7 +3421,9 @@ export const figures: Figure[] = [
       { text: "Life's but a walking shadow, a poor player.", source: "Macbeth, Act 5, Scene 5" },
       { text: "Juliet is the sun.", source: "Romeo and Juliet, Act 2, Scene 2" },
       { text: "The Lord is my shepherd.", source: "Psalm 23:1 (KJV)" },
-      { text: "Hope is the thing with feathers.", source: "Emily Dickinson" }
+      { text: "Hope is the thing with feathers.", source: "Emily Dickinson" },
+      { text: "Look like the innocent flower, But be the serpent under't", source: "Macbeth, Act 1, Scene 5" },
+      { text: "These violent delights have violent ends", source: "Romeo and Juliet, Act 2, Scene 6" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3751,7 +3760,8 @@ export const figures: Figure[] = [
       { text: "Hark, hark! the lark at heaven's gate sings.", source: "Cymbeline, Act 2, Scene 3" },
       { text: "The murmuring surge, That on the unnumber'd idle pebbles chafes.", source: "King Lear, Act 4, Scene 6" },
       { text: "The buzzing night-flies bite him.", source: "Antony and Cleopatra, Act 3, Scene 13" },
-      { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" }
+      { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" },
+      { text: "The shard-borne beetle with his drowsy hums", source: "Macbeth, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3802,7 +3812,8 @@ export const figures: Figure[] = [
       { text: "O heavy lightness! serious vanity!", source: "Romeo and Juliet, Act 1, Scene 1" },
       { text: "Feather of lead, bright smoke, cold fire, sick health!", source: "Romeo and Juliet, Act 1, Scene 1" },
       { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
-      { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" }
+      { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" },
+      { text: "O loving hate! O heavy lightness!", source: "Romeo and Juliet, Act 1, Scene 1" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -4799,7 +4810,9 @@ export const figures: Figure[] = [
       { text: "As flies to wanton boys are we to the gods.", source: "King Lear, Act 4, Scene 1" },
       { text: "Death lies on her like an untimely frost upon the sweetest flower of all the field.", source: "Romeo and Juliet, Act 4, Scene 5" },
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
-      { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" }
+      { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" },
+      { text: "Is this a dagger which I see before me...Art thou not, fatal vision, sensible to feeling as to sight?", source: "Macbeth, Act 2, Scene 1" },
+      { text: "Like a bright exhalation in the evening", source: "Henry VIII, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -5038,7 +5051,8 @@ export const figures: Figure[] = [
       { text: "All hands on deck (hands for sailors).", source: "Nautical Usage" },
       { text: "Give us this day our daily bread (bread for food).", source: "Matthew 6:11 (KJV)" },
       { text: "The crown will find an heir (crown for monarchy).", source: "Renaissance Drama" },
-      { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" }
+      { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" },
+      { text: "Lend me your ears", source: "Julius Caesar, Act 3, Scene 2" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -5274,7 +5288,8 @@ export const figures: Figure[] = [
       { text: "Life, liberty, and the pursuit of happiness.", source: "Declaration of Independence" },
       { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
       { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
-      { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" }
+      { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
+      { text: "If we are all responsible for everything we do, then we are all responsible for her death, Sheila and you and I", source: "An Inspector Calls, Act 3" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
