@@ -418,7 +418,8 @@ export const figures: Figure[] = [
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
       { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" },
       { text: "We are responsible for each other. And I tell you, the time will soon come when...if men will not learn that lesson...", source: "An Inspector Calls, Act 3" },
-      { text: "I will honour Christmas in my heart, and try to keep it all the year. I will live in the Past, the Present, and the Future.", source: "A Christmas Carol, Stave 4" }
+      { text: "I will honour Christmas in my heart, and try to keep it all the year. I will live in the Past, the Present, and the Future.", source: "A Christmas Carol, Stave 4" },
+      { text: "In every cry of every Man, In every Infant's cry of fear, In every voice, in every ban", source: "Blake, London" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -1415,7 +1416,8 @@ export const figures: Figure[] = [
       { text: "It's not the size of the dog in the fight, it's the size of the fight in the dog.", source: "Mark Twain (popularized 1950s-present)" },
       { text: "When the going gets tough, the tough get going.", source: "Joseph P. Kennedy (popularized 1960s)" },
       { text: "You forget what you want to remember, and you remember what you want to forget.", source: "Cormac McCarthy, The Road (2006)" },
-      { text: "In America, you can always find a party. In Soviet Russia, party always finds you.", source: "Yakov Smirnoff, Comedy Routine (1980s)" }
+      { text: "In America, you can always find a party. In Soviet Russia, party always finds you.", source: "Yakov Smirnoff, Comedy Routine (1980s)" },
+      { text: "She loved me for the dangers I had passed, And I loved her that she did pity them", source: "Othello, Act 1, Scene 3" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -2558,7 +2560,8 @@ export const figures: Figure[] = [
       { text: "She is in the family way (for pregnant).", source: "Victorian Usage" },
       { text: "He fell asleep in the Lord (for died).", source: "Biblical Euphemism" },
       { text: "Pushing up daisies (for dead and buried).", source: "Colloquial Expression" },
-      { text: "He passed away (for died).", source: "Common Usage" }
+      { text: "He passed away (for died).", source: "Common Usage" },
+      { text: "Particicution", source: "The Handmaid's Tale (euphemism for group execution)" }
     ],
     category: "Ethos",
     difficulty: "Apprentice",
@@ -2952,7 +2955,8 @@ export const figures: Figure[] = [
       { text: "Will all great Neptune's ocean wash this blood clean from my hand?", source: "Macbeth, Act 2, Scene 2" },
       { text: "I'll love you till China and Africa meet", source: "W.H. Auden, As I Walked Out One Evening" },
       { text: "Old Marley was as dead as a door-nail", source: "A Christmas Carol, Stave 1" },
-      { text: "If he be Mr Hyde, I shall be Mr Seek", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" }
+      { text: "If he be Mr Hyde, I shall be Mr Seek", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" },
+      { text: "I am a man more sinned against than sinning", source: "King Lear, Act 3, Scene 2" }
     ],
     category: "Pathos",
     difficulty: "Apprentice",
@@ -3163,7 +3167,8 @@ export const figures: Figure[] = [
       { text: "Yet Brutus says he was ambitious; And Brutus is an honourable man.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "I am not bound to please thee with my answers.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "O wonderful son, that can so astonish a mother!", source: "Hamlet, Act 3, Scene 2" },
-      { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" }
+      { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" },
+      { text: "Honest Iago", source: "Othello (Dramatic Irony - Iago is anything but honest)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3219,7 +3224,8 @@ export const figures: Figure[] = [
       { text: "He is no fool who gives what he cannot keep to gain what he cannot lose.", source: "Jim Elliot" },
       { text: "I was not born yesterday.", source: "Common Expression" },
       { text: "It is no small thing to cross the ocean.", source: "Classical Rhetoric" },
-      { text: "Not bad, not bad at all.", source: "Common Understatement" }
+      { text: "Not bad, not bad at all.", source: "Common Understatement" },
+      { text: "We were not each other's, anymore. Instead, I was his", source: "The Handmaid's Tale, Chapter 14" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -3429,7 +3435,9 @@ export const figures: Figure[] = [
       { text: "Look like the innocent flower, But be the serpent under't", source: "Macbeth, Act 1, Scene 5" },
       { text: "These violent delights have violent ends", source: "Romeo and Juliet, Act 2, Scene 6" },
       { text: "The cold within him froze his old features", source: "A Christmas Carol, Stave 1" },
-      { text: "Satan's signature upon a face", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1" }
+      { text: "Satan's signature upon a face", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1" },
+      { text: "O, beware, my lord, of jealousy; It is the green-eyed monster which doth mock the meat it feeds on", source: "Othello, Act 3, Scene 3" },
+      { text: "So we beat on, boats against the current, borne back ceaselessly into the past", source: "The Great Gatsby, Final line" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3820,7 +3828,8 @@ export const figures: Figure[] = [
       { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
       { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" },
       { text: "O loving hate! O heavy lightness!", source: "Romeo and Juliet, Act 1, Scene 1" },
-      { text: "Disgustful curiosity", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" }
+      { text: "Disgustful curiosity", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" },
+      { text: "Cold pastoral", source: "Keats, Ode on a Grecian Urn" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -3926,7 +3935,8 @@ export const figures: Figure[] = [
       { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
       { text: "The first shall be last; and the last shall be first.", source: "Matthew 19:30 (KJV)" },
       { text: "What a strange drowsiness possesses them! Methinks I am too savage.", source: "The Tempest, Act 3, Scene 3" },
-      { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" }
+      { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" },
+      { text: "I am bound upon a wheel of fire", source: "King Lear, Act 4, Scene 7" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -4555,7 +4565,8 @@ export const figures: Figure[] = [
       { text: "Death speaks: 'I will come for all men.'", source: "Medieval Drama" },
       { text: "What would Rome say if she could see us now?", source: "Cicero, Philippics" },
       { text: "Let Wisdom speak her ancient truths.", source: "Proverbs 8:1 (KJV)" },
-      { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" }
+      { text: "Methinks I hear the voice of Virtue crying.", source: "Renaissance Allegory" },
+      { text: "Season of mists and mellow fruitfulness, Close bosom-friend of the maturing sun", source: "Keats, To Autumn" }
     ],
     category: "Pathos",
     difficulty: "Master",
@@ -4822,7 +4833,8 @@ export const figures: Figure[] = [
       { text: "Like a bright exhalation in the evening", source: "Henry VIII, Act 3, Scene 2" },
       { text: "Hard and sharp as flint", source: "A Christmas Carol, Stave 1" },
       { text: "Solitary as an oyster", source: "A Christmas Carol, Stave 1" },
-      { text: "Like a district of some city in a nightmare", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 4" }
+      { text: "Like a district of some city in a nightmare", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 4" },
+      { text: "In my younger and more vulnerable years my father gave me some advice... 'reserving judgments is a matter of infinite hope'", source: "The Great Gatsby, Chapter 1" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -5062,7 +5074,8 @@ export const figures: Figure[] = [
       { text: "Give us this day our daily bread (bread for food).", source: "Matthew 6:11 (KJV)" },
       { text: "The crown will find an heir (crown for monarchy).", source: "Renaissance Drama" },
       { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" },
-      { text: "Lend me your ears", source: "Julius Caesar, Act 3, Scene 2" }
+      { text: "Lend me your ears", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "The eyes of Doctor T.J. Eckleburg", source: "The Great Gatsby (eyes representing God/morality)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
