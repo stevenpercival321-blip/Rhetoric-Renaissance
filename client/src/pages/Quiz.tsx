@@ -160,9 +160,11 @@ export default function Quiz() {
       return;
     }
     
-    // Increment guest usage immediately (logged-in users tracked via quiz results)
-    if (isGuest && !isPremium) {
-      incrementGuestDailyUsage();
+    // Increment usage immediately for ALL free users to prevent abandonment bypass
+    if (!isPremium) {
+      if (isGuest) {
+        incrementGuestDailyUsage();
+      }
       setDailyQuizCount(prev => prev + 1);
     }
     
@@ -365,10 +367,7 @@ export default function Quiz() {
           opponentScore: gameMode === "battle" ? opponentScore : null,
           opponentName: gameMode === "battle" ? opponentName : null,
         });
-        // Increment local count for logged-in free users (database tracks via quiz_results)
-        if (!isPremium) {
-          setDailyQuizCount(prev => prev + 1);
-        }
+        // Note: daily count already incremented on quiz start to prevent abandonment bypass
       } else {
         saveGuestQuizResult({
           gameMode,
