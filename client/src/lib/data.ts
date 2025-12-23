@@ -595,7 +595,6 @@ export const figures: Figure[] = [
     exampleSource: "Richard II, Act 5, Scene 5",
     additionalExamples: [
       { text: "Fair is foul, and foul is fair.", source: "Macbeth, Act 1, Scene 1" },
-      { text: "We must all hang together, or most assuredly we shall all hang separately.", source: "Benjamin Franklin" },
       { text: "In the end, it's not the years in your life that count. It's the life in your years.", source: "Classical Rhetoric" },
       { text: "Pleasure's a sin, and sometimes sin's a pleasure.", source: "Byron, Don Juan" },
       { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
