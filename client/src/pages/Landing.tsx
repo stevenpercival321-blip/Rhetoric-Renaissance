@@ -6,6 +6,7 @@ import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { useState } from "react";
+import { useSEO } from "@/hooks/useSEO";
 
 function InviteFriendSection() {
   const [copied, setCopied] = useState(false);
@@ -81,8 +82,38 @@ function InviteFriendSection() {
   );
 }
 
+const landingStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wit and Word - The Garden of Eloquence",
+  "description": "Master 200+ rhetorical devices for GCSE and A-Level English. Interactive quizzes with examples from Shakespeare and set texts.",
+  "url": "https://www.witandword.co.uk",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP",
+    "description": "Free access to 49 Apprentice-level rhetorical figures"
+  },
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student",
+    "audienceType": "GCSE and A-Level English students"
+  },
+  "educationalLevel": ["GCSE", "A-Level"],
+  "inLanguage": "en-GB"
+};
+
 export default function Landing() {
   const { user, enterGuestMode } = useAuth();
+  
+  useSEO({
+    title: "The Garden of Eloquence - GCSE & A-Level English Rhetoric Revision",
+    description: "Master 200+ rhetorical devices for GCSE and A-Level English. Interactive quizzes aligned with AQA, Edexcel, OCR specifications. Examples from Shakespeare, Macbeth, and set texts. Free for students.",
+    canonicalUrl: "https://www.witandword.co.uk",
+    structuredData: landingStructuredData,
+  });
 
   const handleGuestMode = () => {
     enterGuestMode();

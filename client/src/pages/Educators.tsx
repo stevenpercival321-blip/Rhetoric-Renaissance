@@ -64,11 +64,51 @@ const examBoards = [
   },
 ];
 
+const educatorStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Wit and Word",
+  "description": "Curriculum-aligned rhetorical training for GCSE and A-Level English Language & Literature",
+  "url": "https://www.witandword.co.uk",
+  "sameAs": ["https://www.witandword.co.uk/educators"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Rhetorical Figures Curriculum",
+    "itemListElement": [
+      {
+        "@type": "Course",
+        "name": "GCSE Core Rhetorical Devices",
+        "description": "Foundation-level rhetorical figures including metaphor, simile, personification, and alliteration - aligned with AQA, Edexcel, and OCR GCSE English specifications",
+        "provider": { "@type": "Organization", "name": "Wit and Word" },
+        "educationalLevel": "GCSE",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Course", 
+        "name": "GCSE Higher Rhetorical Devices",
+        "description": "Advanced GCSE figures including antithesis, synecdoche, and semantic fields - targeting Grade 7-9 achievement",
+        "provider": { "@type": "Organization", "name": "Wit and Word" },
+        "educationalLevel": "GCSE Higher",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Course",
+        "name": "A-Level Rhetorical Analysis",
+        "description": "University-level rhetorical figures including chiasmus, zeugma, and metonymy for A-Level English Language and Literature",
+        "provider": { "@type": "Organization", "name": "Wit and Word" },
+        "educationalLevel": "A-Level",
+        "inLanguage": "en-GB"
+      }
+    ]
+  }
+};
+
 export default function Educators() {
   useSEO({
-    title: "For Educators - Curriculum-Aligned Rhetoric Teaching | Wit and Word",
-    description: "Wit and Word aligns with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Teach 190+ rhetorical figures with our gamified learning platform designed for UK schools.",
+    title: "For Educators - GCSE & A-Level English Rhetoric Resources",
+    description: "Curriculum-aligned rhetorical training for UK schools. Covers 200+ figures aligned with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Free teacher resources and school licensing available.",
     canonicalUrl: "https://www.witandword.co.uk/educators",
+    structuredData: educatorStructuredData,
   });
 
   return (
