@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
 import { playCelebrationSound, unlockAudio } from "@/lib/sounds";
@@ -23,6 +23,7 @@ import ExpertTip from "@/components/ExpertTip";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
+type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 const FREE_MAX_QUESTIONS = 10;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
@@ -39,6 +40,7 @@ export default function Quiz() {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameMode, setGameMode] = useState<GameMode>("solo");
   const [difficulty, setDifficulty] = useState<Difficulty>("All");
+  const [examLevelFilter, setExamLevelFilter] = useState<ExamLevelFilter>("All");
   const [questionCount, setQuestionCount] = useState(10);
   const [isMatchmaking, setIsMatchmaking] = useState(false);
 
@@ -115,6 +117,15 @@ export default function Quiz() {
       pool = figures.filter(f => f.difficulty === "Apprentice");
     } else if (difficulty !== "All") {
       pool = figures.filter(f => f.difficulty === difficulty);
+    }
+    
+    // Filter by exam level
+    if (examLevelFilter !== "All") {
+      if (examLevelFilter === "GCSE") {
+        pool = pool.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher");
+      } else if (examLevelFilter === "A-Level") {
+        pool = pool.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher" || f.examLevel === "A-Level");
+      }
     }
     
     // Free users limited to FREE_MAX_QUESTIONS
@@ -387,6 +398,33 @@ export default function Quiz() {
                     <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to unlock Scholar & Master difficulties
                   </p>
                 )}
+            </div>
+
+            <div className="space-y-4">
+                <Label className="text-lg font-serif flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-primary" />
+                  Exam Focus
+                </Label>
+                <div className="flex flex-wrap gap-2">
+                    {(["All", "GCSE", "A-Level"] as ExamLevelFilter[]).map((level) => (
+                        <Button
+                            key={level}
+                            variant={examLevelFilter === level ? "default" : "outline"}
+                            onClick={() => setExamLevelFilter(level)}
+                            className={cn("font-serif min-w-[100px]")}
+                            data-testid={`button-exam-${level.toLowerCase()}`}
+                        >
+                            {level === "GCSE" && <span className="w-2 h-2 rounded-full bg-green-500 mr-2" />}
+                            {level === "A-Level" && <span className="w-2 h-2 rounded-full bg-purple-500 mr-2" />}
+                            {level === "All" ? "All Figures" : level}
+                        </Button>
+                    ))}
+                </div>
+                <p className="text-sm text-muted-foreground font-serif">
+                  {examLevelFilter === "GCSE" && "Focus on figures relevant to GCSE English Language (AQA, Edexcel, OCR)"}
+                  {examLevelFilter === "A-Level" && "Includes GCSE plus advanced A-Level rhetorical devices"}
+                  {examLevelFilter === "All" && "Practice with all 192+ rhetorical figures"}
+                </p>
             </div>
 
             <div className="space-y-4">
