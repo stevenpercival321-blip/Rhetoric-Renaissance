@@ -188,15 +188,24 @@ export default function Quiz() {
 
   const currentFigure = quizQuestions[currentQuestionIndex];
   
-  // Generate options
+  // Generate options - filter by exam level so wrong answers are also from the syllabus
   const options = React.useMemo(() => {
     if (!currentFigure) return [];
-    const others = figures
+    
+    // Get the pool of figures for wrong answers based on exam level
+    let optionsPool = figures;
+    if (examLevelFilter === "GCSE") {
+      optionsPool = figures.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher");
+    } else if (examLevelFilter === "A-Level") {
+      optionsPool = figures.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher" || f.examLevel === "A-Level");
+    }
+    
+    const others = optionsPool
       .filter(f => f.id !== currentFigure.id)
       .sort(() => 0.5 - Math.random())
       .slice(0, 3);
     return [currentFigure, ...others].sort(() => 0.5 - Math.random());
-  }, [currentFigure]);
+  }, [currentFigure, examLevelFilter]);
 
   // Opponent AI Logic (Mockup)
   useEffect(() => {
