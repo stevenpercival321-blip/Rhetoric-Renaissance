@@ -92,30 +92,31 @@ export default function Quiz() {
   // Fetch daily quiz usage on mount
   useEffect(() => {
     const fetchDailyUsage = async () => {
-      if (isPremium) {
-        setDailyLimitLoading(false);
-        return;
-      }
-      
-      if (isGuest) {
-        const usage = getGuestDailyUsage();
-        setDailyQuizCount(usage.count);
-        setDailyLimitLoading(false);
-        return;
-      }
-      
-      if (isAuthenticated) {
-        try {
+      try {
+        if (isPremium) {
+          return;
+        }
+        
+        // For guests or anonymous visitors, use localStorage
+        if (isGuest || !isAuthenticated) {
+          const usage = getGuestDailyUsage();
+          setDailyQuizCount(usage.count);
+          return;
+        }
+        
+        // For authenticated free users, fetch from API
+        if (isAuthenticated) {
           const response = await fetch('/api/quiz-usage/today', { credentials: 'include' });
           if (response.ok) {
             const data = await response.json();
             setDailyQuizCount(data.count);
           }
-        } catch (e) {
-          console.error("Error fetching quiz usage:", e);
         }
+      } catch (e) {
+        console.error("Error fetching quiz usage:", e);
+      } finally {
+        setDailyLimitLoading(false);
       }
-      setDailyLimitLoading(false);
     };
     
     fetchDailyUsage();
@@ -162,7 +163,8 @@ export default function Quiz() {
     
     // Increment usage immediately for ALL free users to prevent abandonment bypass
     if (!isPremium) {
-      if (isGuest) {
+      // Use localStorage for guests and anonymous visitors
+      if (isGuest || !isAuthenticated) {
         incrementGuestDailyUsage();
       }
       setDailyQuizCount(prev => prev + 1);
