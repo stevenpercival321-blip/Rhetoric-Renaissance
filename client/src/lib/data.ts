@@ -4791,6 +4791,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "semantic-field",
+    name: "Semantic Field",
+    pronunciation: "suh-man-tik feeld",
+    definition: "A group of words that share a common theme or area of meaning. Writers use semantic fields to create atmosphere, reinforce themes, or evoke particular ideas through the accumulation of related vocabulary. A text about war might use words like 'battle', 'conflict', 'struggle', 'fight', 'enemy' to build a cohesive semantic field.",
+    etymology: "Greek: semantikos (significant) + Old English: feld (open land)",
+    example: "Fair is foul, and foul is fair: Hover through the fog and filthy air.",
+    exampleSource: "Macbeth, Act 1, Scene 1 (semantic field of corruption/evil)",
+    additionalExamples: [
+      { text: "Is this a dagger which I see before me... the blade, the dudgeon gouts of blood... bloody business... the blood-bolter'd Banquo.", source: "Macbeth (semantic field of blood/violence throughout)" },
+      { text: "Light, brightness, sun, stars, shine, radiant, fair, beauty.", source: "Romeo and Juliet (semantic field of light associated with Juliet)" },
+      { text: "The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait.", source: "A Christmas Carol, Stave 1 (semantic field of cold)" },
+      { text: "Fire and brimstone... furnace... burning... Hell... flames.", source: "Religious rhetoric (semantic field of damnation)" },
+      { text: "Nature imagery: tree, roots, growth, blossom, wither, decay.", source: "Common literary analysis" },
+      { text: "The fog and filthy air... instruments of darkness... murky... midnight.", source: "Macbeth (semantic field of darkness/evil)" }
+    ],
+    category: "Rhetoric",
+    difficulty: "Scholar",
+    examLevel: "GCSE Higher",
+    primarySources: [
+      { author: "Ferdinand de Saussure", work: "Course in General Linguistics", year: "1916", note: "Foundational work on semantic relationships" },
+      { author: "John Lyons", work: "Semantics", year: "1977", note: "Modern treatment of lexical fields" }
+    ],
+    modernReferences: [
+      "Crystal, David. A Dictionary of Linguistics and Phonetics (6th ed., 2008)",
+      "Leech, Geoffrey. Semantics: The Study of Meaning (2nd ed., 1981)"
+    ]
+  },
+  {
     id: "sermocinatio",
     name: "Sermocinatio",
     pronunciation: "ser-moh-sin-ay-she-oh",
