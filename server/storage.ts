@@ -25,7 +25,7 @@ import {
   type InsertFigureExample,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, lte, or } from "drizzle-orm";
+import { eq, and, desc, lte, or, gte, count } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -39,6 +39,7 @@ export interface IStorage {
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
   getUserQuizResults(userId: string, limit?: number): Promise<QuizResult[]>;
+  getTodayQuizCount(userId: string): Promise<number>;
   
   // User progress operations
   updateUserProgress(progress: InsertUserProgress): Promise<UserProgress>;
@@ -192,6 +193,23 @@ export class DatabaseStorage implements IStorage {
       .where(eq(quizResults.userId, userId))
       .orderBy(desc(quizResults.completedAt))
       .limit(limit);
+  }
+
+  async getTodayQuizCount(userId: string): Promise<number> {
+    const todayStart = new Date();
+    todayStart.setUTCHours(0, 0, 0, 0);
+    
+    const result = await db
+      .select({ count: count() })
+      .from(quizResults)
+      .where(
+        and(
+          eq(quizResults.userId, userId),
+          gte(quizResults.completedAt, todayStart)
+        )
+      );
+    
+    return result[0]?.count ?? 0;
   }
 
   // User progress operations

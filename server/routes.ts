@@ -307,6 +307,20 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Daily quiz usage for free users
+  app.get('/api/quiz-usage/today', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const count = await storage.getTodayQuizCount(userId);
+      res.json({ count, limit: 5 });
+    } catch (error) {
+      console.error("Error fetching quiz usage:", error);
+      res.status(500).json({ message: "Failed to fetch quiz usage" });
+    }
+  });
+
   // User progress routes
   app.get('/api/progress', isAuthenticated, async (req: any, res) => {
     try {

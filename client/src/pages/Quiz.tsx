@@ -26,7 +26,29 @@ type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 const FREE_MAX_QUESTIONS = 10;
+const FREE_DAILY_QUIZ_LIMIT = 5;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
+const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
+
+function getGuestDailyUsage(): { date: string; count: number } {
+  try {
+    const stored = localStorage.getItem(GUEST_QUIZ_STORAGE_KEY);
+    if (stored) {
+      const data = JSON.parse(stored);
+      const today = new Date().toISOString().split('T')[0];
+      if (data.date === today) {
+        return data;
+      }
+    }
+  } catch (e) {}
+  return { date: new Date().toISOString().split('T')[0], count: 0 };
+}
+
+function incrementGuestDailyUsage(): void {
+  const usage = getGuestDailyUsage();
+  usage.count += 1;
+  localStorage.setItem(GUEST_QUIZ_STORAGE_KEY, JSON.stringify(usage));
+}
 
 export default function Quiz() {
   const { isAuthenticated, isPremium, isGuest, user } = useAuth();
@@ -60,8 +82,48 @@ export default function Quiz() {
   // Settings
   const [showExplanations, setShowExplanations] = useState(true);
   
+  // Daily quiz limit tracking for free users
+  const [dailyQuizCount, setDailyQuizCount] = useState(0);
+  const [dailyLimitLoading, setDailyLimitLoading] = useState(true);
+  
   // Track randomly selected examples for each question
   const [selectedExamples, setSelectedExamples] = useState<{text: string, source: string}[]>([]);
+  
+  // Fetch daily quiz usage on mount
+  useEffect(() => {
+    const fetchDailyUsage = async () => {
+      if (isPremium) {
+        setDailyLimitLoading(false);
+        return;
+      }
+      
+      if (isGuest) {
+        const usage = getGuestDailyUsage();
+        setDailyQuizCount(usage.count);
+        setDailyLimitLoading(false);
+        return;
+      }
+      
+      if (isAuthenticated) {
+        try {
+          const response = await fetch('/api/quiz-usage/today', { credentials: 'include' });
+          if (response.ok) {
+            const data = await response.json();
+            setDailyQuizCount(data.count);
+          }
+        } catch (e) {
+          console.error("Error fetching quiz usage:", e);
+        }
+      }
+      setDailyLimitLoading(false);
+    };
+    
+    fetchDailyUsage();
+  }, [isPremium, isGuest, isAuthenticated]);
+  
+  // Check if daily limit reached
+  const dailyLimitReached = !isPremium && dailyQuizCount >= FREE_DAILY_QUIZ_LIMIT;
+  const remainingQuizzes = FREE_DAILY_QUIZ_LIMIT - dailyQuizCount;
   
   // Get figures that are due for review (only for authenticated users)
   const dueFigureIds = useMemo(() => {
@@ -92,6 +154,18 @@ export default function Quiz() {
 
   // Initialize Quiz
   const startQuiz = () => {
+    // Check daily limit for free users
+    if (!isPremium && dailyLimitReached) {
+      trackEvent('quiz_limit_blocked', 'Quiz', 'daily_limit');
+      return;
+    }
+    
+    // Increment guest usage immediately (logged-in users tracked via quiz results)
+    if (isGuest && !isPremium) {
+      incrementGuestDailyUsage();
+      setDailyQuizCount(prev => prev + 1);
+    }
+    
     unlockAudio(); // Unlock audio on iOS before quiz starts
     trackEvent('quiz_start', 'Quiz', `${gameMode}-${difficulty}`, questionCount);
     if (gameMode === "battle") {
@@ -291,6 +365,10 @@ export default function Quiz() {
           opponentScore: gameMode === "battle" ? opponentScore : null,
           opponentName: gameMode === "battle" ? opponentName : null,
         });
+        // Increment local count for logged-in free users (database tracks via quiz_results)
+        if (!isPremium) {
+          setDailyQuizCount(prev => prev + 1);
+        }
       } else {
         saveGuestQuizResult({
           gameMode,
@@ -473,8 +551,45 @@ export default function Quiz() {
                 />
             </div>
 
-            <Button size="lg" className="w-full text-lg font-serif h-12" onClick={startQuiz}>
-                Commence Challenge
+            {!isPremium && !dailyLimitLoading && (
+              <div className={cn(
+                "p-4 rounded-lg border text-center",
+                dailyLimitReached 
+                  ? "bg-red-50 border-red-200" 
+                  : "bg-amber-50 border-amber-200"
+              )}>
+                {dailyLimitReached ? (
+                  <>
+                    <p className="font-serif text-red-800 font-medium mb-2">
+                      Daily quiz limit reached
+                    </p>
+                    <p className="text-sm text-red-700 font-serif mb-3">
+                      You've used all {FREE_DAILY_QUIZ_LIMIT} free quizzes for today. Come back tomorrow or upgrade for unlimited access.
+                    </p>
+                    <Link href="/upgrade">
+                      <Button className="font-serif bg-primary hover:bg-primary/90" data-testid="button-upgrade-limit">
+                        <Crown className="w-4 h-4 mr-2" />
+                        Upgrade for Unlimited Quizzes
+                      </Button>
+                    </Link>
+                  </>
+                ) : (
+                  <p className="text-sm text-amber-800 font-serif">
+                    <span className="font-medium">{remainingQuizzes} of {FREE_DAILY_QUIZ_LIMIT}</span> free quizzes remaining today. 
+                    <Link href="/upgrade" className="underline hover:no-underline ml-1">Upgrade</Link> for unlimited.
+                  </p>
+                )}
+              </div>
+            )}
+
+            <Button 
+              size="lg" 
+              className="w-full text-lg font-serif h-12" 
+              onClick={startQuiz}
+              disabled={dailyLimitReached || dailyLimitLoading}
+              data-testid="button-start-quiz"
+            >
+                {dailyLimitReached ? "Daily Limit Reached" : "Commence Challenge"}
             </Button>
         </Card>
       </div>
