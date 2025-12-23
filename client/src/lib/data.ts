@@ -5337,10 +5337,10 @@ export const figures: Figure[] = [
     additionalExamples: [
       { text: "Life, liberty, and the pursuit of happiness.", source: "Declaration of Independence" },
       { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
-      { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
       { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "Oh! But he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!", source: "A Christmas Carol, Stave 1" }
+      { text: "Tell me and I forget. Teach me and I remember. Involve me and I learn.", source: "Benjamin Franklin" },
+      { text: "Never in the field of human conflict was so much owed by so many to so few.", source: "Winston Churchill, 1940" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
