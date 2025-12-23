@@ -417,7 +417,8 @@ export const figures: Figure[] = [
       { text: "I have a dream that one day... I have a dream that my four little children...", source: "Martin Luther King Jr., 1963" },
       { text: "Blessed are the poor in spirit... Blessed are they that mourn... Blessed are the meek.", source: "Matthew 5:3-5 (KJV)" },
       { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" },
-      { text: "We are responsible for each other. And I tell you, the time will soon come when...if men will not learn that lesson...", source: "An Inspector Calls, Act 3" }
+      { text: "We are responsible for each other. And I tell you, the time will soon come when...if men will not learn that lesson...", source: "An Inspector Calls, Act 3" },
+      { text: "I will honour Christmas in my heart, and try to keep it all the year. I will live in the Past, the Present, and the Future.", source: "A Christmas Carol, Stave 4" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -694,7 +695,8 @@ export const figures: Figure[] = [
       { text: "In this world nothing can be said to be certain, except death and taxes.", source: "Benjamin Franklin (quoted in modern discourse)" },
       { text: "When they go low, we go high.", source: "Michelle Obama, Democratic National Convention (2016)" },
       { text: "Fair is foul, and foul is fair", source: "Macbeth, Act 1, Scene 1" },
-      { text: "All animals are equal, but some animals are more equal than others", source: "Animal Farm, Chapter 10" }
+      { text: "All animals are equal, but some animals are more equal than others", source: "Animal Farm, Chapter 10" },
+      { text: "I learned to recognise the thorough and primitive duality of man", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 10" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -2948,7 +2950,9 @@ export const figures: Figure[] = [
       { text: "Not all the water in the rough rude sea Can wash the balm off from an anointed king.", source: "Richard II, Act 3, Scene 2" },
       { text: "A thousand ships were launched for Helen's face.", source: "Doctor Faustus, Marlowe" },
       { text: "Will all great Neptune's ocean wash this blood clean from my hand?", source: "Macbeth, Act 2, Scene 2" },
-      { text: "I'll love you till China and Africa meet", source: "W.H. Auden, As I Walked Out One Evening" }
+      { text: "I'll love you till China and Africa meet", source: "W.H. Auden, As I Walked Out One Evening" },
+      { text: "Old Marley was as dead as a door-nail", source: "A Christmas Carol, Stave 1" },
+      { text: "If he be Mr Hyde, I shall be Mr Seek", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" }
     ],
     category: "Pathos",
     difficulty: "Apprentice",
@@ -3423,7 +3427,9 @@ export const figures: Figure[] = [
       { text: "The Lord is my shepherd.", source: "Psalm 23:1 (KJV)" },
       { text: "Hope is the thing with feathers.", source: "Emily Dickinson" },
       { text: "Look like the innocent flower, But be the serpent under't", source: "Macbeth, Act 1, Scene 5" },
-      { text: "These violent delights have violent ends", source: "Romeo and Juliet, Act 2, Scene 6" }
+      { text: "These violent delights have violent ends", source: "Romeo and Juliet, Act 2, Scene 6" },
+      { text: "The cold within him froze his old features", source: "A Christmas Carol, Stave 1" },
+      { text: "Satan's signature upon a face", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3813,7 +3819,8 @@ export const figures: Figure[] = [
       { text: "Feather of lead, bright smoke, cold fire, sick health!", source: "Romeo and Juliet, Act 1, Scene 1" },
       { text: "I must be cruel, only to be kind.", source: "Hamlet, Act 3, Scene 4" },
       { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" },
-      { text: "O loving hate! O heavy lightness!", source: "Romeo and Juliet, Act 1, Scene 1" }
+      { text: "O loving hate! O heavy lightness!", source: "Romeo and Juliet, Act 1, Scene 1" },
+      { text: "Disgustful curiosity", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" }
     ],
     category: "Logic",
     difficulty: "Scholar",
@@ -4812,7 +4819,10 @@ export const figures: Figure[] = [
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" },
       { text: "Is this a dagger which I see before me...Art thou not, fatal vision, sensible to feeling as to sight?", source: "Macbeth, Act 2, Scene 1" },
-      { text: "Like a bright exhalation in the evening", source: "Henry VIII, Act 3, Scene 2" }
+      { text: "Like a bright exhalation in the evening", source: "Henry VIII, Act 3, Scene 2" },
+      { text: "Hard and sharp as flint", source: "A Christmas Carol, Stave 1" },
+      { text: "Solitary as an oyster", source: "A Christmas Carol, Stave 1" },
+      { text: "Like a district of some city in a nightmare", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 4" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -5289,7 +5299,8 @@ export const figures: Figure[] = [
       { text: "Government of the people, by the people, for the people.", source: "Lincoln, Gettysburg Address" },
       { text: "Blood, toil, tears, and sweat.", source: "Winston Churchill" },
       { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
-      { text: "If we are all responsible for everything we do, then we are all responsible for her death, Sheila and you and I", source: "An Inspector Calls, Act 3" }
+      { text: "If we are all responsible for everything we do, then we are all responsible for her death, Sheila and you and I", source: "An Inspector Calls, Act 3" },
+      { text: "Oh! But he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!", source: "A Christmas Carol, Stave 1" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
