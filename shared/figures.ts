@@ -2646,9 +2646,9 @@ export const figures: Figure[] = [
     example: "He is not miserly, he is prudent.",
     exampleSource: "Generic Example",
     additionalExamples: [
-      { text: "This was the noblest Roman of them all.", source: "Julius Caesar, Act 5, Scene 5" },
+      { text: "She's not stubborn, she's principled.", source: "Classical Rhetoric" },
       { text: "He's not cowardly, but merely cautious.", source: "Classical Rhetoric" },
-      { text: "Call you that backing of your friends? A plague upon such backing!", source: "Henry IV Part 1, Act 2, Scene 4" },
+      { text: "They weren't rebels, they were freedom fighters.", source: "Political Rhetoric" },
       { text: "Not cruelty, but justice moves my hand.", source: "Renaissance Tragedy" }
     ],
     category: "Ethos",
