@@ -33,6 +33,7 @@ export default function Navigation() {
     { href: "/history", label: "History", icon: History },
     { href: "/figures", label: "The Garden", icon: Scroll },
     { href: "/glossary", label: "Glossary", icon: BookOpen },
+    { href: "/students", label: "For Students", icon: GraduationCap },
     { href: "/educators", label: "For Educators", icon: School },
   ];
 
