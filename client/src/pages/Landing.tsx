@@ -86,7 +86,7 @@ const landingStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Wit and Word - The Garden of Eloquence",
-  "description": "Master 200+ rhetorical devices for GCSE and A-Level English. Interactive quizzes with examples from Shakespeare and set texts.",
+  "description": "Master 190+ rhetorical devices for GCSE and A-Level English. Interactive quizzes with examples from Shakespeare and set texts.",
   "url": "https://www.witandword.co.uk",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
@@ -110,7 +110,7 @@ export default function Landing() {
   
   useSEO({
     title: "The Garden of Eloquence - GCSE & A-Level English Rhetoric Revision",
-    description: "Master 200+ rhetorical devices for GCSE and A-Level English. Interactive quizzes aligned with AQA, Edexcel, OCR specifications. Examples from Shakespeare, Macbeth, and set texts. Free for students.",
+    description: "Master 190+ rhetorical devices for GCSE and A-Level English. Interactive quizzes aligned with AQA, Edexcel, OCR specifications. Examples from Shakespeare, Macbeth, and set texts. Free for students.",
     canonicalUrl: "https://www.witandword.co.uk",
     structuredData: landingStructuredData,
   });

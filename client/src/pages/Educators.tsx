@@ -106,7 +106,7 @@ const educatorStructuredData = {
 export default function Educators() {
   useSEO({
     title: "For Educators - GCSE & A-Level English Rhetoric Resources",
-    description: "Curriculum-aligned rhetorical training for UK schools. Covers 200+ figures aligned with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Free teacher resources and school licensing available.",
+    description: "Curriculum-aligned rhetorical training for UK schools. Covers 190+ figures aligned with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Free teacher resources and school licensing available.",
     canonicalUrl: "https://www.witandword.co.uk/educators",
     structuredData: educatorStructuredData,
   });

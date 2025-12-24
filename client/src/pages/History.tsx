@@ -192,7 +192,7 @@ export default function History() {
           </p>
           <p>
             One such textbook was <strong>Henry Peacham's <em>The Garden of Eloquence</em></strong>, 
-            first published in 1577. Peacham systematically catalogued nearly 200 rhetorical figures, 
+            first published in 1577. Peacham systematically catalogued nearly 190 rhetorical figures, 
             providing definitions, examples, and guidance on their use. This "garden" of linguistic 
             flowers offered Tudor students a comprehensive toolkit for eloquent expression.
           </p>
