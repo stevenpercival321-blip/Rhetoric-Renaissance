@@ -944,7 +944,6 @@ export const figures: Figure[] = [
       { text: "The red pestilence strike all trades in Rome!", source: "Coriolanus, Act 4, Scene 1" },
       { text: "Cursed be the hand that made these fatal holes!", source: "Richard III, Act 1, Scene 2" },
       { text: "Let thy spiders, that suck up thy venom, And heavy-gaited toads lie in their way.", source: "Richard II, Act 3, Scene 2" },
-      { text: "May the Force be with you... always.", source: "Obi-Wan Kenobi, Star Wars (1977)" },
       { text: "I hope your conscience is eating you alive.", source: "Common Modern Expression (1950s-present)" },
       { text: "A curse on both your houses!", source: "Modern adaptation of Shakespeare, common usage" },
       { text: "May you live in interesting times.", source: "Purported Chinese Curse, popularized in Western culture (1950s-present)" },
