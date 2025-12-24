@@ -70,8 +70,10 @@ async function initStripe() {
 }
 
 (async () => {
-  // Initialize Stripe first
-  await initStripe();
+  // Health check endpoint - responds immediately before any other setup
+  app.get('/health', (_req, res) => {
+    res.status(200).json({ status: 'ok', timestamp: Date.now() });
+  });
 
   // Register Stripe webhook route BEFORE express.json()
   app.post(
@@ -158,6 +160,8 @@ async function initStripe() {
   }
 
   const port = parseInt(process.env.PORT || "5000", 10);
+  
+  // Start listening FIRST, then run expensive background tasks
   httpServer.listen(
     {
       port,
@@ -167,8 +171,16 @@ async function initStripe() {
     () => {
       log(`serving on port ${port}`);
       
-      // Start the email reminder cron job
-      startReminderCron();
+      // Defer expensive startup operations to run AFTER server is ready
+      setTimeout(() => {
+        // Initialize Stripe in background (don't block server)
+        initStripe().catch(err => {
+          console.error('Stripe initialization error:', err);
+        });
+        
+        // Start the email reminder cron job
+        startReminderCron();
+      }, 100);
     },
   );
 })();
