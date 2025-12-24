@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School, FileText } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
@@ -86,7 +86,7 @@ const landingStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Wit and Word - The Garden of Eloquence",
-  "description": "Master 190+ rhetorical devices for GCSE and A-Level English. Interactive quizzes with examples from Shakespeare and set texts.",
+  "description": "Master 190+ rhetorical devices from classical antiquity to modern communication. Interactive quizzes for writers, speakers, students, and lifelong learners.",
   "url": "https://www.witandword.co.uk",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
@@ -94,14 +94,12 @@ const landingStructuredData = {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "GBP",
-    "description": "Free access to 49 Apprentice-level rhetorical figures"
+    "description": "Free access to 49 essential rhetorical figures"
   },
   "audience": {
-    "@type": "EducationalAudience",
-    "educationalRole": "student",
-    "audienceType": "GCSE and A-Level English students"
+    "@type": "Audience",
+    "audienceType": "Writers, educators, students, public speakers, and communication enthusiasts"
   },
-  "educationalLevel": ["GCSE", "A-Level"],
   "inLanguage": "en-GB"
 };
 
@@ -109,8 +107,8 @@ export default function Landing() {
   const { user, enterGuestMode } = useAuth();
   
   useSEO({
-    title: "The Garden of Eloquence - GCSE & A-Level English Rhetoric Revision",
-    description: "Master 190+ rhetorical devices for GCSE and A-Level English. Interactive quizzes aligned with AQA, Edexcel, OCR specifications. Examples from Shakespeare, Macbeth, and set texts. Free for students.",
+    title: "The Garden of Eloquence - Master the Art of Rhetoric",
+    description: "Master 190+ rhetorical devices from Shakespeare to modern speeches. Interactive quizzes for writers, speakers, students, and anyone who wants to communicate with power and precision.",
     canonicalUrl: "https://www.witandword.co.uk",
     structuredData: landingStructuredData,
   });
@@ -266,32 +264,32 @@ export default function Landing() {
         </div>
 
         <div className="mt-16 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="bg-gradient-to-br from-blue-50 to-stone-50 border-blue-200" data-testid="card-exam-revision">
+          <Card className="bg-gradient-to-br from-blue-50 to-stone-50 border-blue-200" data-testid="card-students">
             <CardContent className="py-8 px-6">
-              <FileText className="w-12 h-12 text-blue-600 mb-4" />
+              <GraduationCap className="w-12 h-12 text-blue-600 mb-4" />
               <h3 className="text-xl font-serif font-bold text-blue-800 mb-3">
-                Revising for Exams?
+                For Students
               </h3>
               <p className="font-serif text-stone-700 mb-4 text-sm">
-                Every rhetorical device is tagged by exam level — GCSE Core, GCSE Higher, and A-Level. Filter quizzes to practice exactly what you need for AQA, Edexcel, or OCR.
+                Revising for GCSE or A-Level English? Every device is tagged by exam level with examples from your set texts.
               </p>
               <ul className="font-serif text-sm text-stone-600 space-y-1 mb-5">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                  Examples from Macbeth, Romeo & Juliet, A Christmas Carol
+                  Covers AQA, Edexcel, and OCR specifications
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                  Othello, King Lear, The Great Gatsby examples
+                  Macbeth, Romeo & Juliet, The Great Gatsby
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                  Spaced repetition flashcards for retention
+                  Spaced repetition for exam retention
                 </li>
               </ul>
-              <Link href="/quiz">
-                <Button className="font-serif bg-blue-600 hover:bg-blue-700" data-testid="button-start-exam-quiz">
-                  Start Exam Practice <ArrowRight className="w-4 h-4 ml-2" />
+              <Link href="/students">
+                <Button className="font-serif bg-blue-600 hover:bg-blue-700" data-testid="button-students-info">
+                  Student Resources <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
             </CardContent>
@@ -301,19 +299,19 @@ export default function Landing() {
             <CardContent className="py-8 px-6">
               <School className="w-12 h-12 text-green-600 mb-4" />
               <h3 className="text-xl font-serif font-bold text-green-800 mb-3">
-                For Teachers & Schools
+                For Educators
               </h3>
               <p className="font-serif text-stone-700 mb-4 text-sm">
-                100% curriculum coverage for GCSE and A-Level English. All figures mapped to AQA, Edexcel, and OCR specifications with set text examples.
+                100% curriculum coverage for GCSE and A-Level English. All figures mapped to exam board specifications.
               </p>
               <ul className="font-serif text-sm text-stone-600 space-y-1 mb-5">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                  10 GCSE Core + 11 GCSE Higher figures
+                  Ready-made classroom resources
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                  19 A-Level figures with advanced examples
+                  Student progress tracking
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
