@@ -10,6 +10,7 @@ interface User {
   profileImageUrl: string | null;
   isPremium: number;
   stripeCustomerId: string | null;
+  isAdmin?: boolean;
 }
 
 export function useAuth() {
@@ -44,6 +45,7 @@ export function useAuth() {
     isGuest,
     canAccess: !!user || isGuest,
     isPremium: !!user?.isPremium,
+    isAdmin: !!user?.isAdmin,
     refetch,
     enterGuestMode,
     exitGuestMode,

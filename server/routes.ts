@@ -19,6 +19,14 @@ function isSocialBot(userAgent: string | undefined): boolean {
   return userAgent ? SOCIAL_BOT_UA.test(userAgent) : false;
 }
 
+// Admin email check - only the site owner can manage content
+const ADMIN_EMAIL = process.env.ADMIN_ALERT_EMAIL;
+
+function isAdminUser(email: string | null | undefined): boolean {
+  if (!email || !ADMIN_EMAIL) return false;
+  return email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+
 // Helper to get user ID from either magic link session or Replit Auth
 function getUserId(req: any): string | null {
   // Magic link session
@@ -256,7 +264,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (req.session?.userId) {
         const user = await storage.getUser(req.session.userId);
         if (user) {
-          return res.status(200).json(user);
+          return res.status(200).json({ ...user, isAdmin: isAdminUser(user.email) });
         }
       }
       
@@ -264,7 +272,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (req.isAuthenticated() && req.user?.claims?.sub) {
         const userId = req.user.claims.sub;
         const user = await storage.getUser(userId);
-        return res.status(200).json(user);
+        if (user) {
+          return res.status(200).json({ ...user, isAdmin: isAdminUser(user.email) });
+        }
+        return res.status(200).json(null);
       }
       
       return res.status(200).json(null);
@@ -797,15 +808,14 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  // Admin routes for report insights (requires premium user as admin proxy)
+  // Admin routes for report insights (requires admin user)
   app.get('/api/admin/report-insights', isAuthenticated, async (req: any, res) => {
     try {
-      // Only premium users can access admin features
       const userId = getUserId(req);
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
@@ -824,7 +834,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
@@ -849,7 +859,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
@@ -937,7 +947,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
@@ -957,7 +967,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
@@ -1001,7 +1011,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      if (!user?.isPremium) {
+      if (!isAdminUser(user?.email)) {
         return res.status(403).json({ message: "Admin access required" });
       }
       

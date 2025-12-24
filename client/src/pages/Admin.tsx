@@ -23,7 +23,7 @@ interface QuoteSuggestion {
 }
 
 export default function Admin() {
-  const { user, isPremium } = useAuth();
+  const { user, isAdmin } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: suggestions, isLoading, error } = useQuery({
@@ -36,7 +36,7 @@ export default function Admin() {
       }
       return res.json() as Promise<QuoteSuggestion[]>;
     },
-    enabled: isPremium,
+    enabled: isAdmin,
   });
 
   const approveMutation = useMutation({
@@ -79,16 +79,16 @@ export default function Admin() {
     },
   });
 
-  if (!isPremium) {
+  if (!isAdmin) {
     return (
       <div className="max-w-3xl mx-auto text-center py-20 space-y-4">
         <AlertCircle className="w-12 h-12 text-amber-500 mx-auto" />
         <h1 className="text-2xl font-serif font-bold text-primary">Admin Access Required</h1>
         <p className="text-muted-foreground font-serif">
-          This section is only available to premium members.
+          This section is only available to site administrators.
         </p>
-        <Link href="/upgrade">
-          <Button className="mt-4">Upgrade to Premium</Button>
+        <Link href="/">
+          <Button className="mt-4">Return Home</Button>
         </Link>
       </div>
     );
