@@ -1,7 +1,6 @@
-import { useMemo, useRef, useState, useCallback } from "react";
+import { useMemo } from "react";
 import { figures } from "@/lib/data";
-import { Feather, BookOpen, Download, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Feather, BookOpen } from "lucide-react";
 
 function getDailyFigure() {
   const today = new Date();
@@ -25,74 +24,14 @@ function formatDate() {
 export default function SocialCard() {
   const figure = useMemo(() => getDailyFigure(), []);
   const dateStr = useMemo(() => formatDate(), []);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleDownload = useCallback(async () => {
-    if (!cardRef.current || isDownloading) return;
-    
-    setIsDownloading(true);
-    
-    try {
-      const { default: html2canvas } = await import('html2canvas');
-      
-      const canvas = await html2canvas(cardRef.current, {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#fefcf3',
-        onclone: (clonedDoc) => {
-          const clonedElement = clonedDoc.querySelector('[data-social-card]') as HTMLElement;
-          if (clonedElement) {
-            clonedElement.style.transform = 'none';
-            clonedElement.style.width = '1080px';
-            clonedElement.style.height = '1080px';
-          }
-        }
-      });
-      
-      canvas.toBlob((blob) => {
-        if (blob) {
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = `wit-and-word-${figure.id}-${new Date().toISOString().split('T')[0]}.png`;
-          link.style.display = 'none';
-          document.body.appendChild(link);
-          link.click();
-          setTimeout(() => {
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-          }, 100);
-        }
-      }, 'image/png');
-    } catch (error) {
-      console.error('Failed to download image:', error);
-    } finally {
-      setIsDownloading(false);
-    }
-  }, [figure.id, isDownloading]);
 
   return (
     <div className="min-h-screen bg-stone-100 py-8">
       <div className="text-center mb-6 px-4">
         <h1 className="text-2xl font-serif text-stone-800 mb-2">Figure of the Day - Social Card</h1>
-        <p className="text-stone-600 mb-4">Download this image for your social media posts</p>
-        <Button 
-          onClick={handleDownload} 
-          className="gap-2" 
-          disabled={isDownloading}
-          data-testid="button-download-social-card"
-        >
-          {isDownloading ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <Download className="w-4 h-4" />
-          )}
-          {isDownloading ? 'Generating...' : 'Download Image'}
-        </Button>
-        <p className="text-xs text-stone-500 mt-2">
-          Tip: If download doesn't work, use your device's screenshot tool (Windows: Win+Shift+S, Mac: Cmd+Shift+4)
+        <p className="text-stone-600 mb-2">Use your screenshot tool to save this image:</p>
+        <p className="text-sm text-stone-500">
+          <strong>Windows:</strong> Win+Shift+S &nbsp;|&nbsp; <strong>Mac:</strong> Cmd+Shift+4
         </p>
       </div>
       
@@ -102,8 +41,6 @@ export default function SocialCard() {
           style={{ maxWidth: '100%', maxHeight: '70vh' }}
         >
           <div 
-            ref={cardRef}
-            data-social-card
             className="w-[1080px] h-[1080px] bg-gradient-to-br from-amber-50 via-stone-50 to-orange-50 flex flex-col relative overflow-hidden shrink-0"
             style={{ fontFamily: 'Georgia, serif' }}
           >
@@ -182,7 +119,7 @@ export default function SocialCard() {
       </div>
       
       <p className="text-sm text-stone-500 mt-4 text-center px-4">
-        Scroll to see the full image. Click Download to save as PNG.
+        Scroll to see the full card, then use your screenshot tool to capture it.
       </p>
     </div>
   );
