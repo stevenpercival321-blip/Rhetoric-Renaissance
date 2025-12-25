@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useCallback } from "react";
 import { figures } from "@/lib/data";
 import { Feather, BookOpen, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,43 +28,50 @@ export default function SocialCard() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
 
-  const handleDownload = async () => {
+  const handleDownload = useCallback(async () => {
     if (!cardRef.current || isDownloading) return;
     
     setIsDownloading(true);
     
     try {
-      const html2canvas = (await import('html2canvas')).default;
+      const { default: html2canvas } = await import('html2canvas');
       
-      const card = cardRef.current;
-      const originalTransform = card.style.transform;
-      card.style.transform = 'none';
-      
-      const canvas = await html2canvas(card, {
-        scale: 1,
+      const canvas = await html2canvas(cardRef.current, {
+        scale: 2,
         useCORS: true,
         logging: false,
-        width: 1080,
-        height: 1080,
-        windowWidth: 1080,
-        windowHeight: 1080,
+        backgroundColor: '#fefcf3',
+        onclone: (clonedDoc) => {
+          const clonedElement = clonedDoc.querySelector('[data-social-card]') as HTMLElement;
+          if (clonedElement) {
+            clonedElement.style.transform = 'none';
+            clonedElement.style.width = '1080px';
+            clonedElement.style.height = '1080px';
+          }
+        }
       });
       
-      card.style.transform = originalTransform;
-      
-      const link = document.createElement('a');
-      link.download = `wit-and-word-${figure.id}-${new Date().toISOString().split('T')[0]}.png`;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      canvas.toBlob((blob) => {
+        if (blob) {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `wit-and-word-${figure.id}-${new Date().toISOString().split('T')[0]}.png`;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          }, 100);
+        }
+      }, 'image/png');
     } catch (error) {
       console.error('Failed to download image:', error);
-      alert('Download failed. Please try right-clicking the image and selecting "Save image as..."');
     } finally {
       setIsDownloading(false);
     }
-  };
+  }, [figure.id, isDownloading]);
 
   return (
     <div className="min-h-screen bg-stone-100 py-8">
@@ -84,6 +91,9 @@ export default function SocialCard() {
           )}
           {isDownloading ? 'Generating...' : 'Download Image'}
         </Button>
+        <p className="text-xs text-stone-500 mt-2">
+          Tip: If download doesn't work, use your device's screenshot tool (Windows: Win+Shift+S, Mac: Cmd+Shift+4)
+        </p>
       </div>
       
       <div className="flex justify-center px-4">
@@ -93,6 +103,7 @@ export default function SocialCard() {
         >
           <div 
             ref={cardRef}
+            data-social-card
             className="w-[1080px] h-[1080px] bg-gradient-to-br from-amber-50 via-stone-50 to-orange-50 flex flex-col relative overflow-hidden shrink-0"
             style={{ fontFamily: 'Georgia, serif' }}
           >
@@ -171,7 +182,7 @@ export default function SocialCard() {
       </div>
       
       <p className="text-sm text-stone-500 mt-4 text-center px-4">
-        Scroll to see the full image. Click Download to save as 1080x1080 PNG.
+        Scroll to see the full image. Click Download to save as PNG.
       </p>
     </div>
   );
