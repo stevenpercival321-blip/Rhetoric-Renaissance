@@ -2875,7 +2875,6 @@ export const figures: Figure[] = [
     exampleSource: "Gray, Elegy Written in a Country Churchyard ('weary' describes the ploughman, not the way)",
     additionalExamples: [
       { text: "I spent sleepless nights worrying.", source: "Common Usage (the person is sleepless, not the nights)" },
-      { text: "The condemned man ate a hearty breakfast.", source: "Common Usage (the breakfast is hearty, the man is condemned)" },
       { text: "Angry crowns have threatened war.", source: "Classical Rhetoric (the kings are angry, not the crowns)" },
       { text: "He smoked a thoughtful cigarette.", source: "Literary Usage (the smoker is thoughtful, not the cigarette)" },
       { text: "She gave him a nervous smile.", source: "Common Usage (she is nervous, not the smile)" },
