@@ -4534,9 +4534,9 @@ export const figures: Figure[] = [
     exampleSource: "Shakespeare, Antony and Cleopatra, Act 2, Scene 2",
     additionalExamples: [
       { text: "Age cannot wither her, nor custom stale Her infinite variety.", source: "Antony and Cleopatra, Act 2, Scene 2" },
-      { text: "Her face is fair, her locks are gold, her eyes like stars that shine.", source: "Renaissance Poetry" },
+      { text: "Her cheek so rare a white was on, No daisy makes comparison.", source: "Ben Jonson, Celebration of Charis" },
       { text: "With grave aspect he rose, and in his rising seemed A pillar of state.", source: "Milton, Paradise Lost" },
-      { text: "His face was as the sun, and his feet as pillars of fire.", source: "Revelation 10:1 (KJV)" }
+      { text: "A countenance more in sorrow than in anger.", source: "Hamlet, Act 1, Scene 2" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
