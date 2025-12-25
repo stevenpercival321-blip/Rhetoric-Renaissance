@@ -4854,7 +4854,7 @@ export const figures: Figure[] = [
       { text: "Death lies on her like an untimely frost upon the sweetest flower of all the field.", source: "Romeo and Juliet, Act 4, Scene 5" },
       { text: "Like as the waves make towards the pebbled shore.", source: "Sonnet 60" },
       { text: "As the hart panteth after the water brooks, so panteth my soul.", source: "Psalm 42:1 (KJV)" },
-      { text: "Is this a dagger which I see before me...Art thou not, fatal vision, sensible to feeling as to sight?", source: "Macbeth, Act 2, Scene 1" },
+      { text: "Look like the innocent flower, but be the serpent under't.", source: "Macbeth, Act 1, Scene 5" },
       { text: "Like a bright exhalation in the evening", source: "Henry VIII, Act 3, Scene 2" },
       { text: "Hard and sharp as flint", source: "A Christmas Carol, Stave 1" },
       { text: "Solitary as an oyster", source: "A Christmas Carol, Stave 1" },
