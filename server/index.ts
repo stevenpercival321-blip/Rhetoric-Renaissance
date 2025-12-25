@@ -75,6 +75,18 @@ async function initStripe() {
     res.status(200).json({ status: 'ok', timestamp: Date.now() });
   });
 
+  // Redirect non-www to www in production (fixes Google Search Console 404s)
+  if (process.env.NODE_ENV === 'production') {
+    app.use((req, res, next) => {
+      const host = req.get('host') || '';
+      // Redirect witandword.co.uk to www.witandword.co.uk
+      if (host === 'witandword.co.uk') {
+        return res.redirect(301, `https://www.witandword.co.uk${req.originalUrl}`);
+      }
+      next();
+    });
+  }
+
   // Register Stripe webhook route BEFORE express.json()
   app.post(
     '/api/stripe/webhook/:uuid',
