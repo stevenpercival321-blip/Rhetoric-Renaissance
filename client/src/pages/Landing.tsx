@@ -3,6 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
+import VocabularyStats from "@/components/VocabularyStats";
+import FacebookLike from "@/components/FacebookLike";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { useState } from "react";
@@ -325,6 +327,11 @@ export default function Landing() {
               </Link>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <VocabularyStats />
+          <FacebookLike />
         </div>
 
         <div className="mt-16 w-full max-w-4xl mx-auto">
