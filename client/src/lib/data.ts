@@ -3377,7 +3377,7 @@ export const figures: Figure[] = [
       { text: "By honor and dishonor, by evil report and good report.", source: "2 Corinthians 6:8 (KJV)" },
       { text: "In weal or woe, in peace or strife.", source: "Medieval Poetry" },
       { text: "Through fire and through water, through storm and through calm.", source: "Classical Rhetoric" },
-      { text: "In youth and age, in life and death.", source: "Religious Poetry" }
+      { text: "Strong in will, strong in deed, strong in purpose.", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
