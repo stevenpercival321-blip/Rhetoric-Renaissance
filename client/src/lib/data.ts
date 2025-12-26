@@ -1748,7 +1748,7 @@ export const figures: Figure[] = [
       { text: "Bond, James Bond.", source: "Ian Fleming" },
       { text: "Words, words, words.", source: "Hamlet, Act 2, Scene 2" },
       { text: "O Romeo, Romeo! wherefore art thou Romeo?", source: "Romeo and Juliet, Act 2, Scene 2" },
-      { text: "Howl, howl, howl, howl!", source: "King Lear, Act 5, Scene 3" }
+      { text: "To be or not to be.", source: "Hamlet, Act 3, Scene 1" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
