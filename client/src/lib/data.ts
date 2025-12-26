@@ -3593,7 +3593,7 @@ export const figures: Figure[] = [
       { text: "Pandemonium (coined by Milton for the capital of Hell).", source: "Milton, Paradise Lost" },
       { text: "Bedazzled, lacklustre, obscene (Shakespeare coinages).", source: "Shakespeare's Works" },
       { text: "Seraph (coined by Milton from Hebrew).", source: "Milton, Paradise Lost" },
-      { text: "Hurry, bump, lonely (all Shakespearean).", source: "Shakespeare's Works" }
+      { text: "Majestic, amazement, generous (all Shakespearean coinages).", source: "Shakespeare's Works" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
