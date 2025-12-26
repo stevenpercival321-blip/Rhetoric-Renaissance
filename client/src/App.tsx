@@ -86,7 +86,7 @@ function Router() {
         {isAuthenticated && <Route path="/cancel-subscription" component={CancelSubscription} />}
         {isAuthenticated && <Route path="/checkout/success" component={CheckoutSuccess} />}
         {isAuthenticated && <Route path="/checkout/cancel" component={CheckoutCancel} />}
-        {isAuthenticated && <Route path="/admin" component={Admin} />}
+        {isAuthenticated && <Route path="/peacham1" component={Admin} />}
         <Route component={NotFound} />
       </Switch>
       <CookieConsent />

@@ -20,6 +20,8 @@ Preferred communication style: Simple, everyday language.
 
 **IMPORTANT - URL Format:** Always use `https://www.witandword.co.uk` (with www.) for all external links, social sharing, meta tags, and canonical URLs. Never use the non-www version as it causes security warnings for users.
 
+**Admin Page:** Access at `/peacham1` (obscured for security)
+
 ## Copyright Policy for Literary Examples
 
 **Rule:** Prefer works that are public domain in BOTH UK and US jurisdictions. Short educational quotes (1-2 sentences) from copyrighted works are acceptable under fair use/fair dealing.
