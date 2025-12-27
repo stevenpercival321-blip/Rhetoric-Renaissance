@@ -204,18 +204,18 @@ export default function FigureOfTheDay() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <div className="flex items-center justify-between pt-2">
           <Link href={`/figure/${figure.id}`}>
-            <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
-              Learn more <ArrowRight className="w-4 h-4" />
-            </span>
+            <Button variant="outline" size="sm" className="font-serif" data-testid="link-learn-more-figure-of-day">
+              Learn more <ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
           </Link>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
-              size="sm"
+              size="icon"
+              className="h-8 w-8"
               onClick={downloadImage}
-              className="font-serif"
               data-testid="button-download-figure"
               title="Download image"
             >
@@ -226,8 +226,8 @@ export default function FigureOfTheDay() {
               text={`"${figure.example}" — ${figure.exampleSource}\n\nToday's rhetorical figure: ${figure.name} (${figure.definition.slice(0, 80)}...)`}
               url={`https://www.witandword.co.uk/figure/${figure.id}`}
               hashtags={["FigureOfTheDay", "Rhetoric", "Shakespeare", "GardenOfEloquence"]}
-              variant="default"
-              size="sm"
+              variant="outline"
+              size="icon"
             />
           </div>
         </div>
