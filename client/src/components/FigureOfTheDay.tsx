@@ -204,30 +204,33 @@ export default function FigureOfTheDay() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2 pt-2">
-          <Link href={`/figure/${figure.id}`}>
-            <Button size="sm" className="font-serif bg-amber-600 hover:bg-amber-700 text-white" data-testid="link-learn-more-figure-of-day">
+        <div className="space-y-2 pt-2">
+          <Link href={`/figure/${figure.id}`} className="block">
+            <Button size="sm" className="w-full font-serif bg-amber-600 hover:bg-amber-700 text-white" data-testid="link-learn-more-figure-of-day">
               Learn more <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>
-          <Button
-            variant="outline"
-            size="sm"
-            className="font-serif border-stone-300 hover:bg-stone-100"
-            onClick={downloadImage}
-            data-testid="button-download-figure"
-          >
-            <Download className="w-4 h-4 mr-1" />
-            Download
-          </Button>
-          <SocialShare 
-            title={`Figure of the Day: ${figure.name}`}
-            text={`"${figure.example}" — ${figure.exampleSource}\n\nToday's rhetorical figure: ${figure.name} (${figure.definition.slice(0, 80)}...)`}
-            url={`https://www.witandword.co.uk/figure/${figure.id}`}
-            hashtags={["FigureOfTheDay", "Rhetoric", "Shakespeare", "GardenOfEloquence"]}
-            variant="outline"
-            size="sm"
-          />
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 font-serif border-stone-300 hover:bg-stone-100"
+              onClick={downloadImage}
+              data-testid="button-download-figure"
+            >
+              <Download className="w-4 h-4 mr-1" />
+              Download
+            </Button>
+            <SocialShare 
+              title={`Figure of the Day: ${figure.name}`}
+              text={`"${figure.example}" — ${figure.exampleSource}\n\nToday's rhetorical figure: ${figure.name} (${figure.definition.slice(0, 80)}...)`}
+              url={`https://www.witandword.co.uk/figure/${figure.id}`}
+              hashtags={["FigureOfTheDay", "Rhetoric", "Shakespeare", "GardenOfEloquence"]}
+              variant="outline"
+              size="sm"
+              className="flex-1 border-stone-300 hover:bg-stone-100"
+            />
+          </div>
         </div>
       </CardContent>
     </Card>

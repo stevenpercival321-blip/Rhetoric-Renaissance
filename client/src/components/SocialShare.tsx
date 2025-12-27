@@ -15,6 +15,7 @@ interface SocialShareProps {
   hashtags?: string[];
   variant?: "default" | "outline" | "ghost";
   size?: "default" | "sm" | "lg" | "icon";
+  className?: string;
 }
 
 export default function SocialShare({ 
@@ -23,7 +24,8 @@ export default function SocialShare({
   url = typeof window !== 'undefined' ? window.location.href : '',
   hashtags = ["GardenOfEloquence", "Rhetoric", "Shakespeare"],
   variant = "outline",
-  size = "sm"
+  size = "sm",
+  className = ""
 }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
 
@@ -66,7 +68,7 @@ export default function SocialShare({
         variant={variant} 
         size={size} 
         onClick={handleNativeShare}
-        className="font-serif"
+        className={`font-serif ${className}`}
         data-testid="button-share"
       >
         <Share2 className="w-4 h-4 mr-2" />
@@ -78,7 +80,7 @@ export default function SocialShare({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant={variant} size={size} className="font-serif" data-testid="button-share">
+        <Button variant={variant} size={size} className={`font-serif ${className}`} data-testid="button-share">
           <Share2 className="w-4 h-4 mr-2" />
           Share
         </Button>
