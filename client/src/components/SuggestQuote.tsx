@@ -146,6 +146,13 @@ export default function SuggestQuote({ figureId, figureName, className }: Sugges
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 py-4">
+            <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm font-serif text-amber-800">
+              <p className="font-medium mb-1">Copyright guidance:</p>
+              <p className="text-xs leading-relaxed">
+                Please use quotes from public domain works (Shakespeare, Dickens, the Bible, works published before 1928) 
+                or short excerpts (1-2 sentences) with proper attribution for educational fair use.
+              </p>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="quoteText" className="font-serif">
                 Quote Text
