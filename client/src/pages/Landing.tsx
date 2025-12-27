@@ -3,7 +3,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
-import VocabularyStats from "@/components/VocabularyStats";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { useState } from "react";
@@ -343,29 +342,6 @@ export default function Landing() {
               <Link href="/educators">
                 <Button className="font-serif bg-green-600 hover:bg-green-700" data-testid="button-educators-info">
                   Educator Information <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="mt-12 w-full max-w-2xl mx-auto">
-          <VocabularyStats />
-        </div>
-
-        <div className="mt-16 w-full max-w-4xl mx-auto">
-          <Card className="bg-gradient-to-r from-primary/5 via-amber-50 to-primary/5 border-primary/20" data-testid="card-why-rhetoric-teaser">
-            <CardContent className="py-8 px-8 text-center">
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-4">
-                Reclaim the Lost Art of Eloquence
-              </h2>
-              <p className="font-serif text-stone-700 max-w-2xl mx-auto mb-6">
-                Shakespeare spent 12 hours daily mastering rhetorical figures. Modern neuroscience reveals these aren't mere decoration—they're 
-                fundamental cognitive tools that rewire your brain for creativity. Discover why this lost tradition matters more than ever.
-              </p>
-              <Link href="/why-rhetoric">
-                <Button variant="outline" className="font-serif border-primary/50 hover:bg-primary/10" data-testid="button-why-rhetoric">
-                  Discover why rhetoric matters <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
             </CardContent>
