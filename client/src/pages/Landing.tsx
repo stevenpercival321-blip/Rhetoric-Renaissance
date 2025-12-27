@@ -4,7 +4,6 @@ import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Bra
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import VocabularyStats from "@/components/VocabularyStats";
-import FacebookLike from "@/components/FacebookLike";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { useState } from "react";
@@ -35,14 +34,16 @@ function InviteFriendSection() {
   return (
     <div className="mt-12 w-full max-w-2xl mx-auto">
       <Card className="bg-gradient-to-r from-amber-50 via-paper to-amber-50 border-amber-200/50" data-testid="card-invite-friend">
-        <CardContent className="py-6 px-6 text-center">
-          <Share2 className="w-10 h-10 mx-auto text-primary mb-3" />
-          <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2">
-            Invite a Friend to the Garden
-          </h3>
-          <p className="font-serif text-stone-600 mb-5 text-sm">
-            Share the joy of Renaissance rhetoric — challenge your friends to master the art of eloquence!
-          </p>
+        <CardContent className="py-6 px-6 text-center space-y-5">
+          <div>
+            <Share2 className="w-10 h-10 mx-auto text-primary mb-3" />
+            <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2">
+              Share the Garden
+            </h3>
+            <p className="font-serif text-stone-600 text-sm">
+              Invite friends to master Renaissance rhetoric with you!
+            </p>
+          </div>
           <div className="flex flex-wrap justify-center gap-3">
             <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm" className="font-serif border-green-500/50 text-green-700 hover:bg-green-50" data-testid="button-invite-whatsapp">
@@ -59,13 +60,13 @@ function InviteFriendSection() {
             <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm" className="font-serif border-blue-500/50 text-blue-700 hover:bg-blue-50" data-testid="button-invite-facebook">
                 <Facebook className="w-4 h-4 mr-2" />
-                Facebook
+                Share
               </Button>
             </a>
             <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm" className="font-serif border-sky-500/50 text-sky-700 hover:bg-sky-50" data-testid="button-invite-twitter">
                 <Twitter className="w-4 h-4 mr-2" />
-                Twitter
+                Tweet
               </Button>
             </a>
             <Button 
@@ -77,6 +78,25 @@ function InviteFriendSection() {
             >
               {copied ? "Copied!" : "Copy Link"}
             </Button>
+          </div>
+          <div className="pt-3 border-t border-amber-200/50">
+            <p className="font-serif text-stone-600 text-sm mb-3">
+              Follow us for daily figures and updates
+            </p>
+            <a 
+              href="https://www.facebook.com/witandworduk" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button 
+                size="sm"
+                className="bg-blue-600 hover:bg-blue-700 font-serif"
+                data-testid="button-facebook-follow"
+              >
+                <Facebook className="w-4 h-4 mr-2" />
+                Follow on Facebook
+              </Button>
+            </a>
           </div>
         </CardContent>
       </Card>
@@ -329,9 +349,8 @@ export default function Landing() {
           </Card>
         </div>
 
-        <div className="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-12 w-full max-w-2xl mx-auto">
           <VocabularyStats />
-          <FacebookLike />
         </div>
 
         <div className="mt-16 w-full max-w-4xl mx-auto">
