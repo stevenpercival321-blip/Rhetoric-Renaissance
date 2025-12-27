@@ -151,9 +151,14 @@ export default function FigureOfTheDay() {
               {figure.name}
             </h3>
           </Link>
-          <p className="text-sm text-muted-foreground font-serif italic mt-1">
-            ({figure.pronunciation})
-          </p>
+          <div className="flex items-center gap-2 mt-1">
+            <p className="text-sm text-muted-foreground font-serif italic">
+              ({figure.pronunciation})
+            </p>
+            <Badge variant="outline" className="bg-stone-100 text-stone-600 border-stone-300 text-xs">
+              {figure.category}
+            </Badge>
+          </div>
         </div>
 
         <p className="text-base font-serif text-foreground leading-relaxed" data-testid="text-figure-of-day-definition">
@@ -191,18 +196,13 @@ export default function FigureOfTheDay() {
           </div>
         )}
 
-        <div className="flex flex-col gap-3 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs text-muted-foreground font-serif">
-              Category: {figure.category}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <Link href={`/figure/${figure.id}`}>
+            <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
+              Learn more <ArrowRight className="w-4 h-4" />
             </span>
-            <Link href={`/figure/${figure.id}`}>
-              <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
-                Learn more <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 justify-end">
+          </Link>
+          <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
