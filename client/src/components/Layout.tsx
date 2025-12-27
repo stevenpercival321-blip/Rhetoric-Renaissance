@@ -36,8 +36,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span className="mx-2">|</span>
           <a href="/about-research" className="underline hover:text-primary transition-colors">About Our Research</a>
           <span className="mx-2">|</span>
-          <a href="/social-card" className="underline hover:text-primary transition-colors">Figure of the Day Card</a>
-          <span className="mx-2">|</span>
           <a href="/privacy" className="underline hover:text-primary transition-colors">Privacy & Cookie Policy</a>
           <span className="mx-2">|</span>
           <a href="/friends" className="underline hover:text-primary transition-colors">Friends & Links</a>
