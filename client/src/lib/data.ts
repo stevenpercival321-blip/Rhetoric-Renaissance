@@ -2874,11 +2874,11 @@ export const figures: Figure[] = [
     example: "The ploughman homeward plods his weary way.",
     exampleSource: "Gray, Elegy Written in a Country Churchyard ('weary' describes the ploughman, not the way)",
     additionalExamples: [
-      { text: "I spent sleepless nights worrying.", source: "Common Usage (the person is sleepless, not the nights)" },
-      { text: "Angry crowns have threatened war.", source: "Classical Rhetoric (the kings are angry, not the crowns)" },
-      { text: "He smoked a thoughtful cigarette.", source: "Literary Usage (the smoker is thoughtful, not the cigarette)" },
-      { text: "She gave him a nervous smile.", source: "Common Usage (she is nervous, not the smile)" },
-      { text: "The sun looked down from smiling skies.", source: "Poetic Usage (the sky seems cheerful, not literally smiling)" }
+      { text: "I spent sleepless nights worrying.", source: "Common Usage" },
+      { text: "Angry crowns have threatened war.", source: "Classical Rhetoric" },
+      { text: "He smoked a thoughtful cigarette.", source: "Literary Usage" },
+      { text: "She gave him a nervous smile.", source: "Common Usage" },
+      { text: "The sun looked down from smiling skies.", source: "Poetic Usage" }
     ],
     category: "Grammar",
     difficulty: "Master",
