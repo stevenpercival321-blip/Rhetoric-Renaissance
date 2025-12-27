@@ -151,14 +151,12 @@ export default function FigureOfTheDay() {
               {figure.name}
             </h3>
           </Link>
-          <div className="flex items-center gap-2 mt-1">
-            <p className="text-sm text-muted-foreground font-serif italic">
-              ({figure.pronunciation})
-            </p>
-            <Badge variant="outline" className="bg-stone-100 text-stone-600 border-stone-300 text-xs">
-              {figure.category}
-            </Badge>
-          </div>
+          <p className="text-sm text-muted-foreground font-serif italic mt-1">
+            ({figure.pronunciation})
+          </p>
+          <Badge variant="outline" className="bg-stone-100 text-stone-600 border-stone-300 text-xs mt-2">
+            {figure.category}
+          </Badge>
         </div>
 
         <p className="text-base font-serif text-foreground leading-relaxed" data-testid="text-figure-of-day-definition">
@@ -209,9 +207,9 @@ export default function FigureOfTheDay() {
               onClick={downloadImage}
               className="font-serif"
               data-testid="button-download-figure"
+              title="Download image"
             >
-              <Download className="w-4 h-4 mr-2" />
-              Download
+              <Download className="w-4 h-4" />
             </Button>
             <SocialShare 
               title={`Figure of the Day: ${figure.name}`}
