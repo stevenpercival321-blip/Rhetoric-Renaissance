@@ -139,24 +139,19 @@ export default function FigureOfTheDay() {
               Figure of the Day
             </CardTitle>
           </div>
-          <div className="flex items-center gap-2">
-            {figure.examLevel && (
-              <Badge 
-                variant="outline" 
-                className={`text-xs ${
-                  figure.examLevel === 'GCSE Core' ? 'bg-green-100 text-green-800 border-green-200' :
-                  figure.examLevel === 'GCSE Higher' ? 'bg-blue-100 text-blue-800 border-blue-200' :
-                  figure.examLevel === 'A-Level' ? 'bg-purple-100 text-purple-800 border-purple-200' :
-                  'bg-stone-100 text-stone-600 border-stone-200'
-                }`}
-              >
-                {figure.examLevel}
-              </Badge>
-            )}
-            <Badge variant="outline" className="bg-amber-100 text-amber-700 border-amber-300">
-              {figure.difficulty}
+          {figure.examLevel && (
+            <Badge 
+              variant="outline" 
+              className={`text-xs ${
+                figure.examLevel === 'GCSE Core' ? 'bg-green-100 text-green-800 border-green-200' :
+                figure.examLevel === 'GCSE Higher' ? 'bg-blue-100 text-blue-800 border-blue-200' :
+                figure.examLevel === 'A-Level' ? 'bg-purple-100 text-purple-800 border-purple-200' :
+                'bg-stone-100 text-stone-600 border-stone-200'
+              }`}
+            >
+              {figure.examLevel}
             </Badge>
-          </div>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
