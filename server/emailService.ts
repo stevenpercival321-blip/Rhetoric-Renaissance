@@ -121,6 +121,12 @@ export async function sendReminderEmail({ to, firstName, dueCount, figureNames, 
               </p>
             </div>
             <div class="footer">
+              <p style="margin-bottom: 15px;">
+                <a href="https://www.facebook.com/witandworduk" style="color: #1877f2; text-decoration: none; font-weight: bold;">
+                  Follow us on Facebook
+                </a>
+                for daily figures and updates
+              </p>
               <p>You received this email because you enabled review reminders in the Garden of Eloquence.</p>
               <p><a href="${unsubscribeUrl}">Unsubscribe with one click</a> | <a href="https://www.witandword.co.uk/settings">Manage preferences</a></p>
             </div>
