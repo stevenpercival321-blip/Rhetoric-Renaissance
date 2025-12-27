@@ -191,11 +191,18 @@ export default function FigureOfTheDay() {
           </div>
         )}
 
-        <div className="flex justify-between items-center pt-2">
-          <span className="text-xs text-muted-foreground font-serif">
-            Category: {figure.category}
-          </span>
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground font-serif">
+              Category: {figure.category}
+            </span>
+            <Link href={`/figure/${figure.id}`}>
+              <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
+                Learn more <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
+          <div className="flex items-center gap-2 justify-end">
             <Button
               variant="outline"
               size="sm"
@@ -214,11 +221,6 @@ export default function FigureOfTheDay() {
               variant="default"
               size="sm"
             />
-            <Link href={`/figure/${figure.id}`}>
-              <span className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-serif cursor-pointer" data-testid="link-learn-more-figure-of-day">
-                Learn more <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
           </div>
         </div>
       </CardContent>
