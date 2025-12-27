@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 import { figures } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Sunrise, BookOpen, Quote, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sunrise, BookOpen, Quote, ArrowRight, Download } from "lucide-react";
 import { Link } from "wouter";
 import SocialShare from "./SocialShare";
 
@@ -18,6 +19,115 @@ function getDailyFigure() {
 
 export default function FigureOfTheDay() {
   const figure = useMemo(() => getDailyFigure(), []);
+
+  const downloadImage = useCallback(async () => {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Set canvas size (Facebook recommended: 1200x630 for link shares)
+    canvas.width = 1200;
+    canvas.height = 630;
+
+    // Background gradient
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, "#fffbeb");
+    gradient.addColorStop(1, "#fff7ed");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Decorative border
+    ctx.strokeStyle = "#d97706";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+    // Header
+    ctx.fillStyle = "#92400e";
+    ctx.font = "bold 28px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✧ Figure of the Day ✧", canvas.width / 2, 80);
+
+    // Figure name
+    ctx.fillStyle = "#1c1917";
+    ctx.font = "bold 56px Georgia, serif";
+    ctx.fillText(figure.name.toUpperCase(), canvas.width / 2, 160);
+
+    // Pronunciation
+    ctx.fillStyle = "#78716c";
+    ctx.font = "italic 24px Georgia, serif";
+    ctx.fillText(`(${figure.pronunciation})`, canvas.width / 2, 200);
+
+    // Definition - word wrap
+    ctx.fillStyle = "#44403c";
+    ctx.font = "26px Georgia, serif";
+    const defWords = figure.definition.split(" ");
+    let defLine = "";
+    let defY = 260;
+    const maxWidth = 1000;
+
+    for (const word of defWords) {
+      const testLine = defLine + word + " ";
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && defLine !== "") {
+        ctx.fillText(defLine.trim(), canvas.width / 2, defY);
+        defLine = word + " ";
+        defY += 36;
+      } else {
+        defLine = testLine;
+      }
+    }
+    ctx.fillText(defLine.trim(), canvas.width / 2, defY);
+
+    // Quote box
+    const quoteBoxY = defY + 50;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+    ctx.fillRect(80, quoteBoxY, canvas.width - 160, 150);
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(80, quoteBoxY, canvas.width - 160, 150);
+
+    // Quote text
+    ctx.fillStyle = "#57534e";
+    ctx.font = "italic 28px Georgia, serif";
+    const quoteText = `"${figure.example}"`;
+    const quoteWords = quoteText.split(" ");
+    let quoteLine = "";
+    let quoteY = quoteBoxY + 50;
+
+    for (const word of quoteWords) {
+      const testLine = quoteLine + word + " ";
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth - 80 && quoteLine !== "") {
+        ctx.fillText(quoteLine.trim(), canvas.width / 2, quoteY);
+        quoteLine = word + " ";
+        quoteY += 36;
+      } else {
+        quoteLine = testLine;
+      }
+    }
+    ctx.fillText(quoteLine.trim(), canvas.width / 2, quoteY);
+
+    // Source
+    ctx.fillStyle = "#78716c";
+    ctx.font = "22px Georgia, serif";
+    ctx.fillText(`— ${figure.exampleSource}`, canvas.width / 2, quoteBoxY + 130);
+
+    // Footer
+    ctx.fillStyle = "#92400e";
+    ctx.font = "bold 22px Georgia, serif";
+    ctx.fillText("www.witandword.co.uk", canvas.width / 2, canvas.height - 50);
+
+    // Hashtags
+    ctx.fillStyle = "#a8a29e";
+    ctx.font = "18px Arial, sans-serif";
+    ctx.fillText("#Rhetoric  #FigureOfSpeech  #GardenOfEloquence  #EnglishTeacher", canvas.width / 2, canvas.height - 25);
+
+    // Download
+    const link = document.createElement("a");
+    link.download = `figure-of-the-day-${figure.name.toLowerCase().replace(/\s+/g, "-")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }, [figure]);
 
   return (
     <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 shadow-lg">
@@ -86,6 +196,16 @@ export default function FigureOfTheDay() {
             Category: {figure.category}
           </span>
           <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={downloadImage}
+              className="font-serif"
+              data-testid="button-download-figure"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Download
+            </Button>
             <SocialShare 
               title={`Figure of the Day: ${figure.name}`}
               text={`"${figure.example}" — ${figure.exampleSource}\n\nToday's rhetorical figure: ${figure.name} (${figure.definition.slice(0, 80)}...)`}
