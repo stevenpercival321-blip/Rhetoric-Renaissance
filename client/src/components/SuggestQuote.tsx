@@ -16,7 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-const TARGET_EXAMPLES_PER_FIGURE = 20;
+const TARGET_EXAMPLES_PER_FIGURE = 30;
 
 interface SuggestQuoteProps {
   figureId: string;

@@ -262,7 +262,7 @@ export type FigureExample = typeof figureExamples.$inferSelect;
 export type InsertFigureExample = typeof figureExamples.$inferInsert;
 
 // Target number of examples per figure
-export const TARGET_EXAMPLES_PER_FIGURE = 20;
+export const TARGET_EXAMPLES_PER_FIGURE = 30;
 
 // Cancellation feedback from subscribers
 export const cancellationFeedback = pgTable("cancellation_feedback", {
