@@ -132,7 +132,7 @@ export const figures: Figure[] = [
     example: "I had rather be a toad, / And live upon the vapour of a dungeon...",
     exampleSource: "Othello, Act 3, Scene 3",
     additionalExamples: [
-      { text: "Sooner shall fire cool in the dragon's mouth than I shall be by love.", source: "Doctor Faustus, Marlowe" },
+      { text: "Will all great Neptune's ocean wash this blood clean from my hand? No, this my hand will rather the multitudinous seas incarnadine.", source: "Macbeth, Act 2, Scene 2" },
       { text: "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", source: "Matthew 19:24 (KJV)" },
       { text: "I will sooner have a beard grow in the palm of my hand than he shall get one on his cheek.", source: "Henry IV Part 2, Act 1, Scene 2" },
       { text: "When the sky falls, we shall catch larks.", source: "Erasmus, Adagia (proverb of impossibility)" },
