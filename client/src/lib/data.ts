@@ -1094,7 +1094,7 @@ export const figures: Figure[] = [
     example: "It is a sin to swear unto a sin, But greater sin to keep a sinful oath.",
     exampleSource: "Henry VI Part 2, Act 5, Scene 1",
     additionalExamples: [
-      { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
+      { text: "I am distressed, I am troubled, I am in despair.", source: "Classical Oratory" },
       { text: "One woe doth tread upon another's heel, So fast they follow.", source: "Hamlet, Act 4, Scene 7" },
       { text: "First he denied you had in him no right, Then he protested, threatened, swore.", source: "Comedy of Errors, Act 4, Scene 2" },
       { text: "But in them nature's copy's not eterne.", source: "Macbeth, Act 3, Scene 2" },
@@ -1533,7 +1533,7 @@ export const figures: Figure[] = [
     exampleSource: "Richard III, Act 5, Scene 3",
     additionalExamples: [
       { text: "Tribulation, and patience, and experience, and hope.", source: "Romans 5:3-4 (KJV)" },
-      { text: "Some rise by sin, and some by virtue fall.", source: "Measure for Measure, Act 2, Scene 1" },
+      { text: "Who loses and who wins; who's in, who's out.", source: "King Lear, Act 5, Scene 3" },
       { text: "Labour and care and fever of the world.", source: "Milton, Paradise Lost" },
       { text: "First the blade, then the ear, after that the full corn in the ear.", source: "Mark 4:28 (KJV)" },
       { text: "First they ignore you, then they ridicule you, then they fight you, and then you win.", source: "Misattributed to Gandhi (Popular Modern Quote)" },
