@@ -18,7 +18,7 @@ const gcseCoreFigures = [
 ];
 
 const gcseHigherFigures = [
-  { name: "Antithesis", description: "Contrasting ideas in balance" },
+  { name: "Antithesis (Juxtaposition)", description: "Contrasting ideas placed side by side" },
   { name: "Synecdoche", description: "Part represents whole" },
   { name: "Semantic Field", description: "Groups of related words" },
   { name: "Epiphora (Epistrophe)", description: "Repetition at end of clauses" },
@@ -27,7 +27,6 @@ const gcseHigherFigures = [
   { name: "Asyndeton", description: "Omitting conjunctions" },
   { name: "Polysyndeton", description: "Many conjunctions" },
   { name: "Parenthesis", description: "Inserted explanatory phrase" },
-  { name: "Juxtaposition", description: "Placing contrasts side by side" },
 ];
 
 const aLevelFigures = [
