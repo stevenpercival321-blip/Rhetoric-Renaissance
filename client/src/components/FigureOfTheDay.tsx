@@ -115,12 +115,7 @@ export default function FigureOfTheDay() {
     // Footer
     ctx.fillStyle = "#92400e";
     ctx.font = "bold 22px Georgia, serif";
-    ctx.fillText("www.witandword.co.uk", canvas.width / 2, canvas.height - 50);
-
-    // Hashtags
-    ctx.fillStyle = "#a8a29e";
-    ctx.font = "18px Arial, sans-serif";
-    ctx.fillText("#Rhetoric  #FigureOfSpeech  #GardenOfEloquence  #EnglishTeacher", canvas.width / 2, canvas.height - 25);
+    ctx.fillText("www.witandword.co.uk", canvas.width / 2, canvas.height - 40);
 
     // Download
     const link = document.createElement("a");
