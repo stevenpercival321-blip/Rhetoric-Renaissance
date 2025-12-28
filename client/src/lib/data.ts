@@ -354,7 +354,7 @@ export const figures: Figure[] = [
       { text: "For your brother and my sister no sooner met but they looked, no sooner looked but they loved, no sooner loved but they sighed.", source: "As You Like It, Act 5, Scene 2" },
       { text: "In the beginning was the Word, and the Word was with God, and God was...", source: "John 1:1 (KJV)" },
       { text: "The only thing we have to fear is fear itself.", source: "Franklin D. Roosevelt, Inaugural Address (1933, influential through present)" },
-      { text: "Once you start down the dark path, forever will it dominate your destiny. Dominate your destiny, it will.", source: "Yoda, Star Wars: Return of the Jedi (1983)" },
+      { text: "My conscience hath a thousand several tongues, and every tongue brings in a several tale, and every tale condemns me for a villain.", source: "Richard III, Act 5, Scene 3" },
       { text: "Information is not knowledge. Knowledge is not wisdom. Wisdom is not truth.", source: "Frank Zappa, Packard Goose (1979)" },
       { text: "Suffering breeds character; character breeds faith; faith will not disappoint.", source: "Jesse Jackson, Democratic National Convention (1988)" },
       { text: "Tonight, we are a country awakened to danger and called to defend freedom. And defend freedom we will.", source: "George W. Bush, Address to Congress (2001)" }
