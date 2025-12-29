@@ -300,3 +300,15 @@ export const userBadges = pgTable("user_badges", {
 
 export type UserBadge = typeof userBadges.$inferSelect;
 export type InsertUserBadge = typeof userBadges.$inferInsert;
+
+// User daily activity - tracks streaks (isolated table for safety)
+export const userDailyActivity = pgTable("user_daily_activity", {
+  userId: varchar("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  lastActivityDate: varchar("last_activity_date").notNull(), // YYYY-MM-DD format in UTC
+  currentStreak: integer("current_streak").notNull().default(0),
+  longestStreak: integer("longest_streak").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type UserDailyActivity = typeof userDailyActivity.$inferSelect;
+export type InsertUserDailyActivity = typeof userDailyActivity.$inferInsert;
