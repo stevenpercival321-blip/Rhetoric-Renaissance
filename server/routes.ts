@@ -486,7 +486,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const result = await stripeService.verifyCheckoutSession(sessionId, user.stripeCustomerId);
       
       if (result.valid) {
-        await storage.upgradeToPremium(userId);
+        // Determine product type from session mode (subscription vs payment)
+        const session = result.session as any;
+        const productType = session?.mode === 'subscription' ? 'subscription' : 'lifetime';
+        
+        // Record premium purchase with product type (for refund eligibility tracking)
+        await storage.recordPremiumPurchase(userId, productType);
         res.json({ success: true, isPremium: true });
       } else {
         console.log(`Payment verification failed: ${result.reason}`);
@@ -549,6 +554,78 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error getting subscription status:", error);
       res.status(500).json({ message: "Failed to get subscription status" });
+    }
+  });
+
+  // Refund eligibility check
+  app.get('/api/refund/eligibility', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const eligibility = await storage.isEligibleForRefund(userId);
+      res.json(eligibility);
+    } catch (error) {
+      console.error("Error checking refund eligibility:", error);
+      res.status(500).json({ message: "Failed to check refund eligibility" });
+    }
+  });
+
+  // Request refund (14-day money-back guarantee)
+  app.post('/api/refund/request', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      // Check eligibility
+      const eligibility = await storage.isEligibleForRefund(userId);
+      if (!eligibility.eligible) {
+        return res.status(400).json({ 
+          message: eligibility.reason || "Not eligible for refund" 
+        });
+      }
+      
+      const { reason } = req.body;
+      
+      // Create the refund request
+      const request = await storage.createRefundRequest(userId, reason || null);
+      
+      // Send notification email to admin
+      const user = await storage.getUser(userId);
+      const adminEmail = process.env.ADMIN_ALERT_EMAIL || "scholar@witandword.co.uk";
+      
+      try {
+        const { Resend } = await import('resend');
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        
+        await resend.emails.send({
+          from: "Wit and Word <scholar@witandword.co.uk>",
+          to: adminEmail,
+          subject: "New Refund Request",
+          html: `
+            <h2>New Refund Request</h2>
+            <p><strong>User:</strong> ${user?.email || userId}</p>
+            <p><strong>Product Type:</strong> ${user?.premiumProductType || "Unknown"}</p>
+            <p><strong>Purchased:</strong> ${user?.premiumPurchasedAt?.toLocaleDateString() || "Unknown"}</p>
+            <p><strong>Reason:</strong> ${reason || "Not provided"}</p>
+            <p><strong>Request ID:</strong> ${request.id}</p>
+            <hr>
+            <p>Please process this refund in the Stripe dashboard within 3 business days.</p>
+          `,
+        });
+      } catch (emailError) {
+        console.error("Failed to send refund notification email:", emailError);
+        // Don't fail the request if email fails
+      }
+      
+      res.json({ 
+        success: true, 
+        message: "Refund request submitted. You will receive a confirmation email within 3 business days.",
+        requestId: request.id 
+      });
+    } catch (error) {
+      console.error("Error creating refund request:", error);
+      res.status(500).json({ message: "Failed to submit refund request" });
     }
   });
 
