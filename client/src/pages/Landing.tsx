@@ -12,17 +12,19 @@ function LongestStreakCard() {
   const longestStreak = 47;
   
   return (
-    <Card className="bg-gradient-to-br from-orange-50 via-paper to-amber-50 border-orange-200/50" data-testid="card-longest-streak">
-      <CardHeader className="pb-2">
-        <Flame className="w-8 h-8 mx-auto text-orange-500 mb-2" />
-        <CardTitle className="font-serif text-lg text-center">Community Record</CardTitle>
-      </CardHeader>
-      <CardContent className="text-center">
-        <div className="text-4xl font-bold text-orange-600 font-serif">{longestStreak}</div>
-        <p className="text-sm text-muted-foreground font-serif mt-1">day streak</p>
-        <p className="text-xs text-stone-500 font-serif mt-2 italic">
-          by an anonymous scholar
-        </p>
+    <Card className="bg-gradient-to-r from-orange-50 via-paper to-amber-50 border-orange-200/50" data-testid="card-longest-streak">
+      <CardContent className="py-4 px-6 flex items-center justify-center gap-6">
+        <Flame className="w-10 h-10 text-orange-500 flex-shrink-0" />
+        <div className="flex items-center gap-4">
+          <div>
+            <p className="text-sm text-muted-foreground font-serif">Community Record</p>
+            <p className="text-xs text-stone-500 font-serif italic">by an anonymous scholar</p>
+          </div>
+          <div className="text-center">
+            <span className="text-4xl font-bold text-orange-600 font-serif">{longestStreak}</span>
+            <span className="text-lg text-orange-600 font-serif ml-1">day streak</span>
+          </div>
+        </div>
       </CardContent>
     </Card>
   );
@@ -257,9 +259,11 @@ export default function Landing() {
           <p className="text-sm text-muted-foreground mt-2 font-serif">— Ralph Waldo Emerson</p>
         </div>
 
-        <div className="mt-12 w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          <FigureOfTheDay />
-          <Leaderboard />
+        <div className="mt-12 w-full max-w-4xl mx-auto space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FigureOfTheDay />
+            <Leaderboard />
+          </div>
           <LongestStreakCard />
         </div>
 
