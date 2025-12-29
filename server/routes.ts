@@ -18,12 +18,16 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
   const newlyEarnedBadges: Badge[] = [];
   
   try {
+    console.log(`[Badges] Checking badges for user: ${userId}`);
+    
     // Get user's current badges
     const userBadges = await storage.getUserBadges(userId);
     const earnedBadgeIds = new Set(userBadges.map(ub => ub.badgeId));
+    console.log(`[Badges] User already has ${userBadges.length} badges: ${Array.from(earnedBadgeIds).join(', ')}`);
     
     // Get all badges
     const allBadges = await storage.getAllBadges();
+    console.log(`[Badges] Total badges available: ${allBadges.length}`);
     
     // Get user stats for badge checking - get ALL quiz results for accurate count
     const quizResults = await storage.getUserQuizResults(userId, 10000);
@@ -39,13 +43,29 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
     
     // Helper to check if a badge can be earned
     const checkBadge = async (badgeId: string, condition: boolean) => {
-      if (earnedBadgeIds.has(badgeId) || !condition) return;
+      if (earnedBadgeIds.has(badgeId)) {
+        console.log(`[Badges] ${badgeId}: already earned, skipping`);
+        return;
+      }
+      if (!condition) {
+        return; // Condition not met, skip silently
+      }
+      console.log(`[Badges] ${badgeId}: condition met, attempting to award...`);
       const badge = allBadges.find(b => b.id === badgeId);
       if (badge) {
-        const awarded = await storage.awardBadge(userId, badgeId);
-        if (awarded) {
-          newlyEarnedBadges.push(badge);
+        try {
+          const awarded = await storage.awardBadge(userId, badgeId);
+          if (awarded) {
+            console.log(`[Badges] ${badgeId}: AWARDED successfully!`);
+            newlyEarnedBadges.push(badge);
+          } else {
+            console.log(`[Badges] ${badgeId}: awardBadge returned null (already exists)`);
+          }
+        } catch (err) {
+          console.error(`[Badges] ${badgeId}: Error awarding badge:`, err);
         }
+      } else {
+        console.log(`[Badges] ${badgeId}: badge not found in allBadges`);
       }
     };
     
@@ -88,8 +108,11 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
     // Note: Social/exploration badges require separate tracking systems
     // These would be awarded by separate cron jobs or specific action handlers
     
+    console.log(`[Badges] Finished checking. Newly earned badges: ${newlyEarnedBadges.length}`, 
+      newlyEarnedBadges.map(b => b.name));
+    
   } catch (error) {
-    console.error('Error checking badges:', error);
+    console.error('[Badges] Error checking badges:', error);
   }
   
   return newlyEarnedBadges;
