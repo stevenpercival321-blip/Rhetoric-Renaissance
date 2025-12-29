@@ -34,6 +34,12 @@ export const users = pgTable("users", {
   stripeCustomerId: varchar("stripe_customer_id"),
   emailReminders: integer("email_reminders").default(0),
   lastReminderSentAt: timestamp("last_reminder_sent_at"),
+  // Trial fields
+  trialStartedAt: timestamp("trial_started_at"),
+  trialEndsAt: timestamp("trial_ends_at"),
+  // Premium purchase tracking for refund eligibility
+  premiumPurchasedAt: timestamp("premium_purchased_at"),
+  premiumProductType: varchar("premium_product_type"), // "lifetime" or "subscription"
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -274,6 +280,20 @@ export const cancellationFeedback = pgTable("cancellation_feedback", {
 });
 
 export type CancellationFeedback = typeof cancellationFeedback.$inferSelect;
+
+// Refund requests for money-back guarantee
+export const refundRequests = pgTable("refund_requests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  reason: text("reason"),
+  status: varchar("status").notNull().default("pending"), // "pending", "approved", "rejected"
+  stripeRefundId: varchar("stripe_refund_id"),
+  processedAt: timestamp("processed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type RefundRequest = typeof refundRequests.$inferSelect;
+export type InsertRefundRequest = typeof refundRequests.$inferInsert;
 
 // Badge definitions
 export const badges = pgTable("badges", {
