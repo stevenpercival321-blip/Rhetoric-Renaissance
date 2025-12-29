@@ -786,34 +786,60 @@ export class DatabaseStorage implements IStorage {
   async recordUserActivity(userId: string): Promise<UserDailyActivity> {
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD in UTC
     
+    // Use upsert pattern to handle race conditions safely
     const [existing] = await db
       .select()
       .from(userDailyActivity)
       .where(eq(userDailyActivity.userId, userId));
     
     if (!existing) {
-      // First activity ever
-      const [newActivity] = await db
-        .insert(userDailyActivity)
-        .values({
-          userId,
-          lastActivityDate: today,
-          currentStreak: 1,
-          longestStreak: 1,
-        })
-        .returning();
-      
-      // Award streak badges if applicable
-      await this.checkAndAwardStreakBadges(userId, 1);
-      return newActivity;
+      // First activity ever - use onConflictDoNothing to handle race conditions
+      try {
+        const [newActivity] = await db
+          .insert(userDailyActivity)
+          .values({
+            userId,
+            lastActivityDate: today,
+            currentStreak: 1,
+            longestStreak: 1,
+          })
+          .onConflictDoNothing()
+          .returning();
+        
+        // If insert was ignored due to conflict, fetch the existing record
+        if (!newActivity) {
+          const [refetched] = await db
+            .select()
+            .from(userDailyActivity)
+            .where(eq(userDailyActivity.userId, userId));
+          if (refetched) {
+            // Award badges for existing streak if needed
+            await this.checkAndAwardStreakBadges(userId, refetched.currentStreak);
+            return refetched;
+          }
+          throw new Error("Failed to create or find activity record");
+        }
+        
+        // Award streak badges if applicable
+        await this.checkAndAwardStreakBadges(userId, 1);
+        return newActivity;
+      } catch (err) {
+        // If insert failed due to race condition, fetch existing
+        const [refetched] = await db
+          .select()
+          .from(userDailyActivity)
+          .where(eq(userDailyActivity.userId, userId));
+        if (refetched) return refetched;
+        throw err;
+      }
     }
     
-    // Already recorded activity today
+    // Already recorded activity today - no update needed
     if (existing.lastActivityDate === today) {
       return existing;
     }
     
-    // Calculate yesterday's date
+    // Calculate yesterday's date in UTC
     const yesterday = new Date();
     yesterday.setUTCDate(yesterday.getUTCDate() - 1);
     const yesterdayStr = yesterday.toISOString().split('T')[0];
@@ -829,6 +855,7 @@ export class DatabaseStorage implements IStorage {
     
     const newLongest = Math.max(existing.longestStreak, newStreak);
     
+    // Update with condition to prevent race conditions
     const [updated] = await db
       .update(userDailyActivity)
       .set({
@@ -837,8 +864,20 @@ export class DatabaseStorage implements IStorage {
         longestStreak: newLongest,
         updatedAt: new Date(),
       })
-      .where(eq(userDailyActivity.userId, userId))
+      .where(and(
+        eq(userDailyActivity.userId, userId),
+        eq(userDailyActivity.lastActivityDate, existing.lastActivityDate) // Optimistic lock
+      ))
       .returning();
+    
+    // If update failed (race condition), just return what we have
+    if (!updated) {
+      const [refetched] = await db
+        .select()
+        .from(userDailyActivity)
+        .where(eq(userDailyActivity.userId, userId));
+      return refetched || existing;
+    }
     
     // Check and award streak badges
     await this.checkAndAwardStreakBadges(userId, newStreak);

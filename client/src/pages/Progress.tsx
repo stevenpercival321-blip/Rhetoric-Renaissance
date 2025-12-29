@@ -4,7 +4,7 @@ import { figures } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
 import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown, Star, Award, Medal, GraduationCap, Brain, Sparkles, Swords } from "lucide-react";
-import type { UserProgress, QuizResult, Badge, UserBadge } from "@shared/schema";
+import type { UserProgress, QuizResult, Badge, UserBadge, UserDailyActivity } from "@shared/schema";
 import SocialShare from "@/components/SocialShare";
 
 const iconMap: Record<string, ComponentType<{ className?: string }>> = {
@@ -40,6 +40,10 @@ export default function Progress() {
 
   const { data: userBadgesData } = useQuery<(UserBadge & { badge: Badge })[]>({
     queryKey: ["/api/badges/user"],
+  });
+
+  const { data: streakData } = useQuery<{ currentStreak: number; longestStreak: number }>({
+    queryKey: ["/api/streak"],
   });
 
   if (progressLoading || quizLoading) {
@@ -138,6 +142,37 @@ export default function Progress() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Streak Card */}
+      <Card className="bg-gradient-to-br from-orange-50 to-red-50 border-orange-200">
+        <CardHeader className="pb-2">
+          <CardTitle className="font-serif flex items-center gap-2 text-orange-800">
+            <Flame className="w-5 h-5 text-orange-500" />
+            Daily Streak
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg">
+                <span className="text-2xl font-bold text-white">{streakData?.currentStreak || 0}</span>
+              </div>
+              <div>
+                <p className="text-sm text-orange-600">Current Streak</p>
+                <p className="text-xs text-orange-500">
+                  {(streakData?.currentStreak || 0) > 0 
+                    ? "Keep it going!" 
+                    : "Complete a quiz or review flashcards"}
+                </p>
+              </div>
+            </div>
+            <div className="border-l border-orange-200 pl-8">
+              <p className="text-2xl font-bold text-orange-800">{streakData?.longestStreak || 0}</p>
+              <p className="text-sm text-orange-600">Longest Streak</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {leaderboardData?.userRank && (
         <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-amber-200">
