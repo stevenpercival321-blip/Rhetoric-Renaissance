@@ -3344,15 +3344,15 @@ export const figures: Figure[] = [
     id: "mesarchia",
     name: "Mesarchia",
     pronunciation: "mes-ar-kee-uh",
-    definition: "Repetition of the same word at the beginning and middle of successive clauses. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions across parallel structures.",
+    definition: "Repetition of the same word or words at the beginning and middle of successive sentences. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions across parallel structures.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
-    example: "Love, when tempests assail love, still endures; love, when midnight surrounds love, still burns bright.",
+    example: "My country is my pride. My country is my hope.",
     exampleSource: "Rhetorical Example",
     additionalExamples: [
-      { text: "Mercy, if judges deny mercy, withers the law; mercy, if princes scorn mercy, hardens the realm.", source: "Rhetorical Example" },
-      { text: "Faith, though doubters test faith, holds firm; faith, though storms batter faith, lifts souls.", source: "Rhetorical Example" },
-      { text: "Justice, when tyrants fear justice, stands unshaken; justice, when citizens claim justice, restores the state.", source: "Rhetorical Example" },
-      { text: "Wisdom, where scholars pursue wisdom, lights the mind; wisdom, where wanderers question wisdom, steadies the heart.", source: "Rhetorical Example" }
+      { text: "Our cause shall be our glory. Our cause shall be our legacy.", source: "Rhetorical Example" },
+      { text: "This truth remains a truth eternal. This truth remains a truth unshaken.", source: "Rhetorical Example" },
+      { text: "His words became his weapon. His words became his shield.", source: "Rhetorical Example" },
+      { text: "The people found the people's voice. The people found the people's strength.", source: "Rhetorical Example" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
