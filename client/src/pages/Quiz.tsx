@@ -87,6 +87,13 @@ export default function Quiz() {
   const [dailyQuizCount, setDailyQuizCount] = useState(0);
   const [dailyLimitLoading, setDailyLimitLoading] = useState(true);
   
+  // Set default difficulty for non-premium users
+  useEffect(() => {
+    if (!isPremium && difficulty === "All") {
+      setDifficulty("Apprentice");
+    }
+  }, [isPremium, difficulty]);
+  
   // Track randomly selected examples for each question
   const [selectedExamples, setSelectedExamples] = useState<{text: string, source: string}[]>([]);
   
