@@ -5,7 +5,8 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Bell, Mail, User, Crown, Swords, Lock, Check, CreditCard, ExternalLink } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Bell, Mail, User, Crown, Swords, Lock, Check, CreditCard, ExternalLink, RefreshCw, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import type { User as UserType } from "@shared/schema";
@@ -19,11 +20,19 @@ interface SubscriptionStatus {
   } | null;
 }
 
+interface RefundEligibility {
+  eligible: boolean;
+  reason?: string;
+  daysRemaining?: number;
+}
+
 export default function Settings() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [username, setUsername] = useState("");
   const [isEditingUsername, setIsEditingUsername] = useState(false);
+  const [showRefundConfirm, setShowRefundConfirm] = useState(false);
+  const [refundReason, setRefundReason] = useState("");
   
   const { data: user, isLoading } = useQuery<UserType>({
     queryKey: ["/api/auth/user"],
@@ -31,6 +40,11 @@ export default function Settings() {
 
   const { data: subscriptionData } = useQuery<SubscriptionStatus>({
     queryKey: ["/api/subscription-status"],
+    enabled: !!user?.isPremium,
+  });
+
+  const { data: refundEligibility } = useQuery<RefundEligibility>({
+    queryKey: ["/api/refund/eligibility"],
     enabled: !!user?.isPremium,
   });
 
@@ -116,6 +130,38 @@ export default function Settings() {
       toast({
         title: "Error",
         description: "Failed to update email settings. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const refundMutation = useMutation({
+    mutationFn: async (reason: string | null) => {
+      const response = await fetch("/api/refund/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason }),
+        credentials: "include",
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || "Failed to submit refund request");
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/refund/eligibility"] });
+      setShowRefundConfirm(false);
+      setRefundReason("");
+      toast({
+        title: "Refund request submitted",
+        description: "We'll process your refund within 3 business days. You'll receive an email confirmation.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit refund request. Please try again.",
         variant: "destructive",
       });
     },
@@ -231,6 +277,79 @@ export default function Settings() {
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Update payment method or view invoices
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {user?.isPremium && refundEligibility?.eligible && (
+        <Card className="border-amber-200 bg-amber-50/50">
+          <CardHeader>
+            <CardTitle className="font-serif flex items-center gap-2">
+              <Shield className="w-5 h-5 text-amber-600" />
+              Money-Back Guarantee
+            </CardTitle>
+            <CardDescription>
+              You have {refundEligibility.daysRemaining} day{refundEligibility.daysRemaining !== 1 ? 's' : ''} remaining in your 14-day guarantee period
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {!showRefundConfirm ? (
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Not satisfied with your purchase? Request a full refund within 14 days, no questions asked.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setShowRefundConfirm(true)}
+                  className="font-serif border-amber-300 text-amber-700 hover:bg-amber-100"
+                  data-testid="button-show-refund"
+                >
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Request Refund
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  We're sorry to see you go! If you'd like to share why, it helps us improve.
+                </p>
+                <Textarea
+                  value={refundReason}
+                  onChange={(e) => setRefundReason(e.target.value)}
+                  placeholder="Optional: Tell us why you're requesting a refund..."
+                  className="min-h-[80px]"
+                  data-testid="input-refund-reason"
+                />
+                <div className="flex gap-3">
+                  <Button
+                    variant="destructive"
+                    onClick={() => refundMutation.mutate(refundReason || null)}
+                    disabled={refundMutation.isPending}
+                    className="font-serif"
+                    data-testid="button-confirm-refund"
+                  >
+                    {refundMutation.isPending ? (
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                    ) : null}
+                    Confirm Refund Request
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setShowRefundConfirm(false);
+                      setRefundReason("");
+                    }}
+                    disabled={refundMutation.isPending}
+                    data-testid="button-cancel-refund"
+                  >
+                    Cancel
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Your premium access will be revoked once the refund is processed (within 3 business days).
                 </p>
               </div>
             )}
