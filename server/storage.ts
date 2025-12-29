@@ -10,6 +10,7 @@ import {
   cancellationFeedback,
   badges,
   userBadges,
+  userDailyActivity,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -29,6 +30,7 @@ import {
   type Badge,
   type InsertBadge,
   type UserBadge,
+  type UserDailyActivity,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or, gte, count } from "drizzle-orm";
@@ -101,6 +103,10 @@ export interface IStorage {
   getUserBadges(userId: string): Promise<(UserBadge & { badge: Badge })[]>;
   awardBadge(userId: string, badgeId: string): Promise<UserBadge | null>;
   hasUserBadge(userId: string, badgeId: string): Promise<boolean>;
+  
+  // Streak operations
+  recordUserActivity(userId: string): Promise<UserDailyActivity>;
+  getUserStreak(userId: string): Promise<UserDailyActivity | null>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -774,6 +780,110 @@ export class DatabaseStorage implements IStorage {
       .from(userBadges)
       .where(and(eq(userBadges.userId, userId), eq(userBadges.badgeId, badgeId)));
     return !!existing;
+  }
+
+  // Streak operations
+  async recordUserActivity(userId: string): Promise<UserDailyActivity> {
+    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD in UTC
+    
+    const [existing] = await db
+      .select()
+      .from(userDailyActivity)
+      .where(eq(userDailyActivity.userId, userId));
+    
+    if (!existing) {
+      // First activity ever
+      const [newActivity] = await db
+        .insert(userDailyActivity)
+        .values({
+          userId,
+          lastActivityDate: today,
+          currentStreak: 1,
+          longestStreak: 1,
+        })
+        .returning();
+      
+      // Award streak badges if applicable
+      await this.checkAndAwardStreakBadges(userId, 1);
+      return newActivity;
+    }
+    
+    // Already recorded activity today
+    if (existing.lastActivityDate === today) {
+      return existing;
+    }
+    
+    // Calculate yesterday's date
+    const yesterday = new Date();
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    const yesterdayStr = yesterday.toISOString().split('T')[0];
+    
+    let newStreak: number;
+    if (existing.lastActivityDate === yesterdayStr) {
+      // Consecutive day - increment streak
+      newStreak = existing.currentStreak + 1;
+    } else {
+      // Streak broken - reset to 1
+      newStreak = 1;
+    }
+    
+    const newLongest = Math.max(existing.longestStreak, newStreak);
+    
+    const [updated] = await db
+      .update(userDailyActivity)
+      .set({
+        lastActivityDate: today,
+        currentStreak: newStreak,
+        longestStreak: newLongest,
+        updatedAt: new Date(),
+      })
+      .where(eq(userDailyActivity.userId, userId))
+      .returning();
+    
+    // Check and award streak badges
+    await this.checkAndAwardStreakBadges(userId, newStreak);
+    
+    return updated;
+  }
+
+  private async checkAndAwardStreakBadges(userId: string, streak: number): Promise<void> {
+    const streakBadges = [
+      { streak: 3, badgeId: 'streak_3' },
+      { streak: 7, badgeId: 'streak_7' },
+      { streak: 14, badgeId: 'streak_14' },
+      { streak: 30, badgeId: 'streak_30' },
+    ];
+    
+    for (const { streak: required, badgeId } of streakBadges) {
+      if (streak >= required) {
+        await this.awardBadge(userId, badgeId);
+      }
+    }
+  }
+
+  async getUserStreak(userId: string): Promise<UserDailyActivity | null> {
+    const [activity] = await db
+      .select()
+      .from(userDailyActivity)
+      .where(eq(userDailyActivity.userId, userId));
+    
+    if (!activity) return null;
+    
+    // Check if streak is still valid (last activity was today or yesterday)
+    const today = new Date().toISOString().split('T')[0];
+    const yesterday = new Date();
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    const yesterdayStr = yesterday.toISOString().split('T')[0];
+    
+    if (activity.lastActivityDate !== today && activity.lastActivityDate !== yesterdayStr) {
+      // Streak has expired, return with current streak as 0
+      return {
+        ...activity,
+        currentStreak: 0,
+      };
+    }
+    
+    return activity;
   }
 }
 
