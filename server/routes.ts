@@ -32,7 +32,10 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
     // Get user stats for badge checking - get ALL quiz results for accurate count
     const quizResults = await storage.getUserQuizResults(userId, 10000);
     const quizCount = quizResults.length;
-    const hasPerfectScore = quizResults.some(r => r.score === r.questionCount && r.questionCount > 0);
+    const perfectQuizzes = quizResults.filter(r => r.score === r.questionCount && r.questionCount > 0);
+    const hasPerfectScore = perfectQuizzes.length > 0;
+    
+    console.log(`[Badges] Quiz stats: ${quizCount} total quizzes, ${perfectQuizzes.length} perfect scores`);
     
     // Get user progress for figure mastery
     // A figure is considered "mastered" if accuracy >= 70% and encountered at least 3 times
@@ -40,6 +43,8 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
     const isFigureMastered = (p: typeof userProgress[0]) => 
       p.timesEncountered >= 3 && (p.timesCorrect / p.timesEncountered) >= 0.7;
     const masteredCount = userProgress.filter(isFigureMastered).length;
+    
+    console.log(`[Badges] Figure mastery: ${masteredCount} figures mastered (3+ encounters, 70%+ accuracy)`);
     
     // Helper to check if a badge can be earned
     const checkBadge = async (badgeId: string, condition: boolean) => {
@@ -89,18 +94,19 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
       const figure = figures.find(f => f.id === p.figureId);
       return isFigureMastered(p) && figure?.difficulty === 'Apprentice';
     }).length;
-    await checkBadge('level_apprentice', apprenticeMastered >= 49);
-    
     const scholarMastered = userProgress.filter(p => {
       const figure = figures.find(f => f.id === p.figureId);
       return isFigureMastered(p) && figure?.difficulty === 'Scholar';
     }).length;
-    await checkBadge('level_scholar', scholarMastered >= 70);
-    
     const masterMastered = userProgress.filter(p => {
       const figure = figures.find(f => f.id === p.figureId);
       return isFigureMastered(p) && figure?.difficulty === 'Master';
     }).length;
+    
+    console.log(`[Badges] Level mastery: Apprentice=${apprenticeMastered}/49, Scholar=${scholarMastered}/70, Master=${masterMastered}/71`);
+    
+    await checkBadge('level_apprentice', apprenticeMastered >= 49);
+    await checkBadge('level_scholar', scholarMastered >= 70);
     await checkBadge('level_master', masterMastered >= 71);
     
     // Note: Streak badges (streak_3, streak_7, etc.) require daily login tracking
