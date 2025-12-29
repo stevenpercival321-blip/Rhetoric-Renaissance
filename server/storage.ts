@@ -733,6 +733,9 @@ export class DatabaseStorage implements IStorage {
       { id: "streak_7", name: "Silver Flame", description: "7 day streak", icon: "Flame", color: "bg-gray-400", category: "streak", requirement: 7, sortOrder: 21 },
       { id: "streak_14", name: "Gold Flame", description: "14 day streak", icon: "Flame", color: "bg-yellow-500", category: "streak", requirement: 14, sortOrder: 22 },
       { id: "streak_30", name: "Platinum Flame", description: "30 day streak", icon: "Flame", color: "bg-cyan-400", category: "streak", requirement: 30, sortOrder: 23 },
+      { id: "streak_90", name: "Diamond Flame", description: "3 month streak", icon: "Flame", color: "bg-blue-400", category: "streak", requirement: 90, sortOrder: 24 },
+      { id: "streak_180", name: "Eternal Flame", description: "6 month streak", icon: "Flame", color: "bg-pink-500", category: "streak", requirement: 180, sortOrder: 25 },
+      { id: "streak_365", name: "Legendary Flame", description: "1 year streak", icon: "Flame", color: "bg-gradient-to-r from-red-500 to-orange-500", category: "streak", requirement: 365, sortOrder: 26 },
       
       // Challenge badges
       { id: "first_challenge", name: "Challenger", description: "Complete your first challenge", icon: "Swords", color: "bg-red-500", category: "challenge", requirement: 1, sortOrder: 30 },
