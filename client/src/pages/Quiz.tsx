@@ -601,7 +601,7 @@ export default function Quiz() {
                 />
             </div>
 
-            {!isPremium && !dailyLimitLoading && (
+            {!isPremium && !dailyLimitLoading && isAuthenticated && !isGuest && (
               <div className={cn(
                 "p-4 rounded-lg border text-center",
                 dailyLimitReached 
