@@ -10,8 +10,90 @@ import { sendMagicLinkEmail, verifyUnsubscribeToken } from "./emailService";
 import crypto from "crypto";
 import { figures } from "../client/src/lib/data";
 import { db } from "./db";
-import { magicLinkTokens, users } from "@shared/schema";
+import { magicLinkTokens, users, Badge } from "@shared/schema";
 import { eq, and, gt, isNull, or } from "drizzle-orm";
+
+// Badge checking and awarding logic
+async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
+  const newlyEarnedBadges: Badge[] = [];
+  
+  try {
+    // Get user's current badges
+    const userBadges = await storage.getUserBadges(userId);
+    const earnedBadgeIds = new Set(userBadges.map(ub => ub.badgeId));
+    
+    // Get all badges
+    const allBadges = await storage.getAllBadges();
+    
+    // Get user stats for badge checking - get ALL quiz results for accurate count
+    const quizResults = await storage.getUserQuizResults(userId, 10000);
+    const quizCount = quizResults.length;
+    const hasPerfectScore = quizResults.some(r => r.score === r.questionCount && r.questionCount > 0);
+    
+    // Get user progress for figure mastery
+    // A figure is considered "mastered" if accuracy >= 70% and encountered at least 3 times
+    const userProgress = await storage.getUserProgress(userId);
+    const isFigureMastered = (p: typeof userProgress[0]) => 
+      p.timesEncountered >= 3 && (p.timesCorrect / p.timesEncountered) >= 0.7;
+    const masteredCount = userProgress.filter(isFigureMastered).length;
+    
+    // Helper to check if a badge can be earned
+    const checkBadge = async (badgeId: string, condition: boolean) => {
+      if (earnedBadgeIds.has(badgeId) || !condition) return;
+      const badge = allBadges.find(b => b.id === badgeId);
+      if (badge) {
+        const awarded = await storage.awardBadge(userId, badgeId);
+        if (awarded) {
+          newlyEarnedBadges.push(badge);
+        }
+      }
+    };
+    
+    // Quiz completion badges
+    await checkBadge('first_quiz', quizCount >= 1);
+    await checkBadge('quiz_10', quizCount >= 10);
+    await checkBadge('quiz_50', quizCount >= 50);
+    await checkBadge('quiz_100', quizCount >= 100);
+    
+    // Perfect score badge
+    await checkBadge('perfect_score', hasPerfectScore);
+    
+    // Figure mastery badges
+    await checkBadge('master_10', masteredCount >= 10);
+    await checkBadge('master_50', masteredCount >= 50);
+    await checkBadge('master_100', masteredCount >= 100);
+    await checkBadge('master_all', masteredCount >= 190);
+    
+    // Difficulty level mastery badges
+    const apprenticeMastered = userProgress.filter(p => {
+      const figure = figures.find(f => f.id === p.figureId);
+      return isFigureMastered(p) && figure?.difficulty === 'Apprentice';
+    }).length;
+    await checkBadge('level_apprentice', apprenticeMastered >= 49);
+    
+    const scholarMastered = userProgress.filter(p => {
+      const figure = figures.find(f => f.id === p.figureId);
+      return isFigureMastered(p) && figure?.difficulty === 'Scholar';
+    }).length;
+    await checkBadge('level_scholar', scholarMastered >= 70);
+    
+    const masterMastered = userProgress.filter(p => {
+      const figure = figures.find(f => f.id === p.figureId);
+      return isFigureMastered(p) && figure?.difficulty === 'Master';
+    }).length;
+    await checkBadge('level_master', masterMastered >= 71);
+    
+    // Note: Streak badges (streak_3, streak_7, etc.) require daily login tracking
+    // Note: Challenge badges require challenge completion tracking  
+    // Note: Social/exploration badges require separate tracking systems
+    // These would be awarded by separate cron jobs or specific action handlers
+    
+  } catch (error) {
+    console.error('Error checking badges:', error);
+  }
+  
+  return newlyEarnedBadges;
+}
 
 const SOCIAL_BOT_UA = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
 
@@ -297,7 +379,14 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
       
       const result = await storage.createQuizResult(validatedData);
-      res.json(result);
+      
+      // Check and award any badges the user has earned
+      const newBadges = await checkAndAwardBadges(userId);
+      
+      res.json({ 
+        ...result, 
+        newBadges: newBadges.length > 0 ? newBadges : undefined 
+      });
     } catch (error) {
       console.error("Error creating quiz result:", error);
       res.status(400).json({ message: "Failed to create quiz result" });
