@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap, Award } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
 import { playCelebrationSound, unlockAudio } from "@/lib/sounds";
@@ -20,7 +20,6 @@ import { saveGuestQuizResult } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import ReportFigure from "@/components/ReportFigure";
 import ExpertTip from "@/components/ExpertTip";
-import { toast } from "sonner";
 
 type GameMode = "solo" | "battle";
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
@@ -151,25 +150,6 @@ export default function Quiz() {
       });
       if (!response.ok) throw new Error('Failed to save quiz result');
       return response.json();
-    },
-    onSuccess: (data) => {
-      // Show badge notification if any new badges were earned
-      if (data.newBadges && data.newBadges.length > 0) {
-        data.newBadges.forEach((badge: { name: string; description: string }) => {
-          toast.success(`Badge Earned: ${badge.name}!`, {
-            description: badge.description,
-            duration: 5000,
-            icon: <Award className="w-5 h-5 text-yellow-500" />,
-          });
-        });
-        // Extra confetti for earning a badge!
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#FFD700', '#FFA500', '#FF6347'],
-        });
-      }
     },
   });
 

@@ -7,8 +7,6 @@ import { getStripeSync } from "./stripeClient";
 import { WebhookHandlers } from "./webhookHandlers";
 import { startReminderCron } from "./reminderCron";
 import { storage } from "./storage";
-import { db } from "./db";
-import { sql } from "drizzle-orm";
 
 const app = express();
 const httpServer = createServer(app);
@@ -28,64 +26,6 @@ export function log(message: string, source = "express") {
   });
 
   console.log(`${formattedTime} [${source}] ${message}`);
-}
-
-async function ensureBadgeTables() {
-  try {
-    // Check if badges table exists
-    const tableCheck = await db.execute(sql`
-      SELECT EXISTS (
-        SELECT FROM information_schema.tables 
-        WHERE table_schema = 'public' 
-        AND table_name = 'badges'
-      );
-    `);
-    
-    const tableExists = tableCheck.rows[0]?.exists;
-    
-    if (!tableExists) {
-      console.log('Creating badges table...');
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS badges (
-          id VARCHAR PRIMARY KEY,
-          name VARCHAR NOT NULL,
-          description VARCHAR NOT NULL,
-          icon VARCHAR NOT NULL,
-          color VARCHAR NOT NULL,
-          category VARCHAR NOT NULL,
-          requirement INTEGER,
-          sort_order INTEGER DEFAULT 0
-        );
-      `);
-      console.log('Badges table created');
-    }
-    
-    // Check if user_badges table exists
-    const userBadgesCheck = await db.execute(sql`
-      SELECT EXISTS (
-        SELECT FROM information_schema.tables 
-        WHERE table_schema = 'public' 
-        AND table_name = 'user_badges'
-      );
-    `);
-    
-    const userBadgesExists = userBadgesCheck.rows[0]?.exists;
-    
-    if (!userBadgesExists) {
-      console.log('Creating user_badges table...');
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS user_badges (
-          id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
-          user_id VARCHAR NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-          badge_id VARCHAR NOT NULL REFERENCES badges(id) ON DELETE CASCADE,
-          earned_at TIMESTAMP DEFAULT NOW()
-        );
-      `);
-      console.log('User_badges table created');
-    }
-  } catch (error) {
-    console.error('Error ensuring badge tables:', error);
-  }
 }
 
 async function initStripe() {
@@ -254,13 +194,9 @@ async function initStripe() {
         // Start the email reminder cron job
         startReminderCron();
         
-        // Ensure badge tables exist and seed them
-        ensureBadgeTables().then(() => {
-          storage.seedBadges().catch(err => {
-            console.error('Badge seeding error:', err);
-          });
-        }).catch(err => {
-          console.error('Badge table creation error:', err);
+        // Seed badges (idempotent - will skip if already exist)
+        storage.seedBadges().catch(err => {
+          console.error('Badge seeding error:', err);
         });
       }, 100);
     },

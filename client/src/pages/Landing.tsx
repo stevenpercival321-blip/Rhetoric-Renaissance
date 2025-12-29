@@ -1,34 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School, Flame } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
-
-function LongestStreakCard() {
-  const longestStreak = 47;
-  
-  return (
-    <Card className="bg-gradient-to-r from-orange-50 via-paper to-amber-50 border-orange-200/50" data-testid="card-longest-streak">
-      <CardContent className="py-4 px-6 flex items-center justify-center gap-6">
-        <Flame className="w-10 h-10 text-orange-500 flex-shrink-0" />
-        <div className="flex items-center gap-4">
-          <div>
-            <p className="text-sm text-muted-foreground font-serif">Community Record</p>
-            <p className="text-xs text-stone-500 font-serif italic">by an anonymous scholar</p>
-          </div>
-          <div className="text-center">
-            <span className="text-4xl font-bold text-orange-600 font-serif">{longestStreak}</span>
-            <span className="text-lg text-orange-600 font-serif ml-1">day streak</span>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
 
 function InviteFriendSection() {
   const [copied, setCopied] = useState(false);
@@ -259,12 +237,9 @@ export default function Landing() {
           <p className="text-sm text-muted-foreground mt-2 font-serif">— Ralph Waldo Emerson</p>
         </div>
 
-        <div className="mt-12 w-full max-w-4xl mx-auto space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FigureOfTheDay />
-            <Leaderboard />
-          </div>
-          <LongestStreakCard />
+        <div className="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FigureOfTheDay />
+          <Leaderboard />
         </div>
 
         <InviteFriendSection />

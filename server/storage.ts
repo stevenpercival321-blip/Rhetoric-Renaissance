@@ -42,7 +42,6 @@ export interface IStorage {
   upgradeToPremium(userId: string): Promise<void>;
   updateEmailReminders(userId: string, enabled: boolean): Promise<void>;
   getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>>;
-  updateStreak(userId: string): Promise<{ currentStreak: number; longestStreak: number; isNewDay: boolean }>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -149,63 +148,6 @@ export class DatabaseStorage implements IStorage {
       .update(users)
       .set({ emailReminders: enabled ? 1 : 0, updatedAt: new Date() })
       .where(eq(users.id, userId));
-  }
-
-  async updateStreak(userId: string): Promise<{ currentStreak: number; longestStreak: number; isNewDay: boolean }> {
-    try {
-      const user = await this.getUser(userId);
-      if (!user) {
-        return { currentStreak: 0, longestStreak: 0, isNewDay: false };
-      }
-
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      
-      // Handle case where columns might not exist in production
-      const lastActivity = (user as any).lastActivityDate ? new Date((user as any).lastActivityDate) : null;
-      const lastActivityDay = lastActivity ? new Date(lastActivity.getFullYear(), lastActivity.getMonth(), lastActivity.getDate()) : null;
-
-      let currentStreak = (user as any).currentStreak || 0;
-      let longestStreak = (user as any).longestStreak || 0;
-      let isNewDay = false;
-
-      if (!lastActivityDay) {
-        currentStreak = 1;
-        isNewDay = true;
-      } else {
-        const daysDiff = Math.floor((today.getTime() - lastActivityDay.getTime()) / (1000 * 60 * 60 * 24));
-        
-        if (daysDiff === 0) {
-          isNewDay = false;
-        } else if (daysDiff === 1) {
-          currentStreak += 1;
-          isNewDay = true;
-        } else {
-          currentStreak = 1;
-          isNewDay = true;
-        }
-      }
-
-      if (currentStreak > longestStreak) {
-        longestStreak = currentStreak;
-      }
-
-      await db
-        .update(users)
-        .set({ 
-          currentStreak, 
-          longestStreak, 
-          lastActivityDate: now,
-          updatedAt: now 
-        })
-        .where(eq(users.id, userId));
-
-      console.log(`[Streak] User ${userId}: current=${currentStreak}, longest=${longestStreak}, isNewDay=${isNewDay}`);
-      return { currentStreak, longestStreak, isNewDay };
-    } catch (error) {
-      console.error('[Streak] Error updating streak (columns may not exist):', error);
-      return { currentStreak: 0, longestStreak: 0, isNewDay: false };
-    }
   }
 
   async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>> {
@@ -768,17 +710,12 @@ export class DatabaseStorage implements IStorage {
 
   async seedBadges(): Promise<void> {
     const badgeDefinitions: InsertBadge[] = [
-      // Progress badges (figure mastery count)
+      // Progress badges
       { id: "first_quiz", name: "First Steps", description: "Complete your first quiz", icon: "BookOpen", color: "bg-green-500", category: "progress", requirement: 1, sortOrder: 1 },
-      { id: "master_10", name: "Budding Orator", description: "Master 10 figures", icon: "GraduationCap", color: "bg-blue-500", category: "progress", requirement: 10, sortOrder: 2 },
-      { id: "master_50", name: "Rising Rhetorician", description: "Master 50 figures", icon: "Brain", color: "bg-purple-500", category: "progress", requirement: 50, sortOrder: 3 },
-      { id: "master_100", name: "Eloquent Expert", description: "Master 100 figures", icon: "Award", color: "bg-indigo-500", category: "progress", requirement: 100, sortOrder: 4 },
+      { id: "master_10", name: "Apprentice", description: "Master 10 figures", icon: "GraduationCap", color: "bg-blue-500", category: "progress", requirement: 10, sortOrder: 2 },
+      { id: "master_50", name: "Scholar", description: "Master 50 figures", icon: "Brain", color: "bg-purple-500", category: "progress", requirement: 50, sortOrder: 3 },
+      { id: "master_100", name: "Rhetorician", description: "Master 100 figures", icon: "Award", color: "bg-indigo-500", category: "progress", requirement: 100, sortOrder: 4 },
       { id: "master_all", name: "Master Rhetorician", description: "Master all 190+ figures", icon: "Crown", color: "bg-gradient-to-r from-purple-500 to-pink-500", category: "progress", requirement: 190, sortOrder: 5 },
-      
-      // Difficulty level mastery badges
-      { id: "level_apprentice", name: "Apprentice Graduate", description: "Master all Apprentice-level figures", icon: "Target", color: "bg-emerald-500", category: "level", requirement: 49, sortOrder: 6 },
-      { id: "level_scholar", name: "Scholar Graduate", description: "Master all Scholar-level figures", icon: "BookOpen", color: "bg-sky-500", category: "level", requirement: 70, sortOrder: 7 },
-      { id: "level_master", name: "Master Graduate", description: "Master all Master-level figures", icon: "Crown", color: "bg-violet-500", category: "level", requirement: 71, sortOrder: 8 },
       
       // Achievement badges
       { id: "perfect_score", name: "Perfect Score", description: "Score 100% on any quiz", icon: "Star", color: "bg-yellow-500", category: "achievement", sortOrder: 10 },
@@ -791,9 +728,6 @@ export class DatabaseStorage implements IStorage {
       { id: "streak_7", name: "Silver Flame", description: "7 day streak", icon: "Flame", color: "bg-gray-400", category: "streak", requirement: 7, sortOrder: 21 },
       { id: "streak_14", name: "Gold Flame", description: "14 day streak", icon: "Flame", color: "bg-yellow-500", category: "streak", requirement: 14, sortOrder: 22 },
       { id: "streak_30", name: "Platinum Flame", description: "30 day streak", icon: "Flame", color: "bg-cyan-400", category: "streak", requirement: 30, sortOrder: 23 },
-      { id: "streak_90", name: "Diamond Flame", description: "3 month streak", icon: "Flame", color: "bg-blue-400", category: "streak", requirement: 90, sortOrder: 24 },
-      { id: "streak_180", name: "Eternal Flame", description: "6 month streak", icon: "Flame", color: "bg-pink-500", category: "streak", requirement: 180, sortOrder: 25 },
-      { id: "streak_365", name: "Legendary Flame", description: "1 year streak", icon: "Flame", color: "bg-gradient-to-r from-red-500 to-orange-500", category: "streak", requirement: 365, sortOrder: 26 },
       
       // Challenge badges
       { id: "first_challenge", name: "Challenger", description: "Complete your first challenge", icon: "Swords", color: "bg-red-500", category: "challenge", requirement: 1, sortOrder: 30 },
@@ -801,10 +735,6 @@ export class DatabaseStorage implements IStorage {
       
       // Contribution badges
       { id: "contributor", name: "Contributor", description: "Have a quote suggestion approved", icon: "Sparkles", color: "bg-teal-500", category: "achievement", sortOrder: 40 },
-      
-      // Exploration & Social badges
-      { id: "cartographer", name: "Garden Cartographer", description: "Study a figure from every rhetorical family", icon: "Target", color: "bg-lime-500", category: "exploration", sortOrder: 41 },
-      { id: "herald", name: "Royal Herald", description: "Invite 3 friends who complete a quiz", icon: "Crown", color: "bg-fuchsia-500", category: "social", sortOrder: 42 },
     ];
 
     for (const badge of badgeDefinitions) {
