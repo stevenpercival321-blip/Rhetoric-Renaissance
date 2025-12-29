@@ -140,28 +140,21 @@ export default function Progress() {
       </div>
 
       {leaderboardData?.userRank && (
-        <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-amber-200">
-          <CardHeader className="pb-2">
-            <CardTitle className="font-serif flex items-center gap-2 text-amber-800">
-              <Crown className="w-5 h-5 text-amber-500" />
-              Your Leaderboard Rank
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center border-2 border-amber-300">
-                  <span className="text-xl font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
+        <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-amber-200">
+          <CardContent className="py-3 px-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Crown className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                <span className="text-sm font-serif text-amber-700">Leaderboard Rank</span>
+                <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center border border-amber-300">
+                  <span className="text-sm font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
                 </div>
-                <div>
-                  <p className="text-3xl font-serif font-bold text-amber-800">
-                    {leaderboardData.userRank.score.toLocaleString()}
-                  </p>
-                  <p className="text-sm text-amber-600">total points earned</p>
-                </div>
+                <span className="text-lg font-serif font-bold text-amber-800">
+                  {leaderboardData.userRank.score.toLocaleString()} pts
+                </span>
               </div>
-              <a href="/" className="px-4 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-sm">
-                View Full Leaderboard
+              <a href="/" className="px-3 py-1.5 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-xs">
+                View
               </a>
             </div>
           </CardContent>
@@ -221,25 +214,27 @@ export default function Progress() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
-          <CardHeader>
-            <CardTitle className="font-serif flex items-center gap-2">
-              <Clock className="w-5 h-5 text-orange-500" />
+          <CardHeader className="pb-2">
+            <CardTitle className="font-serif flex items-center gap-2 text-base">
+              <Clock className="w-4 h-4 text-orange-500" />
               Due for Review
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             {dueForReview > 0 ? (
-              <div className="text-center py-4">
-                <div className="text-4xl font-bold text-orange-600 mb-2">{dueForReview}</div>
-                <p className="text-muted-foreground font-serif">figures ready for review</p>
-                <a href="/flashcards" className="inline-block mt-4 px-4 py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors font-serif">
-                  Start Review Session
+              <div className="flex items-center justify-between py-2">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl font-bold text-orange-600">{dueForReview}</span>
+                  <span className="text-sm text-muted-foreground font-serif">figures ready</span>
+                </div>
+                <a href="/flashcards" className="px-3 py-1.5 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors font-serif text-sm">
+                  Review
                 </a>
               </div>
             ) : (
-              <div className="text-center py-8 text-muted-foreground font-serif">
-                <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-500" />
-                All caught up! No figures due for review.
+              <div className="flex items-center gap-2 py-2 text-muted-foreground font-serif text-sm">
+                <CheckCircle className="w-5 h-5 text-green-500" />
+                All caught up!
               </div>
             )}
           </CardContent>
