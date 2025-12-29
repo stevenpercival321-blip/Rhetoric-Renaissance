@@ -11,6 +11,7 @@ import {
   badges,
   userBadges,
   userDailyActivity,
+  refundRequests,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -31,6 +32,7 @@ import {
   type InsertBadge,
   type UserBadge,
   type UserDailyActivity,
+  type RefundRequest,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or, gte, count } from "drizzle-orm";
@@ -107,6 +109,19 @@ export interface IStorage {
   // Streak operations
   recordUserActivity(userId: string): Promise<UserDailyActivity>;
   getUserStreak(userId: string): Promise<UserDailyActivity | null>;
+  
+  // Trial operations
+  startTrial(userId: string): Promise<User>;
+  hasActiveTrial(userId: string): Promise<boolean>;
+  
+  // Refund operations
+  createRefundRequest(userId: string, reason: string | null): Promise<RefundRequest>;
+  getUserRefundRequests(userId: string): Promise<RefundRequest[]>;
+  getPendingRefundRequests(): Promise<RefundRequest[]>;
+  updateRefundRequestStatus(id: string, status: string, stripeRefundId?: string): Promise<RefundRequest | undefined>;
+  isEligibleForRefund(userId: string): Promise<{ eligible: boolean; reason?: string; daysRemaining?: number }>;
+  recordPremiumPurchase(userId: string, productType: string): Promise<void>;
+  revokePremium(userId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -923,6 +938,132 @@ export class DatabaseStorage implements IStorage {
     }
     
     return activity;
+  }
+
+  // Trial operations
+  async startTrial(userId: string): Promise<User> {
+    const now = new Date();
+    const trialEnds = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // 7 days
+    
+    const [user] = await db
+      .update(users)
+      .set({
+        trialStartedAt: now,
+        trialEndsAt: trialEnds,
+        updatedAt: now,
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async hasActiveTrial(userId: string): Promise<boolean> {
+    const user = await this.getUser(userId);
+    if (!user || !user.trialEndsAt) return false;
+    return new Date() < user.trialEndsAt;
+  }
+
+  // Refund operations
+  async createRefundRequest(userId: string, reason: string | null): Promise<RefundRequest> {
+    const [request] = await db
+      .insert(refundRequests)
+      .values({ userId, reason })
+      .returning();
+    return request;
+  }
+
+  async getUserRefundRequests(userId: string): Promise<RefundRequest[]> {
+    return await db
+      .select()
+      .from(refundRequests)
+      .where(eq(refundRequests.userId, userId))
+      .orderBy(desc(refundRequests.createdAt));
+  }
+
+  async getPendingRefundRequests(): Promise<RefundRequest[]> {
+    return await db
+      .select()
+      .from(refundRequests)
+      .where(eq(refundRequests.status, "pending"))
+      .orderBy(desc(refundRequests.createdAt));
+  }
+
+  async updateRefundRequestStatus(id: string, status: string, stripeRefundId?: string): Promise<RefundRequest | undefined> {
+    const [updated] = await db
+      .update(refundRequests)
+      .set({
+        status,
+        stripeRefundId: stripeRefundId || null,
+        processedAt: new Date(),
+      })
+      .where(eq(refundRequests.id, id))
+      .returning();
+    return updated;
+  }
+
+  async isEligibleForRefund(userId: string): Promise<{ eligible: boolean; reason?: string; daysRemaining?: number }> {
+    const user = await this.getUser(userId);
+    
+    if (!user) {
+      return { eligible: false, reason: "User not found" };
+    }
+    
+    if (!user.isPremium) {
+      return { eligible: false, reason: "No active premium subscription" };
+    }
+    
+    if (!user.premiumPurchasedAt) {
+      return { eligible: false, reason: "Purchase date not recorded" };
+    }
+    
+    // Check for existing pending refund request
+    const existingRequests = await this.getUserRefundRequests(userId);
+    const pendingRequest = existingRequests.find(r => r.status === "pending");
+    if (pendingRequest) {
+      return { eligible: false, reason: "Refund request already pending" };
+    }
+    
+    // Check for previously approved refund (prevent re-purchase abuse)
+    const approvedRequest = existingRequests.find(r => r.status === "approved");
+    if (approvedRequest) {
+      return { eligible: false, reason: "Refund already issued" };
+    }
+    
+    // Check 14-day window
+    const purchaseDate = new Date(user.premiumPurchasedAt);
+    const now = new Date();
+    const daysSincePurchase = Math.floor((now.getTime() - purchaseDate.getTime()) / (1000 * 60 * 60 * 24));
+    
+    if (daysSincePurchase > 14) {
+      return { eligible: false, reason: "14-day guarantee period has expired" };
+    }
+    
+    return { 
+      eligible: true, 
+      daysRemaining: 14 - daysSincePurchase 
+    };
+  }
+
+  async recordPremiumPurchase(userId: string, productType: string): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        isPremium: 1,
+        premiumPurchasedAt: new Date(),
+        premiumProductType: productType,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
+  }
+
+  async revokePremium(userId: string): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        isPremium: 0,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
   }
 }
 
