@@ -139,27 +139,31 @@ export default function Progress() {
         </Card>
       </div>
 
-      {leaderboardData?.userRank && (
-        <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-amber-200">
-          <CardContent className="py-3 px-4">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Crown className="w-5 h-5 text-amber-500 flex-shrink-0" />
-                <span className="text-sm font-serif text-amber-700">Leaderboard Rank</span>
-                <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center border border-amber-300">
-                  <span className="text-sm font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
-                </div>
-                <span className="text-lg font-serif font-bold text-amber-800">
-                  {leaderboardData.userRank.score.toLocaleString()} pts
-                </span>
-              </div>
-              <a href="/" className="px-3 py-1.5 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-xs">
-                View
-              </a>
+      <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-amber-200">
+        <CardContent className="py-3 px-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Crown className="w-5 h-5 text-amber-500 flex-shrink-0" />
+              <span className="text-sm font-serif text-amber-700">Leaderboard Rank</span>
+              {leaderboardData?.userRank ? (
+                <>
+                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center border border-amber-300">
+                    <span className="text-sm font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
+                  </div>
+                  <span className="text-lg font-serif font-bold text-amber-800">
+                    {leaderboardData.userRank.score.toLocaleString()} pts
+                  </span>
+                </>
+              ) : (
+                <span className="text-sm text-stone-500 font-serif italic">Complete quizzes to earn your rank</span>
+              )}
             </div>
-          </CardContent>
-        </Card>
-      )}
+            <a href="/" className="px-3 py-1.5 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-xs">
+              View
+            </a>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Badges Section */}
       {allBadges && allBadges.length > 0 && (
