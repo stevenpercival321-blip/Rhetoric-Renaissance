@@ -1064,5 +1064,48 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Badge endpoints
+  app.get('/api/badges', async (req, res) => {
+    try {
+      const allBadges = await storage.getAllBadges();
+      res.json(allBadges);
+    } catch (error) {
+      console.error("Error fetching badges:", error);
+      res.status(500).json({ message: "Failed to fetch badges" });
+    }
+  });
+
+  app.get('/api/badges/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const userBadges = await storage.getUserBadges(userId);
+      res.json(userBadges);
+    } catch (error) {
+      console.error("Error fetching user badges:", error);
+      res.status(500).json({ message: "Failed to fetch user badges" });
+    }
+  });
+
+  // Seed badges on startup (admin only, or can be called once)
+  app.post('/api/admin/seed-badges', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const user = await storage.getUser(userId);
+      if (!isAdminUser(user?.email)) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      await storage.seedBadges();
+      res.json({ message: "Badges seeded successfully" });
+    } catch (error) {
+      console.error("Error seeding badges:", error);
+      res.status(500).json({ message: "Failed to seed badges" });
+    }
+  });
+
   return httpServer;
 }
