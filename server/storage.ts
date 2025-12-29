@@ -710,12 +710,17 @@ export class DatabaseStorage implements IStorage {
 
   async seedBadges(): Promise<void> {
     const badgeDefinitions: InsertBadge[] = [
-      // Progress badges
+      // Progress badges (figure mastery count)
       { id: "first_quiz", name: "First Steps", description: "Complete your first quiz", icon: "BookOpen", color: "bg-green-500", category: "progress", requirement: 1, sortOrder: 1 },
-      { id: "master_10", name: "Apprentice", description: "Master 10 figures", icon: "GraduationCap", color: "bg-blue-500", category: "progress", requirement: 10, sortOrder: 2 },
-      { id: "master_50", name: "Scholar", description: "Master 50 figures", icon: "Brain", color: "bg-purple-500", category: "progress", requirement: 50, sortOrder: 3 },
-      { id: "master_100", name: "Rhetorician", description: "Master 100 figures", icon: "Award", color: "bg-indigo-500", category: "progress", requirement: 100, sortOrder: 4 },
+      { id: "master_10", name: "Budding Orator", description: "Master 10 figures", icon: "GraduationCap", color: "bg-blue-500", category: "progress", requirement: 10, sortOrder: 2 },
+      { id: "master_50", name: "Rising Rhetorician", description: "Master 50 figures", icon: "Brain", color: "bg-purple-500", category: "progress", requirement: 50, sortOrder: 3 },
+      { id: "master_100", name: "Eloquent Expert", description: "Master 100 figures", icon: "Award", color: "bg-indigo-500", category: "progress", requirement: 100, sortOrder: 4 },
       { id: "master_all", name: "Master Rhetorician", description: "Master all 190+ figures", icon: "Crown", color: "bg-gradient-to-r from-purple-500 to-pink-500", category: "progress", requirement: 190, sortOrder: 5 },
+      
+      // Difficulty level mastery badges
+      { id: "level_apprentice", name: "Apprentice Graduate", description: "Master all Apprentice-level figures", icon: "Target", color: "bg-emerald-500", category: "level", requirement: 49, sortOrder: 6 },
+      { id: "level_scholar", name: "Scholar Graduate", description: "Master all Scholar-level figures", icon: "BookOpen", color: "bg-sky-500", category: "level", requirement: 70, sortOrder: 7 },
+      { id: "level_master", name: "Master Graduate", description: "Master all Master-level figures", icon: "Crown", color: "bg-violet-500", category: "level", requirement: 71, sortOrder: 8 },
       
       // Achievement badges
       { id: "perfect_score", name: "Perfect Score", description: "Score 100% on any quiz", icon: "Star", color: "bg-yellow-500", category: "achievement", sortOrder: 10 },

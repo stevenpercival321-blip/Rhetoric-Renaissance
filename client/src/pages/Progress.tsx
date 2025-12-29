@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { figures } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
-import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown, Star, Award, Medal, GraduationCap, Brain, Sparkles, Swords } from "lucide-react";
+import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown, Star, Award, Medal, GraduationCap, Brain, Sparkles, Swords, Crosshair } from "lucide-react";
 import type { UserProgress, QuizResult, Badge, UserBadge } from "@shared/schema";
 import SocialShare from "@/components/SocialShare";
 
