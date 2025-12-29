@@ -274,3 +274,29 @@ export const cancellationFeedback = pgTable("cancellation_feedback", {
 });
 
 export type CancellationFeedback = typeof cancellationFeedback.$inferSelect;
+
+// Badge definitions
+export const badges = pgTable("badges", {
+  id: varchar("id").primaryKey(), // e.g., "first_quiz", "streak_7", "master_50"
+  name: varchar("name").notNull(),
+  description: varchar("description").notNull(),
+  icon: varchar("icon").notNull(), // lucide icon name
+  color: varchar("color").notNull(), // tailwind color class
+  category: varchar("category").notNull(), // "streak", "progress", "achievement", "challenge"
+  requirement: integer("requirement"), // numeric threshold if applicable
+  sortOrder: integer("sort_order").default(0),
+});
+
+export type Badge = typeof badges.$inferSelect;
+export type InsertBadge = typeof badges.$inferInsert;
+
+// User badges - tracks which badges each user has earned
+export const userBadges = pgTable("user_badges", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  badgeId: varchar("badge_id").notNull().references(() => badges.id, { onDelete: "cascade" }),
+  earnedAt: timestamp("earned_at").defaultNow(),
+});
+
+export type UserBadge = typeof userBadges.$inferSelect;
+export type InsertUserBadge = typeof userBadges.$inferInsert;
