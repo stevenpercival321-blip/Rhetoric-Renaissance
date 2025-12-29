@@ -8,6 +8,8 @@ import {
   figureExampleSuggestions,
   figureExamples,
   cancellationFeedback,
+  badges,
+  userBadges,
   type User,
   type UpsertUser,
   type QuizResult,
@@ -24,6 +26,9 @@ import {
   type InsertFigureExampleSuggestion,
   type FigureExample,
   type InsertFigureExample,
+  type Badge,
+  type InsertBadge,
+  type UserBadge,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, lte, or, gte, count } from "drizzle-orm";
@@ -89,6 +94,13 @@ export interface IStorage {
   
   // Cancellation feedback
   saveCancellationFeedback(userId: string, reason: string | null, feedback: string | null): Promise<void>;
+  
+  // Badge operations
+  getAllBadges(): Promise<Badge[]>;
+  seedBadges(): Promise<void>;
+  getUserBadges(userId: string): Promise<(UserBadge & { badge: Badge })[]>;
+  awardBadge(userId: string, badgeId: string): Promise<UserBadge | null>;
+  hasUserBadge(userId: string, badgeId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -689,6 +701,79 @@ export class DatabaseStorage implements IStorage {
       reason,
       feedback,
     });
+  }
+
+  // Badge operations
+  async getAllBadges(): Promise<Badge[]> {
+    return await db.select().from(badges).orderBy(badges.sortOrder);
+  }
+
+  async seedBadges(): Promise<void> {
+    const badgeDefinitions: InsertBadge[] = [
+      // Progress badges
+      { id: "first_quiz", name: "First Steps", description: "Complete your first quiz", icon: "BookOpen", color: "bg-green-500", category: "progress", requirement: 1, sortOrder: 1 },
+      { id: "master_10", name: "Apprentice", description: "Master 10 figures", icon: "GraduationCap", color: "bg-blue-500", category: "progress", requirement: 10, sortOrder: 2 },
+      { id: "master_50", name: "Scholar", description: "Master 50 figures", icon: "Brain", color: "bg-purple-500", category: "progress", requirement: 50, sortOrder: 3 },
+      { id: "master_100", name: "Rhetorician", description: "Master 100 figures", icon: "Award", color: "bg-indigo-500", category: "progress", requirement: 100, sortOrder: 4 },
+      { id: "master_all", name: "Master Rhetorician", description: "Master all 190+ figures", icon: "Crown", color: "bg-gradient-to-r from-purple-500 to-pink-500", category: "progress", requirement: 190, sortOrder: 5 },
+      
+      // Achievement badges
+      { id: "perfect_score", name: "Perfect Score", description: "Score 100% on any quiz", icon: "Star", color: "bg-yellow-500", category: "achievement", sortOrder: 10 },
+      { id: "quiz_10", name: "Quiz Enthusiast", description: "Complete 10 quizzes", icon: "Trophy", color: "bg-amber-500", category: "achievement", requirement: 10, sortOrder: 11 },
+      { id: "quiz_50", name: "Quiz Master", description: "Complete 50 quizzes", icon: "Medal", color: "bg-rose-500", category: "achievement", requirement: 50, sortOrder: 12 },
+      { id: "quiz_100", name: "Century Club", description: "Complete 100 quizzes", icon: "Medal", color: "bg-rose-600", category: "achievement", requirement: 100, sortOrder: 13 },
+      
+      // Streak badges
+      { id: "streak_3", name: "Bronze Flame", description: "3 day streak", icon: "Flame", color: "bg-orange-400", category: "streak", requirement: 3, sortOrder: 20 },
+      { id: "streak_7", name: "Silver Flame", description: "7 day streak", icon: "Flame", color: "bg-gray-400", category: "streak", requirement: 7, sortOrder: 21 },
+      { id: "streak_14", name: "Gold Flame", description: "14 day streak", icon: "Flame", color: "bg-yellow-500", category: "streak", requirement: 14, sortOrder: 22 },
+      { id: "streak_30", name: "Platinum Flame", description: "30 day streak", icon: "Flame", color: "bg-cyan-400", category: "streak", requirement: 30, sortOrder: 23 },
+      
+      // Challenge badges
+      { id: "first_challenge", name: "Challenger", description: "Complete your first challenge", icon: "Swords", color: "bg-red-500", category: "challenge", requirement: 1, sortOrder: 30 },
+      { id: "win_5", name: "Battle Victor", description: "Win 5 challenges", icon: "Trophy", color: "bg-amber-600", category: "challenge", requirement: 5, sortOrder: 31 },
+      
+      // Contribution badges
+      { id: "contributor", name: "Contributor", description: "Have a quote suggestion approved", icon: "Sparkles", color: "bg-teal-500", category: "achievement", sortOrder: 40 },
+    ];
+
+    for (const badge of badgeDefinitions) {
+      await db.insert(badges).values(badge).onConflictDoNothing();
+    }
+  }
+
+  async getUserBadges(userId: string): Promise<(UserBadge & { badge: Badge })[]> {
+    const results = await db
+      .select()
+      .from(userBadges)
+      .innerJoin(badges, eq(userBadges.badgeId, badges.id))
+      .where(eq(userBadges.userId, userId))
+      .orderBy(desc(userBadges.earnedAt));
+    
+    return results.map(r => ({
+      ...r.user_badges,
+      badge: r.badges,
+    }));
+  }
+
+  async awardBadge(userId: string, badgeId: string): Promise<UserBadge | null> {
+    const hasIt = await this.hasUserBadge(userId, badgeId);
+    if (hasIt) return null;
+    
+    const [userBadge] = await db.insert(userBadges).values({
+      userId,
+      badgeId,
+    }).returning();
+    
+    return userBadge;
+  }
+
+  async hasUserBadge(userId: string, badgeId: string): Promise<boolean> {
+    const [existing] = await db
+      .select()
+      .from(userBadges)
+      .where(and(eq(userBadges.userId, userId), eq(userBadges.badgeId, badgeId)));
+    return !!existing;
   }
 }
 
