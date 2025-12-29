@@ -31,14 +31,14 @@ export class StripeService {
     
     // Verify the session belongs to the requesting user
     if (session.customer !== expectedCustomerId) {
-      return { valid: false, reason: 'customer_mismatch' };
+      return { valid: false, reason: 'customer_mismatch', mode: null };
     }
     
     if (session.payment_status !== 'paid') {
-      return { valid: false, reason: 'not_paid' };
+      return { valid: false, reason: 'not_paid', mode: null };
     }
     
-    return { valid: true, reason: null };
+    return { valid: true, reason: null, mode: session.mode };
   }
 
   async getProduct(productId: string) {

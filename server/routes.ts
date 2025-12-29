@@ -487,8 +487,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       
       if (result.valid) {
         // Determine product type from session mode (subscription vs payment)
-        const session = result.session as any;
-        const productType = session?.mode === 'subscription' ? 'subscription' : 'lifetime';
+        const productType = result.mode === 'subscription' ? 'subscription' : 'lifetime';
         
         // Record premium purchase with product type (for refund eligibility tracking)
         await storage.recordPremiumPurchase(userId, productType);
