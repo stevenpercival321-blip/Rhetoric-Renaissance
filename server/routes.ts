@@ -297,6 +297,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
       
       const result = await storage.createQuizResult(validatedData);
+      
+      // Record activity for streak tracking (non-blocking)
+      storage.recordUserActivity(userId).catch(err => 
+        console.error("Error recording activity:", err)
+      );
+      
       res.json(result);
     } catch (error) {
       console.error("Error creating quiz result:", error);
@@ -387,6 +393,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const validatedData = flashcardReviewSchema.parse(req.body);
       
       const progress = await storage.recordFlashcardReview(userId, validatedData);
+      
+      // Record activity for streak tracking (non-blocking)
+      storage.recordUserActivity(userId).catch(err => 
+        console.error("Error recording activity:", err)
+      );
+      
       res.json(progress);
     } catch (error) {
       console.error("Error recording flashcard review:", error);
@@ -1085,6 +1097,20 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error fetching user badges:", error);
       res.status(500).json({ message: "Failed to fetch user badges" });
+    }
+  });
+
+  // Streak endpoint
+  app.get('/api/streak', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = getUserId(req);
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      const streak = await storage.getUserStreak(userId);
+      res.json(streak || { currentStreak: 0, longestStreak: 0 });
+    } catch (error) {
+      console.error("Error fetching streak:", error);
+      res.status(500).json({ message: "Failed to fetch streak" });
     }
   });
 
