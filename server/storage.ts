@@ -42,6 +42,7 @@ export interface IStorage {
   upgradeToPremium(userId: string): Promise<void>;
   updateEmailReminders(userId: string, enabled: boolean): Promise<void>;
   getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>>;
+  updateStreak(userId: string): Promise<{ currentStreak: number; longestStreak: number; isNewDay: boolean }>;
   
   // Quiz results operations
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
@@ -148,6 +149,56 @@ export class DatabaseStorage implements IStorage {
       .update(users)
       .set({ emailReminders: enabled ? 1 : 0, updatedAt: new Date() })
       .where(eq(users.id, userId));
+  }
+
+  async updateStreak(userId: string): Promise<{ currentStreak: number; longestStreak: number; isNewDay: boolean }> {
+    const user = await this.getUser(userId);
+    if (!user) {
+      return { currentStreak: 0, longestStreak: 0, isNewDay: false };
+    }
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const lastActivity = user.lastActivityDate ? new Date(user.lastActivityDate) : null;
+    const lastActivityDay = lastActivity ? new Date(lastActivity.getFullYear(), lastActivity.getMonth(), lastActivity.getDate()) : null;
+
+    let currentStreak = user.currentStreak || 0;
+    let longestStreak = user.longestStreak || 0;
+    let isNewDay = false;
+
+    if (!lastActivityDay) {
+      currentStreak = 1;
+      isNewDay = true;
+    } else {
+      const daysDiff = Math.floor((today.getTime() - lastActivityDay.getTime()) / (1000 * 60 * 60 * 24));
+      
+      if (daysDiff === 0) {
+        isNewDay = false;
+      } else if (daysDiff === 1) {
+        currentStreak += 1;
+        isNewDay = true;
+      } else {
+        currentStreak = 1;
+        isNewDay = true;
+      }
+    }
+
+    if (currentStreak > longestStreak) {
+      longestStreak = currentStreak;
+    }
+
+    await db
+      .update(users)
+      .set({ 
+        currentStreak, 
+        longestStreak, 
+        lastActivityDate: now,
+        updatedAt: now 
+      })
+      .where(eq(users.id, userId));
+
+    console.log(`[Streak] User ${userId}: current=${currentStreak}, longest=${longestStreak}, isNewDay=${isNewDay}`);
+    return { currentStreak, longestStreak, isNewDay };
   }
 
   async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>> {

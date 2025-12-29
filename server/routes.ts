@@ -109,10 +109,24 @@ async function checkAndAwardBadges(userId: string): Promise<Badge[]> {
     await checkBadge('level_scholar', scholarMastered >= 70);
     await checkBadge('level_master', masterMastered >= 71);
     
-    // Note: Streak badges (streak_3, streak_7, etc.) require daily login tracking
+    // Streak badges - get current streak from user
+    const user = await storage.getUser(userId);
+    const currentStreak = user?.currentStreak || 0;
+    const longestStreak = user?.longestStreak || 0;
+    const bestStreak = Math.max(currentStreak, longestStreak);
+    
+    console.log(`[Badges] Streak: current=${currentStreak}, longest=${longestStreak}, best=${bestStreak}`);
+    
+    await checkBadge('streak_3', bestStreak >= 3);
+    await checkBadge('streak_7', bestStreak >= 7);
+    await checkBadge('streak_14', bestStreak >= 14);
+    await checkBadge('streak_30', bestStreak >= 30);
+    await checkBadge('streak_90', bestStreak >= 90);
+    await checkBadge('streak_180', bestStreak >= 180);
+    await checkBadge('streak_365', bestStreak >= 365);
+    
     // Note: Challenge badges require challenge completion tracking  
     // Note: Social/exploration badges require separate tracking systems
-    // These would be awarded by separate cron jobs or specific action handlers
     
     console.log(`[Badges] Finished checking. Newly earned badges: ${newlyEarnedBadges.length}`, 
       newlyEarnedBadges.map(b => b.name));
@@ -408,6 +422,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
       
       const result = await storage.createQuizResult(validatedData);
+      
+      // Update streak tracking (awards streak badges if earned)
+      await storage.updateStreak(userId);
       
       // Check and award any badges the user has earned
       const newBadges = await checkAndAwardBadges(userId);
