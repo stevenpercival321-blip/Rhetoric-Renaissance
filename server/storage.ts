@@ -743,6 +743,10 @@ export class DatabaseStorage implements IStorage {
       
       // Contribution badges
       { id: "contributor", name: "Contributor", description: "Have a quote suggestion approved", icon: "Sparkles", color: "bg-teal-500", category: "achievement", sortOrder: 40 },
+      
+      // Exploration & Social badges
+      { id: "cartographer", name: "Garden Cartographer", description: "Study a figure from every rhetorical family", icon: "Target", color: "bg-lime-500", category: "exploration", sortOrder: 41 },
+      { id: "herald", name: "Royal Herald", description: "Invite 3 friends who complete a quiz", icon: "Crown", color: "bg-fuchsia-500", category: "social", sortOrder: 42 },
     ];
 
     for (const badge of badgeDefinitions) {
