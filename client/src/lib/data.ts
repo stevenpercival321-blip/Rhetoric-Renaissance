@@ -3344,15 +3344,15 @@ export const figures: Figure[] = [
     id: "mesarchia",
     name: "Mesarchia",
     pronunciation: "mes-ar-kee-uh",
-    definition: "Repetition of the same word at the beginning and middle of a sentence or clause. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions.",
+    definition: "Repetition of the same word at the beginning and middle of successive clauses. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions across parallel structures.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
-    example: "Love, whatever men may say of love, conquers all.",
-    exampleSource: "Classical Rhetoric",
+    example: "Love, when tempests assail love, still endures; love, when midnight surrounds love, still burns bright.",
+    exampleSource: "Rhetorical Example",
     additionalExamples: [
-      { text: "Patience, though we tire of patience, brings its own reward.", source: "Rhetorical Example" },
-      { text: "Time, the thief that time itself cannot escape, takes all.", source: "Rhetorical Example" },
-      { text: "Honor demands what honor alone can give: true nobility.", source: "Renaissance Rhetoric" },
-      { text: "Truth, however bitter truth may taste, must be spoken.", source: "Classical Rhetoric" }
+      { text: "Mercy, if judges deny mercy, withers the law; mercy, if princes scorn mercy, hardens the realm.", source: "Rhetorical Example" },
+      { text: "Faith, though doubters test faith, holds firm; faith, though storms batter faith, lifts souls.", source: "Rhetorical Example" },
+      { text: "Justice, when tyrants fear justice, stands unshaken; justice, when citizens claim justice, restores the state.", source: "Rhetorical Example" },
+      { text: "Wisdom, where scholars pursue wisdom, lights the mind; wisdom, where wanderers question wisdom, steadies the heart.", source: "Rhetorical Example" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
