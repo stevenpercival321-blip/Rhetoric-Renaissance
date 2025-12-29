@@ -3344,15 +3344,15 @@ export const figures: Figure[] = [
     id: "mesarchia",
     name: "Mesarchia",
     pronunciation: "mes-ar-kee-uh",
-    definition: "Repetition of the same word at the beginning and middle of a sentence. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions.",
+    definition: "Repetition of the same word at the beginning and middle of a sentence or clause. Peacham places this among the more elaborate figures of repetition, noting how it bindeth the parts of the sentence together by echoing a key word in different positions.",
     etymology: "Greek: mesos (middle) + arche (beginning)",
-    example: "Love makes the world go round, for love conquers all obstacles.",
+    example: "Love, whatever men may say of love, conquers all.",
     exampleSource: "Classical Rhetoric",
     additionalExamples: [
-      { text: "Virtue alone is true nobility, for virtue outlasts wealth and power.", source: "Classical Philosophy" },
-      { text: "Time heals all wounds, though time itself is the greatest wound.", source: "Rhetorical Example" },
-      { text: "Honor guides the noble heart, as honor demands sacrifice.", source: "Renaissance Rhetoric" },
-      { text: "Truth will out, for truth cannot long be hidden.", source: "Classical Proverb" }
+      { text: "Patience, though we tire of patience, brings its own reward.", source: "Rhetorical Example" },
+      { text: "Time, the thief that time itself cannot escape, takes all.", source: "Rhetorical Example" },
+      { text: "Honor demands what honor alone can give: true nobility.", source: "Renaissance Rhetoric" },
+      { text: "Truth, however bitter truth may taste, must be spoken.", source: "Classical Rhetoric" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
