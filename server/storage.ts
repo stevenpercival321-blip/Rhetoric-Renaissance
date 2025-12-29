@@ -965,6 +965,16 @@ export class DatabaseStorage implements IStorage {
 
   // Refund operations
   async createRefundRequest(userId: string, reason: string | null): Promise<RefundRequest> {
+    // Check for existing pending request to prevent duplicates (race condition protection)
+    const existingPending = await db
+      .select()
+      .from(refundRequests)
+      .where(and(eq(refundRequests.userId, userId), eq(refundRequests.status, "pending")));
+    
+    if (existingPending.length > 0) {
+      throw new Error("A refund request is already pending");
+    }
+    
     const [request] = await db
       .insert(refundRequests)
       .values({ userId, reason })

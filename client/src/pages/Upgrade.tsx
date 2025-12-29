@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { apiRequest } from "../lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Crown, BookOpen, Swords, Infinity, LogIn, Loader2 } from "lucide-react";
+import { Check, Crown, BookOpen, Swords, Infinity, LogIn, Loader2, Shield } from "lucide-react";
 
 interface StripePrice {
   product_id: string;
@@ -216,8 +216,18 @@ export default function Upgrade() {
           </Card>
         </div>
 
+        <div className="bg-amber-100/60 rounded-lg p-4 mb-6 border border-amber-200 flex items-center gap-3">
+          <Shield className="h-8 w-8 text-amber-600 flex-shrink-0" />
+          <div>
+            <p className="font-semibold text-amber-900">14-Day Money-Back Guarantee</p>
+            <p className="text-sm text-amber-700">
+              Not satisfied? Get a full refund within 14 days, no questions asked. Request directly from your Settings page.
+            </p>
+          </div>
+        </div>
+
         <div className="text-center text-amber-600 text-sm">
-          <p>Secure payment powered by Stripe. Cancel anytime.</p>
+          <p>Secure payment powered by Stripe. Cancel monthly subscription anytime.</p>
         </div>
       </div>
     </div>

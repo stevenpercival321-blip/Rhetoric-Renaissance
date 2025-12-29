@@ -149,6 +149,18 @@ Preferred communication style: Simple, everyday language.
   - `POST /api/admin/quote-suggestions/:id/approve` - Approve suggestion (premium only)
   - `POST /api/admin/quote-suggestions/:id/reject` - Reject suggestion (premium only)
 
+### Refund Request System (14-Day Money-Back Guarantee)
+- **Location**: `client/src/pages/Settings.tsx` (UI), `server/routes.ts` (API)
+- **Schema**: `refund_requests` table with userId, reason, status, stripeRefundId, processedAt
+- **User Fields**: `premiumPurchasedAt`, `premiumProductType` on users table to track purchase date
+- **Eligibility**: Premium users within 14 days of purchase, no existing pending/approved refund
+- **Flow**: User clicks "Request Refund" in Settings → enters optional reason → submits → admin receives email → processes in Stripe dashboard
+- **UI**: "Money-Back Guarantee" card appears in Settings when eligible (shows days remaining)
+- **API Endpoints**:
+  - `GET /api/refund/eligibility` - Check if user can request refund
+  - `POST /api/refund/request` - Submit refund request (sends email to ADMIN_ALERT_EMAIL)
+- **Messaging**: Upgrade page displays 14-day guarantee badge
+
 ## External Dependencies
 
 ### Third-Party Services
