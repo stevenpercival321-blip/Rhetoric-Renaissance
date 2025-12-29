@@ -6,6 +6,7 @@ import { runMigrations } from 'stripe-replit-sync';
 import { getStripeSync } from "./stripeClient";
 import { WebhookHandlers } from "./webhookHandlers";
 import { startReminderCron } from "./reminderCron";
+import { storage } from "./storage";
 
 const app = express();
 const httpServer = createServer(app);
@@ -192,6 +193,11 @@ async function initStripe() {
         
         // Start the email reminder cron job
         startReminderCron();
+        
+        // Seed badges (idempotent - will skip if already exist)
+        storage.seedBadges().catch(err => {
+          console.error('Badge seeding error:', err);
+        });
       }, 100);
     },
   );

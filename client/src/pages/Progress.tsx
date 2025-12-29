@@ -1,10 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
+import type { ComponentType } from "react";
 import { figures } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
-import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown } from "lucide-react";
-import type { UserProgress, QuizResult } from "@shared/schema";
+import { Trophy, BookOpen, Target, Flame, CheckCircle, Clock, Crown, Star, Award, Medal, GraduationCap, Brain, Sparkles, Swords } from "lucide-react";
+import type { UserProgress, QuizResult, Badge, UserBadge } from "@shared/schema";
 import SocialShare from "@/components/SocialShare";
+
+const iconMap: Record<string, ComponentType<{ className?: string }>> = {
+  BookOpen, Trophy, Target, Flame, CheckCircle, Clock, Crown, Star, Award, Medal, GraduationCap, Brain, Sparkles, Swords
+};
 
 interface LeaderboardData {
   leaderboard: Array<{ rank: number; username: string; score: number; userId: string }>;
@@ -27,6 +32,14 @@ export default function Progress() {
       if (!res.ok) throw new Error("Failed to fetch leaderboard");
       return res.json();
     },
+  });
+
+  const { data: allBadges } = useQuery<Badge[]>({
+    queryKey: ["/api/badges"],
+  });
+
+  const { data: userBadgesData } = useQuery<(UserBadge & { badge: Badge })[]>({
+    queryKey: ["/api/badges/user"],
   });
 
   if (progressLoading || quizLoading) {
@@ -150,6 +163,57 @@ export default function Progress() {
               <a href="/" className="px-4 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-sm">
                 View Full Leaderboard
               </a>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Badges Section */}
+      {allBadges && allBadges.length > 0 && (
+        <Card className="border-amber-200">
+          <CardHeader>
+            <CardTitle className="font-serif flex items-center gap-2">
+              <Award className="w-5 h-5 text-amber-500" />
+              Achievement Badges
+              <span className="ml-auto text-sm font-normal text-stone-500">
+                {userBadgesData?.length || 0} / {allBadges.length} earned
+              </span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4">
+              {allBadges.map((badge) => {
+                const earned = userBadgesData?.find(ub => ub.badgeId === badge.id);
+                const IconComponent = iconMap[badge.icon] || Award;
+                
+                return (
+                  <div
+                    key={badge.id}
+                    className={`flex flex-col items-center text-center group cursor-pointer transition-transform hover:scale-105`}
+                    title={`${badge.name}: ${badge.description}`}
+                    data-testid={`badge-${badge.id}`}
+                  >
+                    <div
+                      className={`w-12 h-12 rounded-full flex items-center justify-center shadow-md ${
+                        earned
+                          ? badge.color
+                          : "bg-stone-200"
+                      }`}
+                    >
+                      <IconComponent
+                        className={`w-6 h-6 ${earned ? "text-white" : "text-stone-400"}`}
+                      />
+                    </div>
+                    <span
+                      className={`text-xs font-serif mt-1.5 leading-tight ${
+                        earned ? "text-stone-700 font-medium" : "text-stone-400"
+                      }`}
+                    >
+                      {badge.name}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </CardContent>
         </Card>
