@@ -16,7 +16,7 @@ import { Link } from "wouter";
 import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import SocialShare from "@/components/SocialShare";
-import { saveGuestQuizResult } from "@/lib/guestStorage";
+import { saveGuestQuizResult, getGuestStats } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import ReportFigure from "@/components/ReportFigure";
 import ExpertTip from "@/components/ExpertTip";
@@ -29,6 +29,7 @@ const FREE_MAX_QUESTIONS = 10;
 const FREE_DAILY_QUIZ_LIMIT = 5;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
+const GUEST_TOTAL_QUIZ_LIMIT = 4;
 
 function getGuestDailyUsage(): { date: string; count: number } {
   try {
@@ -387,6 +388,51 @@ export default function Quiz() {
   };
 
   if (!gameStarted) {
+    // Check if guest has exceeded total quiz limit
+    const guestStats = isGuest ? getGuestStats() : null;
+    const guestLimitReached = isGuest && guestStats && guestStats.quizzesTaken >= GUEST_TOTAL_QUIZ_LIMIT;
+
+    if (guestLimitReached) {
+      return (
+        <div className="max-w-2xl mx-auto mt-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="text-center space-y-4">
+            <div className="mx-auto w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+              <Lock className="w-10 h-10 text-amber-600" />
+            </div>
+            <h2 className="text-4xl font-serif font-bold text-primary">Enjoying the Garden?</h2>
+            <p className="text-xl text-muted-foreground font-serif">
+              You've completed {GUEST_TOTAL_QUIZ_LIMIT} quizzes as a guest.
+            </p>
+          </div>
+
+          <Card className="p-8 text-center space-y-6 bg-gradient-to-b from-amber-50/50 to-white border-amber-200">
+            <div className="space-y-3">
+              <h3 className="text-2xl font-serif font-semibold text-stone-800">Create a Free Account</h3>
+              <p className="text-muted-foreground font-serif">
+                Sign in to continue your journey through the Garden of Eloquence. 
+                Your progress will sync across devices and you'll unlock the leaderboard.
+              </p>
+            </div>
+            
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="/login">
+                <Button size="lg" className="font-serif w-full sm:w-auto" data-testid="button-guest-limit-signin">
+                  <LogIn className="w-5 h-5 mr-2" />
+                  Sign In to Continue
+                </Button>
+              </a>
+            </div>
+
+            <div className="pt-4 border-t border-stone-200">
+              <p className="text-sm text-muted-foreground font-serif">
+                Already loving Wit and Word? <Link href="/upgrade" className="text-amber-600 hover:underline">Upgrade to Scholar's License</Link> for full access.
+              </p>
+            </div>
+          </Card>
+        </div>
+      );
+    }
+
     if (isMatchmaking) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-6 text-center animate-in fade-in duration-500">
