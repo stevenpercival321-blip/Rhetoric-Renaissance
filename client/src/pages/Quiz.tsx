@@ -16,7 +16,7 @@ import { Link } from "wouter";
 import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import SocialShare from "@/components/SocialShare";
-import { saveGuestQuizResult, getGuestStats } from "@/lib/guestStorage";
+import { saveGuestQuizResult, getGuestStats, incrementGuestQuizAttempts } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import ReportFigure from "@/components/ReportFigure";
 import ExpertTip from "@/components/ExpertTip";
@@ -167,6 +167,8 @@ export default function Quiz() {
       // Use localStorage for guests and anonymous visitors
       if (isGuest || !isAuthenticated) {
         incrementGuestDailyUsage();
+        // Track total quiz attempts for guest limit enforcement
+        incrementGuestQuizAttempts();
       }
       setDailyQuizCount(prev => prev + 1);
     }
@@ -388,9 +390,9 @@ export default function Quiz() {
   };
 
   if (!gameStarted) {
-    // Check if guest has exceeded total quiz limit
+    // Check if guest has exceeded total quiz limit (based on attempts, not completions)
     const guestStats = isGuest ? getGuestStats() : null;
-    const guestLimitReached = isGuest && guestStats && guestStats.quizzesTaken >= GUEST_TOTAL_QUIZ_LIMIT;
+    const guestLimitReached = isGuest && guestStats && guestStats.quizAttempts >= GUEST_TOTAL_QUIZ_LIMIT;
 
     if (guestLimitReached) {
       return (
@@ -455,11 +457,12 @@ export default function Quiz() {
 
         <ExpertTip />
 
-        {isGuest && (
+        {isGuest && guestStats && (
           <div className="bg-gradient-to-r from-primary/5 via-amber-50/50 to-primary/5 border border-primary/20 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-sm font-serif text-stone-600">
-              Your quiz results are saved on this device. <span className="font-medium">Sign in to track progress.</span>
-            </p>
+            <div className="text-sm font-serif text-stone-600">
+              <span className="font-medium text-amber-700">{GUEST_TOTAL_QUIZ_LIMIT - guestStats.quizAttempts} free quizzes remaining.</span>
+              {' '}Sign in to continue learning without limits.
+            </div>
             <a href="/login">
               <Button size="sm" className="font-serif" data-testid="button-quiz-signin">
                 <LogIn className="w-4 h-4 mr-2" />

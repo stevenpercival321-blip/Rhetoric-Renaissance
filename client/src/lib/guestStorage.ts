@@ -1,6 +1,7 @@
 const GUEST_MODE_KEY = "wit_word_guest_mode";
 const GUEST_QUIZ_RESULTS_KEY = "wit_word_guest_quiz_results";
 const GUEST_FLASHCARD_PROGRESS_KEY = "wit_word_guest_flashcard_progress";
+const GUEST_QUIZ_ATTEMPTS_KEY = "wit_word_guest_quiz_attempts";
 
 export interface GuestQuizResult {
   id: string;
@@ -83,9 +84,23 @@ export function clearGuestData(): void {
   localStorage.removeItem(GUEST_FLASHCARD_PROGRESS_KEY);
 }
 
-export function getGuestStats(): { quizzesTaken: number; cardsReviewed: number; bestScore: number } {
+export function getGuestQuizAttempts(): number {
+  if (typeof window === "undefined") return 0;
+  const data = localStorage.getItem(GUEST_QUIZ_ATTEMPTS_KEY);
+  return data ? parseInt(data, 10) : 0;
+}
+
+export function incrementGuestQuizAttempts(): number {
+  const current = getGuestQuizAttempts();
+  const newCount = current + 1;
+  localStorage.setItem(GUEST_QUIZ_ATTEMPTS_KEY, String(newCount));
+  return newCount;
+}
+
+export function getGuestStats(): { quizzesTaken: number; quizAttempts: number; cardsReviewed: number; bestScore: number } {
   const quizResults = getGuestQuizResults();
   const flashcardProgress = getGuestFlashcardProgress();
+  const quizAttempts = getGuestQuizAttempts();
   
   const bestScore = quizResults.length > 0 
     ? Math.max(...quizResults.map(r => Math.round((r.score / r.questionCount) * 100)))
@@ -93,6 +108,7 @@ export function getGuestStats(): { quizzesTaken: number; cardsReviewed: number; 
   
   return {
     quizzesTaken: quizResults.length,
+    quizAttempts,
     cardsReviewed: flashcardProgress.known.length + flashcardProgress.learning.length,
     bestScore,
   };
