@@ -152,53 +152,60 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateStreak(userId: string): Promise<{ currentStreak: number; longestStreak: number; isNewDay: boolean }> {
-    const user = await this.getUser(userId);
-    if (!user) {
-      return { currentStreak: 0, longestStreak: 0, isNewDay: false };
-    }
+    try {
+      const user = await this.getUser(userId);
+      if (!user) {
+        return { currentStreak: 0, longestStreak: 0, isNewDay: false };
+      }
 
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const lastActivity = user.lastActivityDate ? new Date(user.lastActivityDate) : null;
-    const lastActivityDay = lastActivity ? new Date(lastActivity.getFullYear(), lastActivity.getMonth(), lastActivity.getDate()) : null;
-
-    let currentStreak = user.currentStreak || 0;
-    let longestStreak = user.longestStreak || 0;
-    let isNewDay = false;
-
-    if (!lastActivityDay) {
-      currentStreak = 1;
-      isNewDay = true;
-    } else {
-      const daysDiff = Math.floor((today.getTime() - lastActivityDay.getTime()) / (1000 * 60 * 60 * 24));
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       
-      if (daysDiff === 0) {
-        isNewDay = false;
-      } else if (daysDiff === 1) {
-        currentStreak += 1;
-        isNewDay = true;
-      } else {
+      // Handle case where columns might not exist in production
+      const lastActivity = (user as any).lastActivityDate ? new Date((user as any).lastActivityDate) : null;
+      const lastActivityDay = lastActivity ? new Date(lastActivity.getFullYear(), lastActivity.getMonth(), lastActivity.getDate()) : null;
+
+      let currentStreak = (user as any).currentStreak || 0;
+      let longestStreak = (user as any).longestStreak || 0;
+      let isNewDay = false;
+
+      if (!lastActivityDay) {
         currentStreak = 1;
         isNewDay = true;
+      } else {
+        const daysDiff = Math.floor((today.getTime() - lastActivityDay.getTime()) / (1000 * 60 * 60 * 24));
+        
+        if (daysDiff === 0) {
+          isNewDay = false;
+        } else if (daysDiff === 1) {
+          currentStreak += 1;
+          isNewDay = true;
+        } else {
+          currentStreak = 1;
+          isNewDay = true;
+        }
       }
+
+      if (currentStreak > longestStreak) {
+        longestStreak = currentStreak;
+      }
+
+      await db
+        .update(users)
+        .set({ 
+          currentStreak, 
+          longestStreak, 
+          lastActivityDate: now,
+          updatedAt: now 
+        })
+        .where(eq(users.id, userId));
+
+      console.log(`[Streak] User ${userId}: current=${currentStreak}, longest=${longestStreak}, isNewDay=${isNewDay}`);
+      return { currentStreak, longestStreak, isNewDay };
+    } catch (error) {
+      console.error('[Streak] Error updating streak (columns may not exist):', error);
+      return { currentStreak: 0, longestStreak: 0, isNewDay: false };
     }
-
-    if (currentStreak > longestStreak) {
-      longestStreak = currentStreak;
-    }
-
-    await db
-      .update(users)
-      .set({ 
-        currentStreak, 
-        longestStreak, 
-        lastActivityDate: now,
-        updatedAt: now 
-      })
-      .where(eq(users.id, userId));
-
-    console.log(`[Streak] User ${userId}: current=${currentStreak}, longest=${longestStreak}, isNewDay=${isNewDay}`);
-    return { currentStreak, longestStreak, isNewDay };
   }
 
   async getUsersWithDueReminders(): Promise<Array<{ userId: string; email: string; firstName: string | null; dueCount: number; figureIds: string[] }>> {
