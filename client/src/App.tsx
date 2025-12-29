@@ -39,6 +39,7 @@ import CancelSubscription from "@/pages/CancelSubscription";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 import StreakPreview from "@/components/StreakPreview";
+import BadgesPreview from "@/components/BadgesPreview";
 
 function Router() {
   const { isAuthenticated, isLoading, isGuest, canAccess } = useAuth();
@@ -62,6 +63,7 @@ function Router() {
         <Route path="/terms" component={Terms} />
         <Route path="/login-preview" component={LoginPreview} />
         <Route path="/streak-preview" component={StreakPreview} />
+        <Route path="/badges-preview" component={BadgesPreview} />
         <Route path="/login" component={Login} />
         <Route path="/figures" component={Figures} />
         <Route path="/figure/:id" component={FigureDetail} />
