@@ -139,31 +139,60 @@ export default function Progress() {
         </Card>
       </div>
 
-      <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-amber-200">
-        <CardContent className="py-3 px-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Crown className="w-5 h-5 text-amber-500 flex-shrink-0" />
-              <span className="text-sm font-serif text-amber-700">Leaderboard Rank</span>
-              {leaderboardData?.userRank ? (
-                <>
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center border border-amber-300">
-                    <span className="text-sm font-bold text-amber-700">#{leaderboardData.userRank.rank}</span>
-                  </div>
-                  <span className="text-lg font-serif font-bold text-amber-800">
-                    {leaderboardData.userRank.score.toLocaleString()} pts
-                  </span>
-                </>
-              ) : (
-                <span className="text-sm text-stone-500 font-serif italic">Complete quizzes to earn your rank</span>
-              )}
-            </div>
-            <a href="/" className="px-3 py-1.5 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition-colors font-serif text-xs">
-              View
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-amber-200">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-amber-700 flex items-center gap-2">
+              <Crown className="w-4 h-4" />
+              Leaderboard Rank
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {leaderboardData?.userRank ? (
+              <>
+                <div className="text-3xl font-bold text-amber-800">#{leaderboardData.userRank.rank}</div>
+                <p className="text-xs text-amber-600">{leaderboardData.userRank.score.toLocaleString()} points earned</p>
+              </>
+            ) : (
+              <>
+                <div className="text-3xl font-bold text-amber-800">—</div>
+                <p className="text-xs text-amber-600">Complete quizzes to rank</p>
+              </>
+            )}
+            <a href="/" className="inline-block mt-2 text-xs text-amber-700 hover:text-amber-900 underline font-serif">
+              View Leaderboard
             </a>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-orange-50 to-red-50 border-orange-200">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-orange-700 flex items-center gap-2">
+              <Clock className="w-4 h-4" />
+              Due for Review
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {dueForReview > 0 ? (
+              <>
+                <div className="text-3xl font-bold text-orange-800">{dueForReview}</div>
+                <p className="text-xs text-orange-600">figures ready for review</p>
+                <a href="/flashcards" className="inline-block mt-2 px-3 py-1 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors font-serif text-xs">
+                  Start Review
+                </a>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-6 h-6 text-green-500" />
+                  <span className="text-lg font-bold text-green-700">All caught up!</span>
+                </div>
+                <p className="text-xs text-green-600 mt-1">No figures due for review</p>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Badges Section */}
       {allBadges && allBadges.length > 0 && (
@@ -216,69 +245,40 @@ export default function Progress() {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="font-serif flex items-center gap-2 text-base">
-              <Clock className="w-4 h-4 text-orange-500" />
-              Due for Review
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            {dueForReview > 0 ? (
-              <div className="flex items-center justify-between py-2">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl font-bold text-orange-600">{dueForReview}</span>
-                  <span className="text-sm text-muted-foreground font-serif">figures ready</span>
-                </div>
-                <a href="/flashcards" className="px-3 py-1.5 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors font-serif text-sm">
-                  Review
-                </a>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 py-2 text-muted-foreground font-serif text-sm">
-                <CheckCircle className="w-5 h-5 text-green-500" />
-                All caught up!
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-serif flex items-center gap-2">
-              <Flame className="w-5 h-5 text-red-500" />
-              Recent Quizzes
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {recentQuizzes.length > 0 ? (
-              <div className="space-y-3">
-                {recentQuizzes.map((quiz) => (
-                  <div key={quiz.id} className="flex items-center justify-between p-3 bg-stone-50 rounded-lg">
-                    <div>
-                      <div className="font-medium text-sm">{quiz.difficulty} - {quiz.gameMode}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {new Date(quiz.completedAt || 0).toLocaleDateString()}
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-bold text-lg">{quiz.score}/{quiz.questionCount}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {Math.round((quiz.score / quiz.questionCount) * 100)}%
-                      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-serif flex items-center gap-2">
+            <Flame className="w-5 h-5 text-red-500" />
+            Recent Quizzes
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {recentQuizzes.length > 0 ? (
+            <div className="space-y-3">
+              {recentQuizzes.map((quiz) => (
+                <div key={quiz.id} className="flex items-center justify-between p-3 bg-stone-50 rounded-lg">
+                  <div>
+                    <div className="font-medium text-sm">{quiz.difficulty} - {quiz.gameMode}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {new Date(quiz.completedAt || 0).toLocaleDateString()}
                     </div>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8 text-muted-foreground font-serif italic">
-                No quizzes completed yet. Start learning!
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+                  <div className="text-right">
+                    <div className="font-bold text-lg">{quiz.score}/{quiz.questionCount}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {Math.round((quiz.score / quiz.questionCount) * 100)}%
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8 text-muted-foreground font-serif italic">
+              No quizzes completed yet. Start learning!
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
