@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, School } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
@@ -312,7 +312,7 @@ export default function Landing() {
           </Link>
         </div>
 
-        <div className="mt-16 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-16 w-full max-w-md mx-auto">
           <Card className="bg-gradient-to-br from-blue-50 to-stone-50 border-blue-200" data-testid="card-students">
             <CardContent className="py-8 px-6">
               <GraduationCap className="w-12 h-12 text-blue-600 mb-4" />
@@ -339,37 +339,6 @@ export default function Landing() {
               <Link href="/students">
                 <Button className="font-serif bg-blue-600 hover:bg-blue-700" data-testid="button-students-info">
                   Student Resources <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-green-50 to-stone-50 border-green-200" data-testid="card-educators">
-            <CardContent className="py-8 px-6">
-              <School className="w-12 h-12 text-green-600 mb-4" />
-              <h3 className="text-xl font-serif font-bold text-green-800 mb-3">
-                For Educators
-              </h3>
-              <p className="font-serif text-stone-700 mb-4 text-sm">
-                100% curriculum coverage for GCSE and A-Level English. All figures mapped to exam board specifications.
-              </p>
-              <ul className="font-serif text-sm text-stone-600 space-y-1 mb-5">
-                <li className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                  Ready-made classroom resources
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                  Student progress tracking
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                  School licensing available
-                </li>
-              </ul>
-              <Link href="/educators">
-                <Button className="font-serif bg-green-600 hover:bg-green-700" data-testid="button-educators-info">
-                  Educator Information <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
             </CardContent>

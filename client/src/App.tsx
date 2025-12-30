@@ -33,7 +33,6 @@ import WhoBenefits from "@/pages/WhoBenefits";
 import AboutResearch from "@/pages/AboutResearch";
 import Friends from "@/pages/Friends";
 import Admin from "@/pages/Admin";
-import Educators from "@/pages/Educators";
 import Students from "@/pages/Students";
 import CancelSubscription from "@/pages/CancelSubscription";
 import Layout from "@/components/Layout";
@@ -74,7 +73,6 @@ function Router() {
         <Route path="/who-benefits" component={WhoBenefits} />
         <Route path="/about-research" component={AboutResearch} />
         <Route path="/friends" component={Friends} />
-        <Route path="/educators" component={Educators} />
         <Route path="/students" component={Students} />
         <Route path="/challenge" component={Challenge} />
         <Route path="/" component={Landing} />
