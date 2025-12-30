@@ -394,7 +394,7 @@ export default function Educators() {
           We offer free demonstrations and pilot programmes for interested schools.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="mailto:schools@witandword.co.uk?subject=School Demo Request" data-testid="link-request-demo">
+          <a href="mailto:admin@witandword.co.uk?subject=School Demo Request" data-testid="link-request-demo">
             <Button size="lg" className="w-full sm:w-auto text-lg px-8 py-5 font-serif bg-primary hover:bg-primary/90" data-testid="button-request-demo">
               <Mail className="w-5 h-5 mr-2" />
               Request Demo
@@ -408,7 +408,7 @@ export default function Educators() {
           </Link>
         </div>
         <p className="text-sm text-muted-foreground font-serif">
-          Contact: schools@witandword.co.uk
+          Contact: admin@witandword.co.uk
         </p>
       </section>
     </div>

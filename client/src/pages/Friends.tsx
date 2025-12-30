@@ -78,7 +78,7 @@ export default function Friends() {
           We're always happy to acknowledge those who help spread the art of rhetoric.
         </p>
         <p className="text-sm text-muted-foreground font-serif">
-          Contact: hello@witandword.co.uk
+          Contact: admin@witandword.co.uk
         </p>
       </section>
     </div>

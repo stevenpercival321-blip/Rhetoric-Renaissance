@@ -257,7 +257,7 @@ export default function AboutResearch() {
           or have suggestions for improving our content, please contact us.
         </p>
         <p className="text-sm text-muted-foreground font-serif">
-          Contact: research@witandword.co.uk
+          Contact: admin@witandword.co.uk
         </p>
       </section>
     </div>
