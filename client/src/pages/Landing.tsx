@@ -149,12 +149,19 @@ export default function Landing() {
           <p className="text-xl md:text-2xl text-muted-foreground font-serif italic max-w-2xl mx-auto">
             Master the rhetorical figures of Tudor England and Renaissance literature through gamified learning.
           </p>
-          <p className="text-base md:text-lg text-stone-600 font-serif max-w-2xl mx-auto">
-            Sharpen your mind with daily practice. Build a richer vocabulary, think more nimbly, and absorb the timeless wisdom that shaped history's greatest communicators.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 my-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 my-12">
+          <Card className="bg-gradient-to-br from-amber-50 to-orange-50 backdrop-blur border-amber-300">
+            <CardHeader>
+              <Brain className="w-10 h-10 mx-auto text-amber-600 mb-2" />
+              <CardTitle className="font-serif">Sharpen Your Mind</CardTitle>
+              <CardDescription className="font-serif">
+                Build vocabulary, think more nimbly, and absorb timeless wisdom with daily practice
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
           <Card className="bg-card/50 backdrop-blur border-stone-300">
             <CardHeader>
               <BookOpen className="w-10 h-10 mx-auto text-primary mb-2" />
