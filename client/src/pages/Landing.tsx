@@ -223,8 +223,8 @@ export default function Landing() {
                   Try as Guest
                 </Button>
               </div>
-              <p className="text-sm text-muted-foreground font-serif">
-                Don't feel the need to sign up just yet? Try as guest to explore freely, or sign in to save your progress across devices.
+              <p className="text-base text-muted-foreground font-serif">
+                Don't feel the need to sign up just yet? Try as guest first to explore freely, or sign in to save your progress across devices.
               </p>
             </>
           )}
