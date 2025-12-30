@@ -668,17 +668,17 @@ export const figures: Figure[] = [
     pronunciation: "an-tis-thuh-kon",
     definition: "Substitution of one sound or letter for another within a word; a type of metaplasmus. Peacham discusses this among figures affecting the form of words, noting poets employ such changes for metre, rhyme, or to give archaic flavour to their verse.",
     etymology: "Greek: antistoichon (corresponding position)",
-    example: "Aks for ask (transposition of consonant sounds in dialectal speech)",
-    exampleSource: "African American Vernacular English & Historical English Dialects",
+    example: "Nucular for nuclear (vowel and consonant rearrangement in common speech)",
+    exampleSource: "Modern English Mispronunciation",
     additionalExamples: [
-      { text: "Nucular for nuclear (vowel substitution in common mispronunciation).", source: "Modern American English" },
       { text: "Brid became bird (historical consonant metathesis in English).", source: "Old English to Middle English transition" },
       { text: "Waps for wasp (consonant transposition in regional dialects).", source: "British Regional Dialects" },
       { text: "Dint for dent (vowel substitution in dialectal variation).", source: "Northern English Dialects" },
       { text: "Asteriks for asterisk (sound swap in common speech).", source: "Modern Informal Usage" },
       { text: "Perscription for prescription (consonant transposition).", source: "Common Mispronunciation" },
       { text: "Calvary for cavalry (sound metathesis in common error).", source: "Modern English" },
-      { text: "Comfterble for comfortable (sound reorganisation in rapid speech).", source: "Modern Informal English" }
+      { text: "Comfterble for comfortable (sound reorganisation in rapid speech).", source: "Modern Informal English" },
+      { text: "Eckcetera for et cetera (sound substitution in casual speech).", source: "Modern English" }
     ],
     category: "Grammar",
     difficulty: "Master",
