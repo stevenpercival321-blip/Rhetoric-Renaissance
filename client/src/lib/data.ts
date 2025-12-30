@@ -15,6 +15,7 @@ export type ExamLevel = "GCSE Core" | "GCSE Higher" | "A-Level" | "Advanced";
 export interface Figure {
   id: string;
   name: string;
+  alsoKnownAs?: string;
   pronunciation: string;
   definition: string;
   etymology: string;
@@ -405,6 +406,7 @@ export const figures: Figure[] = [
   {
     id: "anaphora",
     name: "Anaphora (Epanaphora)",
+    alsoKnownAs: "Repetition at the Start",
     pronunciation: "uh-naf-er-uh",
     definition: "Repetition of a word or phrase at the beginning of successive clauses. Peacham places this among the most powerful figures of repetition, noting it serveth both to beautify speech and to strike the hearer with a forceful impression. Also called Epanaphora.",
     etymology: "Greek: ana (back) + pherein (to bear)",
@@ -679,6 +681,7 @@ export const figures: Figure[] = [
   {
     id: "antithesis",
     name: "Antithesis",
+    alsoKnownAs: "Contrast",
     pronunciation: "an-tith-uh-sis",
     definition: "The juxtaposition of contrasting ideas in balanced phrases. Peacham notes this figure serveth to set forth the diversity between things, persons, or matters, making each appear more notable by the comparison.",
     etymology: "Greek: anti (against) + tithenai (to place)",
@@ -1400,6 +1403,7 @@ export const figures: Figure[] = [
   {
     id: "chiasmus",
     name: "Chiasmus",
+    alsoKnownAs: "Reverse Parallelism (ABBA Pattern)",
     pronunciation: "ky-az-muhs",
     definition: "Two corresponding pairs arranged not in parallels (a-b-a-b) but in inverted order (a-b-b-a). Peacham discusses this reversal of order as a form of elegant symmetry, wherein the crossing of words creates a memorable and pleasing balance.",
     etymology: "Greek: from the letter chi (X)",
@@ -2939,6 +2943,7 @@ export const figures: Figure[] = [
   {
     id: "hyperbole",
     name: "Hyperbole",
+    alsoKnownAs: "Exaggeration",
     pronunciation: "hy-pur-buh-lee",
     definition: "Exaggeration for emphasis or for rhetorical effect. Peacham places this among tropes of moderation and excess, noting it serveth when the truth is not great enough to represent the matter, and we enlarge it beyond bounds to move wonder in the hearer.",
     etymology: "Greek: hyper (over) + ballein (to throw)",
@@ -3211,6 +3216,7 @@ export const figures: Figure[] = [
   {
     id: "litotes",
     name: "Litotes",
+    alsoKnownAs: "Understatement",
     pronunciation: "ly-tuh-teez",
     definition: "Understatement, for intensification, by denying the contrary of the thing being affirmed. Peacham places this among figures of diminution, noting it expresseth much by seeming to say little, affirming a thing by denying its contrary, as when we say 'not unwise' for 'very wise'.",
     etymology: "Greek: litos (plain, small)",
@@ -3504,6 +3510,7 @@ export const figures: Figure[] = [
   {
     id: "metonymy",
     name: "Metonymy",
+    alsoKnownAs: "Name Substitution",
     pronunciation: "muh-ton-uh-mee",
     definition: "Substitution of some attributive or suggestive word for what is actually meant. Peacham places this among the principal tropes, noting it nameth one thing by another that is near unto it, as the cause for the effect, the container for the thing contained.",
     etymology: "Greek: meta (change) + onoma (name)",
@@ -4711,6 +4718,7 @@ export const figures: Figure[] = [
   {
     id: "sarcasmus",
     name: "Sarcasmus",
+    alsoKnownAs: "Sarcasm",
     pronunciation: "sar-kaz-mus",
     definition: "Bitter and mocking irony. Peacham places this among figures of bitter taunting, noting it is a scornful gibe or biting jest whereby we rend and tear the reputation of our adversary with sharp and bitter words, the very name signifying to tear flesh like dogs.",
     etymology: "Greek: sarkazein (to tear flesh)",
@@ -5089,6 +5097,7 @@ export const figures: Figure[] = [
   {
     id: "synecdoche",
     name: "Synecdoche",
+    alsoKnownAs: "Part for Whole",
     pronunciation: "si-nek-duh-kee",
     definition: "In Latin called Intellectio, an understanding. A form of speech by which the orator signifieth more or less by a word than its proper signification expresseth, by putting the whole for the part or the part for the whole. Peacham warns it is 'unfit among ignorant hearers' who may mistake its meaning.",
     etymology: "Greek: synekdechesthai (to take up together)",
