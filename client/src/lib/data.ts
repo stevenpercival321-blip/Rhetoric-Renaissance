@@ -34,6 +34,7 @@ export const figures: Figure[] = [
   {
     id: "abominatio",
     name: "Abominatio",
+    alsoKnownAs: "Expression of Hatred",
     pronunciation: "uh-bom-uh-nay-she-oh",
     definition: "A figure of speech expressing detestation or hatred of something or someone. Peacham classes this among the figures of exclamation, noting it serveth when the speaker is moved by strong indignation to express abhorrence of wickedness or villainy.",
     etymology: "Latin: abominari (to deprecate as an ill omen)",
@@ -67,6 +68,7 @@ export const figures: Figure[] = [
   {
     id: "accumulation",
     name: "Accumulation (Congeries)",
+    alsoKnownAs: "Heaping Up",
     pronunciation: "uh-kyoo-myuh-lay-shun",
     definition: "Heaping up praise or accusation to emphasize a point by gathering many words or phrases of similar import together. Peacham terms this 'Congeries' and notes it serveth to amplify by heaping together diverse words signifying the same thing, making the matter seem greater than it is.",
     etymology: "Latin: accumulare (to heap up)",
@@ -127,6 +129,7 @@ export const figures: Figure[] = [
   {
     id: "adynaton",
     name: "Adynaton",
+    alsoKnownAs: "Impossible Exaggeration",
     pronunciation: "a-din-uh-ton",
     definition: "A declaration of impossibility, usually in terms of exaggerated hyperbole. This figure is related to Peacham's treatment of Hyperbole, being an extreme form thereof wherein the speaker declareth something utterly impossible to emphasize the point most forcefully.",
     etymology: "Greek: adynatos (impossible)",
@@ -158,6 +161,7 @@ export const figures: Figure[] = [
   {
     id: "aetiologia",
     name: "Aetiologia",
+    alsoKnownAs: "Giving Reasons",
     pronunciation: "ee-tee-uh-loh-jee-uh",
     definition: "Assigning a cause or reason for a statement or action. Peacham notes this figure is used when we render a reason of that which we have said, and thereby confirm and strengthen our speech, making it more credible and persuasive.",
     etymology: "Greek: aitia (cause) + logos (description)",
@@ -249,6 +253,7 @@ export const figures: Figure[] = [
   {
     id: "amphibologia",
     name: "Amphibologia",
+    alsoKnownAs: "Ambiguity",
     pronunciation: "am-fi-buh-loh-jee-uh",
     definition: "Ambiguity arising from grammatical construction, wherein the sense may be taken two ways. Peacham warns against this vice in earnest speech, but notes it may be employed purposefully by oracles and prophets to speak in doubtful terms.",
     etymology: "Greek: amphibolos (ambiguous)",
@@ -314,6 +319,7 @@ export const figures: Figure[] = [
   {
     id: "anacoenosis",
     name: "Anacoenosis",
+    alsoKnownAs: "Consulting the Audience",
     pronunciation: "an-uh-see-noh-sis",
     definition: "Asking the opinion of the audience or judges, often implying a common interest. Peacham describes this as a form of communication whereby the orator taketh counsel with his hearers, or seemeth to ask their opinion, thereby making them partners in his deliberation and winning their favour.",
     etymology: "Greek: ana (up/back) + koinos (common)",
@@ -344,6 +350,7 @@ export const figures: Figure[] = [
   {
     id: "anadiplosis",
     name: "Anadiplosis",
+    alsoKnownAs: "Word Chain",
     pronunciation: "an-uh-di-ploh-sis",
     definition: "Repetition of the last word of one clause at the beginning of the next, creating a chain of connected thought. Peacham places this among the figures of repetition, noting how it binds clauses together in a manner most pleasing to the ear and compelling to reason.",
     etymology: "Greek: anadiploun (to double back)",
@@ -376,6 +383,7 @@ export const figures: Figure[] = [
   {
     id: "anamnesis",
     name: "Anamnesis",
+    alsoKnownAs: "Recollection",
     pronunciation: "an-am-nee-sis",
     definition: "Calling to memory past matters; citing a past author or event. Peacham lists this among figures of exclamation, noting it serveth when the orator calleth to remembrance matters past, whether his own or those of others, to stir the affections of his hearers.",
     etymology: "Greek: ana (back) + mimneskein (to remind)",
@@ -439,6 +447,7 @@ export const figures: Figure[] = [
   {
     id: "anastrophe",
     name: "Anastrophe",
+    alsoKnownAs: "Word Order Inversion",
     pronunciation: "uh-nas-truh-fee",
     definition: "Inversion of the natural or usual word order. Peacham treats this as a figure whereby words are set contrary to the common order of speech, noting it may add gravity or emphasis but warning against excess lest it obscure the sense.",
     etymology: "Greek: anastrephein (to turn back)",
@@ -469,6 +478,7 @@ export const figures: Figure[] = [
   {
     id: "antanaclasis",
     name: "Antanaclasis",
+    alsoKnownAs: "Double Meaning Pun",
     pronunciation: "an-tuh-nak-luh-sis",
     definition: "Repetition of a word in two different senses. Peacham places this among figures of separation, noting it is a witty form of repetition wherein the same word is used first in one signification and then in another, creating a pleasing double meaning.",
     etymology: "Greek: anti (against) + anaklasis (reflection)",
@@ -499,6 +509,7 @@ export const figures: Figure[] = [
   {
     id: "antapodosis",
     name: "Antapodosis",
+    alsoKnownAs: "Extended Comparison",
     pronunciation: "an-tuh-pod-uh-sis",
     definition: "A simile in which the objects compared correspond in several points. Peacham relates this to the broader art of comparison, noting that a well-crafted simile should answer in all its parts, making the correspondence complete and the comparison illuminating.",
     etymology: "Greek: antapodosis (giving back in return)",
@@ -529,6 +540,7 @@ export const figures: Figure[] = [
   {
     id: "anthimeria",
     name: "Anthimeria",
+    alsoKnownAs: "Grammar Switching",
     pronunciation: "an-thuh-meer-ee-uh",
     definition: "Substitution of one part of speech for another (e.g., using a noun as a verb). Peacham treats this under figures of grammatical change, noting Shakespeare was particularly fond of this device, making nouns serve as verbs and adjectives as substantives to enliven his expression.",
     etymology: "Greek: anti (against) + meros (part)",
@@ -590,6 +602,7 @@ export const figures: Figure[] = [
   {
     id: "antimetabole",
     name: "Antimetabole",
+    alsoKnownAs: "Reverse Repetition",
     pronunciation: "an-tee-muh-tab-uh-lee",
     definition: "Repetition of words in successive clauses in reverse grammatical order. Peacham places this among the most memorable of figures, noting how the reversal of terms creates a striking counterchange that fixes itself in the memory and delights the understanding.",
     etymology: "Greek: anti (against) + metabole (turning about)",
@@ -621,6 +634,7 @@ export const figures: Figure[] = [
   {
     id: "antiphrasis",
     name: "Antiphrasis",
+    alsoKnownAs: "Ironic Naming",
     pronunciation: "an-tif-ruh-sis",
     definition: "The use of a word in a sense opposite to its proper meaning; irony of one word. Peacham lists this among the tropes of sentences, noting it is a form of irony wherein we signify the contrary by one word alone, as when we call a cruel man 'gentle' in mockery.",
     etymology: "Greek: anti (against) + phrasis (diction)",
@@ -717,6 +731,7 @@ export const figures: Figure[] = [
   {
     id: "antonomasia",
     name: "Antonomasia",
+    alsoKnownAs: "Descriptive Title",
     pronunciation: "an-tuh-no-may-zhuh",
     definition: "Substitution of a title or epithet for a proper name. Peacham places this among the tropes of words, noting it serveth to express the nature or quality of a person by an epithet rather than using their proper name, as when we call a wise man 'a Solomon' or a tyrant 'a Nero'.",
     etymology: "Greek: anti (instead of) + onomazein (to name)",
@@ -748,6 +763,7 @@ export const figures: Figure[] = [
   {
     id: "aphaeresis",
     name: "Aphaeresis",
+    alsoKnownAs: "Dropping Initial Sounds",
     pronunciation: "uh-feer-uh-sis",
     definition: "Loss of a sound or syllable at the beginning of a word. Peacham places this among figures of metaplasmus, whereby a word is altered in its beginning for the sake of metre or to give it an antique or poetic flavour.",
     etymology: "Greek: aphairein (to take away)",
@@ -778,6 +794,7 @@ export const figures: Figure[] = [
   {
     id: "apocope",
     name: "Apocope",
+    alsoKnownAs: "Dropping Final Sounds",
     pronunciation: "uh-pok-uh-pee",
     definition: "Loss of a sound or syllable at the end of a word. Peacham lists this among figures of metaplasmus, noting poets employ such cutting off of final sounds for the better fitting of words unto the verse.",
     etymology: "Greek: apokope (cutting off)",
@@ -809,6 +826,7 @@ export const figures: Figure[] = [
   {
     id: "apophasis",
     name: "Apophasis",
+    alsoKnownAs: "Mentioning by Denying",
     pronunciation: "uh-pof-uh-sis",
     definition: "Bringing up a subject by pretending to deny it or pass over it. Peacham treats this as a form of ironia, noting it serveth when the orator seemeth to pass by that which he would most have noted, thereby fixing it more deeply in the hearer's mind by the very act of denial.",
     etymology: "Greek: apophanai (to say no)",
@@ -841,6 +859,7 @@ export const figures: Figure[] = [
   {
     id: "aporia",
     name: "Aporia",
+    alsoKnownAs: "Feigned Doubt",
     pronunciation: "uh-pawr-ee-uh",
     definition: "Expression of doubt (often feigned) by which a speaker appears uncertain as to what he should think, say, or do. Peacham places this among figures of affection, noting it is used when the orator, being as it were at his wit's end, showeth himself doubtful what to say or do, thereby moving the hearers to compassion or consideration.",
     etymology: "Greek: aporos (without passage)",
@@ -873,6 +892,7 @@ export const figures: Figure[] = [
   {
     id: "aposiopesis",
     name: "Aposiopesis",
+    alsoKnownAs: "Breaking Off Mid-Sentence",
     pronunciation: "ap-uh-sy-uh-pee-sis",
     definition: "A sudden breaking off in the midst of a sentence, as if from inability or unwillingness to proceed. Peacham notes this figure is used when the speaker, through vehemence of affection or sudden disturbance of mind, breaketh off his speech ere it be fully ended, leaving the sentence imperfect but the passion perfectly understood.",
     etymology: "Greek: aposiopan (to be silent)",
@@ -905,6 +925,7 @@ export const figures: Figure[] = [
   {
     id: "apostrophe",
     name: "Apostrophe",
+    alsoKnownAs: "Addressing the Absent",
     pronunciation: "uh-pos-truh-fee",
     definition: "A sudden turn from the general audience to address a specific group or personified abstraction. Peacham places this among figures of passion, noting it serveth when the speaker, moved by vehement affection, turneth his speech to address the absent or the dead.",
     etymology: "Greek: apostrephein (to turn away)",
@@ -937,6 +958,7 @@ export const figures: Figure[] = [
   {
     id: "ara",
     name: "Ara",
+    alsoKnownAs: "Cursing",
     pronunciation: "ahr-uh",
     definition: "Cursing or invoking evil upon someone or something. Peacham places this among figures of exclamation, calling it a form whereby the speaker, being moved by extreme passion, calleth down curses, plagues, or destruction upon his adversary, stirring in hearers both fear and indignation.",
     etymology: "Latin: ara (altar/pledge)",
@@ -1027,6 +1049,7 @@ export const figures: Figure[] = [
   {
     id: "asteismus",
     name: "Asteismus",
+    alsoKnownAs: "Urbane Mockery",
     pronunciation: "as-tee-iz-mus",
     definition: "Facetious or mocking wit; a polite or genteel irony. Peacham places this among figures of merry scoffing, noting it is an urbane and civil jesting whereby one giveth a witty answer or turneth another's words to a different meaning, after the manner of courtly speakers.",
     etymology: "Greek: asteios (of the city/witty)",
@@ -1058,6 +1081,7 @@ export const figures: Figure[] = [
   {
     id: "asyndeton",
     name: "Asyndeton",
+    alsoKnownAs: "Omitting Conjunctions",
     pronunciation: "uh-sin-duh-ton",
     definition: "Omission of conjunctions between coordinate phrases, clauses, or words. Peacham notes this figure serveth to express haste, vehemence, or passionate enumeration, for by cutting off conjunctions the speech runneth more swiftly and striketh with greater force.",
     etymology: "Greek: a (not) + syndetos (bound together)",
@@ -1091,6 +1115,7 @@ export const figures: Figure[] = [
   {
     id: "auxesis",
     name: "Auxesis",
+    alsoKnownAs: "Intensification",
     pronunciation: "awk-see-sis",
     definition: "Gradual increase in intensity of meaning with words arranged in ascending order of importance. Peacham places this among figures of amplification, noting it serveth when words or clauses rise by degrees from the lesser to the greater, carrying the hearer's mind upward to the height of the matter.",
     etymology: "Greek: auxein (to increase)",
@@ -1156,6 +1181,7 @@ export const figures: Figure[] = [
   {
     id: "bdelygmia",
     name: "Bdelygmia",
+    alsoKnownAs: "Expression of Loathing",
     pronunciation: "del-ig-mee-uh",
     definition: "Expression of hatred or abhorrence. Peacham places this among figures of exclamation, noting it is a vehement expression of loathing whereby the speaker poureth forth his detestation in words of extremity, moving the hearers to share in his abhorrence.",
     etymology: "Greek: bdelygma (abomination)",
@@ -1186,6 +1212,7 @@ export const figures: Figure[] = [
   {
     id: "bomphiologia",
     name: "Bomphiologia",
+    alsoKnownAs: "Pompous Speech",
     pronunciation: "bom-fee-oh-loh-jee-uh",
     definition: "Bombastic, pompous speech; bragging. Peacham counts this among vices of style, noting it is when one useth swelling words and boastful phrases beyond what the matter requireth, puffing up small things with great terms to appear more magnificent.",
     etymology: "Greek: bomphios (cocoon/swelling) + logos (word)",
@@ -1217,6 +1244,7 @@ export const figures: Figure[] = [
   {
     id: "brachylogia",
     name: "Brachylogia",
+    alsoKnownAs: "Brevity",
     pronunciation: "brak-uh-loh-jee-uh",
     definition: "Brevity of diction; omitted conjunctions between single words. Peacham notes this figure serveth when the orator, aiming at force and swiftness, cutteth short his speech to bare essential words, leaving out connectives that would slow the pace and weaken the effect.",
     etymology: "Greek: brachys (short) + logos (word)",
@@ -1280,6 +1308,7 @@ export const figures: Figure[] = [
   {
     id: "cacophony",
     name: "Cacophony",
+    alsoKnownAs: "Harsh Sounds",
     pronunciation: "kuh-kof-uh-nee",
     definition: "Harsh, discordant sounds deliberately employed for rhetorical effect. Peacham warns against unintentional harshness of sound, but notes that skilled orators may employ such grating combinations purposefully to evoke feelings of discord, violence, or disorder in the hearer.",
     etymology: "Greek: kakos (bad) + phone (sound)",
@@ -1311,6 +1340,7 @@ export const figures: Figure[] = [
   {
     id: "catachresis",
     name: "Catachresis",
+    alsoKnownAs: "Strained Metaphor",
     pronunciation: "kat-uh-kree-sis",
     definition: "The borrowing of a word from one thing to express another that lacks its own proper term, or the bold use of a strained metaphor. Peacham notes this figure is 'an abuse of a Trope' yet oft employed for necessity or for striking effect.",
     etymology: "Greek: katachresthai (to misuse)",
@@ -1498,6 +1528,7 @@ export const figures: Figure[] = [
   {
     id: "circumlocution",
     name: "Circumlocution (Periphrasis)",
+    alsoKnownAs: "Talking Around",
     pronunciation: "sir-kum-loh-kyoo-shun",
     definition: "Talking around a subject; using more words than necessary to express an idea. Peacham terms this 'Periphrasis' and notes it serveth either to avoid speaking the thing plainly, to amplify by many words what might be said in few, or to beautify plain speech with ornament.",
     etymology: "Latin: circum (around) + loqui (to speak)",
@@ -1530,6 +1561,7 @@ export const figures: Figure[] = [
   {
     id: "climax",
     name: "Climax (Gradatio)",
+    alsoKnownAs: "Building to a Peak",
     pronunciation: "kly-maks",
     definition: "An arrangement of words, phrases, or clauses in an order of ascending importance, like a ladder. Peacham terms this 'Gradatio' and notes it serveth when the orator proceedeth by degrees from the lesser to the greater, each step building upon the last until the argument attaineth its highest point and greatest force.",
     etymology: "Greek: klimax (ladder)",
@@ -1562,6 +1594,7 @@ export const figures: Figure[] = [
   {
     id: "commoratio",
     name: "Commoratio",
+    alsoKnownAs: "Dwelling on a Point",
     pronunciation: "kom-uh-rah-she-oh",
     definition: "Dwelling on a point by repeating it in different words. Peacham notes this figure serveth when the orator lingereth upon a single point of great weight, expressing it again and again in diverse terms to fix it firmly in the hearer's mind and stir their affections.",
     etymology: "Latin: commorari (to linger)",
@@ -1588,6 +1621,7 @@ export const figures: Figure[] = [
   {
     id: "compar",
     name: "Compar (Isocolon)",
+    alsoKnownAs: "Balanced Sentences",
     pronunciation: "kom-par",
     definition: "Balanced clauses or sentences of equal length, also known as Isocolon. Peacham places this among figures of sentence structure, noting it serveth when members of a period are of like length and measure, creating a pleasing symmetry that delighteth the ear and fixeth the matter in memory.",
     etymology: "Latin: compar (equal)",
@@ -1615,6 +1649,7 @@ export const figures: Figure[] = [
   {
     id: "conduplicatio",
     name: "Conduplicatio",
+    alsoKnownAs: "Emphatic Repetition",
     pronunciation: "kon-doo-pluh-kay-she-oh",
     definition: "Repetition of a key word over successive phrases for emphasis and amplification. Peacham places this among figures of repetition, noting it serveth to express vehemence of affection when the speaker repeateth the same word in divers places of his speech, thereby impressing the matter more deeply upon the hearer's mind.",
     etymology: "Latin: conduplicare (to double)",
@@ -1693,6 +1728,7 @@ export const figures: Figure[] = [
   {
     id: "dehortatio",
     name: "Dehortatio",
+    alsoKnownAs: "Discouragement",
     pronunciation: "dee-hor-tay-she-oh",
     definition: "Dissuasion; advice against doing something. Peacham places this among figures of counsel, noting it is the contrary of Exhortatio and serveth when we dissuade or counsel against some action, warning of dangers or ill consequences that may follow.",
     etymology: "Latin: dehortari (to dissuade)",
@@ -1743,6 +1779,7 @@ export const figures: Figure[] = [
   {
     id: "diacope",
     name: "Diacope",
+    alsoKnownAs: "Interrupted Repetition",
     pronunciation: "dy-ak-uh-pee",
     definition: "Repetition of a word or phrase with one or two intervening words. Peacham relates this to figures of repetition, noting how the insertion of words between the repeated term creates a different effect than immediate repetition, adding variety while maintaining emphasis.",
     etymology: "Greek: diakopto (to cut in two)",
@@ -1973,6 +2010,7 @@ export const figures: Figure[] = [
   {
     id: "dysphemism",
     name: "Dysphemism",
+    alsoKnownAs: "Harsh Expression",
     pronunciation: "dis-fuh-miz-um",
     definition: "Substitution of a harsh or offensive expression for a neutral one (opposite of Euphemism). Peacham treats this as the contrary of Euphemismus, noting that speakers may employ harsh terms either from disdain, for satirical effect, or to express contempt.",
     etymology: "Greek: dys (bad) + pheme (speech)",
@@ -1999,6 +2037,7 @@ export const figures: Figure[] = [
   {
     id: "ecphonesis",
     name: "Ecphonesis",
+    alsoKnownAs: "Exclamation",
     pronunciation: "ek-foh-nee-sis",
     definition: "An emotional exclamation. Peacham places this among the principal figures of exclamation, noting it serveth when the speaker, moved by strong affection such as grief, wonder, or indignation, bursteth forth into passionate outcry.",
     etymology: "Greek: ekphonesis (exclamation)",
@@ -2050,6 +2089,7 @@ export const figures: Figure[] = [
   {
     id: "effictio",
     name: "Effictio",
+    alsoKnownAs: "Physical Description",
     pronunciation: "ef-fik-she-oh",
     definition: "A detailed description of a person's physical attributes. Peacham places this among figures of description, noting it serveth when we describe the form and feature of a person from head to foot, painting a lively portrait in words.",
     etymology: "Latin: effingere (to fashion)",
@@ -2102,6 +2142,7 @@ export const figures: Figure[] = [
   {
     id: "enallage",
     name: "Enallage",
+    alsoKnownAs: "Grammar Interchange",
     pronunciation: "en-al-uh-jee",
     definition: "Substitution of one grammatical form for another (similar to Anthimeria). Peacham treats this among figures of grammatical change, noting it serveth when we exchange one part of speech for another, or one form of a word for another, to give novelty or force to expression.",
     etymology: "Greek: enallage (interchange)",
@@ -2133,6 +2174,7 @@ export const figures: Figure[] = [
   {
     id: "enargia",
     name: "Enargia",
+    alsoKnownAs: "Vivid Description",
     pronunciation: "en-ar-jee-uh",
     definition: "Vivid description that appeals to the senses. Peacham places this among the most powerful figures of description, noting it serveth to set forth a thing so evidently that it seemeth to be present before the hearer's eyes, moving the affections as if they beheld it themselves.",
     etymology: "Greek: enargeia (visible, palpable)",
@@ -2159,6 +2201,7 @@ export const figures: Figure[] = [
   {
     id: "enthymeme",
     name: "Enthymeme",
+    alsoKnownAs: "Implied Reasoning",
     pronunciation: "en-thuh-meem",
     definition: "A syllogism with one premise implied rather than expressed. Peacham treats this among figures of reasoning, noting it is a truncated syllogism most effective in oratory, where the hearer supplieth the missing premise from common knowledge.",
     etymology: "Greek: enthymema (thought/piece of reasoning)",
@@ -2186,6 +2229,7 @@ export const figures: Figure[] = [
   {
     id: "enumeratio",
     name: "Enumeratio",
+    alsoKnownAs: "Listing",
     pronunciation: "ee-noo-muh-ray-she-oh",
     definition: "Partitioning a subject into its constituent parts. Peacham places this among figures of division, noting it serveth when we divide a whole into its parts or recount the particulars of a subject, making the matter more clear and memorable.",
     etymology: "Latin: enumerare (to count out)",
@@ -2212,6 +2256,7 @@ export const figures: Figure[] = [
   {
     id: "epanalepsis",
     name: "Epanalepsis",
+    alsoKnownAs: "Beginning-End Repetition",
     pronunciation: "ep-uh-nuh-lep-sis",
     definition: "Repetition at the end of a clause of the word that occurred at the beginning of the clause. Peacham places this among figures of repetition, noting it serveth to create a circular structure that fixeth the word in memory and giveth a sense of completion.",
     etymology: "Greek: epi (upon) + analepsis (taking up again)",
@@ -2264,6 +2309,7 @@ export const figures: Figure[] = [
   {
     id: "epanorthosis",
     name: "Epanorthosis",
+    alsoKnownAs: "Self-Correction",
     pronunciation: "ep-an-or-thoh-sis",
     definition: "Immediate rephrasing for emphasis or correction. Peacham places this among figures of correction, noting it serveth when the speaker correcteth what he hath said, as if the first expression were not strong enough, or not precise enough for his meaning.",
     etymology: "Greek: epanorthosis (correction)",
@@ -2340,6 +2386,7 @@ export const figures: Figure[] = [
   {
     id: "epiphonema",
     name: "Epiphonema",
+    alsoKnownAs: "Concluding Statement",
     pronunciation: "ep-i-foh-nee-muh",
     definition: "A striking summary or exclamation at the end of a passage. Peacham places this among figures of exclamation, noting it serveth to conclude a narration or argument with a brief and pithy sentence that summeth up the whole matter memorably.",
     etymology: "Greek: epiphonema (exclamation)",
@@ -2366,6 +2413,7 @@ export const figures: Figure[] = [
   {
     id: "epiphora",
     name: "Epiphora (Epistrophe)",
+    alsoKnownAs: "Repetition at the End",
     pronunciation: "ih-pif-er-uh",
     definition: "Repetition of the same word or phrase at the end of successive clauses or sentences. Peacham places this among figures of repetition (also called Epistrophe), noting it is the contrary of Anaphora, ending rather than beginning clauses with the same word, creating emphasis and rhythmic force.",
     etymology: "Greek: epiphora (bringing to)",
@@ -2444,6 +2492,7 @@ export const figures: Figure[] = [
   {
     id: "epizeuxis",
     name: "Epizeuxis",
+    alsoKnownAs: "Immediate Word Repetition",
     pronunciation: "ep-uh-zook-sis",
     definition: "The immediate repetition of a word for vehemence or emphasis, with no words between. Peacham notes this figure 'serveth to expresse a vehement affection' and is most powerful when the speaker is moved by strong emotion such as grief, indignation, or wonder.",
     etymology: "Greek: epizeugnynai (to fasten together)",
@@ -2900,6 +2949,7 @@ export const figures: Figure[] = [
   {
     id: "hyperbaton",
     name: "Hyperbaton",
+    alsoKnownAs: "Unusual Word Order",
     pronunciation: "hy-pur-buh-ton",
     definition: "Separation of words which belong together, often to emphasize the first of the separated words or to create a certain rhythm. Peacham places this among figures of order, noting it serveth when words are transposed from their natural position, either for emphasis, for metre, or to add weight and gravity to speech, though he warneth against excess lest it obscure the sense.",
     etymology: "Greek: hyperbatos (transposed)",
@@ -2976,6 +3026,7 @@ export const figures: Figure[] = [
   {
     id: "hypophora",
     name: "Hypophora",
+    alsoKnownAs: "Question and Answer",
     pronunciation: "hy-pof-er-uh",
     definition: "Raising a question and then immediately answering it. Peacham places this among the figures of reasoning, noting it serveth when the orator propoundeth a question and forthwith answereth it himself, thereby anticipating objections and guiding the hearer's understanding.",
     etymology: "Greek: hypo (under) + pherein (to carry)",
@@ -3297,6 +3348,7 @@ export const figures: Figure[] = [
   {
     id: "meiosis",
     name: "Meiosis",
+    alsoKnownAs: "Deliberate Understatement",
     pronunciation: "my-oh-sis",
     definition: "Understatement to lessen the importance of something. Peacham places this among figures of diminution, noting it is the contrary of Hyperbole, wherein we make a thing less than it is, either to express modesty, to make light of danger, or to diminish an adversary.",
     etymology: "Greek: meiosis (lessening)",
@@ -3983,6 +4035,7 @@ export const figures: Figure[] = [
   {
     id: "paralipsis",
     name: "Paralipsis",
+    alsoKnownAs: "Mentioning by Neglecting",
     pronunciation: "par-uh-lip-sis",
     definition: "Stating and drawing attention to something in the very act of pretending to pass it over. Peacham notes this figure is a cunning device wherein the orator saith he will not speak of something, and yet in so saying doth speak of it, thereby making the matter more notable by seeming to omit it.",
     etymology: "Greek: paraleipein (to omit)",
@@ -4191,6 +4244,7 @@ export const figures: Figure[] = [
   {
     id: "paronomasia",
     name: "Paronomasia",
+    alsoKnownAs: "Word Play",
     pronunciation: "par-uh-no-may-zhuh",
     definition: "Pun or wordplay on words that sound alike but differ in meaning. Peacham places this among the figures of words, noting it is a pleasant kind of allusion whereby we play upon the sound of words, making sport with their double significations to delight the ear and sharpen the wit.",
     etymology: "Greek: para (beside) + onoma (name)",
@@ -4245,6 +4299,7 @@ export const figures: Figure[] = [
   {
     id: "pathopoeia",
     name: "Pathopoeia",
+    alsoKnownAs: "Arousing Emotion",
     pronunciation: "path-oh-pee-uh",
     definition: "Arousing passion or emotion through vivid description or affecting speech. Peacham places this among the most powerful figures of affection, noting it serveth to move the hearts of hearers to any passion, whether of pity, love, fear, hatred, or indignation, by setting before their eyes the very image and feeling of the matter.",
     etymology: "Greek: pathos (suffering) + poiein (to make)",
@@ -4348,6 +4403,7 @@ export const figures: Figure[] = [
   {
     id: "pleonasm",
     name: "Pleonasm",
+    alsoKnownAs: "Redundancy",
     pronunciation: "plee-uh-naz-um",
     definition: "Use of more words than necessary to convey meaning, whether for emphasis or through redundancy. Peacham lists this among figures that add fullness to speech, noting that while excess may be a vice in common speech, the orator may employ it purposefully for emphasis, as when we say 'I saw it with mine own eyes' to strengthen the testimony.",
     etymology: "Greek: pleonasmos (excess)",
@@ -4401,6 +4457,7 @@ export const figures: Figure[] = [
   {
     id: "polyptoton",
     name: "Polyptoton",
+    alsoKnownAs: "Word Form Variation",
     pronunciation: "pol-ip-toh-ton",
     definition: "Repetition of words derived from the same root but in different grammatical forms or cases. Peacham places this among figures of words, noting it is an elegant kind of repetition wherein words of the same stock and kindred are varied in their terminations, as when we say 'love' and 'lover,' or 'judge' and 'judgment,' thereby strengthening the bond between related ideas.",
     etymology: "Greek: poly (many) + ptotos (falling/case)",
@@ -4428,6 +4485,7 @@ export const figures: Figure[] = [
   {
     id: "polysyndeton",
     name: "Polysyndeton",
+    alsoKnownAs: "Many Conjunctions",
     pronunciation: "pol-ee-sin-di-ton",
     definition: "The use of several conjunctions in close succession, especially where some might be omitted. Peacham notes this figure is contrary to Asyndeton, and serveth to make speech slow and weighty, binding each part to the next with deliberate force, as though each item in the catalogue deserves its own moment of attention and emphasis.",
     etymology: "Greek: poly (many) + syndeton (bound together)",
@@ -4481,6 +4539,7 @@ export const figures: Figure[] = [
   {
     id: "procatalepsis",
     name: "Procatalepsis",
+    alsoKnownAs: "Anticipating Objections",
     pronunciation: "proh-kat-uh-lep-sis",
     definition: "Anticipating an objection and answering it. Peacham places this among figures of preoccupation, noting it serveth when the orator foreseeth what may be objected against him and answereth it before it be spoken, thereby removing obstacles and strengthening his argument against assault.",
     etymology: "Greek: prokatalepsis (anticipation)",
@@ -4508,6 +4567,7 @@ export const figures: Figure[] = [
   {
     id: "prolepsis",
     name: "Prolepsis",
+    alsoKnownAs: "Anticipation",
     pronunciation: "proh-lep-sis",
     definition: "Speaking of something future as if already done or existing. Peacham notes this figure is an anticipation whereby we represent that which is to come as though it were already present or past, thereby expressing certainty of expectation or the inevitability of what must follow.",
     etymology: "Greek: prolepsis (anticipation)",
@@ -5018,6 +5078,7 @@ export const figures: Figure[] = [
   {
     id: "symploce",
     name: "Symploce",
+    alsoKnownAs: "Combined Repetition",
     pronunciation: "sim-ploh-see",
     definition: "Combination of anaphora and epistrophe: repetition of one word or phrase at the beginning and another at the end of successive clauses. Peacham calls this 'Complexio' and notes it is the knitting together of both figures of repetition, creating a double ornament whereby the beginning and ending are both repeated, producing a most forceful effect.",
     etymology: "Greek: symploke (interweaving)",
@@ -5231,6 +5292,7 @@ export const figures: Figure[] = [
   {
     id: "tautologia",
     name: "Tautologia",
+    alsoKnownAs: "Tautology",
     pronunciation: "taw-toh-loh-jee-uh",
     definition: "Repetition of the same idea in different words; redundancy. Peacham classes this among vices of speech when used carelessly, noting that idle repetition of the same sense wearies the hearer, though deliberate tautology may serve for emphasis or clarification when the orator perceiveth his meaning was not understood.",
     etymology: "Greek: tauto (same) + logos (word)",
@@ -5257,6 +5319,7 @@ export const figures: Figure[] = [
   {
     id: "tmesis",
     name: "Tmesis",
+    alsoKnownAs: "Word Splitting",
     pronunciation: "tuh-mee-sis",
     definition: "Interjecting a word or phrase between parts of a compound word. Peacham treats this as a figure of separation, noting the cutting asunder of a word to insert another serveth for emphasis or metrical necessity, though in excess it may obscure the sense and should be used with discretion.",
     etymology: "Greek: tmesis (cutting)",
@@ -5336,6 +5399,7 @@ export const figures: Figure[] = [
   {
     id: "tricolon",
     name: "Tricolon",
+    alsoKnownAs: "Rule of Three",
     pronunciation: "try-koh-lon",
     definition: "Three parallel elements of the same length occurring together in a series. Peacham relates this to the broader principle of parallelism, noting that the grouping of members in threes hath a natural completeness pleasing to the ear, and is much used by orators to give weight and memorability to their pronouncements.",
     etymology: "Greek: tri (three) + kolon (member)",
@@ -5366,6 +5430,7 @@ export const figures: Figure[] = [
   {
     id: "zeugma",
     name: "Zeugma",
+    alsoKnownAs: "Grammatical Yoking",
     pronunciation: "zoog-muh",
     definition: "Use of a single word to apply to two parts of a sentence in different senses, often creating an incongruous or witty effect. Peacham treats this as a principal figure of grammar, noting the yoking together of diverse words under one governing term serveth for brevity and wit, though the disproportion may produce either elegant surprise or ludicrous incongruity depending on the orator's intention.",
     etymology: "Greek: zeugnynai (to yoke together)",
