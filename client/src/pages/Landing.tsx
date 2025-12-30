@@ -205,26 +205,24 @@ export default function Landing() {
             </div>
           ) : (
             <>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex justify-center">
                 <a href="/login" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full sm:w-auto min-w-[220px] text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
                     <Scroll className="w-5 h-5 mr-2" />
                     Begin Your Study
                   </Button>
                 </a>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="w-full sm:w-auto min-w-[220px] text-xl px-10 py-6 font-serif border-primary/50 hover:bg-primary/10"
-                  onClick={handleGuestMode}
-                  data-testid="button-guest"
-                >
-                  <UserCircle className="w-5 h-5 mr-2" />
-                  Try as Guest
-                </Button>
               </div>
               <p className="text-base text-muted-foreground font-serif">
-                Don't feel the need to sign up right away? Try as guest first to explore freely, or sign in to save your progress across devices.
+                Don't feel the need to sign up right away?{" "}
+                <button 
+                  onClick={handleGuestMode}
+                  className="text-primary hover:text-primary/80 underline underline-offset-2 cursor-pointer"
+                  data-testid="link-guest"
+                >
+                  Try as guest first
+                </button>{" "}
+                to explore freely, or sign in to save your progress across devices.
               </p>
               
               <div className="mt-6 p-4 bg-amber-50/50 border border-amber-200 rounded-lg max-w-md mx-auto">
