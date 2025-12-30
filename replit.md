@@ -207,6 +207,11 @@ When updating figure definitions:
 - ~190+ figures could still benefit from Peacham's scholarly commentary
 - Focus on commonly-used figures first (anaphora, antithesis, chiasmus, etc.)
 
+### Pending A/B Test Idea (Remind User: Early January 2025)
+- **Suggestion**: Test whether placing the "When you sign up, you'll unlock" benefits box *above* the "Begin Your Study" button converts better than below
+- **Rationale**: Showing value before the CTA may increase sign-up conversions
+- **Status**: Awaiting user decision to implement test
+
 ### SEO: Modern Equivalents (alsoKnownAs Field)
 - **Purpose**: Improve searchability by adding common modern names for archaic rhetorical terms
 - **Field**: `alsoKnownAs?: string` on Figure interface
