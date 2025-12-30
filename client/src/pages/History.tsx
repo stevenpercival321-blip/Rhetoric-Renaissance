@@ -231,8 +231,10 @@ export default function History() {
           <p>
             In recent decades, educational curricula have increasingly marginalised the formal study 
             of language and rhetoric in favour of standardised testing and narrow skills-based learning. 
-            The consequences are becoming visible: studies consistently show declining verbal reasoning 
-            scores, shrinking vocabularies, and a generation more comfortable with emojis than extended argument.
+            The consequences are becoming visible: <a href="https://www.sciencedirect.com/science/article/abs/pii/S0160289618302198" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">research published in <em>Intelligence</em></a> shows 
+            vocabulary scores have declined across all educational levels since the 1970s, while 
+            <a href="https://bsmknighterrant.org/2024/11/21/i-dont-know-what-that-means-students-vocabularies-are-dropping/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">teachers report</a> students 
+            increasingly struggle to understand even basic academic vocabulary.
           </p>
           <p>
             Young people today communicate more than any previous generation—yet often struggle to 
@@ -243,19 +245,28 @@ export default function History() {
           <p>
             Learning rhetorical figures addresses this gap directly. Mastering devices like antithesis, 
             chiasmus, and amplification is not merely about ornamental flourish—it is cognitive training 
-            of the highest order:
+            of the highest order. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3583091/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research from the National Institutes of Health</a> demonstrates 
+            that language learning physically changes brain structure:
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li><strong>Pattern Recognition</strong> — Identifying figures in texts builds the ability to recognise structures in language, mathematics, music, and beyond</li>
             <li><strong>Working Memory</strong> — Constructing complex sentences with embedded figures exercises and expands verbal working memory</li>
             <li><strong>Cognitive Flexibility</strong> — Switching between different rhetorical strategies develops mental adaptability</li>
-            <li><strong>Neural Pathway Formation</strong> — Like learning a musical instrument, practising rhetoric creates new neural networks, strengthening connections between language centres, memory, and executive function</li>
+            <li><strong>Neural Pathway Formation</strong> — Like learning a musical instrument, practising rhetoric <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4243303/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">creates new neural networks</a>, strengthening connections between language centres, memory, and executive function</li>
           </ul>
           <p>
-            Research in cognitive linguistics suggests that learning to manipulate language consciously—as 
-            rhetoricians do—enhances general reasoning abilities. The Tudor students who memorised 
-            Peacham's figures were not simply learning to write prettily; they were building minds 
-            capable of complex thought.
+            Beyond cognitive benefits, rhetoric unlocks authentic self-expression. When students possess 
+            a rich vocabulary of rhetorical devices, they gain the tools to articulate thoughts and 
+            feelings that might otherwise remain unexpressed. The frustration of knowing what you mean 
+            but not how to say it dissolves when you can reach for anaphora to build emphasis, or 
+            antithesis to capture complexity. Rhetoric transforms passive consumers of language into 
+            active creators—writers who can shape words to match the contours of their own experience.
+          </p>
+          <p>
+            <a href="https://www.thebritishacademy.ac.uk/blog/cognitive-benefits-learning-language-two-minutes/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research from the British Academy</a> confirms 
+            that learning to manipulate language consciously enhances general reasoning abilities. 
+            The Tudor students who memorised Peacham's figures were not simply learning to write prettily; 
+            they were building minds capable of complex thought.
           </p>
           <p>
             In an age of distraction, rhetoric offers something increasingly rare: training in sustained 
