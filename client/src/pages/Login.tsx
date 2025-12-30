@@ -7,6 +7,7 @@ import { Mail, ArrowLeft, Loader2, AlertCircle, Sparkles, Shield, Smartphone, Li
 import { Link, useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -65,6 +66,7 @@ export default function Login() {
     },
     onSuccess: () => {
       setEmailSent(true);
+      trackEvent('magic_link_sent', 'Login', 'email_form');
     },
   });
 
