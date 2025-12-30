@@ -224,7 +224,7 @@ export default function Landing() {
                 </Button>
               </div>
               <p className="text-base text-muted-foreground font-serif">
-                Don't feel the need to sign up just yet? Try as guest first to explore freely, or sign in to save your progress across devices.
+                Don't feel the need to sign up right away? Try as guest first to explore freely, or sign in to save your progress across devices.
               </p>
             </>
           )}
