@@ -26,8 +26,8 @@ export default function FigureDetail() {
   
   const seoDescription = figure 
     ? figure.alsoKnownAs
-      ? `Learn about ${figure.name}, also known as ${figure.alsoKnownAs}: ${figure.definition.slice(0, 120)}${figure.definition.length > 120 ? '...' : ''}`
-      : `Learn about ${figure.name}: ${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''}`
+      ? `${figure.name} (${figure.alsoKnownAs}) is a rhetorical device: ${figure.definition.slice(0, 100)}${figure.definition.length > 100 ? '...' : ''}`
+      : `${figure.name} is a rhetorical device: ${figure.definition.slice(0, 120)}${figure.definition.length > 120 ? '...' : ''}`
     : "The requested rhetorical figure was not found.";
 
   useSEO({
