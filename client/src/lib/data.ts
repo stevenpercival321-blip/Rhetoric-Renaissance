@@ -288,7 +288,7 @@ export const figures: Figure[] = [
     id: "amplification",
     name: "Amplification",
     pronunciation: "am-pluh-fi-kay-shun",
-    definition: "Expanding an idea or statement to increase its rhetorical effect. Peacham devotes considerable attention to amplification as the very soul of eloquence, noting it serveth to make that which is small seem great, and that which is mean seem magnificent, moving the hearer to wonder and admiration.",
+    definition: "Expanding an idea or statement to increase its rhetorical effect, making ideas more impressive or emotionally powerful through elaboration. Peacham calls amplification 'the very soul of eloquence,' noting it serveth to make that which is small seem great, and that which is mean seem magnificent, moving the hearer to wonder and admiration.",
     etymology: "Latin: amplificare (to enlarge)",
     example: "Tears, idle tears, I know not what they mean, Tears from the depth of some divine despair...",
     exampleSource: "Tennyson (Classic Example)",
