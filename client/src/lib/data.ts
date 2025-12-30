@@ -22,7 +22,7 @@ export interface Figure {
   example: string;
   exampleSource: string;
   additionalExamples?: AdditionalExample[];
-  category: "Grammar" | "Rhetoric" | "Logic" | "Pathos" | "Ethos";
+  category: "Grammar" | "Rhetoric" | "Logos" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
   examLevel?: ExamLevel;
   primarySources?: PrimarySource[];
@@ -178,7 +178,7 @@ export const figures: Figure[] = [
       { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" },
       { text: "I did it because I liked it. I was good at it. And I was really... I was alive.", source: "Walter White, Breaking Bad (2013)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -400,7 +400,7 @@ export const figures: Figure[] = [
       { text: "I remember everything. I remember every moment. I remember you.", source: "The Doctor, Doctor Who (2010)" },
       { text: "Those who cannot remember the past are condemned to repeat it.", source: "George Santayana (quoted in modern political discourse)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -526,7 +526,7 @@ export const figures: Figure[] = [
       { text: "Life is like a box of chocolates; you never know what you're gonna get.", source: "Forrest Gump, Forrest Gump (1994)" },
       { text: "As the caterpillar transforms into a butterfly, so must we embrace change to grow.", source: "Modern motivational speaking (1990s-present)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -715,7 +715,7 @@ export const figures: Figure[] = [
       { text: "All animals are equal, but some animals are more equal than others", source: "Animal Farm, Chapter 10" },
       { text: "I learned to recognise the thorough and primitive duality of man", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 10" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "GCSE Higher",
     primarySources: [
@@ -1388,7 +1388,7 @@ export const figures: Figure[] = [
       { text: "Avengers, S.H.I.E.L.D., local heroes, concerned citizens.", source: "Marvel Cinematic Universe (2012-present)" },
       { text: "The Force, the Jedi Council, the Knights, the Padawans.", source: "Star Wars Franchise (1977-present)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -1578,7 +1578,7 @@ export const figures: Figure[] = [
       { text: "Interested, intrigued, invested, obsessed.", source: "Modern Marketing Pattern (2010s)" },
       { text: "From crawling to walking to running to flying.", source: "Inspirational Speech Pattern (Modern Motivational Speaking)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "GCSE Higher",
     primarySources: [
@@ -1688,7 +1688,7 @@ export const figures: Figure[] = [
       { text: "Graves, worms, and epitaphs.", source: "Richard II, Act 3, Scene 2" },
       { text: "Fire and brimstone shall rain upon the wicked.", source: "Psalm 11:6 (paraphrase)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Apprentice",
     examLevel: "Advanced",
     primarySources: [
@@ -1818,7 +1818,7 @@ export const figures: Figure[] = [
       { text: "Either you die a hero, or you live long enough to see yourself become the villain.", source: "Modern Rhetoric" },
       { text: "He that is not with me is against me.", source: "Matthew 12:30 (KJV)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -1844,7 +1844,7 @@ export const figures: Figure[] = [
       { text: "War is war.", source: "Common Expression ('war' as event and as nature)" },
       { text: "A man's a man for a' that.", source: "Robert Burns ('man' as individual and as essential quality)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -1944,7 +1944,7 @@ export const figures: Figure[] = [
       { text: "To fly, and yet be caught; to stay, and yet be slain.", source: "Classical Rhetoric" },
       { text: "If I must die, I will encounter darkness as a bride.", source: "Measure for Measure, Act 3, Scene 1" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Apprentice",
     examLevel: "Advanced",
     primarySources: [
@@ -1970,7 +1970,7 @@ export const figures: Figure[] = [
       { text: "I love the man, but not his ways.", source: "Medieval Rhetoric" },
       { text: "The speech was eloquent, but unconvincing.", source: "Cicero" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -1995,7 +1995,7 @@ export const figures: Figure[] = [
       { text: "By freedom I mean not license, but ordered liberty.", source: "Political Philosophy" },
       { text: "The word faith here signifies not mere belief, but active trust.", source: "Theological Rhetoric" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -2213,7 +2213,7 @@ export const figures: Figure[] = [
       { text: "He is a soldier; therefore he is brave.", source: "Classical Rhetoric" },
       { text: "She is a mother; therefore she loves her children.", source: "Aristotle, Rhetoric" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -2241,7 +2241,7 @@ export const figures: Figure[] = [
       { text: "Neither combats, nor battles, nor sieges, nor surrenders.", source: "Cicero, Pro Milone" },
       { text: "The eye, the ear, the hand, the heart.", source: "Renaissance Poetry" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -2295,7 +2295,7 @@ export const figures: Figure[] = [
       { text: "He spoke of love and war; of love with tenderness, of war with fury.", source: "Renaissance Poetry" },
       { text: "We need bread and circuses: bread to fill our bellies, circuses to distract our minds.", source: "Juvenal" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -2321,7 +2321,7 @@ export const figures: Figure[] = [
       { text: "I love the man—or, to be more precise, I pity him.", source: "Renaissance Drama" },
       { text: "It was a mistake—rather, it was a catastrophe.", source: "Modern Rhetoric" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -2347,7 +2347,7 @@ export const figures: Figure[] = [
       { text: "Now, where was I? Ah yes...", source: "Common Usage" },
       { text: "To take up the matter we were discussing...", source: "Cicero, De Oratore" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Apprentice",
     examLevel: "Advanced",
     primarySources: [
@@ -2372,7 +2372,7 @@ export const figures: Figure[] = [
       { text: "As the prophet said, and rightly so...", source: "Biblical Commentary" },
       { text: "Cicero writes thus, and we must heed his wisdom.", source: "Academic Usage" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -2693,7 +2693,7 @@ export const figures: Figure[] = [
       { text: "He could not swim, nor fly, nor run. Therefore he was taken.", source: "Medieval Narrative" },
       { text: "Not by land, not by sea, but by subtlety.", source: "Cicero" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -2906,7 +2906,7 @@ export const figures: Figure[] = [
       { text: "Virtue is not wealth, virtue is not power.", source: "Aristotle, Nicomachean Ethics" },
       { text: "Love is not love which alters when it alteration finds.", source: "Sonnet 116" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -3038,7 +3038,7 @@ export const figures: Figure[] = [
       { text: "What is our life? A play of passion.", source: "Walter Raleigh, What is Our Life?" },
       { text: "The quality of mercy is not strained; It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "A-Level",
     primarySources: [
@@ -3090,7 +3090,7 @@ export const figures: Figure[] = [
       { text: "I am dead, Horatio; wretched queen, adieu!", source: "Hamlet, Act 5, Scene 2" },
       { text: "Mort and damnation! The enemy approaches.", source: "Classical Drama" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -3169,7 +3169,7 @@ export const figures: Figure[] = [
       { text: "He came, he saw, he conquered.", source: "Julius Caesar (Historical)" },
       { text: "I asked, I pleaded, I demanded, I commanded.", source: "Classical Oratory" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -3196,7 +3196,7 @@ export const figures: Figure[] = [
       { text: "What is man, that thou art mindful of him?", source: "Psalm 8:4 (KJV)" },
       { text: "Wherefore rejoice? What conquest brings he home?", source: "Julius Caesar, Act 1, Scene 1" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "Advanced",
     primarySources: [
@@ -3281,7 +3281,7 @@ export const figures: Figure[] = [
       { text: "Not bad, not bad at all.", source: "Common Understatement" },
       { text: "I am not unmindful that some of you have come here out of great trials and tribulations.", source: "Martin Luther King Jr., I Have a Dream (1963)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "A-Level",
     primarySources: [
@@ -3547,7 +3547,7 @@ export const figures: Figure[] = [
       { text: "Physician, heal thyself.", source: "Luke 4:23 (KJV)" },
       { text: "Why beholdest thou the mote in thy brother's eye?", source: "Matthew 7:3 (KJV)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -3680,7 +3680,7 @@ export const figures: Figure[] = [
       { text: "There are more things in heaven and earth, Horatio, Than are dreamt of in your philosophy.", source: "Hamlet, Act 1, Scene 5" },
       { text: "The quality of mercy is not strain'd, It droppeth as the gentle rain from heaven.", source: "The Merchant of Venice, Act 4, Scene 1" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -3782,7 +3782,7 @@ export const figures: Figure[] = [
       { text: "If thou openest not, the city shall fall.", source: "Classical Rhetoric" },
       { text: "Mark me well: this path leads only to destruction.", source: "Marlowe, Doctor Faustus" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -3887,7 +3887,7 @@ export const figures: Figure[] = [
       { text: "Disgustful curiosity", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" },
       { text: "Cold pastoral", source: "Keats, Ode on a Grecian Urn" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "GCSE Higher",
     primarySources: [
@@ -3994,7 +3994,7 @@ export const figures: Figure[] = [
       { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" },
       { text: "I am bound upon a wheel of fire", source: "King Lear, Act 4, Scene 7" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Scholar",
     examLevel: "A-Level",
     primarySources: [
@@ -4153,7 +4153,7 @@ export const figures: Figure[] = [
       { text: "The fault, dear Brutus, is not in our stars, But in ourselves.", source: "Julius Caesar, Act 1, Scene 2" },
       { text: "My poverty, but not my will, consents.", source: "Romeo and Juliet, Act 5, Scene 1" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -4551,7 +4551,7 @@ export const figures: Figure[] = [
       { text: "But some man will say, How are the dead raised up?", source: "1 Corinthians 15:35 (KJV)" },
       { text: "Thou wilt say then, The branches were broken off.", source: "Romans 11:19 (KJV)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "A-Level",
     primarySources: [
@@ -4579,7 +4579,7 @@ export const figures: Figure[] = [
       { text: "We have built the city that shall stand forever.", source: "Classical Rhetoric" },
       { text: "Tomorrow we celebrate our victory.", source: "Renaissance Drama" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -4737,7 +4737,7 @@ export const figures: Figure[] = [
       { text: "Lord, who shall abide in thy tabernacle? who shall dwell in thy holy hill?", source: "Psalm 15:1 (KJV)" },
       { text: "Art thou afeard To be the same in thine own act and valour?", source: "Macbeth, Act 1, Scene 7" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -4763,7 +4763,7 @@ export const figures: Figure[] = [
       { text: "All things are lawful unto me, but all things are not expedient.", source: "1 Corinthians 6:12 (KJV)" },
       { text: "I could be bounded in a nutshell, and count myself a king of infinite space, were it not that I have bad dreams.", source: "Hamlet, Act 2, Scene 2" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Apprentice",
     examLevel: "Advanced",
     primarySources: [
@@ -4897,7 +4897,7 @@ export const figures: Figure[] = [
       { text: "One might object: 'This cannot be done.' I respond: 'All things are possible.'", source: "Classical Rhetoric" },
       { text: "'What is truth?' asked Pilate, and would not stay for an answer.", source: "John 18:38 (adapted)" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -4982,7 +4982,7 @@ export const figures: Figure[] = [
       { text: "For if ye forgive men their trespasses, your heavenly Father will also forgive you.", source: "Matthew 6:14 (KJV)" },
       { text: "Fear leads to anger, anger leads to hate.", source: "Classical Philosophy" }
     ],
-    category: "Logic",
+    category: "Logos",
     difficulty: "Master",
     examLevel: "Advanced",
     primarySources: [
@@ -5458,7 +5458,7 @@ export const figures: Figure[] = [
   }
 ];
 
-export const categories = ["All", "Rhetoric", "Grammar", "Logic", "Pathos", "Ethos"];
+export const categories = ["All", "Rhetoric", "Grammar", "Logos", "Pathos", "Ethos"];
 
 
 // Helper function to build a map of figure IDs to names
