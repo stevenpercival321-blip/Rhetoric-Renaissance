@@ -18,11 +18,21 @@ export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
 
+  const seoTitle = figure 
+    ? figure.alsoKnownAs 
+      ? `${figure.name} (${figure.alsoKnownAs}) - Rhetorical Figure`
+      : `${figure.name} - Rhetorical Figure`
+    : "Figure Not Found";
+  
+  const seoDescription = figure 
+    ? figure.alsoKnownAs
+      ? `Learn about ${figure.name}, also known as ${figure.alsoKnownAs}: ${figure.definition.slice(0, 120)}${figure.definition.length > 120 ? '...' : ''}`
+      : `Learn about ${figure.name}: ${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''}`
+    : "The requested rhetorical figure was not found.";
+
   useSEO({
-    title: figure ? `${figure.name} - Rhetorical Figure` : "Figure Not Found",
-    description: figure 
-      ? `Learn about ${figure.name}: ${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''}`
-      : "The requested rhetorical figure was not found.",
+    title: seoTitle,
+    description: seoDescription,
     canonicalUrl: figure ? `https://www.witandword.co.uk/figure/${figure.id}` : undefined,
     ogType: "article",
     structuredData: figure ? {
@@ -30,6 +40,7 @@ export default function FigureDetail() {
       "@type": "DefinedTerm",
       "name": figure.name,
       "description": figure.definition,
+      ...(figure.alsoKnownAs && { "alternateName": figure.alsoKnownAs }),
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "The Garden of Eloquence",
@@ -111,6 +122,12 @@ export default function FigureDetail() {
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
           {figure.name}
         </h1>
+        
+        {figure.alsoKnownAs && (
+          <p className="text-base text-stone-600 font-serif">
+            <span className="font-medium">Also known as:</span> {figure.alsoKnownAs}
+          </p>
+        )}
         
         <p className="text-lg text-muted-foreground font-serif italic">
           Pronunciation: {figure.pronunciation}
