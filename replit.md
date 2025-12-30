@@ -206,3 +206,18 @@ When updating figure definitions:
 ### Remaining Work
 - ~190+ figures could still benefit from Peacham's scholarly commentary
 - Focus on commonly-used figures first (anaphora, antithesis, chiasmus, etc.)
+
+### SEO: Modern Equivalents (alsoKnownAs Field)
+- **Purpose**: Improve searchability by adding common modern names for archaic rhetorical terms
+- **Field**: `alsoKnownAs?: string` on Figure interface
+- **UI Display**: Shows "Also known as: [term]" on FigureDetail page below the figure name
+- **SEO Enhancement**: Included in page title, meta description, and schema.org `alternateName`
+- **Figures with Modern Names**:
+  - Sarcasmus → Sarcasm
+  - Litotes → Understatement
+  - Synecdoche → Part for Whole
+  - Metonymy → Name Substitution
+  - Anaphora → Repetition at the Start
+  - Antithesis → Contrast
+  - Chiasmus → Reverse Parallelism (ABBA Pattern)
+  - Hyperbole → Exaggeration
