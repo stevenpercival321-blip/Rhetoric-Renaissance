@@ -226,6 +226,24 @@ export default function Landing() {
               <p className="text-base text-muted-foreground font-serif">
                 Don't feel the need to sign up right away? Try as guest first to explore freely, or sign in to save your progress across devices.
               </p>
+              
+              <div className="mt-6 p-4 bg-amber-50/50 border border-amber-200 rounded-lg max-w-md mx-auto">
+                <p className="text-sm font-serif font-medium text-amber-800 mb-2">When you sign up, you'll unlock:</p>
+                <ul className="text-sm font-serif text-amber-700 space-y-1">
+                  <li className="flex items-center gap-2">
+                    <span className="text-amber-600">✓</span> Unlimited quizzes (guests limited to 4)
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-amber-600">✓</span> Track your progress & compete on leaderboards
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-amber-600">✓</span> Spaced repetition flashcards
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-amber-600">✓</span> Sync across all your devices
+                  </li>
+                </ul>
+              </div>
             </>
           )}
         </div>
