@@ -9,10 +9,30 @@ import SuggestQuote from "@/components/SuggestQuote";
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-5 h-5" />,
   Rhetoric: <Feather className="w-5 h-5" />,
-  Logic: <Scale className="w-5 h-5" />,
+  Logos: <Scale className="w-5 h-5" />,
   Pathos: <Heart className="w-5 h-5" />,
   Ethos: <Users className="w-5 h-5" />,
 };
+
+function splitDefinition(definition: string): { modern: string; peacham: string | null } {
+  const peachamPatterns = [
+    /\.\s*(Peacham\s)/i,
+    /\.\s*(Henry Peacham\s)/i,
+  ];
+  
+  for (const pattern of peachamPatterns) {
+    const match = definition.match(pattern);
+    if (match && match.index !== undefined) {
+      const splitPoint = match.index + 1;
+      return {
+        modern: definition.slice(0, splitPoint).trim(),
+        peacham: definition.slice(splitPoint).trim()
+      };
+    }
+  }
+  
+  return { modern: definition, peacham: null };
+}
 
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
@@ -136,9 +156,21 @@ export default function FigureDetail() {
 
       <section className="space-y-4">
         <h2 className="text-2xl font-serif font-bold text-primary">Definition</h2>
-        <p className="text-lg text-stone-700 font-serif leading-relaxed">
-          {figure.definition}
-        </p>
+        {(() => {
+          const { modern, peacham } = splitDefinition(figure.definition);
+          return (
+            <div className="space-y-4">
+              <p className="text-lg text-stone-700 font-serif leading-relaxed">
+                {modern}
+              </p>
+              {peacham && (
+                <p className="text-base text-stone-600 font-serif italic leading-relaxed border-l-2 border-primary/30 pl-4">
+                  {peacham}
+                </p>
+              )}
+            </div>
+          );
+        })()}
       </section>
 
       <section className="space-y-4">
@@ -196,7 +228,7 @@ export default function FigureDetail() {
             meaning it primarily functions to {
               figure.category === "Grammar" ? "modify the structure or form of words and sentences" :
               figure.category === "Rhetoric" ? "enhance the style and arrangement of language for persuasive effect" :
-              figure.category === "Logic" ? "construct and present reasoned arguments" :
+              figure.category === "Logos" ? "construct and present reasoned arguments" :
               figure.category === "Pathos" ? "evoke emotional responses in the audience" :
               "establish the speaker's credibility and character"
             }.
