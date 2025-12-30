@@ -205,15 +205,16 @@ export default function Landing() {
             </div>
           ) : (
             <>
-              <div className="flex justify-center">
+              <div className="flex flex-col items-center gap-2">
                 <a href="/login" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full sm:w-auto min-w-[220px] text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
                     <Scroll className="w-5 h-5 mr-2" />
                     Begin Your Study
                   </Button>
                 </a>
+                <span className="text-sm text-muted-foreground font-serif">Free to sign up — no purchase necessary</span>
               </div>
-              <p className="text-base text-muted-foreground font-serif">
+              <p className="text-base text-muted-foreground font-serif mt-4">
                 Don't feel the need to sign up right away?{" "}
                 <button 
                   onClick={handleGuestMode}
@@ -241,6 +242,7 @@ export default function Landing() {
                     <span className="text-amber-600">✓</span> Sync across all your devices
                   </li>
                 </ul>
+                <p className="text-xs text-amber-600 mt-3 pt-2 border-t border-amber-200 font-medium">No purchase necessary — completely free</p>
               </div>
             </>
           )}
