@@ -245,14 +245,15 @@ export default function History() {
           <p>
             Learning rhetorical figures addresses this gap directly. Mastering devices like antithesis, 
             chiasmus, and amplification is not merely about ornamental flourish—it is cognitive training 
-            of the highest order. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3583091/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research from the National Institutes of Health</a> demonstrates 
-            that language learning physically changes brain structure:
+            of the highest order. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4399337/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research in neurocognitive poetics</a> demonstrates 
+            that processing literary devices triggers enhanced neural activity—what scientists call 
+            "foregrounding effects"—requiring non-automatic, deeper cognitive engagement:
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li><strong>Pattern Recognition</strong> — Identifying figures in texts builds the ability to recognise structures in language, mathematics, music, and beyond</li>
             <li><strong>Working Memory</strong> — Constructing complex sentences with embedded figures exercises and expands verbal working memory</li>
-            <li><strong>Cognitive Flexibility</strong> — Switching between different rhetorical strategies develops mental adaptability</li>
-            <li><strong>Neural Pathway Formation</strong> — Like learning a musical instrument, practising rhetoric <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4243303/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">creates new neural networks</a>, strengthening connections between language centres, memory, and executive function</li>
+            <li><strong>Cognitive Flexibility</strong> — <a href="https://www.researchgate.net/publication/299499177_Executive_Functioning_and_Figurative_Language_Comprehension_in_Learning_Disabilities" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research on executive function</a> shows that switching between rhetorical strategies develops mental adaptability</li>
+            <li><strong>Neural Pathway Formation</strong> — <a href="https://chan.usc.edu/news/latest/new-study-first-to-show-figurative-language-comprehension-relies-upon-brains-motor-regions" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">USC brain imaging studies</a> show figurative language activates sensorimotor regions alongside language centres, creating richer neural connections</li>
           </ul>
           <p>
             Beyond cognitive benefits, rhetoric unlocks authentic self-expression. When students possess 
@@ -263,10 +264,11 @@ export default function History() {
             active creators—writers who can shape words to match the contours of their own experience.
           </p>
           <p>
-            <a href="https://www.thebritishacademy.ac.uk/blog/cognitive-benefits-learning-language-two-minutes/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research from the British Academy</a> confirms 
-            that learning to manipulate language consciously enhances general reasoning abilities. 
-            The Tudor students who memorised Peacham's figures were not simply learning to write prettily; 
-            they were building minds capable of complex thought.
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9025780/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Research on metalinguistic awareness</a>—the 
+            ability to consciously reflect on and manipulate language—confirms that explicitly learning 
+            rhetorical structures enhances general reasoning abilities. The Tudor students who memorised 
+            Peacham's figures were not simply learning to write prettily; they were building minds 
+            capable of complex thought.
           </p>
           <p>
             In an age of distraction, rhetoric offers something increasingly rare: training in sustained 
