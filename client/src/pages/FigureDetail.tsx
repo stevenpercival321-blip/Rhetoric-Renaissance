@@ -1,6 +1,6 @@
 import { figures } from "@/lib/data";
 import { Link, useParams } from "wouter";
-import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, Quote, Scroll, Library } from "lucide-react";
+import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Quote, Scroll, Library } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
 import ReportFigure from "@/components/ReportFigure";
@@ -37,6 +37,10 @@ function splitDefinition(definition: string): { modern: string; peacham: string 
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
+  
+  const currentIndex = figures.findIndex(f => f.id === id);
+  const prevFigure = currentIndex > 0 ? figures[currentIndex - 1] : null;
+  const nextFigure = currentIndex < figures.length - 1 ? figures[currentIndex + 1] : null;
 
   const seoTitle = figure 
     ? figure.alsoKnownAs 
@@ -93,17 +97,52 @@ export default function FigureDetail() {
 
   return (
     <article className="max-w-4xl mx-auto space-y-8">
-      <nav className="flex items-center gap-2 text-sm text-muted-foreground font-serif">
-        <Link href="/figures" className="hover:text-primary flex items-center gap-1">
-          <ArrowLeft className="w-4 h-4" />
-          All Figures
-        </Link>
-        <span>/</span>
-        <Link href={`/figures#${figure.category.toLowerCase()}`} className="hover:text-primary">
-          {figure.category}
-        </Link>
-        <span>/</span>
-        <span className="text-foreground">{figure.name}</span>
+      <nav className="flex items-center justify-between text-sm text-muted-foreground font-serif">
+        <div className="flex items-center gap-2">
+          <Link href="/figures" className="hover:text-primary flex items-center gap-1">
+            <ArrowLeft className="w-4 h-4" />
+            All Figures
+          </Link>
+          <span>/</span>
+          <Link href={`/figures#${figure.category.toLowerCase()}`} className="hover:text-primary">
+            {figure.category}
+          </Link>
+          <span>/</span>
+          <span className="text-foreground">{figure.name}</span>
+        </div>
+        
+        <div className="flex items-center gap-2">
+          {prevFigure ? (
+            <Link 
+              href={`/figure/${prevFigure.id}`}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-300 hover:border-primary hover:text-primary transition-colors"
+              data-testid="button-prev-figure"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </Link>
+          ) : (
+            <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-300 cursor-not-allowed">
+              <ChevronLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </span>
+          )}
+          {nextFigure ? (
+            <Link 
+              href={`/figure/${nextFigure.id}`}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-300 hover:border-primary hover:text-primary transition-colors"
+              data-testid="button-next-figure"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          ) : (
+            <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-300 cursor-not-allowed">
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </span>
+          )}
+        </div>
       </nav>
 
       <header className="space-y-4 border-b border-stone-300 pb-8">
