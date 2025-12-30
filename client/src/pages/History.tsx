@@ -225,6 +225,45 @@ export default function History() {
         </div>
       </section>
 
+      <section className="space-y-6">
+        <h2 className="text-3xl font-serif font-bold text-primary">The Cognitive Case for Rhetoric</h2>
+        <div className="prose prose-stone max-w-none font-serif text-lg leading-relaxed space-y-4">
+          <p>
+            In recent decades, educational curricula have increasingly marginalised the formal study 
+            of language and rhetoric in favour of standardised testing and narrow skills-based learning. 
+            The consequences are becoming visible: studies consistently show declining verbal reasoning 
+            scores, shrinking vocabularies, and a generation more comfortable with emojis than extended argument.
+          </p>
+          <p>
+            Young people today communicate more than any previous generation—yet often struggle to 
+            communicate <em>well</em>. Text messages, social media posts, and video clips favour brevity 
+            over depth, reaction over reflection. The art of constructing a sustained, persuasive 
+            argument has become almost foreign.
+          </p>
+          <p>
+            Learning rhetorical figures addresses this gap directly. Mastering devices like antithesis, 
+            chiasmus, and amplification is not merely about ornamental flourish—it is cognitive training 
+            of the highest order:
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li><strong>Pattern Recognition</strong> — Identifying figures in texts builds the ability to recognise structures in language, mathematics, music, and beyond</li>
+            <li><strong>Working Memory</strong> — Constructing complex sentences with embedded figures exercises and expands verbal working memory</li>
+            <li><strong>Cognitive Flexibility</strong> — Switching between different rhetorical strategies develops mental adaptability</li>
+            <li><strong>Neural Pathway Formation</strong> — Like learning a musical instrument, practising rhetoric creates new neural networks, strengthening connections between language centres, memory, and executive function</li>
+          </ul>
+          <p>
+            Research in cognitive linguistics suggests that learning to manipulate language consciously—as 
+            rhetoricians do—enhances general reasoning abilities. The Tudor students who memorised 
+            Peacham's figures were not simply learning to write prettily; they were building minds 
+            capable of complex thought.
+          </p>
+          <p>
+            In an age of distraction, rhetoric offers something increasingly rare: training in sustained 
+            attention, careful construction, and the patient craft of making meaning through words.
+          </p>
+        </div>
+      </section>
+
       <div className="bg-gradient-to-r from-primary/10 via-amber-50 to-primary/10 rounded-lg p-8 text-center space-y-4">
         <Sparkles className="w-10 h-10 text-primary mx-auto" />
         <h3 className="text-2xl font-serif font-bold text-primary">
