@@ -332,19 +332,3 @@ export const userDailyActivity = pgTable("user_daily_activity", {
 
 export type UserDailyActivity = typeof userDailyActivity.$inferSelect;
 export type InsertUserDailyActivity = typeof userDailyActivity.$inferInsert;
-
-// Daily quiz usage tracking for free tier limits
-export const dailyQuizUsage = pgTable("daily_quiz_usage", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  quizDate: varchar("quiz_date").notNull(), // YYYY-MM-DD format in UTC
-  quizCount: integer("quiz_count").notNull().default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-export type DailyQuizUsage = typeof dailyQuizUsage.$inferSelect;
-export type InsertDailyQuizUsage = typeof dailyQuizUsage.$inferInsert;
-
-// Free tier quiz limit
-export const FREE_DAILY_QUIZ_LIMIT = 2;

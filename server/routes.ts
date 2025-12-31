@@ -286,10 +286,27 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // Quiz results routes
+  const FREE_DAILY_QUIZ_LIMIT = 2;
+  
   app.post('/api/quiz-results', isAuthenticated, async (req: any, res) => {
     try {
       const userId = getUserId(req);
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      
+      // Check daily limit for free users
+      const user = await storage.getUser(userId);
+      const isPremium = user?.isPremium === 1;
+      
+      if (!isPremium) {
+        const todayCount = await storage.getTodayQuizCount(userId);
+        if (todayCount >= FREE_DAILY_QUIZ_LIMIT) {
+          return res.status(429).json({ 
+            message: "Daily quiz limit reached",
+            limit: FREE_DAILY_QUIZ_LIMIT,
+            count: todayCount
+          });
+        }
+      }
       
       const validatedData = insertQuizResultSchema.parse({
         ...req.body,
@@ -339,9 +356,8 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       }
       
       const count = await storage.getTodayQuizCount(userId);
-      const limit = 2; // Free tier daily quiz limit
-      const remaining = Math.max(0, limit - count);
-      res.json({ count, limit, remaining, unlimited: false });
+      const remaining = Math.max(0, FREE_DAILY_QUIZ_LIMIT - count);
+      res.json({ count, limit: FREE_DAILY_QUIZ_LIMIT, remaining, unlimited: false });
     } catch (error) {
       console.error("Error fetching quiz usage:", error);
       res.status(500).json({ message: "Failed to fetch quiz usage" });

@@ -26,7 +26,7 @@ type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 const FREE_MAX_QUESTIONS = 10;
-const FREE_DAILY_QUIZ_LIMIT = 5;
+const FREE_DAILY_QUIZ_LIMIT = 2;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
 const GUEST_TOTAL_QUIZ_LIMIT = 4;
@@ -612,23 +612,32 @@ export default function Quiz() {
               <div className={cn(
                 "p-4 rounded-lg border text-center",
                 dailyLimitReached 
-                  ? "bg-red-50 border-red-200" 
+                  ? "bg-amber-100 border-amber-300" 
                   : "bg-amber-50 border-amber-200"
               )}>
                 {dailyLimitReached ? (
                   <>
-                    <p className="font-serif text-red-800 font-medium mb-2">
-                      Daily quiz limit reached
+                    <p className="font-serif text-amber-800 font-medium mb-2">
+                      You're on a roll! 🎯
                     </p>
-                    <p className="text-sm text-red-700 font-serif mb-3">
-                      You've used all {FREE_DAILY_QUIZ_LIMIT} free quizzes for today. Come back tomorrow or upgrade for unlimited access.
+                    <p className="text-sm text-amber-700 font-serif mb-3">
+                      You've completed your {FREE_DAILY_QUIZ_LIMIT} free quizzes for today. Great work on practising your rhetoric! 
+                      Come back tomorrow to continue your learning journey, or upgrade for unlimited access.
                     </p>
-                    <Link href="/upgrade">
-                      <Button className="font-serif bg-primary hover:bg-primary/90" data-testid="button-upgrade-limit">
-                        <Crown className="w-4 h-4 mr-2" />
-                        Upgrade for Unlimited Quizzes
-                      </Button>
-                    </Link>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                      <Link href="/flashcards">
+                        <Button variant="outline" className="font-serif border-amber-600 text-amber-800 hover:bg-amber-100" data-testid="button-try-flashcards">
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          Practice Flashcards Instead
+                        </Button>
+                      </Link>
+                      <Link href="/upgrade">
+                        <Button className="font-serif bg-primary hover:bg-primary/90" data-testid="button-upgrade-limit">
+                          <Crown className="w-4 h-4 mr-2" />
+                          Upgrade for Unlimited
+                        </Button>
+                      </Link>
+                    </div>
                   </>
                 ) : (
                   <p className="text-sm text-amber-800 font-serif">
