@@ -185,7 +185,7 @@ export default function FigureDetail() {
         </h1>
         
         {figure.alsoKnownAs && (
-          <p className="text-base text-stone-600 font-serif">
+          <p className="text-base text-stone-800 font-serif">
             <span className="font-medium">Also known as:</span> {figure.alsoKnownAs}
           </p>
         )}
@@ -201,11 +201,11 @@ export default function FigureDetail() {
           const { modern, peacham } = splitDefinition(figure.definition);
           return (
             <div className="space-y-4">
-              <p className="text-lg text-stone-700 font-serif leading-relaxed">
+              <p className="text-lg text-stone-800 font-serif leading-relaxed">
                 {modern}
               </p>
               {peacham && (
-                <p className="text-base text-stone-600 font-serif italic leading-relaxed border-l-2 border-primary/30 pl-4">
+                <p className="text-base text-stone-700 font-serif italic leading-relaxed border-l-2 border-primary/30 pl-4">
                   {peacham}
                 </p>
               )}
@@ -216,7 +216,7 @@ export default function FigureDetail() {
 
       <section className="space-y-4">
         <h2 className="text-2xl font-serif font-bold text-primary">Etymology</h2>
-        <p className="text-stone-600 font-serif">
+        <p className="text-stone-800 font-serif">
           {figure.etymology}
         </p>
       </section>
@@ -227,12 +227,12 @@ export default function FigureDetail() {
           <SuggestQuote figureId={figure.id} figureName={figure.name} />
         </div>
         
-        <Card className="bg-paper/60 border-stone-300">
+        <Card className="bg-white/80 border-stone-300 shadow-sm">
           <CardContent className="p-6">
             <div className="flex gap-3">
-              <Quote className="w-8 h-8 text-primary/30 flex-shrink-0" />
+              <Quote className="w-8 h-8 text-primary/40 flex-shrink-0" />
               <div>
-                <blockquote className="text-lg font-serif italic text-stone-700">
+                <blockquote className="text-lg font-serif italic text-stone-800">
                   "{figure.example}"
                 </blockquote>
                 <p className="text-sm text-muted-foreground mt-2 font-serif">
@@ -246,9 +246,9 @@ export default function FigureDetail() {
         {figure.additionalExamples && figure.additionalExamples.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {figure.additionalExamples.map((ex, i) => (
-              <Card key={i} className="bg-stone-50/50 border-stone-200">
+              <Card key={i} className="bg-white/70 border-stone-300 shadow-sm">
                 <CardContent className="p-4">
-                  <blockquote className="text-sm font-serif italic text-stone-600">
+                  <blockquote className="text-sm font-serif italic text-stone-800">
                     "{ex.text}"
                   </blockquote>
                   <p className="text-xs text-muted-foreground mt-2 font-serif">
