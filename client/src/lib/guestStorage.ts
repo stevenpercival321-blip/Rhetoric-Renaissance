@@ -2,6 +2,7 @@ const GUEST_MODE_KEY = "wit_word_guest_mode";
 const GUEST_QUIZ_RESULTS_KEY = "wit_word_guest_quiz_results";
 const GUEST_FLASHCARD_PROGRESS_KEY = "wit_word_guest_flashcard_progress";
 const GUEST_QUIZ_ATTEMPTS_KEY = "wit_word_guest_quiz_attempts";
+const GUEST_QUIZ_USAGE_KEY = "witandword_guest_quiz_usage";
 
 export interface GuestQuizResult {
   id: string;
@@ -82,6 +83,8 @@ export function clearGuestData(): void {
   localStorage.removeItem(GUEST_MODE_KEY);
   localStorage.removeItem(GUEST_QUIZ_RESULTS_KEY);
   localStorage.removeItem(GUEST_FLASHCARD_PROGRESS_KEY);
+  localStorage.removeItem(GUEST_QUIZ_ATTEMPTS_KEY);
+  localStorage.removeItem(GUEST_QUIZ_USAGE_KEY);
 }
 
 export function hasAnyGuestData(): boolean {
@@ -89,7 +92,9 @@ export function hasAnyGuestData(): boolean {
   return !!(
     localStorage.getItem(GUEST_MODE_KEY) ||
     localStorage.getItem(GUEST_QUIZ_RESULTS_KEY) ||
-    localStorage.getItem(GUEST_FLASHCARD_PROGRESS_KEY)
+    localStorage.getItem(GUEST_FLASHCARD_PROGRESS_KEY) ||
+    localStorage.getItem(GUEST_QUIZ_ATTEMPTS_KEY) ||
+    localStorage.getItem(GUEST_QUIZ_USAGE_KEY)
   );
 }
 
