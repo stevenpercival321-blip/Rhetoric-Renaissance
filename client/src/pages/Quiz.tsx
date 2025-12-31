@@ -131,8 +131,9 @@ export default function Quiz() {
   }, [isPremium, isGuest, isAuthenticated]);
   
   // Check if daily limit reached (based on questions, not quizzes)
-  const dailyLimitReached = !isPremium && dailyQuizCount >= FREE_DAILY_QUESTION_LIMIT;
+  // Treat <5 remaining as "limit reached" since minimum quiz is 5 questions
   const remainingQuestions = Math.max(0, FREE_DAILY_QUESTION_LIMIT - dailyQuizCount);
+  const dailyLimitReached = !isPremium && remainingQuestions < 5;
   
   // Clamp questionCount to remaining questions when limit changes
   useEffect(() => {
@@ -589,23 +590,15 @@ export default function Quiz() {
                       {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS, remainingQuestions || FREE_MAX_QUESTIONS)}
                     </span>
                 </div>
-                {/* Free users with remaining >= 5: show slider */}
-                {(isPremium || remainingQuestions >= 5) && (
-                  <Slider 
-                      value={[questionCount]} 
-                      onValueChange={(v) => setQuestionCount(v[0])} 
-                      max={isPremium ? 50 : Math.min(FREE_MAX_QUESTIONS, remainingQuestions)} 
-                      min={5} 
-                      step={5}
-                      className="py-4"
-                  />
-                )}
-                {/* Free users with 1-4 remaining: show fixed count */}
-                {!isPremium && remainingQuestions > 0 && remainingQuestions < 5 && (
-                  <p className="text-sm text-amber-600 font-serif py-4">
-                    You have {remainingQuestions} question{remainingQuestions > 1 ? 's' : ''} remaining today. Your final quiz will have {remainingQuestions} question{remainingQuestions > 1 ? 's' : ''}.
-                  </p>
-                )}
+                <Slider 
+                    value={[questionCount]} 
+                    onValueChange={(v) => setQuestionCount(v[0])} 
+                    max={isPremium ? 50 : Math.min(FREE_MAX_QUESTIONS, remainingQuestions)} 
+                    min={5} 
+                    step={5}
+                    className="py-4"
+                    disabled={dailyLimitReached}
+                />
                 {!isPremium && remainingQuestions < FREE_MAX_QUESTIONS && remainingQuestions >= 5 && (
                   <p className="text-sm text-amber-600 font-serif">
                     You have {remainingQuestions} questions remaining today. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
