@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Learning() {
-  const { isAuthenticated, isGuest } = useAuth();
+  const { isAuthenticated, isGuest, isPremium } = useAuth();
   
   useSEO({
     title: "The Science of Learning Rhetoric",
@@ -292,11 +292,19 @@ export default function Learning() {
           the way your brain was designed to learn.
         </p>
         {isAuthenticated || isGuest ? (
-          <Link href="/flashcards">
-            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-              Practice Flashcards
-            </button>
-          </Link>
+          isPremium ? (
+            <Link href="/flashcards">
+              <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+                Practice Flashcards
+              </button>
+            </Link>
+          ) : (
+            <Link href="/quiz">
+              <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+                Start Quiz
+              </button>
+            </Link>
+          )
         ) : (
           <a href="/login">
             <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">

@@ -13,7 +13,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 export default function Figures() {
-  const { isAuthenticated, isGuest } = useAuth();
+  const { isAuthenticated, isGuest, isPremium } = useAuth();
   
   useSEO({
     title: "Complete Guide to Rhetorical Figures",
@@ -164,7 +164,7 @@ export default function Figures() {
         <h2 className="text-xl font-serif font-bold text-primary">Master These Figures</h2>
         <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
           {isAuthenticated || isGuest 
-            ? "Ready to test your knowledge? Jump into a quiz or practice with flashcards."
+            ? "Ready to test your knowledge? Challenge yourself with a quiz."
             : "Ready to learn these rhetorical devices? Sign up for free to access flashcards, quizzes, and track your progress as you master the art of eloquence."
           }
         </p>

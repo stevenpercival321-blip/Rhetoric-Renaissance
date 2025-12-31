@@ -38,7 +38,7 @@ function splitDefinition(definition: string): { modern: string; peacham: string 
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
-  const { isAuthenticated, isGuest } = useAuth();
+  const { isAuthenticated, isGuest, isPremium } = useAuth();
   
   const currentIndex = figures.findIndex(f => f.id === id);
   const prevFigure = currentIndex > 0 ? figures[currentIndex - 1] : null;
