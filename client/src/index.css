@@ -57,8 +57,8 @@
   --background: 40 30% 92%;
   --foreground: 20 20% 15%;
 
-  --card: 40 30% 96%;
-  --card-foreground: 20 20% 15%;
+  --card: 40 35% 97%;
+  --card-foreground: 20 25% 12%;
 
   --popover: 40 30% 96%;
   --popover-foreground: 20 20% 15%;
@@ -70,7 +70,7 @@
   --secondary-foreground: 20 20% 15%;
 
   --muted: 40 10% 85%;
-  --muted-foreground: 20 15% 30%;
+  --muted-foreground: 20 20% 25%;
 
   --accent: 40 20% 88%;
   --accent-foreground: 20 20% 15%;

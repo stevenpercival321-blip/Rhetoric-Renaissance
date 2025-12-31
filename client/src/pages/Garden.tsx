@@ -98,7 +98,7 @@ export default function Garden() {
               className="group block"
             >
               <article 
-                className="p-4 border border-stone-200 rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all h-full"
+                className="p-4 border border-stone-300 rounded-lg bg-white/80 hover:border-primary/50 hover:bg-white/90 transition-all h-full shadow-sm"
                 data-testid={`card-figure-${figure.id}`}
               >
                 <div className="flex justify-between items-start">
@@ -130,7 +130,7 @@ export default function Garden() {
                     </span>
                   </div>
                 </div>
-                <p className="text-sm text-stone-600 font-serif mt-2 line-clamp-2">
+                <p className="text-sm text-stone-800 font-serif mt-2 line-clamp-2">
                   {figure.definition}
                 </p>
                 <p className="text-xs text-muted-foreground font-serif mt-2 italic line-clamp-1">
