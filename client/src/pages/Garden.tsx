@@ -1,19 +1,25 @@
 import React, { useState } from "react";
 import { figures, categories } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Search, ChevronRight } from "lucide-react";
+import { Search, ChevronRight, GraduationCap } from "lucide-react";
 import { Link } from "wouter";
 import ExpertTip from "@/components/ExpertTip";
 
+const examFilters = ["All Levels", "GCSE", "A-Level"];
+
 export default function Garden() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedExamLevel, setSelectedExamLevel] = useState("All Levels");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredFigures = figures.filter((figure) => {
     const matchesCategory = selectedCategory === "All" || figure.category === selectedCategory;
+    const matchesExamLevel = selectedExamLevel === "All Levels" || 
+      (selectedExamLevel === "GCSE" && (figure.examLevel === "GCSE Core" || figure.examLevel === "GCSE Higher")) ||
+      (selectedExamLevel === "A-Level" && figure.examLevel === "A-Level");
     const matchesSearch = figure.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           figure.definition.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesExamLevel && matchesSearch;
   });
 
   return (
@@ -39,22 +45,48 @@ export default function Garden() {
 
       <ExpertTip className="max-w-2xl" />
 
-      <div className="flex flex-wrap gap-2">
-        {categories.map((category) => (
-          <Button
-            key={category}
-            variant={selectedCategory === category ? "default" : "outline"}
-            onClick={() => setSelectedCategory(category)}
-            className={`font-serif ${
-              selectedCategory === category 
-                ? "bg-primary text-primary-foreground hover:bg-primary/90" 
-                : "bg-transparent text-stone-600 border-stone-300 hover:bg-primary/5 hover:text-primary hover:border-primary/30"
-            }`}
-            data-testid={`button-category-${category.toLowerCase()}`}
-          >
-            {category}
-          </Button>
-        ))}
+      <div className="space-y-4">
+        <div className="flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <Button
+              key={category}
+              variant={selectedCategory === category ? "default" : "outline"}
+              onClick={() => setSelectedCategory(category)}
+              className={`font-serif ${
+                selectedCategory === category 
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90" 
+                  : "bg-transparent text-stone-600 border-stone-300 hover:bg-primary/5 hover:text-primary hover:border-primary/30"
+              }`}
+              data-testid={`button-category-${category.toLowerCase()}`}
+            >
+              {category}
+            </Button>
+          ))}
+        </div>
+        
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground font-serif flex items-center gap-1">
+            <GraduationCap className="w-4 h-4" /> Exam Level:
+          </span>
+          {examFilters.map((level) => (
+            <Button
+              key={level}
+              variant={selectedExamLevel === level ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedExamLevel(level)}
+              className={`font-serif ${
+                selectedExamLevel === level 
+                  ? level === "GCSE" ? "bg-blue-600 text-white hover:bg-blue-700" :
+                    level === "A-Level" ? "bg-purple-600 text-white hover:bg-purple-700" :
+                    "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : "bg-transparent text-stone-600 border-stone-300 hover:bg-primary/5 hover:text-primary hover:border-primary/30"
+              }`}
+              data-testid={`button-exam-${level.toLowerCase().replace('-', '')}`}
+            >
+              {level}
+            </Button>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
