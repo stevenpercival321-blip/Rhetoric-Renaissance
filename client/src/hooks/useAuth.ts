@@ -1,6 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect, useCallback } from "react";
-import { isGuestMode, enableGuestMode, disableGuestMode } from "@/lib/guestStorage";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { isGuestMode, enableGuestMode, clearGuestData } from "@/lib/guestStorage";
 
 interface User {
   id: string;
@@ -15,6 +15,8 @@ interface User {
 
 export function useAuth() {
   const [isGuest, setIsGuest] = useState(() => isGuestMode());
+  const queryClient = useQueryClient();
+  const hasCleanedUp = useRef(false);
 
   const { data: user, isLoading, refetch } = useQuery<User | null>({
     queryKey: ["/api/auth/user"],
@@ -22,11 +24,16 @@ export function useAuth() {
   });
 
   useEffect(() => {
-    if (user && isGuest) {
-      disableGuestMode();
+    if (user && isGuest && !hasCleanedUp.current) {
+      hasCleanedUp.current = true;
+      // Clear all guest localStorage data when signing in
+      clearGuestData();
       setIsGuest(false);
+      // Invalidate cached queries so fresh server data is fetched
+      queryClient.invalidateQueries({ queryKey: ["/api/progress"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/quiz-results"] });
     }
-  }, [user, isGuest]);
+  }, [user, isGuest, queryClient]);
 
   const enterGuestMode = useCallback(() => {
     enableGuestMode();
@@ -34,7 +41,7 @@ export function useAuth() {
   }, []);
 
   const exitGuestMode = useCallback(() => {
-    disableGuestMode();
+    clearGuestData();
     setIsGuest(false);
   }, []);
 
