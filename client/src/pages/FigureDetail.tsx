@@ -147,25 +147,25 @@ export default function FigureDetail() {
         </div>
       </nav>
 
-      <header className="space-y-4 border-b border-stone-300 pb-8">
+      <header className="space-y-5 border-b border-stone-300 pb-8 bg-white/60 -mx-4 px-4 py-6 rounded-lg shadow-sm">
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="p-2 bg-primary/10 rounded-lg text-primary">
+          <span className="p-2.5 bg-primary/15 rounded-lg text-primary">
             {categoryIcons[figure.category]}
           </span>
-          <span className="text-sm text-muted-foreground font-serif">{figure.category}</span>
-          <span className={`text-xs px-2 py-1 rounded font-mono ${
-            figure.difficulty === "Apprentice" ? "bg-emerald-100 text-emerald-700" :
-            figure.difficulty === "Scholar" ? "bg-blue-100 text-blue-700" :
-            "bg-amber-100 text-amber-700"
+          <span className="text-base text-stone-700 font-serif font-medium">{figure.category}</span>
+          <span className={`text-sm px-2.5 py-1 rounded font-mono ${
+            figure.difficulty === "Apprentice" ? "bg-emerald-100 text-emerald-800" :
+            figure.difficulty === "Scholar" ? "bg-blue-100 text-blue-800" :
+            "bg-amber-100 text-amber-800"
           }`}>
             {figure.difficulty}
           </span>
           {figure.examLevel && (
-            <span className={`text-xs px-2 py-1 rounded font-serif ${
-              figure.examLevel === "GCSE Core" ? "bg-green-100 text-green-700 border border-green-200" :
-              figure.examLevel === "GCSE Higher" ? "bg-blue-100 text-blue-700 border border-blue-200" :
-              figure.examLevel === "A-Level" ? "bg-purple-100 text-purple-700 border border-purple-200" :
-              "bg-stone-100 text-stone-600 border border-stone-200"
+            <span className={`text-sm px-2.5 py-1 rounded font-serif ${
+              figure.examLevel === "GCSE Core" ? "bg-green-100 text-green-800 border border-green-200" :
+              figure.examLevel === "GCSE Higher" ? "bg-blue-100 text-blue-800 border border-blue-200" :
+              figure.examLevel === "A-Level" ? "bg-purple-100 text-purple-800 border border-purple-200" :
+              "bg-stone-100 text-stone-700 border border-stone-200"
             }`}>
               {figure.examLevel}
             </span>
@@ -180,32 +180,32 @@ export default function FigureDetail() {
           </div>
         </div>
         
-        <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
+        <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary drop-shadow-sm">
           {figure.name}
         </h1>
         
         {figure.alsoKnownAs && (
-          <p className="text-base text-stone-800 font-serif">
-            <span className="font-medium">Also known as:</span> {figure.alsoKnownAs}
+          <p className="text-lg text-stone-800 font-serif">
+            <span className="font-semibold">Also known as:</span> {figure.alsoKnownAs}
           </p>
         )}
         
-        <p className="text-lg text-muted-foreground font-serif italic">
+        <p className="text-xl text-stone-700 font-serif italic">
           Pronunciation: {figure.pronunciation}
         </p>
       </header>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-primary">Definition</h2>
+      <section className="space-y-4 bg-white/50 -mx-4 px-4 py-5 rounded-lg">
+        <h2 className="text-3xl font-serif font-bold text-primary">Definition</h2>
         {(() => {
           const { modern, peacham } = splitDefinition(figure.definition);
           return (
             <div className="space-y-4">
-              <p className="text-lg text-stone-800 font-serif leading-relaxed">
+              <p className="text-xl text-stone-800 font-serif leading-relaxed">
                 {modern}
               </p>
               {peacham && (
-                <p className="text-base text-stone-700 font-serif italic leading-relaxed border-l-2 border-primary/30 pl-4">
+                <p className="text-lg text-stone-700 font-serif italic leading-relaxed border-l-3 border-primary/40 pl-5">
                   {peacham}
                 </p>
               )}
