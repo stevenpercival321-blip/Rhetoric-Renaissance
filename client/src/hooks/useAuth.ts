@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, useEffect, useCallback } from "react";
-import { isGuestMode, enableGuestMode, clearGuestData } from "@/lib/guestStorage";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { isGuestMode, enableGuestMode, clearGuestData, hasAnyGuestData } from "@/lib/guestStorage";
 
 interface User {
   id: string;
@@ -16,6 +16,7 @@ interface User {
 export function useAuth() {
   const [isGuest, setIsGuest] = useState(() => isGuestMode());
   const queryClient = useQueryClient();
+  const hasCleared = useRef(false);
 
   const { data: user, isLoading, refetch } = useQuery<User | null>({
     queryKey: ["/api/auth/user"],
@@ -23,15 +24,17 @@ export function useAuth() {
   });
 
   useEffect(() => {
-    if (user && isGuest) {
-      // Clear all guest localStorage data when user signs in
+    // Clear guest data whenever authenticated user exists and there's any leftover guest data
+    // This handles cases where session persisted but old localStorage data remains
+    if (user && !hasCleared.current && hasAnyGuestData()) {
       clearGuestData();
       setIsGuest(false);
+      hasCleared.current = true;
       // Invalidate cached queries so fresh server data is fetched
       queryClient.invalidateQueries({ queryKey: ["/api/progress"] });
       queryClient.invalidateQueries({ queryKey: ["/api/quiz-results"] });
     }
-  }, [user, isGuest, queryClient]);
+  }, [user, queryClient]);
 
   const enterGuestMode = useCallback(() => {
     enableGuestMode();

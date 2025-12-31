@@ -84,6 +84,15 @@ export function clearGuestData(): void {
   localStorage.removeItem(GUEST_FLASHCARD_PROGRESS_KEY);
 }
 
+export function hasAnyGuestData(): boolean {
+  if (typeof window === "undefined") return false;
+  return !!(
+    localStorage.getItem(GUEST_MODE_KEY) ||
+    localStorage.getItem(GUEST_QUIZ_RESULTS_KEY) ||
+    localStorage.getItem(GUEST_FLASHCARD_PROGRESS_KEY)
+  );
+}
+
 export function getGuestQuizAttempts(): number {
   if (typeof window === "undefined") return 0;
   const data = localStorage.getItem(GUEST_QUIZ_ATTEMPTS_KEY);
