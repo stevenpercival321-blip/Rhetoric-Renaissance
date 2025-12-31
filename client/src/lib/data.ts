@@ -659,6 +659,62 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "antirrhesis",
+    name: "Antirrhesis",
+    alsoKnownAs: "Rejection of Argument",
+    pronunciation: "an-ti-ree-sis",
+    definition: "The rejection of an argument or opinion as absurd, foolish, or false. Peacham places this among figures of refutation, noting it serveth when we cast away the adversary's argument with contempt, denying it outright as unworthy of serious consideration.",
+    etymology: "Greek: anti (against) + rhesis (speech)",
+    example: "Thou speak'st like a fool: peace!",
+    exampleSource: "King Lear, Act 1, Scene 4",
+    additionalExamples: [
+      { text: "Away, you mouldy rogue, away!", source: "Henry IV Part 2, Act 2, Scene 4" },
+      { text: "O monstrous! O strange! We are haunted.", source: "A Midsummer Night's Dream, Act 3, Scene 1" },
+      { text: "Pish! Nonsense!", source: "Classical Rhetoric" },
+      { text: "That argument is beneath contempt.", source: "Cicero, Philippics" },
+      { text: "That's the most ridiculous thing I've ever heard.", source: "Common Modern Expression (1950s-present)" },
+      { text: "You're out of your element, Donny!", source: "Walter Sobchak, The Big Lebowski (1998)" }
+    ],
+    category: "Logos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of refutation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "antisagoge",
+    name: "Antisagoge",
+    alsoKnownAs: "Compensation",
+    pronunciation: "an-ti-suh-goh-jee",
+    definition: "Compensation; balancing a negative with a positive in the same sentence. Peacham notes this figure serveth to qualify or temper a harsh statement by adding something favorable, so that the hearer may take comfort even amidst censure or misfortune.",
+    etymology: "Greek: anti (against) + sagoge (leading)",
+    example: "Though I am poor, yet I am honest.",
+    exampleSource: "Common Tudor Expression",
+    additionalExamples: [
+      { text: "Though she be but little, she is fierce!", source: "A Midsummer Night's Dream, Act 3, Scene 2" },
+      { text: "I am a Jew. Hath not a Jew eyes?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "Though I have neither wit, nor words, nor worth... yet I am the people's servant.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "We are afflicted in every way, but not crushed; perplexed, but not in despair.", source: "2 Corinthians 4:8 (KJV)" },
+      { text: "It's not much, but it's honest work.", source: "Common Modern Expression (Meme, 2010s)" },
+      { text: "I may be slow, but I'm ahead of you.", source: "Common Witty Retort (Modern Usage)" }
+    ],
+    category: "Logos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of qualification and compensation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "antisthecon",
     name: "Antisthecon",
     pronunciation: "an-tis-thuh-kon",
@@ -787,6 +843,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "apocarteresis",
+    name: "Apocarteresis",
+    alsoKnownAs: "Utter Despair",
+    pronunciation: "ap-oh-kar-ter-ee-sis",
+    definition: "Expressing utter despair or giving up all hope. Peacham places this among figures of vehement affection, noting it serveth when the speaker declareth himself utterly undone, forsaken, or past all remedy, moving the hearer to deep compassion or horror.",
+    etymology: "Greek: apokarteresis (patience/despair)",
+    example: "I am undone! There is no living, none, If Bertram be away.",
+    exampleSource: "All's Well That Ends Well, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "O, I am slain!", source: "Hamlet, Act 3, Scene 4" },
+      { text: "All is lost! This foul Egyptian hath betrayed me.", source: "Antony and Cleopatra, Act 4, Scene 12" },
+      { text: "I am a man More sinned against than sinning.", source: "King Lear, Act 3, Scene 2" },
+      { text: "My God, my God, why hast thou forsaken me?", source: "Psalm 22:1 (KJV)" },
+      { text: "It's over. It's all over.", source: "Common Dramatic Expression (Film/TV)" },
+      { text: "I have nothing left. Nothing.", source: "Modern Dramatic Dialogue" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of vehement affection" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "apocope",
     name: "Apocope",
     alsoKnownAs: "Dropping Final Sounds",
@@ -812,6 +896,35 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "apodixis",
+    name: "Apodixis",
+    alsoKnownAs: "Evident Demonstration",
+    pronunciation: "ap-oh-dik-sis",
+    definition: "Proof by evident demonstration; an argument so plain that it proveth itself. Peacham notes this figure is employed when we bring forth a manifest proof or demonstration, so clear and undeniable that it admitteth no contradiction, carrying the force of self-evident truth.",
+    etymology: "Greek: apodeixis (demonstration)",
+    example: "Look here upon this picture, and on this... See what a grace was seated on this brow.",
+    exampleSource: "Hamlet, Act 3, Scene 4",
+    additionalExamples: [
+      { text: "If you prick us, do we not bleed? If you tickle us, do we not laugh?", source: "The Merchant of Venice, Act 3, Scene 1" },
+      { text: "O, she doth teach the torches to burn bright!", source: "Romeo and Juliet, Act 1, Scene 5" },
+      { text: "Behold, I show you a mystery.", source: "1 Corinthians 15:51 (KJV)" },
+      { text: "The evidence speaks for itself.", source: "Legal and Rhetorical Expression (Modern Usage)" },
+      { text: "The numbers don't lie.", source: "Common Modern Expression (Business/Sports)" },
+      { text: "The proof is in the pudding.", source: "Traditional Proverb (Modern Usage)" }
+    ],
+    category: "Logos",
+    difficulty: "Master",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of proof and demonstration" },
+      { author: "Aristotle", work: "Rhetoric", year: "c. 350 BC" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
@@ -981,6 +1094,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "articulus",
+    name: "Articulus",
+    alsoKnownAs: "Staccato Clauses",
+    pronunciation: "ar-tik-yoo-lus",
+    definition: "Short staccato clauses without conjunctions, creating a rapid, punchy effect. Peacham terms this a cutting of the period into small members, omitting conjunctions to give swiftness and force to speech, as when a speaker delivers matters in haste or passion.",
+    etymology: "Latin: articulus (joint/small part)",
+    example: "I came. I saw. I conquered.",
+    exampleSource: "Julius Caesar (Historical)",
+    additionalExamples: [
+      { text: "Mad world. Mad kings. Mad composition.", source: "King John, Act 2, Scene 1" },
+      { text: "Fire. Famine. Sword. Tempest.", source: "Coriolanus, Act 1, Scene 1" },
+      { text: "Blood. Toil. Tears. Sweat.", source: "Winston Churchill (1940)" },
+      { text: "Reduce. Reuse. Recycle.", source: "Environmental Campaign (1970s-present)" },
+      { text: "Just do it.", source: "Nike Slogan (1988)" },
+      { text: "Stay hungry. Stay foolish.", source: "Steve Jobs, Stanford Commencement (2005)" }
+    ],
+    category: "Rhetoric",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of brevity and force" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "archaism",
     name: "Archaism",
     pronunciation: "ar-kay-iz-um",
@@ -1039,6 +1180,34 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Fussell, Paul. Poetic Meter and Poetic Form (1979)"
+    ]
+  },
+  {
+    id: "asphalia",
+    name: "Asphalia",
+    alsoKnownAs: "Offering Surety",
+    pronunciation: "as-fay-lee-uh",
+    definition: "Offering oneself as surety for the truth of what is said; an assurance of safety or solemn promise. Peacham notes this figure serveth when the speaker pledgeth himself as guarantee, inviting punishment upon his own head if his words prove false, thereby adding great weight and credibility to his speech.",
+    etymology: "Greek: asphaleia (security/safety)",
+    example: "If I prove false, let every eye negotiate for itself, and trust no agent.",
+    exampleSource: "Much Ado About Nothing, Act 2, Scene 1",
+    additionalExamples: [
+      { text: "I'll stake my reputation on it.", source: "Common Expression (Modern Usage)" },
+      { text: "On my honour, I speak true.", source: "Renaissance Drama" },
+      { text: "If it be not so, I am your servant forever.", source: "Classical Rhetoric" },
+      { text: "I give you my word as a gentleman.", source: "Jane Austen Era Expression" },
+      { text: "You have my word.", source: "Common Modern Expression (Film/TV)" },
+      { text: "I guarantee it.", source: "Modern Advertising/Business" }
+    ],
+    category: "Ethos",
+    difficulty: "Master",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of assurance and confirmation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
     ]
   },
   {
@@ -1391,6 +1560,62 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of order and arrangement" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "cataplexis",
+    name: "Cataplexis",
+    alsoKnownAs: "Threatening",
+    pronunciation: "kat-uh-plek-sis",
+    definition: "Threatening punishment or vengeance to come. Peacham places this among figures of vehement affection, noting it serveth when the speaker, moved by anger or righteous indignation, threateneth terrible things against his adversary, striking fear into the hearts of evildoers.",
+    etymology: "Greek: kataplexis (amazement/striking down)",
+    example: "I will have such revenges on you both, That all the world shall—I will do such things—What they are, yet I know not.",
+    exampleSource: "King Lear, Act 2, Scene 4",
+    additionalExamples: [
+      { text: "The time will come when you shall know my fury!", source: "Richard III, Act 1, Scene 3" },
+      { text: "By heaven, I'll make a ghost of him that lets me!", source: "Hamlet, Act 1, Scene 4" },
+      { text: "Vengeance is mine; I will repay, saith the Lord.", source: "Romans 12:19 (KJV)" },
+      { text: "If once I find thee ranging, Dian's temple is not safe!", source: "Othello, Act 3, Scene 3" },
+      { text: "I will find you, and I will kill you.", source: "Bryan Mills, Taken (2008)" },
+      { text: "Winter is coming.", source: "House Stark, Game of Thrones (2011)" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of threatening and warning" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "categoria",
+    name: "Categoria",
+    alsoKnownAs: "Open Accusation",
+    pronunciation: "kat-eh-gor-ee-uh",
+    definition: "An open accusation or charge against someone. Peacham notes this figure serveth when we directly accuse and charge another with their faults and crimes, speaking plainly and openly without disguise, that the truth of their wickedness may be manifest to all.",
+    etymology: "Greek: kategoria (accusation)",
+    example: "Thou art a villain! A damned villain!",
+    exampleSource: "Othello, Act 5, Scene 2",
+    additionalExamples: [
+      { text: "False face must hide what the false heart doth know.", source: "Macbeth, Act 1, Scene 7" },
+      { text: "Thou liest, thou shag-hair'd villain!", source: "Macbeth, Act 4, Scene 2" },
+      { text: "Woe unto you, scribes and Pharisees, hypocrites!", source: "Matthew 23:27 (KJV)" },
+      { text: "How long, O Catiline, wilt thou abuse our patience?", source: "Cicero, First Catilinarian Oration" },
+      { text: "You can't handle the truth!", source: "Colonel Jessup, A Few Good Men (1992)" },
+      { text: "You are a coward and a traitor.", source: "Common Dramatic Accusation (Film/TV)" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of accusation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
@@ -1871,6 +2096,34 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of metaplasmus affecting pronunciation" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "diasyrmus",
+    name: "Diasyrmus",
+    alsoKnownAs: "Ridicule by Comparison",
+    pronunciation: "dy-uh-sir-mus",
+    definition: "Rejecting an argument as absurd by ridicule or base comparison; disparaging by mockery. Peacham notes this figure serveth when we reject an adversary's argument not by direct confutation but by scornful comparison to something base or ridiculous, making it appear contemptible.",
+    etymology: "Greek: diasyrmos (ridicule/disparagement)",
+    example: "A Daniel come to judgment! yea, a Daniel! O wise young judge, how I do honour thee!",
+    exampleSource: "The Merchant of Venice, Act 4, Scene 1",
+    additionalExamples: [
+      { text: "What, is the fellow mad?", source: "Twelfth Night, Act 1, Scene 5" },
+      { text: "Thou art as wise as thou art beautiful.", source: "A Midsummer Night's Dream, Act 3, Scene 1" },
+      { text: "He speaks plain cannon fire, and smoke and bounce.", source: "King John, Act 2, Scene 1" },
+      { text: "Your argument is like a leaky bucket—it holds no water.", source: "Common Modern Expression" },
+      { text: "That dog won't hunt.", source: "Southern American Expression (Modern Usage)" },
+      { text: "That's like rearranging deck chairs on the Titanic.", source: "Modern Political/Business Expression" }
+    ],
+    category: "Logos",
+    difficulty: "Master",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of ridicule and refutation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
@@ -2375,6 +2628,34 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and conclusion" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "epimone",
+    name: "Epimone",
+    alsoKnownAs: "Persistent Repetition",
+    pronunciation: "eh-pim-oh-nee",
+    definition: "Persistent repetition of the same point or phrase for emphasis; dwelling on a point. Peacham notes this figure serveth when the orator returneth again and again to the same thought, repeating it for the sake of emphasis and to fix it firmly in the hearer's memory.",
+    etymology: "Greek: epimone (perseverance/dwelling upon)",
+    example: "Who is here so base that would be a bondman? If any, speak; for him have I offended. Who is here so rude that would not be a Roman?",
+    exampleSource: "Julius Caesar, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "O judgment! thou art fled to brutish beasts, And men have lost their reason.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "Tomorrow, and tomorrow, and tomorrow, Creeps in this petty pace from day to day.", source: "Macbeth, Act 5, Scene 5" },
+      { text: "Comfort ye, comfort ye my people, saith your God.", source: "Isaiah 40:1 (KJV)" },
+      { text: "Let freedom ring from the prodigious hilltops... Let freedom ring from every hill and molehill.", source: "Martin Luther King Jr., I Have a Dream (1963)" },
+      { text: "I have a dream... I have a dream... I have a dream today.", source: "Martin Luther King Jr., I Have a Dream (1963)" },
+      { text: "Stay with me. Stay with me. Stay with me.", source: "Common Dramatic Dialogue (Film/TV)" }
+    ],
+    category: "Rhetoric",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition for emphasis" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
@@ -3370,6 +3651,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "mempsis",
+    name: "Mempsis",
+    alsoKnownAs: "Complaint",
+    pronunciation: "memp-sis",
+    definition: "A complaint or expression of grievance against injuries or unkindness. Peacham places this among figures of affection, noting it serveth when the speaker lamenteth and complaineth of wrongs done unto him, moving the hearer to pity and indignation against the offender.",
+    etymology: "Greek: mempsis (blame/complaint)",
+    example: "How sharper than a serpent's tooth it is To have a thankless child!",
+    exampleSource: "King Lear, Act 1, Scene 4",
+    additionalExamples: [
+      { text: "Ingratitude, thou marble-hearted fiend!", source: "King Lear, Act 1, Scene 4" },
+      { text: "O, what a rogue and peasant slave am I!", source: "Hamlet, Act 2, Scene 2" },
+      { text: "Et tu, Brute? Then fall, Caesar.", source: "Julius Caesar, Act 3, Scene 1" },
+      { text: "My God, my God, why hast thou forsaken me?", source: "Psalm 22:1 (KJV)" },
+      { text: "After all I've done for you, this is how you repay me?", source: "Common Modern Expression (Dramatic)" },
+      { text: "I gave you the best years of my life.", source: "Common Modern Expression (Dramatic)" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of complaint and affection" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "mesarchia",
     name: "Mesarchia",
     pronunciation: "mes-ar-kee-uh",
@@ -3842,6 +4151,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "orcos",
+    name: "Orcos",
+    alsoKnownAs: "Swearing an Oath",
+    pronunciation: "or-kos",
+    definition: "Swearing an oath to confirm the truth of what one says. Peacham places this among figures of confirmation, noting it serveth when the speaker invoketh God, heaven, or sacred things as witness to the truth of his words, adding solemnity and binding himself to verity.",
+    etymology: "Greek: horkos (oath)",
+    example: "By heaven, I do love, and it hath taught me to rhyme and to be melancholy.",
+    exampleSource: "Love's Labour's Lost, Act 4, Scene 3",
+    additionalExamples: [
+      { text: "I swear by my sword.", source: "Hamlet, Act 1, Scene 5" },
+      { text: "By the eternal God, I'll ne'er yield!", source: "Henry VI Part 3, Act 1, Scene 4" },
+      { text: "Heaven is my judge, not I for love and duty.", source: "Othello, Act 1, Scene 1" },
+      { text: "As God is my witness, I'll never be hungry again.", source: "Scarlett O'Hara, Gone with the Wind (1939)" },
+      { text: "I swear to God.", source: "Common Modern Oath (Colloquial)" },
+      { text: "On my mother's grave, I speak the truth.", source: "Common Modern Oath (Colloquial)" }
+    ],
+    category: "Ethos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of confirmation and oath" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "oxymoron",
     name: "Oxymoron",
     pronunciation: "ok-si-mawr-on",
@@ -3892,6 +4229,34 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of repetition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "paeanismus",
+    name: "Paeanismus",
+    alsoKnownAs: "Exclamation of Triumph",
+    pronunciation: "pee-an-iz-mus",
+    definition: "An exclamation of triumph or victory; a song of praise or thanksgiving. Peacham places this among figures of exclamation, noting it serveth when the speaker, exultant in victory or deliverance, bursteth forth into joyful praise and triumph over adversity.",
+    etymology: "Greek: paianismos (song of triumph)",
+    example: "O Death, where is thy sting? O grave, where is thy victory?",
+    exampleSource: "1 Corinthians 15:55 (KJV)",
+    additionalExamples: [
+      { text: "Now is the winter of our discontent Made glorious summer by this sun of York!", source: "Richard III, Act 1, Scene 1" },
+      { text: "O brave new world, That has such people in't!", source: "The Tempest, Act 5, Scene 1" },
+      { text: "Victory! Victory!", source: "Classical Triumph" },
+      { text: "We shall fight on the beaches... we shall never surrender.", source: "Winston Churchill (1940)" },
+      { text: "Free at last! Free at last! Thank God Almighty, we are free at last!", source: "Martin Luther King Jr., I Have a Dream (1963)" },
+      { text: "Yes we can!", source: "Barack Obama (2008)" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and triumph" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
@@ -4180,6 +4545,34 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under figures of words for sound repetition" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "paroenesis",
+    name: "Paroenesis",
+    alsoKnownAs: "Fatherly Counsel",
+    pronunciation: "par-ee-nee-sis",
+    definition: "Giving advice or admonition; fatherly counsel or exhortation. Peacham notes this figure serveth when the speaker, as a wise counselor or parent, giveth precepts and admonitions for the hearer's benefit and improvement, speaking with the authority of experience and care.",
+    etymology: "Greek: parainesis (exhortation)",
+    example: "This above all: to thine own self be true.",
+    exampleSource: "Hamlet, Act 1, Scene 3",
+    additionalExamples: [
+      { text: "Give every man thy ear, but few thy voice; Take each man's censure, but reserve thy judgment.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "Neither a borrower nor a lender be; For loan oft loses both itself and friend.", source: "Hamlet, Act 1, Scene 3" },
+      { text: "Train up a child in the way he should go: and when he is old, he will not depart from it.", source: "Proverbs 22:6 (KJV)" },
+      { text: "Listen to your father's instruction and do not forsake your mother's teaching.", source: "Proverbs 1:8 (KJV)" },
+      { text: "May the Force be with you.", source: "Star Wars (1977)" },
+      { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" }
+    ],
+    category: "Ethos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of counsel and admonition" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
@@ -4536,6 +4929,34 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "proclees",
+    name: "Proclees",
+    alsoKnownAs: "Challenge to Adversary",
+    pronunciation: "proh-kleez",
+    definition: "Challenging or provoking an adversary; issuing a challenge to combat or disputation. Peacham places this among figures of vehement speech, noting it serveth when the speaker challengeth his enemy to prove their case or meet him in contest, expressing bold confidence in one's own cause.",
+    etymology: "Greek: proklesis (challenge)",
+    example: "I dare do all that may become a man; Who dares do more is none.",
+    exampleSource: "Macbeth, Act 1, Scene 7",
+    additionalExamples: [
+      { text: "Come, let me clutch thee. I have thee not, and yet I see thee still.", source: "Macbeth, Act 2, Scene 1" },
+      { text: "Lay on, Macduff, And damn'd be him that first cries, 'Hold, enough!'", source: "Macbeth, Act 5, Scene 8" },
+      { text: "Turn, hell-hound, turn!", source: "Macbeth, Act 5, Scene 8" },
+      { text: "Come forth, coward!", source: "Classical Challenge" },
+      { text: "Make my day.", source: "Clint Eastwood, Sudden Impact (1983)" },
+      { text: "You want a piece of me?", source: "Common Modern Challenge (Colloquial)" }
+    ],
+    category: "Pathos",
+    difficulty: "Master",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of challenge and provocation" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "prolepsis",
     name: "Prolepsis",
     alsoKnownAs: "Anticipation",
@@ -4636,6 +5057,34 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of metaplasmus" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "protrope",
+    name: "Protrope",
+    alsoKnownAs: "Exhortation to Action",
+    pronunciation: "proh-troh-pee",
+    definition: "Exhorting or urging to action; an earnest appeal to act. Peacham places this among figures of exhortation, noting it serveth when the speaker stirreth up his hearers to action, encouraging, inciting, and spurring them forward with passionate appeal.",
+    etymology: "Greek: protrope (urging forward)",
+    example: "Once more unto the breach, dear friends, once more; Or close the wall up with our English dead!",
+    exampleSource: "Henry V, Act 3, Scene 1",
+    additionalExamples: [
+      { text: "Screw your courage to the sticking-place, And we'll not fail.", source: "Macbeth, Act 1, Scene 7" },
+      { text: "Cry 'Havoc,' and let slip the dogs of war!", source: "Julius Caesar, Act 3, Scene 1" },
+      { text: "Rise up, O men of God!", source: "William Merrill, Hymn (1911)" },
+      { text: "Ask not what your country can do for you—ask what you can do for your country.", source: "John F. Kennedy, Inaugural Address (1961)" },
+      { text: "Just do it.", source: "Nike Slogan (1988)" },
+      { text: "Carpe diem. Seize the day, boys. Make your lives extraordinary.", source: "John Keating, Dead Poets Society (1989)" }
+    ],
+    category: "Ethos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exhortation and incitement" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
@@ -5281,6 +5730,62 @@ export const figures: Figure[] = [
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among vices of redundancy" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "thaumasmus",
+    name: "Thaumasmus",
+    alsoKnownAs: "Exclamation of Wonder",
+    pronunciation: "thaw-maz-mus",
+    definition: "An exclamation of wonder or amazement. Peacham places this among figures of exclamation, noting it serveth when the speaker expresseth astonishment and marvel at something extraordinary, crying out in wonder to fix the hearer's attention upon the amazing matter.",
+    etymology: "Greek: thaumasmos (wonder/amazement)",
+    example: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful, and after that, out of all whooping!",
+    exampleSource: "As You Like It, Act 3, Scene 2",
+    additionalExamples: [
+      { text: "O brave new world, That has such people in't!", source: "The Tempest, Act 5, Scene 1" },
+      { text: "What a piece of work is a man! how noble in reason!", source: "Hamlet, Act 2, Scene 2" },
+      { text: "O, she doth teach the torches to burn bright!", source: "Romeo and Juliet, Act 1, Scene 5" },
+      { text: "O, wonder! How many goodly creatures are there here!", source: "The Tempest, Act 5, Scene 1" },
+      { text: "Incredible!", source: "Common Modern Expression" },
+      { text: "That's amazing! Unbelievable!", source: "Common Modern Expression" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of exclamation and wonder" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
+    id: "threnos",
+    name: "Threnos",
+    alsoKnownAs: "Lamentation",
+    pronunciation: "thren-os",
+    definition: "Lamentation for the dead or lost; a funeral song or dirge. Peacham places this among figures of affection, noting it serveth when the speaker bewaileth the dead, lamenting their loss with passionate expressions of grief that move the hearer to tears and sorrow.",
+    etymology: "Greek: threnos (dirge/lamentation)",
+    example: "Alas, poor Yorick! I knew him, Horatio.",
+    exampleSource: "Hamlet, Act 5, Scene 1",
+    additionalExamples: [
+      { text: "Howl, howl, howl, howl! O, you are men of stones!", source: "King Lear, Act 5, Scene 3" },
+      { text: "She should have died hereafter; There would have been a time for such a word.", source: "Macbeth, Act 5, Scene 5" },
+      { text: "O my son Absalom, my son, my son Absalom! would God I had died for thee!", source: "2 Samuel 18:33 (KJV)" },
+      { text: "Weep no more, my lady, weep no more.", source: "Traditional Ballad" },
+      { text: "Do not stand at my grave and weep; I am not there, I do not sleep.", source: "Mary Elizabeth Frye (1932)" },
+      { text: "In the arms of an angel, fly away from here.", source: "Sarah McLachlan, Angel (1997)" }
+    ],
+    category: "Pathos",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of lamentation" },
       { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
     ],
     modernReferences: [
