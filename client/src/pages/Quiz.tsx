@@ -812,7 +812,11 @@ export default function Quiz() {
                   onClick={() => handleAnswer(option.id)}
                   disabled={selectedAnswer !== null}
                 >
-                  <span className="font-semibold">{option.name}</span>
+                  <span className="font-semibold">
+                    {option.alsoKnownAs 
+                      ? `${option.alsoKnownAs.split(',')[0].trim()} (${option.name})`
+                      : option.name}
+                  </span>
                   {selectedAnswer === option.id && (
                     option.id === currentFigure?.id ? <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" /> : <XCircle className="w-6 h-6 text-red-600 shrink-0" />
                   )}
