@@ -161,7 +161,7 @@ export const figures: Figure[] = [
     alsoKnownAs: "Riddle",
     pronunciation: "ee-nig-muh",
     definition: "A kind of allegory differing only in obscurity; a sentence or form of speech so dark that the sense may hardly be gathered. Peacham notes it is more fitting for poets than orators, being opposed to perspicuity, yet when wittily invented and aptly applied, it delighteth apt capacities who can uncover the veiled meaning.",
-    etymology: "Greek: ainigma (dark saying, riddle)",
+    etymology: "Greek: ainigma (riddle), from ainos (fable, tale)",
     example: "Fair is foul, and foul is fair.",
     exampleSource: "Macbeth, Act 1, Scene 1",
     additionalExamples: [
