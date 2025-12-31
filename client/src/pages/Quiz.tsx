@@ -813,9 +813,11 @@ export default function Quiz() {
                   disabled={selectedAnswer !== null}
                 >
                   <span className="font-semibold">
-                    {option.alsoKnownAs 
-                      ? `${option.name} (${option.alsoKnownAs.split(',')[0].trim()})`
-                      : option.name}
+                    {(() => {
+                      const altName = option.alsoKnownAs?.split(',')[0].trim();
+                      const isSingleWord = altName && !altName.includes(' ');
+                      return isSingleWord ? `${option.name} (${altName})` : option.name;
+                    })()}
                   </span>
                   {selectedAnswer === option.id && (
                     option.id === currentFigure?.id ? <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" /> : <XCircle className="w-6 h-6 text-red-600 shrink-0" />
