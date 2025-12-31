@@ -286,32 +286,41 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // Quiz results routes
-  const FREE_DAILY_QUIZ_LIMIT = 2;
+  const FREE_DAILY_QUESTION_LIMIT = 25;
   
   app.post('/api/quiz-results', isAuthenticated, async (req: any, res) => {
     try {
       const userId = getUserId(req);
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
-      // Check daily limit for free users
-      const user = await storage.getUser(userId);
-      const isPremium = user?.isPremium === 1;
-      
-      if (!isPremium) {
-        const todayCount = await storage.getTodayQuizCount(userId);
-        if (todayCount >= FREE_DAILY_QUIZ_LIMIT) {
-          return res.status(429).json({ 
-            message: "Daily quiz limit reached",
-            limit: FREE_DAILY_QUIZ_LIMIT,
-            count: todayCount
-          });
-        }
-      }
-      
+      // Parse incoming quiz data first
       const validatedData = insertQuizResultSchema.parse({
         ...req.body,
         userId,
       });
+      
+      // Check daily question limit for free users
+      const user = await storage.getUser(userId);
+      const isPremium = user?.isPremium === 1;
+      
+      if (!isPremium) {
+        const todayQuestionCount = await storage.getTodayQuestionCount(userId);
+        const incomingQuestions = validatedData.questionCount;
+        
+        // Block if already at limit OR if this quiz would exceed limit
+        if (todayQuestionCount >= FREE_DAILY_QUESTION_LIMIT) {
+          return res.status(429).json({ 
+            message: "Daily question limit reached",
+            limit: FREE_DAILY_QUESTION_LIMIT,
+            count: todayQuestionCount
+          });
+        }
+        
+        // Warn if this quiz will exceed limit (but still allow it to complete)
+        if (todayQuestionCount + incomingQuestions > FREE_DAILY_QUESTION_LIMIT) {
+          console.log(`User ${userId} exceeding daily limit: ${todayQuestionCount} + ${incomingQuestions} = ${todayQuestionCount + incomingQuestions}`);
+        }
+      }
       
       const result = await storage.createQuizResult(validatedData);
       
@@ -355,9 +364,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.json({ count: 0, limit: -1, unlimited: true });
       }
       
-      const count = await storage.getTodayQuizCount(userId);
-      const remaining = Math.max(0, FREE_DAILY_QUIZ_LIMIT - count);
-      res.json({ count, limit: FREE_DAILY_QUIZ_LIMIT, remaining, unlimited: false });
+      const count = await storage.getTodayQuestionCount(userId);
+      const remaining = Math.max(0, FREE_DAILY_QUESTION_LIMIT - count);
+      res.json({ count, limit: FREE_DAILY_QUESTION_LIMIT, remaining, unlimited: false });
     } catch (error) {
       console.error("Error fetching quiz usage:", error);
       res.status(500).json({ message: "Failed to fetch quiz usage" });

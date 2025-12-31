@@ -26,7 +26,7 @@ type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 const FREE_MAX_QUESTIONS = 10;
-const FREE_DAILY_QUIZ_LIMIT = 2;
+const FREE_DAILY_QUESTION_LIMIT = 25;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
 const GUEST_TOTAL_QUIZ_LIMIT = 4;
@@ -130,9 +130,9 @@ export default function Quiz() {
     fetchDailyUsage();
   }, [isPremium, isGuest, isAuthenticated]);
   
-  // Check if daily limit reached
-  const dailyLimitReached = !isPremium && dailyQuizCount >= FREE_DAILY_QUIZ_LIMIT;
-  const remainingQuizzes = FREE_DAILY_QUIZ_LIMIT - dailyQuizCount;
+  // Check if daily limit reached (based on questions, not quizzes)
+  const dailyLimitReached = !isPremium && dailyQuizCount >= FREE_DAILY_QUESTION_LIMIT;
+  const remainingQuestions = Math.max(0, FREE_DAILY_QUESTION_LIMIT - dailyQuizCount);
   
   // Get figures that are due for review (only for authenticated users)
   const dueFigureIds = useMemo(() => {
@@ -159,6 +159,12 @@ export default function Quiz() {
       if (!response.ok) throw new Error('Failed to save quiz result');
       return response.json();
     },
+    onSuccess: (_data, variables) => {
+      // Update daily question count after successful save
+      if (!isPremium) {
+        setDailyQuizCount(prev => prev + variables.questionCount);
+      }
+    },
   });
 
   // Initialize Quiz
@@ -169,15 +175,10 @@ export default function Quiz() {
       return;
     }
     
-    // Increment usage immediately for ALL free users to prevent abandonment bypass
-    if (!isPremium) {
-      // Use localStorage for guests and anonymous visitors
-      if (isGuest || !isAuthenticated) {
-        incrementGuestDailyUsage();
-        // Track total quiz attempts for guest limit enforcement
-        incrementGuestQuizAttempts();
-      }
-      setDailyQuizCount(prev => prev + 1);
+    // Track guest quiz attempts for total limit enforcement
+    if (!isPremium && (isGuest || !isAuthenticated)) {
+      incrementGuestDailyUsage();
+      incrementGuestQuizAttempts();
     }
     
     unlockAudio(); // Unlock audio on iOS before quiz starts
@@ -379,7 +380,7 @@ export default function Quiz() {
           opponentScore: gameMode === "battle" ? opponentScore : null,
           opponentName: gameMode === "battle" ? opponentName : null,
         });
-        // Note: daily count already incremented on quiz start to prevent abandonment bypass
+        // Daily question count is updated in the mutation's onSuccess callback
       } else {
         saveGuestQuizResult({
           gameMode,
@@ -575,20 +576,26 @@ export default function Quiz() {
                 <div className="flex justify-between">
                     <Label className="text-lg font-serif">Number of Questions</Label>
                     <span className="font-mono text-primary font-bold">
-                      {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS)}
+                      {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS, remainingQuestions)}
                     </span>
                 </div>
                 <Slider 
                     value={[questionCount]} 
                     onValueChange={(v) => setQuestionCount(v[0])} 
-                    max={isPremium ? 50 : FREE_MAX_QUESTIONS} 
+                    max={isPremium ? 50 : Math.min(FREE_MAX_QUESTIONS, remainingQuestions > 0 ? remainingQuestions : FREE_MAX_QUESTIONS)} 
                     min={5} 
                     step={5}
                     className="py-4"
+                    disabled={!isPremium && remainingQuestions < 5}
                 />
-                {!isPremium && (
+                {!isPremium && remainingQuestions < FREE_MAX_QUESTIONS && remainingQuestions > 0 && (
                   <p className="text-sm text-amber-600 font-serif">
-                    Free tier limited to {FREE_MAX_QUESTIONS} questions. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
+                    You have {remainingQuestions} questions remaining today. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
+                  </p>
+                )}
+                {!isPremium && remainingQuestions >= FREE_MAX_QUESTIONS && (
+                  <p className="text-sm text-amber-600 font-serif">
+                    Free tier limited to {FREE_MAX_QUESTIONS} questions per quiz. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
                   </p>
                 )}
             </div>
@@ -621,7 +628,7 @@ export default function Quiz() {
                       You're on a roll! 🎯
                     </p>
                     <p className="text-sm text-amber-700 font-serif mb-3">
-                      You've completed your {FREE_DAILY_QUIZ_LIMIT} free quizzes for today. Great work on practising your rhetoric! 
+                      You've completed all {FREE_DAILY_QUESTION_LIMIT} free questions for today. Great work on practising your rhetoric! 
                       Come back tomorrow to continue your learning journey, or upgrade for unlimited access.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -641,7 +648,7 @@ export default function Quiz() {
                   </>
                 ) : (
                   <p className="text-sm text-amber-800 font-serif">
-                    <span className="font-medium">{remainingQuizzes} of {FREE_DAILY_QUIZ_LIMIT}</span> free quizzes remaining today. 
+                    <span className="font-medium">{remainingQuestions} of {FREE_DAILY_QUESTION_LIMIT}</span> free questions remaining today. 
                     <Link href="/upgrade" className="underline hover:no-underline ml-1">Upgrade</Link> for unlimited.
                   </p>
                 )}
