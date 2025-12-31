@@ -97,7 +97,7 @@ export default function Upgrade() {
                 </li>
                 <li className="flex items-center gap-2 text-amber-800">
                   <Check className="h-5 w-5 text-amber-500" />
-                  <span>10 quiz questions per session</span>
+                  <span>20 free questions per day</span>
                 </li>
                 <li className="flex items-center gap-2 text-amber-800">
                   <Check className="h-5 w-5 text-amber-500" />
