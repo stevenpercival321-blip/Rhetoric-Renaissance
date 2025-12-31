@@ -814,7 +814,7 @@ export default function Quiz() {
                 >
                   <span className="font-semibold">
                     {option.alsoKnownAs 
-                      ? `${option.alsoKnownAs.split(',')[0].trim()} (${option.name})`
+                      ? `${option.name} (${option.alsoKnownAs.split(',')[0].trim()})`
                       : option.name}
                   </span>
                   {selectedAnswer === option.id && (
