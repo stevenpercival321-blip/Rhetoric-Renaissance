@@ -286,7 +286,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // Quiz results routes
-  const FREE_DAILY_QUESTION_LIMIT = 25;
+  const FREE_DAILY_QUESTION_LIMIT = 20;
   
   app.post('/api/quiz-results', isAuthenticated, async (req: any, res) => {
     try {
@@ -316,9 +316,14 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
           });
         }
         
-        // Warn if this quiz will exceed limit (but still allow it to complete)
+        // Block if this quiz would exceed daily limit
         if (todayQuestionCount + incomingQuestions > FREE_DAILY_QUESTION_LIMIT) {
-          console.log(`User ${userId} exceeding daily limit: ${todayQuestionCount} + ${incomingQuestions} = ${todayQuestionCount + incomingQuestions}`);
+          return res.status(429).json({ 
+            message: "Quiz would exceed daily question limit",
+            limit: FREE_DAILY_QUESTION_LIMIT,
+            count: todayQuestionCount,
+            remaining: FREE_DAILY_QUESTION_LIMIT - todayQuestionCount
+          });
         }
       }
       

@@ -26,7 +26,7 @@ type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
 type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 const FREE_MAX_QUESTIONS = 10;
-const FREE_DAILY_QUESTION_LIMIT = 25;
+const FREE_DAILY_QUESTION_LIMIT = 20;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
 const GUEST_TOTAL_QUIZ_LIMIT = 4;
@@ -45,9 +45,9 @@ function getGuestDailyUsage(): { date: string; count: number } {
   return { date: new Date().toISOString().split('T')[0], count: 0 };
 }
 
-function incrementGuestDailyUsage(): void {
+function incrementGuestDailyUsage(questionCount: number): void {
   const usage = getGuestDailyUsage();
-  usage.count += 1;
+  usage.count += questionCount;
   localStorage.setItem(GUEST_QUIZ_STORAGE_KEY, JSON.stringify(usage));
 }
 
@@ -134,6 +134,14 @@ export default function Quiz() {
   const dailyLimitReached = !isPremium && dailyQuizCount >= FREE_DAILY_QUESTION_LIMIT;
   const remainingQuestions = Math.max(0, FREE_DAILY_QUESTION_LIMIT - dailyQuizCount);
   
+  // Clamp questionCount to remaining questions when limit changes
+  useEffect(() => {
+    if (!isPremium && remainingQuestions > 0 && questionCount > remainingQuestions) {
+      // Clamp to remaining questions (allow any size when running low)
+      setQuestionCount(remainingQuestions);
+    }
+  }, [remainingQuestions, isPremium, questionCount]);
+  
   // Get figures that are due for review (only for authenticated users)
   const dueFigureIds = useMemo(() => {
     if (!isAuthenticated) return new Set<string>();
@@ -175,9 +183,8 @@ export default function Quiz() {
       return;
     }
     
-    // Track guest quiz attempts for total limit enforcement
+    // Track guest quiz attempts for total limit enforcement (question count tracked on completion)
     if (!isPremium && (isGuest || !isAuthenticated)) {
-      incrementGuestDailyUsage();
       incrementGuestQuizAttempts();
     }
     
@@ -388,6 +395,9 @@ export default function Quiz() {
           questionCount: quizQuestions.length,
           score,
         });
+        // Update daily question count for guests
+        incrementGuestDailyUsage(quizQuestions.length);
+        setDailyQuizCount(prev => prev + quizQuestions.length);
       }
     }
   }, [showResult]);
@@ -576,19 +586,27 @@ export default function Quiz() {
                 <div className="flex justify-between">
                     <Label className="text-lg font-serif">Number of Questions</Label>
                     <span className="font-mono text-primary font-bold">
-                      {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS, remainingQuestions)}
+                      {isPremium ? questionCount : Math.min(questionCount, FREE_MAX_QUESTIONS, remainingQuestions || FREE_MAX_QUESTIONS)}
                     </span>
                 </div>
-                <Slider 
-                    value={[questionCount]} 
-                    onValueChange={(v) => setQuestionCount(v[0])} 
-                    max={isPremium ? 50 : Math.min(FREE_MAX_QUESTIONS, remainingQuestions > 0 ? remainingQuestions : FREE_MAX_QUESTIONS)} 
-                    min={5} 
-                    step={5}
-                    className="py-4"
-                    disabled={!isPremium && remainingQuestions < 5}
-                />
-                {!isPremium && remainingQuestions < FREE_MAX_QUESTIONS && remainingQuestions > 0 && (
+                {/* Free users with remaining >= 5: show slider */}
+                {(isPremium || remainingQuestions >= 5) && (
+                  <Slider 
+                      value={[questionCount]} 
+                      onValueChange={(v) => setQuestionCount(v[0])} 
+                      max={isPremium ? 50 : Math.min(FREE_MAX_QUESTIONS, remainingQuestions)} 
+                      min={5} 
+                      step={5}
+                      className="py-4"
+                  />
+                )}
+                {/* Free users with 1-4 remaining: show fixed count */}
+                {!isPremium && remainingQuestions > 0 && remainingQuestions < 5 && (
+                  <p className="text-sm text-amber-600 font-serif py-4">
+                    You have {remainingQuestions} question{remainingQuestions > 1 ? 's' : ''} remaining today. Your final quiz will have {remainingQuestions} question{remainingQuestions > 1 ? 's' : ''}.
+                  </p>
+                )}
+                {!isPremium && remainingQuestions < FREE_MAX_QUESTIONS && remainingQuestions >= 5 && (
                   <p className="text-sm text-amber-600 font-serif">
                     You have {remainingQuestions} questions remaining today. <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> for unlimited.
                   </p>

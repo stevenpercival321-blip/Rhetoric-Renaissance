@@ -9,8 +9,8 @@ A gamified educational web application for learning rhetorical figures from Tudo
 ## Monetization
 
 **Freemium Model - Scholar's License:**
-- **Guest Mode:** 4 quizzes total before requiring account, progress saved locally only
-- **Free Tier (Signed In):** 49 Apprentice figures, 10 questions max, solo mode only, progress synced
+- **Guest Mode:** 4 quizzes total before requiring account, progress saved locally only, 20 questions/day limit
+- **Free Tier (Signed In):** 49 Apprentice figures, 10 questions max per quiz, 20 questions/day, solo mode only, progress synced
 - **Premium ($12.99 one-time or $4.99/month):** All 190+ figures, unlimited questions, battle mode, Scholar & Master difficulties, 14-day money-back guarantee
 
 **Payment Processing:** Stripe integration with secure session verification
