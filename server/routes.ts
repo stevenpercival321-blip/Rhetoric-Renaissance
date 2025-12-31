@@ -330,8 +330,18 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const userId = getUserId(req);
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
+      const user = await storage.getUser(userId);
+      const isPremium = user?.isPremium === 1;
+      
+      // Premium users have unlimited quizzes
+      if (isPremium) {
+        return res.json({ count: 0, limit: -1, unlimited: true });
+      }
+      
       const count = await storage.getTodayQuizCount(userId);
-      res.json({ count, limit: 5 });
+      const limit = 2; // Free tier daily quiz limit
+      const remaining = Math.max(0, limit - count);
+      res.json({ count, limit, remaining, unlimited: false });
     } catch (error) {
       console.error("Error fetching quiz usage:", error);
       res.status(500).json({ message: "Failed to fetch quiz usage" });
