@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-4 h-4" />,
   Rhetoric: <Feather className="w-4 h-4" />,
-  Logic: <Scale className="w-4 h-4" />,
+  Logos: <Scale className="w-4 h-4" />,
   Pathos: <Heart className="w-4 h-4" />,
   Ethos: <Users className="w-4 h-4" />,
 };
@@ -85,7 +85,7 @@ export default function Figures() {
           <p>
             Henry Peacham's "The Garden of Eloquence" (1577) catalogued these devices into 
             categories based on their function: <strong>Grammar</strong> (word-level changes), 
-            <strong>Rhetoric</strong> (arrangement and style), <strong>Logic</strong> (reasoning patterns), 
+            <strong>Rhetoric</strong> (arrangement and style), <strong>Logos</strong> (reasoning patterns), 
             <strong>Pathos</strong> (emotional appeals), and <strong>Ethos</strong> (credibility and character).
           </p>
         </div>
