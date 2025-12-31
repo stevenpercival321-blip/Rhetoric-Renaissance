@@ -214,16 +214,16 @@ export default function FigureDetail() {
         })()}
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-primary">Etymology</h2>
-        <p className="text-stone-800 font-serif">
+      <section className="space-y-4 bg-white/50 -mx-4 px-4 py-5 rounded-lg">
+        <h2 className="text-3xl font-serif font-bold text-primary">Etymology</h2>
+        <p className="text-xl text-stone-800 font-serif leading-relaxed">
           {figure.etymology}
         </p>
       </section>
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-serif font-bold text-primary">Examples</h2>
+          <h2 className="text-3xl font-serif font-bold text-primary">Examples</h2>
           <SuggestQuote figureId={figure.id} figureName={figure.name} />
         </div>
         
@@ -235,7 +235,7 @@ export default function FigureDetail() {
                 <blockquote className="text-lg font-serif italic text-stone-800">
                   "{figure.example}"
                 </blockquote>
-                <p className="text-sm text-muted-foreground mt-2 font-serif">
+                <p className="text-base text-muted-foreground mt-2 font-serif">
                   — {figure.exampleSource}
                 </p>
               </div>
@@ -248,10 +248,10 @@ export default function FigureDetail() {
             {figure.additionalExamples.map((ex, i) => (
               <Card key={i} className="bg-white/70 border-stone-300 shadow-sm">
                 <CardContent className="p-4">
-                  <blockquote className="text-sm font-serif italic text-stone-800">
+                  <blockquote className="text-base font-serif italic text-stone-800">
                     "{ex.text}"
                   </blockquote>
-                  <p className="text-xs text-muted-foreground mt-2 font-serif">
+                  <p className="text-sm text-muted-foreground mt-2 font-serif">
                     — {ex.source}
                   </p>
                 </CardContent>
