@@ -3707,15 +3707,16 @@ export const figures: Figure[] = [
     id: "mesodiplosis",
     name: "Mesodiplosis",
     pronunciation: "mes-oh-di-ploh-sis",
-    definition: "Repetition of the same word in the middle of successive sentences. Peacham notes this figure among those of repetition, wherein a word is doubled in the midst of clauses, creating a rhythmic pattern that reinforceth the central idea.",
+    definition: "Repetition of the same word or words in the middle of successive sentences or clauses. Peacham notes this figure among those of repetition, wherein a word is doubled in the midst of clauses, creating a rhythmic pattern that reinforceth the central idea.",
     etymology: "Greek: mesos (middle) + diplosis (doubling)",
-    example: "We are troubled on every side, yet not distressed; we are perplexed, but not in despair.",
-    exampleSource: "2 Corinthians 4:8",
+    example: "The heart IS willing, the spirit IS eager, the body IS ready.",
+    exampleSource: "Classical Rhetoric",
     additionalExamples: [
-      { text: "By honor and dishonor, by evil report and good report.", source: "2 Corinthians 6:8 (KJV)" },
-      { text: "In weal or woe, in peace or strife.", source: "Medieval Poetry" },
-      { text: "Through fire and through water, through storm and through calm.", source: "Classical Rhetoric" },
-      { text: "The mind is willing, the spirit is eager, the heart is ready.", source: "Classical Rhetoric" }
+      { text: "By honor AND dishonor, by evil report AND good report.", source: "2 Corinthians 6:8 (KJV)" },
+      { text: "In weal OR woe, in peace OR strife.", source: "Medieval Poetry" },
+      { text: "We must act AND speak, we must plan AND execute.", source: "Classical Rhetoric" },
+      { text: "Some men ARE born great, some men ARE made great.", source: "Rhetorical Example" },
+      { text: "The rich GROW richer, the poor GROW poorer.", source: "Economic Proverb" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
