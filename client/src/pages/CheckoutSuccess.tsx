@@ -82,7 +82,7 @@ export default function CheckoutSuccess() {
         
         <p className="text-amber-700 text-lg mb-8">
           Thy payment hath been received. The full Garden of Eloquence now lies open before thee—
-          190+ rhetorical figures await thy study.
+          210 rhetorical figures await thy study.
         </p>
 
         <div className="space-y-4">

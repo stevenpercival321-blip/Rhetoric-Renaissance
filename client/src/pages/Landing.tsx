@@ -107,7 +107,7 @@ const landingStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Wit and Word - The Garden of Eloquence",
-  "description": "Master 190+ rhetorical devices from classical antiquity to modern communication. Interactive quizzes for writers, speakers, students, and lifelong learners.",
+  "description": "Master 210 rhetorical devices from classical antiquity to modern communication. Interactive quizzes for writers, speakers, students, and lifelong learners.",
   "url": "https://www.witandword.co.uk",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
@@ -129,7 +129,7 @@ export default function Landing() {
   
   useSEO({
     title: "The Garden of Eloquence - Master the Art of Rhetoric",
-    description: "Master 190+ rhetorical devices from Shakespeare to modern speeches. Interactive quizzes for writers, speakers, students, and anyone who wants to communicate with power and precision.",
+    description: "Master 210 rhetorical devices from Shakespeare to modern speeches. Interactive quizzes for writers, speakers, students, and anyone who wants to communicate with power and precision.",
     canonicalUrl: "https://www.witandword.co.uk",
     structuredData: landingStructuredData,
   });
@@ -165,7 +165,7 @@ export default function Landing() {
           <Card className="bg-card/50 backdrop-blur border-stone-300">
             <CardHeader>
               <BookOpen className="w-10 h-10 mx-auto text-primary mb-2" />
-              <CardTitle className="font-serif">190+ Figures</CardTitle>
+              <CardTitle className="font-serif">210 Figures</CardTitle>
               <CardDescription className="font-serif">
                 Comprehensive coverage from Henry Peacham's "Garden of Eloquence"
               </CardDescription>

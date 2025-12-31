@@ -23,7 +23,7 @@ export default function AboutResearch() {
           About Our Research
         </h1>
         <p className="text-lg text-muted-foreground font-serif max-w-2xl mx-auto">
-          How we compiled and verified over 190 rhetorical figures for The Garden of Eloquence
+          How we compiled and verified over 200 rhetorical figures for The Garden of Eloquence
         </p>
       </header>
 
@@ -240,7 +240,7 @@ export default function AboutResearch() {
             </p>
             <p className="font-serif text-stone-700">
               We have done our best to place each quotation under the figure it most prominently illustrates. However, 
-              with over 190 figures and hundreds of examples, the occasional misattribution is inevitable. If you spot 
+              with over 200 figures and hundreds of examples, the occasional misattribution is inevitable. If you spot 
               a glaring error or believe a quote would be better placed elsewhere, please do let us know. We welcome 
               corrections from fellow scholars of eloquence.
             </p>

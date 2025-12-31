@@ -4,14 +4,14 @@
 
 ## Overview
 
-A gamified educational web application for learning rhetorical figures from Tudor England and Renaissance literature. Users explore 190+ rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), take quizzes to test their knowledge, and can upgrade to premium for full access. The app features a parchment-themed aesthetic inspired by Shakespearean manuscripts.
+A gamified educational web application for learning rhetorical figures from Tudor England and Renaissance literature. Users explore 210 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), take quizzes to test their knowledge, and can upgrade to premium for full access. The app features a parchment-themed aesthetic inspired by Shakespearean manuscripts.
 
 ## Monetization
 
 **Freemium Model - Scholar's License:**
 - **Guest Mode:** 4 quizzes total before requiring account, progress saved locally only, 20 questions/day limit
 - **Free Tier (Signed In):** 49 Apprentice figures, 10 questions max per quiz, 20 questions/day, solo mode only, progress synced
-- **Premium ($12.99 one-time or $4.99/month):** All 190+ figures, unlimited questions, battle mode, Scholar & Master difficulties, 14-day money-back guarantee
+- **Premium ($12.99 one-time or $4.99/month):** All 210 figures, unlimited questions, battle mode, Scholar & Master difficulties, 14-day money-back guarantee
 
 **Payment Processing:** Stripe integration with secure session verification
 

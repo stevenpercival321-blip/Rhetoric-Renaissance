@@ -19,12 +19,12 @@ const studentStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "GCSE & A-Level English Revision - Rhetorical Devices",
-  "description": "Free revision tool for GCSE and A-Level English students. Master 190+ rhetorical devices with interactive quizzes. Aligned with AQA, Edexcel, OCR exam specifications.",
+  "description": "Free revision tool for GCSE and A-Level English students. Master 210 rhetorical devices with interactive quizzes. Aligned with AQA, Edexcel, OCR exam specifications.",
   "url": "https://www.witandword.co.uk/students",
   "mainEntity": {
     "@type": "Course",
     "name": "Rhetorical Devices for GCSE & A-Level English",
-    "description": "Interactive revision covering metaphor, simile, personification, antithesis, and 190+ more rhetorical figures. Perfect for English Language Paper 2 and Literature analysis.",
+    "description": "Interactive revision covering metaphor, simile, personification, antithesis, and 200+ more rhetorical figures. Perfect for English Language Paper 2 and Literature analysis.",
     "provider": {
       "@type": "Organization",
       "name": "Wit and Word"
@@ -71,7 +71,7 @@ const keyFigures = [
 export default function Students() {
   useSEO({
     title: "GCSE & A-Level English Revision - Free Rhetorical Devices Quiz",
-    description: "Free revision for GCSE and A-Level English students. Master 190+ rhetorical devices with interactive quizzes. Covers AQA, Edexcel, OCR specifications. Examples from Macbeth, Shakespeare, and set texts.",
+    description: "Free revision for GCSE and A-Level English students. Master 210 rhetorical devices with interactive quizzes. Covers AQA, Edexcel, OCR specifications. Examples from Macbeth, Shakespeare, and set texts.",
     canonicalUrl: "https://www.witandword.co.uk/students",
     structuredData: studentStructuredData,
   });
@@ -165,7 +165,7 @@ export default function Students() {
           ))}
         </div>
         <p className="text-center text-muted-foreground font-serif">
-          ...plus 180+ more figures across all difficulty levels
+          ...plus 200+ more figures across all difficulty levels
         </p>
       </section>
 
@@ -261,7 +261,7 @@ export default function Students() {
           Start Revising for Free
         </h2>
         <p className="text-muted-foreground font-serif max-w-xl mx-auto">
-          Access 49 essential figures completely free. Upgrade for the full 190+ figures, 
+          Access 49 essential figures completely free. Upgrade for the full 210 figures, 
           unlimited quizzes, and spaced repetition to remember everything for your exams.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">

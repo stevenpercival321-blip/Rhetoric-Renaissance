@@ -162,7 +162,7 @@ export default function WhoBenefits() {
             </ul>
             <CardDescription className="font-serif text-base text-stone-700 pt-2">
               From GCSE and A-Level English to university dissertations, rhetorical knowledge transforms 
-              average writing into exceptional work. Our gamified approach makes learning these 190+ figures 
+              average writing into exceptional work. Our gamified approach makes learning these 210 figures 
               engaging and memorable—no more dry textbook cramming.
             </CardDescription>
           </CardContent>

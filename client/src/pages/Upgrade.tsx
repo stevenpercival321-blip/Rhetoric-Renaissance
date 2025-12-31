@@ -62,7 +62,7 @@ export default function Upgrade() {
             Thou Art a Learned Scholar!
           </h1>
           <p className="text-amber-700 text-lg">
-            You have full access to all 190+ rhetorical figures in The Garden of Eloquence.
+            You have full access to all 210 rhetorical figures in The Garden of Eloquence.
           </p>
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function Upgrade() {
               <ul className="space-y-3 mb-6">
                 <li className="flex items-center gap-2 text-amber-800">
                   <BookOpen className="h-5 w-5 text-amber-600" />
-                  <span><strong>190+</strong> rhetorical figures</span>
+                  <span><strong>210</strong> rhetorical figures</span>
                 </li>
                 <li className="flex items-center gap-2 text-amber-800">
                   <Infinity className="h-5 w-5 text-amber-600" />

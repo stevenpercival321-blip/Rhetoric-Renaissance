@@ -16,7 +16,7 @@ export default function BadgesPreview() {
     { id: 8, name: "Battle Victor", description: "Win 5 challenges", icon: Trophy, color: "bg-amber-600", earned: false, progress: "2/5 wins" },
     { id: 9, name: "Speed Demon", description: "Complete quiz in under 60 seconds", icon: Zap, color: "bg-red-500", earned: false },
     { id: 10, name: "Sharpshooter", description: "5 perfect scores in a row", icon: Target, color: "bg-emerald-500", earned: false, progress: "2/5" },
-    { id: 11, name: "Master Rhetorician", description: "Master all 190+ figures", icon: Crown, color: "bg-gradient-to-r from-purple-500 to-pink-500", earned: false, progress: "23/190" },
+    { id: 11, name: "Master Rhetorician", description: "Master all 210 figures", icon: Crown, color: "bg-gradient-to-r from-purple-500 to-pink-500", earned: false, progress: "23/210" },
     { id: 12, name: "Platinum Flame", description: "30 day streak", icon: Flame, color: "bg-cyan-400", earned: false },
     { id: 13, name: "Century Club", description: "Complete 100 quizzes", icon: Medal, color: "bg-rose-500", earned: false, progress: "34/100" },
     { id: 14, name: "Devoted Scholar", description: "Play for 30 days total", icon: Award, color: "bg-indigo-500", earned: false, progress: "12/30 days" },

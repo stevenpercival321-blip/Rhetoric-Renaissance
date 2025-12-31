@@ -80,7 +80,7 @@ function RootCard({ entry, type }: { entry: RootEntry; type: "prefix" | "suffix"
 export default function Glossary() {
   useSEO({
     title: "Glossary of Greek & Latin Roots",
-    description: "Learn the common prefixes and suffixes used in rhetorical figure names. Understanding these roots helps you decode and remember the 190+ figures of speech.",
+    description: "Learn the common prefixes and suffixes used in rhetorical figure names. Understanding these roots helps you decode and remember the 210 figures of speech.",
     canonicalUrl: "https://www.witandword.co.uk/glossary",
   });
 

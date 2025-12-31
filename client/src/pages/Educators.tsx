@@ -105,7 +105,7 @@ const educatorStructuredData = {
 export default function Educators() {
   useSEO({
     title: "For Educators - GCSE & A-Level English Rhetoric Resources",
-    description: "Curriculum-aligned rhetorical training for UK schools. Covers 190+ figures aligned with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Free teacher resources and school licensing available.",
+    description: "Curriculum-aligned rhetorical training for UK schools. Covers 210 figures aligned with AQA, Edexcel, and OCR GCSE/A-Level English specifications. Free teacher resources and school licensing available.",
     canonicalUrl: "https://www.witandword.co.uk/educators",
     structuredData: educatorStructuredData,
   });
@@ -338,7 +338,7 @@ export default function Educators() {
                 <ul className="space-y-2 font-serif text-stone-700">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Full access to 190+ rhetorical figures</span>
+                    <span>Full access to 210 rhetorical figures</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />

@@ -579,7 +579,7 @@ export default function Quiz() {
                 <p className="text-sm text-muted-foreground font-serif">
                   {examLevelFilter === "GCSE" && "Focus on figures relevant to GCSE English Language (AQA, Edexcel, OCR)"}
                   {examLevelFilter === "A-Level" && "Includes GCSE plus advanced A-Level rhetorical devices"}
-                  {examLevelFilter === "All" && "Practice with all 192+ rhetorical figures"}
+                  {examLevelFilter === "All" && "Practice with all 210 rhetorical figures"}
                 </p>
             </div>
 
