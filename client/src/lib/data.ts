@@ -1673,32 +1673,6 @@ export const figures: Figure[] = [
     ]
   },
   {
-    id: "consociatio",
-    name: "Consociatio",
-    pronunciation: "kon-soh-she-ay-she-oh",
-    definition: "The grouping together of related words or ideas that naturally belong together, creating unity through association. Peacham relates this to figures of description, noting that by naming things commonly found together, the speaker evoketh a complete scene or concept in the hearer's imagination.",
-    etymology: "Latin: consociare (to unite, associate together)",
-    example: "Thunder and lightning, and the sulphurous pit.",
-    exampleSource: "King Lear, Act 4, Scene 6",
-    additionalExamples: [
-      { text: "And the silken, sad, uncertain rustling of each purple curtain.", source: "Poe, The Raven" },
-      { text: "Where the bee sucks, there suck I; In a cowslip's bell I lie.", source: "The Tempest, Act 5, Scene 1" },
-      { text: "Love's fire heats water, water cools not love.", source: "Sonnet 154" },
-      { text: "Graves, worms, and epitaphs.", source: "Richard II, Act 3, Scene 2" },
-      { text: "Fire and brimstone shall rain upon the wicked.", source: "Psalm 11:6 (paraphrase)" }
-    ],
-    category: "Logos",
-    difficulty: "Apprentice",
-    examLevel: "Advanced",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of association and description" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
     id: "consonance",
     name: "Consonance",
     pronunciation: "kon-suh-nuhns",

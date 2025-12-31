@@ -194,7 +194,7 @@ Preferred communication style: Simple, everyday language.
 - Licensed under Creative Commons Attribution-ShareAlike 3.0
 
 ### Figures Already Enhanced with Peacham Commentary
-- metaphor, synecdoche, anadiplosis, epizeuxis, climax, catachresis, consociatio
+- metaphor, synecdoche, anadiplosis, epizeuxis, climax, catachresis
 
 ### Enhancement Pattern
 When updating figure definitions:
