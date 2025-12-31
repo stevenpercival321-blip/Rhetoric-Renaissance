@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
 import ReportFigure from "@/components/ReportFigure";
 import SuggestQuote from "@/components/SuggestQuote";
+import { useAuth } from "@/hooks/useAuth";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-5 h-5" />,
@@ -37,6 +38,7 @@ function splitDefinition(definition: string): { modern: string; peacham: string 
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
+  const { isAuthenticated, isGuest } = useAuth();
   
   const currentIndex = figures.findIndex(f => f.id === id);
   const prevFigure = currentIndex > 0 ? figures[currentIndex - 1] : null;
@@ -352,11 +354,19 @@ export default function FigureDetail() {
           Test your knowledge of {figure.name} and {figures.length - 1} other rhetorical figures 
           with our interactive flashcards and quizzes.
         </p>
-        <a href="/login">
-          <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-            Start Learning Free
-          </button>
-        </a>
+        {isAuthenticated || isGuest ? (
+          <Link href="/quiz">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Start Quiz
+            </button>
+          </Link>
+        ) : (
+          <a href="/login">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Start Learning Free
+            </button>
+          </a>
+        )}
       </footer>
     </article>
   );

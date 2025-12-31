@@ -2,8 +2,11 @@ import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
 import { Brain, Repeat, Trophy, Target, Clock, Sparkles, BookOpen, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Learning() {
+  const { isAuthenticated, isGuest } = useAuth();
+  
   useSEO({
     title: "The Science of Learning Rhetoric",
     description: "Discover how gamification and spaced repetition help you master rhetorical figures. Learn the cognitive science behind effective memorization of literary devices.",
@@ -288,11 +291,19 @@ export default function Learning() {
           Experience the power of spaced repetition and gamification. Master rhetorical figures 
           the way your brain was designed to learn.
         </p>
-        <a href="/login">
-          <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-            Start Learning Free
-          </button>
-        </a>
+        {isAuthenticated || isGuest ? (
+          <Link href="/flashcards">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Practice Flashcards
+            </button>
+          </Link>
+        ) : (
+          <a href="/login">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Start Learning Free
+            </button>
+          </a>
+        )}
       </footer>
     </div>
   );

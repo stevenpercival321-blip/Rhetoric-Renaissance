@@ -2,6 +2,7 @@ import { figures, categories } from "@/lib/data";
 import { Link } from "wouter";
 import { BookOpen, Feather, Scale, Heart, Users, ChevronRight } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { useAuth } from "@/hooks/useAuth";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   Grammar: <BookOpen className="w-4 h-4" />,
@@ -12,6 +13,8 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 export default function Figures() {
+  const { isAuthenticated, isGuest } = useAuth();
+  
   useSEO({
     title: "Complete Guide to Rhetorical Figures",
     description: `Explore over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577). Learn figures of speech used by Shakespeare and Renaissance writers with definitions, examples, and etymology.`,
@@ -160,14 +163,24 @@ export default function Figures() {
       <footer className="text-center py-8 border-t border-stone-300 space-y-4">
         <h2 className="text-xl font-serif font-bold text-primary">Master These Figures</h2>
         <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
-          Ready to learn these rhetorical devices? Sign up for free to access flashcards, 
-          quizzes, and track your progress as you master the art of eloquence.
+          {isAuthenticated || isGuest 
+            ? "Ready to test your knowledge? Jump into a quiz or practice with flashcards."
+            : "Ready to learn these rhetorical devices? Sign up for free to access flashcards, quizzes, and track your progress as you master the art of eloquence."
+          }
         </p>
-        <a href="/login">
-          <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-            Start Learning Free
-          </button>
-        </a>
+        {isAuthenticated || isGuest ? (
+          <Link href="/quiz">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Start Quiz
+            </button>
+          </Link>
+        ) : (
+          <a href="/login">
+            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+              Start Learning Free
+            </button>
+          </a>
+        )}
       </footer>
     </div>
   );
