@@ -32,40 +32,6 @@ export interface Figure {
 export const figures: Figure[] = [
   // A
   {
-    id: "abominatio",
-    name: "Abominatio",
-    alsoKnownAs: "Expression of Hatred",
-    pronunciation: "uh-bom-uh-nay-she-oh",
-    definition: "A figure of speech expressing detestation or hatred of something or someone. Peacham classes this among the figures of exclamation, noting it serveth when the speaker is moved by strong indignation to express abhorrence of wickedness or villainy.",
-    etymology: "Latin: abominari (to deprecate as an ill omen)",
-    example: "Out, damned spot! out, I say!",
-    exampleSource: "Macbeth, Act 5, Scene 1",
-    additionalExamples: [
-      { text: "O villain, villain, smiling, damned villain!", source: "Hamlet, Act 1, Scene 5" },
-      { text: "I'm as mad as hell, and I'm not going to take this anymore!", source: "Howard Beale, Network (1976)" },
-      { text: "You can't handle the truth!", source: "Col. Jessup, A Few Good Men (1992)" },
-      { text: "My name is Maximus Decimus Meridius... And I will have my vengeance, in this life or the next.", source: "Gladiator (2000)" },
-      { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catiline Oration (63 BC)" },
-      { text: "Hear, Nature, hear! Dear goddess, hear! Suspend thy purpose if thou didst intend to make this creature fruitful.", source: "King Lear, Act 1, Scene 4" },
-      { text: "O, most wicked speed, to post with such dexterity to incestuous sheets!", source: "Hamlet, Act 1, Scene 2" },
-      { text: "I am the one who knocks!", source: "Walter White, Breaking Bad (2011)" },
-      { text: "Shame! Shame! Shame!", source: "Septa Unella, Game of Thrones (2015)" },
-      { text: "How dare you!", source: "Greta Thunberg, UN Climate Action Summit (2019)" },
-      { text: "You are a sad, strange little man, and you have my pity.", source: "Buzz Lightyear, Toy Story (1995)" },
-      { text: "Get out! Get out of my life!", source: "The Shining (1980)" }
-    ],
-    category: "Pathos",
-    difficulty: "Scholar",
-    examLevel: "Advanced",
-    primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of exclamation expressing hatred" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
-    ],
-    modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
-    ]
-  },
-  {
     id: "accumulation",
     name: "Accumulation (Congeries)",
     alsoKnownAs: "Heaping Up",
@@ -1180,21 +1146,23 @@ export const figures: Figure[] = [
   {
     id: "bdelygmia",
     name: "Bdelygmia",
-    alsoKnownAs: "Expression of Loathing",
+    alsoKnownAs: "Abominatio, Expression of Loathing",
     pronunciation: "del-ig-mee-uh",
     definition: "Expression of hatred or abhorrence. Peacham places this among figures of exclamation, noting it is a vehement expression of loathing whereby the speaker poureth forth his detestation in words of extremity, moving the hearers to share in his abhorrence.",
-    etymology: "Greek: bdelygma (abomination)",
+    etymology: "Greek: bdelygma (abomination); Latin: abominatio",
     example: "You common cry of curs! whose breath I hate As reek o' the rotten fens...",
     exampleSource: "Coriolanus, Act 3, Scene 3",
     additionalExamples: [
+      { text: "Out, damned spot! out, I say!", source: "Macbeth, Act 5, Scene 1" },
+      { text: "O villain, villain, smiling, damned villain!", source: "Hamlet, Act 1, Scene 5" },
       { text: "Thou art a boil, A plague sore, an embossed carbuncle.", source: "King Lear, Act 2, Scene 4" },
+      { text: "Hear, Nature, hear! Dear goddess, hear! Suspend thy purpose if thou didst intend to make this creature fruitful.", source: "King Lear, Act 1, Scene 4" },
       { text: "You are not worth the dust which the rude wind Blows in your face.", source: "King Lear, Act 4, Scene 2" },
       { text: "Out, dunghill! Darest thou brave a nobleman?", source: "King John, Act 4, Scene 3" },
-      { text: "Thy mother's of my generation; what's she, if I be a dog?", source: "Timon of Athens, Act 1, Scene 1" },
-      { text: "You're the smartest guy I ever met, and you're too stupid to see he made up his mind ten minutes ago.", source: "Hank Schrader, Breaking Bad (2013)" },
-      { text: "You are nothing! A mere insect before my power!", source: "Villain archetype, superhero films (Modern Usage)" },
-      { text: "You disgust me. You're a parasite. You're a tick.", source: "Gordon Ramsay, Hell's Kitchen (2005-present)" },
-      { text: "I've seen better heads on a mug of beer.", source: "British insult culture, popularized (1960s-present)" },
+      { text: "How long, O Catiline, will you abuse our patience?", source: "Cicero, First Catiline Oration (63 BC)" },
+      { text: "I'm as mad as hell, and I'm not going to take this anymore!", source: "Howard Beale, Network (1976)" },
+      { text: "You can't handle the truth!", source: "Col. Jessup, A Few Good Men (1992)" },
+      { text: "I am the one who knocks!", source: "Walter White, Breaking Bad (2011)" },
       { text: "You absolute donut!", source: "Gordon Ramsay, Various TV Shows (2000s-present)" }
     ],
     category: "Pathos",
