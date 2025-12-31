@@ -156,6 +156,36 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "aenigma",
+    name: "Ænigma",
+    alsoKnownAs: "Riddle",
+    pronunciation: "ee-nig-muh",
+    definition: "A kind of allegory differing only in obscurity; a sentence or form of speech so dark that the sense may hardly be gathered. Peacham notes it is more fitting for poets than orators, being opposed to perspicuity, yet when wittily invented and aptly applied, it delighteth apt capacities who can uncover the veiled meaning.",
+    etymology: "Greek: ainigma (dark saying, riddle)",
+    example: "Fair is foul, and foul is fair.",
+    exampleSource: "Macbeth, Act 1, Scene 1",
+    additionalExamples: [
+      { text: "All that glisters is not gold; Often have you heard that told.", source: "The Merchant of Venice, Act 2, Scene 7" },
+      { text: "What beast was it, then, that made you break this enterprise to me?", source: "Macbeth, Act 1, Scene 7" },
+      { text: "I consume my mother that bare me, I eat up my nurse that fed me, then I die leaving them all blind that saw me.", source: "Peacham, Garden of Eloquence (1593) - riddle of the candle" },
+      { text: "When shall we three meet again? In thunder, lightning, or in rain?", source: "Macbeth, Act 1, Scene 1" },
+      { text: "What has roots as nobody sees, is taller than trees... yet it never grows?", source: "J.R.R. Tolkien, The Hobbit (1937) - Gollum's riddle of the mountain" },
+      { text: "Thirty white horses on a red hill, first they champ, then they stamp, then they stand still.", source: "J.R.R. Tolkien, The Hobbit (1937) - Bilbo's riddle of teeth" },
+      { text: "I am become death, the destroyer of worlds.", source: "Robert Oppenheimer quoting Bhagavad Gita (1945)" },
+      { text: "The answer, my friend, is blowin' in the wind.", source: "Bob Dylan, Blowin' in the Wind (1963)" }
+    ],
+    category: "Rhetoric",
+    difficulty: "Scholar",
+    examLevel: "Advanced",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among Tropes as a species of Allegory" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "alliteration",
     name: "Alliteration",
     pronunciation: "uh-lit-uh-ray-shun",
