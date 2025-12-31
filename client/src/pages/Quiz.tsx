@@ -815,7 +815,7 @@ export default function Quiz() {
                   <span className="font-semibold">
                     {(() => {
                       const altName = option.alsoKnownAs?.split(',')[0].trim();
-                      const isSingleWord = altName && !altName.includes(' ');
+                      const isSingleWord = altName && !altName.includes(' ') && !altName.includes('-');
                       return isSingleWord ? `${option.name} (${altName})` : option.name;
                     })()}
                   </span>
