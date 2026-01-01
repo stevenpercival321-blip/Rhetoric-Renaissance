@@ -41,15 +41,13 @@ export const figures: Figure[] = [
     example: "A snapper-up of unconsidered trifles.",
     exampleSource: "The Winter's Tale, Act 4, Scene 3",
     additionalExamples: [
+      { text: "A squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!", source: "A Christmas Carol, Stave 1 (Dickens)" },
       { text: "He's a disease that must be cut away... He's a limb that has but a disease; Mortal, to cut it off.", source: "Coriolanus, Act 3, Scene 1" },
       { text: "Age, ache, want and imprisonment... Cold, hunger, prison, age.", source: "Measure for Measure, Act 3, Scene 1" },
       { text: "Thane of Glamis, Thane of Cawdor, King hereafter!", source: "Macbeth, Act 1, Scene 3" },
       { text: "O wonderful, wonderful, and most wonderful wonderful! and yet again wonderful!", source: "As You Like It, Act 3, Scene 2" },
       { text: "There is nothing like returning to a place that remains unchanged to find the ways in which you yourself have altered.", source: "Nelson Mandela, Long Walk to Freedom (1994)" },
-      { text: "You are a child of the universe, no less than the trees and the stars; you have a right to be here.", source: "Max Ehrmann, Desiderata (1952)" },
-      { text: "I am Iron Man. The suit and I are one.", source: "Tony Stark, Iron Man (2008)" },
-      { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" },
-      { text: "Say my name. You're Heisenberg. You're goddamn right.", source: "Walter White, Breaking Bad (2012)" }
+      { text: "With great power comes great responsibility.", source: "Uncle Ben, Spider-Man (2002)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -1253,14 +1251,13 @@ export const figures: Figure[] = [
     exampleSource: "Julius Caesar, Act 3, Scene 1",
     additionalExamples: [
       { text: "I came, I saw, I conquered.", source: "Julius Caesar (Historical)" },
+      { text: "A squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!", source: "A Christmas Carol, Stave 1 (Dickens)" },
       { text: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields.", source: "Churchill (Classical Style)" },
       { text: "Fire, famine, sword, tempest.", source: "Coriolanus, Act 1, Scene 1" },
       { text: "Disorders, horrors, fears, dreams, apparitions.", source: "Richard III, Act 1, Scene 4" },
       { text: "Reduce. Reuse. Recycle.", source: "Environmental Campaign Slogan (1970s-present)" },
-      { text: "Location, location, location.", source: "Real Estate Maxim (Modern Usage)" },
-      { text: "Government of the people, by the people, for the people.", source: "Abraham Lincoln, Gettysburg Address (1863, widely quoted modern)" },
+      { text: "Government of the people, by the people, for the people.", source: "Abraham Lincoln, Gettysburg Address (1863)" },
       { text: "Blood, toil, tears, sweat.", source: "Winston Churchill, First Speech as Prime Minister (1940)" },
-      { text: "Duty. Honor. Country.", source: "Douglas MacArthur, West Point Address (1962)" },
       { text: "Vaulting ambition, which o'erleaps itself", source: "Macbeth, Act 1, Scene 7" }
     ],
     category: "Grammar",
