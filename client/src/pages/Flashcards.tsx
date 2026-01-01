@@ -49,6 +49,7 @@ export default function Flashcards() {
   const [showFilters, setShowFilters] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const lastTapTime = useRef<number>(0);
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -149,6 +150,20 @@ export default function Flashcards() {
       return newState;
     });
   };
+
+  const handleCardTap = useCallback(() => {
+    const now = Date.now();
+    const timeSinceLastTap = now - lastTapTime.current;
+    
+    if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
+      setIsFullscreen(true);
+      trackEvent('flashcard_focus_mode', 'Flashcards', 'double_tap');
+    } else {
+      handleFlip();
+    }
+    
+    lastTapTime.current = now;
+  }, [handleFlip]);
 
   const handleKnown = () => {
     if (currentFigure) {
@@ -406,7 +421,7 @@ export default function Flashcards() {
           >
             <div
               className="relative cursor-pointer select-none"
-              onClick={handleFlip}
+              onClick={handleCardTap}
               style={{ 
                 transformStyle: "preserve-3d",
                 transition: "transform 0.6s",
@@ -436,7 +451,7 @@ export default function Flashcards() {
                       ({currentFigure?.pronunciation})
                     </p>
                     <p className="text-sm text-muted-foreground font-serif mt-8">
-                      Tap to flip • Swipe to navigate
+                      Tap to flip • Double-tap for Focus Mode
                     </p>
                   </div>
                 </CardContent>
