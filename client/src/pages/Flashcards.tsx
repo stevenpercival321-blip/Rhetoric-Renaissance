@@ -531,7 +531,7 @@ export default function Flashcards() {
             variant="ghost"
             size="sm"
             onClick={() => setIsFullscreen(false)}
-            className="absolute top-4 right-4 font-serif"
+            className="absolute top-4 right-4 font-serif z-10"
             data-testid="button-exit-fullscreen"
           >
             <Minimize2 className="w-5 h-5 mr-1" /> Exit
@@ -541,9 +541,10 @@ export default function Flashcards() {
             {currentIndex + 1} / {displayFigures.length}
           </div>
 
-          <div className="w-full max-w-lg" style={{ perspective: "1000px" }}>
+          <div className="w-full max-w-lg flex-1 flex items-center" style={{ perspective: "1000px" }}>
             <motion.div
               key={`fullscreen-${currentFigure?.id}-${currentIndex}`}
+              className="w-full"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.2 }}
@@ -553,8 +554,10 @@ export default function Flashcards() {
               onDragEnd={(_, info) => {
                 if (info.offset.x > 80) {
                   handlePrevious();
+                  setIsFlipped(false);
                 } else if (info.offset.x < -80) {
                   handleNext();
+                  setIsFlipped(false);
                 }
               }}
               style={{ touchAction: "pan-y" }}
@@ -568,7 +571,7 @@ export default function Flashcards() {
                   transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
                 }}
               >
-                <Card className="min-h-[400px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl" style={{ backfaceVisibility: "hidden" }}>
+                <Card className="min-h-[450px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl" style={{ backfaceVisibility: "hidden" }}>
                   <CardContent className="p-8 text-center">
                     <div className="space-y-4">
                       <p className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
@@ -587,9 +590,9 @@ export default function Flashcards() {
                   </CardContent>
                 </Card>
 
-                <Card className="min-h-[400px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
+                <Card className="min-h-[450px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
                   <CardContent className="p-8 text-center">
-                    <div className="space-y-4 max-h-[350px] overflow-y-auto">
+                    <div className="space-y-4 max-h-[400px] overflow-y-auto">
                       <h3 className="text-2xl font-serif font-bold text-primary">
                         {currentFigure?.name}
                       </h3>
@@ -604,51 +607,14 @@ export default function Flashcards() {
                           — {currentFigure?.exampleSource}
                         </p>
                       </div>
+                      <p className="text-xs text-muted-foreground font-serif pt-4">
+                        Swipe left for next • Swipe right for previous
+                      </p>
                     </div>
                   </CardContent>
                 </Card>
               </div>
             </motion.div>
-          </div>
-
-          <div className="flex gap-4 mt-6">
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => { handleLearning(); setIsFlipped(false); }}
-              className="font-serif text-amber-700 border-amber-300 hover:bg-amber-50 min-h-[56px] min-w-[140px]"
-            >
-              <X className="w-5 h-5 mr-2" /> Learning
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => { handleKnown(); setIsFlipped(false); }}
-              className="font-serif text-emerald-700 border-emerald-300 hover:bg-emerald-50 min-h-[56px] min-w-[140px]"
-            >
-              <Check className="w-5 h-5 mr-2" /> Know It
-            </Button>
-          </div>
-
-          <div className="flex gap-2 mt-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handlePrevious}
-              disabled={currentIndex === 0}
-              className="font-serif min-h-[44px]"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleNext}
-              disabled={currentIndex === displayFigures.length - 1}
-              className="font-serif min-h-[44px]"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </Button>
           </div>
         </div>
       )}
