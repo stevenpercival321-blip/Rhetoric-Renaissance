@@ -65,44 +65,47 @@ export default function Navigation() {
               </Link>
             );
           })}
-          {isGuest && guestLinks.map((link) => {
-            const Icon = link.icon;
-            const isActive = location === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
-                  isActive
-                    ? "bg-primary/10 text-primary font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
-                )}
-              >
-                <Icon className="w-4 h-4" />
-                <span className="hidden sm:inline">{link.label}</span>
-              </Link>
-            );
-          })}
-          {isAuthenticated && authLinks.map((link) => {
-            const Icon = link.icon;
-            const isActive = location === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
-                  isActive
-                    ? "bg-primary/10 text-primary font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
-                )}
-              >
-                <Icon className="w-4 h-4" />
-                <span className="hidden sm:inline">{link.label}</span>
-              </Link>
-            );
-          })}
+          {/* Hide main nav links on mobile when user has access (bottom nav handles it) */}
+          <div className="hidden md:flex items-center gap-1">
+            {isGuest && guestLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive = location === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
+                    isActive
+                      ? "bg-primary/10 text-primary font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{link.label}</span>
+                </Link>
+              );
+            })}
+            {isAuthenticated && authLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive = location === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-300 font-serif text-sm sm:text-base",
+                    isActive
+                      ? "bg-primary/10 text-primary font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-stone-200/50"
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{link.label}</span>
+                </Link>
+              );
+            })}
+          </div>
           
           {isGuest && (
             <div className="flex items-center gap-2 ml-2 pl-2 border-l border-stone-300">

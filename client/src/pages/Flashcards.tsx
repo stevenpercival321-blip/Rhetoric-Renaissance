@@ -18,7 +18,9 @@ import {
   Clock,
   LogIn,
   Maximize2,
-  Minimize2
+  Minimize2,
+  SlidersHorizontal,
+  ChevronDown
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -44,6 +46,7 @@ export default function Flashcards() {
   const [shuffledIndices, setShuffledIndices] = useState<number[]>([]);
   const [spacedRepMode, setSpacedRepMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
@@ -270,89 +273,107 @@ export default function Flashcards() {
 
       <ExpertTip />
 
-      {user && (
-        <div className="flex justify-center gap-2">
-          <Button
-            variant={spacedRepMode ? "default" : "outline"}
-            size="sm"
-            onClick={toggleSpacedRepMode}
-            className={cn("font-serif", spacedRepMode && "bg-purple-600 hover:bg-purple-700")}
-            data-testid="button-spaced-rep-mode"
-          >
-            <Brain className="w-4 h-4 mr-2" />
-            Spaced Repetition
-            {dueFigures.length > 0 && (
-              <span className="ml-2 bg-white/20 px-2 py-0.5 rounded-full text-xs">
-                {dueFigures.length} due
-              </span>
+      {/* Mobile: Collapsible filters button */}
+      <div className="md:hidden">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setShowFilters(!showFilters)}
+          className="w-full font-serif flex items-center justify-center gap-2"
+          data-testid="button-toggle-filters"
+        >
+          <SlidersHorizontal className="w-4 h-4" />
+          Filters
+          <ChevronDown className={cn("w-4 h-4 transition-transform", showFilters && "rotate-180")} />
+        </Button>
+      </div>
+
+      {/* Filters - always visible on desktop, collapsible on mobile */}
+      <div className={cn("space-y-4", !showFilters && "hidden md:block")}>
+        {user && (
+          <div className="flex justify-center gap-2">
+            <Button
+              variant={spacedRepMode ? "default" : "outline"}
+              size="sm"
+              onClick={toggleSpacedRepMode}
+              className={cn("font-serif", spacedRepMode && "bg-purple-600 hover:bg-purple-700")}
+              data-testid="button-spaced-rep-mode"
+            >
+              <Brain className="w-4 h-4 mr-2" />
+              Spaced Repetition
+              {dueFigures.length > 0 && (
+                <span className="ml-2 bg-white/20 px-2 py-0.5 rounded-full text-xs">
+                  {dueFigures.length} due
+                </span>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {spacedRepMode && dueFigures.length === 0 && (
+          <div className="text-center p-6 bg-purple-50 rounded-lg border border-purple-200">
+            <Clock className="w-10 h-10 mx-auto text-purple-400 mb-2" />
+            <p className="font-serif text-purple-800">All caught up!</p>
+            <p className="text-sm text-purple-600 font-serif">No cards due for review. Start studying to build your deck.</p>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => setSpacedRepMode(false)} 
+              className="mt-3 font-serif"
+            >
+              Browse All Cards
+            </Button>
+          </div>
+        )}
+
+        {!spacedRepMode && (
+          <>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => {
+                const isLocked = !isPremium && level !== "Apprentice" && level !== "All";
+                return (
+                  <Button
+                    key={level}
+                    variant={selectedDifficulty === level ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => !isLocked && handleDifficultyChange(level)}
+                    className={cn("font-serif", isLocked && "opacity-60 cursor-not-allowed")}
+                    disabled={isLocked}
+                    data-testid={`button-difficulty-${level.toLowerCase()}`}
+                  >
+                    {level === "Master" && <Crown className="w-3 h-3 mr-1 text-amber-500" />}
+                    {level === "Scholar" && <BookOpen className="w-3 h-3 mr-1 text-blue-500" />}
+                    {level === "Apprentice" && <Scroll className="w-3 h-3 mr-1" />}
+                    {isLocked && <Lock className="w-3 h-3 mr-1" />}
+                    {level}
+                  </Button>
+                );
+              })}
+            </div>
+
+            {!isPremium && (
+              <p className="text-sm text-amber-600 font-serif text-center">
+                <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to access Scholar & Master cards
+              </p>
             )}
-          </Button>
-        </div>
-      )}
 
-      {spacedRepMode && dueFigures.length === 0 && (
-        <div className="text-center p-6 bg-purple-50 rounded-lg border border-purple-200">
-          <Clock className="w-10 h-10 mx-auto text-purple-400 mb-2" />
-          <p className="font-serif text-purple-800">All caught up!</p>
-          <p className="text-sm text-purple-600 font-serif">No cards due for review. Start studying to build your deck.</p>
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={() => setSpacedRepMode(false)} 
-            className="mt-3 font-serif"
-          >
-            Browse All Cards
-          </Button>
-        </div>
-      )}
-
-      {!spacedRepMode && (
-        <>
-          <div className="flex flex-wrap gap-2 justify-center">
-            {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => {
-              const isLocked = !isPremium && level !== "Apprentice" && level !== "All";
-              return (
+            <div className="flex flex-wrap gap-2 justify-center">
+              {categories.map((category) => (
                 <Button
-                  key={level}
-                  variant={selectedDifficulty === level ? "default" : "outline"}
+                  key={category}
+                  variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
-                  onClick={() => !isLocked && handleDifficultyChange(level)}
-                  className={cn("font-serif", isLocked && "opacity-60 cursor-not-allowed")}
-                  disabled={isLocked}
-                  data-testid={`button-difficulty-${level.toLowerCase()}`}
+                  onClick={() => handleCategoryChange(category)}
+                  className="font-serif text-xs"
+                  data-testid={`button-category-${category.toLowerCase()}`}
                 >
-                  {level === "Master" && <Crown className="w-3 h-3 mr-1 text-amber-500" />}
-                  {level === "Scholar" && <BookOpen className="w-3 h-3 mr-1 text-blue-500" />}
-                  {level === "Apprentice" && <Scroll className="w-3 h-3 mr-1" />}
-                  {isLocked && <Lock className="w-3 h-3 mr-1" />}
-                  {level}
+                  {category}
                 </Button>
-              );
-            })}
-          </div>
-
-          {!isPremium && (
-            <p className="text-sm text-amber-600 font-serif text-center">
-              <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to access Scholar & Master cards
-            </p>
-          )}
-
-          <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                size="sm"
-                onClick={() => handleCategoryChange(category)}
-                className="font-serif text-xs"
-                data-testid={`button-category-${category.toLowerCase()}`}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
+              ))}
+            </div>
+          </>
+        )}
+      </div>
 
       <div className="flex justify-between items-center text-sm text-muted-foreground font-serif px-2">
         <span>Card {currentIndex + 1} of {displayFigures.length}</span>
