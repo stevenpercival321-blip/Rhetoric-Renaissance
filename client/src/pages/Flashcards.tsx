@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { figures, categories, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -44,6 +44,36 @@ export default function Flashcards() {
   const [shuffledIndices, setShuffledIndices] = useState<number[]>([]);
   const [spacedRepMode, setSpacedRepMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  }, []);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const deltaX = touchEndX - touchStartX.current;
+    const deltaY = touchEndY - touchStartY.current;
+    
+    // Only trigger swipe if horizontal movement is greater than vertical (not scrolling)
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+      if (deltaX > 0) {
+        handlePrevious();
+        setIsFlipped(false);
+      } else {
+        handleNext();
+        setIsFlipped(false);
+      }
+    }
+    
+    touchStartX.current = null;
+    touchStartY.current = null;
+  }, []);
 
   const filteredFigures = useMemo(() => {
     let pool = figures;
@@ -339,7 +369,12 @@ export default function Flashcards() {
         />
       </div>
 
-      <div className="relative" style={{ perspective: "1000px" }}>
+      <div 
+        className="relative" 
+        style={{ perspective: "1000px" }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentFigure?.id}-${currentIndex}`}
@@ -347,17 +382,6 @@ export default function Flashcards() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.2 }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.2}
-            onDragEnd={(_, info) => {
-              if (info.offset.x > 80) {
-                handlePrevious();
-              } else if (info.offset.x < -80) {
-                handleNext();
-              }
-            }}
-            style={{ touchAction: "pan-y" }}
           >
             <div
               className="relative cursor-pointer select-none"
@@ -541,26 +565,19 @@ export default function Flashcards() {
             {currentIndex + 1} / {displayFigures.length}
           </div>
 
-          <div className="w-full max-w-lg flex-1 flex items-center" style={{ perspective: "1000px" }}>
+          <div 
+            className="w-full max-w-lg flex-1 flex items-center" 
+            style={{ perspective: "1000px" }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <motion.div
               key={`fullscreen-${currentFigure?.id}-${currentIndex}`}
               className="w-full"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
               transition={{ duration: 0.2 }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={(_, info) => {
-                if (info.offset.x > 80) {
-                  handlePrevious();
-                  setIsFlipped(false);
-                } else if (info.offset.x < -80) {
-                  handleNext();
-                  setIsFlipped(false);
-                }
-              }}
-              style={{ touchAction: "pan-y" }}
             >
               <div
                 className="relative cursor-pointer select-none"
