@@ -885,21 +885,23 @@ export default function Quiz() {
       </AnimatePresence>
 
       {isFullscreen && (
-        <div className="fixed inset-0 z-[100] bg-stone-100 flex flex-col items-center justify-center p-4" data-testid="fullscreen-quiz">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsFullscreen(false)}
-            className="absolute top-4 right-4 font-serif z-10"
-            data-testid="button-exit-quiz-fullscreen"
-          >
-            <Minimize2 className="w-5 h-5 mr-1" /> Exit
-          </Button>
-
-          <div className="text-center mb-6 text-sm text-muted-foreground font-serif">
-            Question {currentQuestionIndex + 1} of {quizQuestions.length}
+        <div className="fixed inset-0 z-[100] bg-stone-100 flex flex-col overflow-y-auto" data-testid="fullscreen-quiz">
+          <div className="sticky top-0 bg-stone-100 p-4 flex justify-between items-center z-10">
+            <div className="text-sm text-muted-foreground font-serif">
+              Question {currentQuestionIndex + 1} of {quizQuestions.length}
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsFullscreen(false)}
+              className="font-serif"
+              data-testid="button-exit-quiz-fullscreen"
+            >
+              <Minimize2 className="w-5 h-5 mr-1" /> Exit
+            </Button>
           </div>
 
+          <div className="flex-1 flex items-start justify-center p-4 pt-0">
           <Card className="w-full max-w-lg border-2 border-stone-300 bg-white shadow-xl">
             <CardHeader className="text-center py-8">
               <CardTitle className="text-lg font-serif text-muted-foreground mb-6">
@@ -961,6 +963,7 @@ export default function Quiz() {
               </CardFooter>
             )}
           </Card>
+          </div>
         </div>
       )}
     </div>
