@@ -641,7 +641,7 @@ export class DatabaseStorage implements IStorage {
       { username: "OliverW", score: 1755, userId: "placeholder_4" },
       { username: "charlottereads", score: 1640, userId: "placeholder_5" },
       { username: "Harry.T", score: 1480, userId: "placeholder_6" },
-      { username: "IslaM_gcse", score: 1350, userId: "placeholder_7" },
+      { username: "GCSE_HELP!!!", score: 1350, userId: "placeholder_7" },
       { username: "ThomasK", score: 1220, userId: "placeholder_8" },
     ];
 
