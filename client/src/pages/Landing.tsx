@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter } from "lucide-react";
+import { BookOpen, Trophy, Users, Scroll, GraduationCap, PenTool, Briefcase, Brain, Heart, Target, UserCircle, ArrowRight, Sparkles, Share2, MessageCircle, Mail, Facebook, Twitter, Check } from "lucide-react";
 import FigureOfTheDay from "@/components/FigureOfTheDay";
 import Leaderboard from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
@@ -236,23 +236,35 @@ export default function Landing() {
                 to explore freely, or sign in to save your progress across devices.
               </p>
               
-              <div className="mt-6 p-4 bg-amber-50/50 border border-amber-200 rounded-lg max-w-md mx-auto">
-                <p className="text-sm font-serif font-medium text-amber-800 mb-2">When you sign up, you'll unlock:</p>
-                <ul className="text-sm font-serif text-amber-700 space-y-1">
-                  <li className="flex items-center gap-2">
-                    <span className="text-amber-600">✓</span> Unlimited quizzes (guests limited to 4)
+              <div className="mt-6 p-5 bg-white/80 border border-stone-200 rounded-xl shadow-sm max-w-sm mx-auto">
+                <p className="text-base font-serif font-semibold text-stone-800 mb-4 text-center">When you sign up, you'll unlock:</p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                      <Check className="w-3 h-3 text-emerald-600" />
+                    </span>
+                    <span className="text-sm font-serif text-stone-700">Unlimited quizzes (guests limited to 4)</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-amber-600">✓</span> Track your progress & compete on leaderboards
+                  <li className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                      <Check className="w-3 h-3 text-emerald-600" />
+                    </span>
+                    <span className="text-sm font-serif text-stone-700">Track progress & compete on leaderboards</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-amber-600">✓</span> Spaced repetition flashcards
+                  <li className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                      <Check className="w-3 h-3 text-emerald-600" />
+                    </span>
+                    <span className="text-sm font-serif text-stone-700">Spaced repetition flashcards</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-amber-600">✓</span> Sync across all your devices
+                  <li className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                      <Check className="w-3 h-3 text-emerald-600" />
+                    </span>
+                    <span className="text-sm font-serif text-stone-700">Sync across all your devices</span>
                   </li>
                 </ul>
-                <p className="text-xs text-amber-600 mt-3 pt-2 border-t border-amber-200 font-medium">No purchase necessary — completely free</p>
+                <p className="text-xs text-stone-500 mt-4 pt-3 border-t border-stone-100 text-center">No purchase necessary — completely free</p>
               </div>
             </>
           )}
