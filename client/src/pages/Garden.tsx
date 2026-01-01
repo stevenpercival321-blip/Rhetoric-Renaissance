@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { figures, categories } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Search, ChevronRight, GraduationCap } from "lucide-react";
+import { Search, ChevronRight, GraduationCap, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import ExpertTip from "@/components/ExpertTip";
+import { cn } from "@/lib/utils";
 
 const examFilters = ["All Levels", "GCSE", "A-Level"];
 
@@ -11,6 +12,7 @@ export default function Garden() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedExamLevel, setSelectedExamLevel] = useState("All Levels");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
 
   const filteredFigures = figures.filter((figure) => {
     const matchesCategory = selectedCategory === "All" || figure.category === selectedCategory;
@@ -45,7 +47,26 @@ export default function Garden() {
 
       <ExpertTip className="max-w-2xl" />
 
-      <div className="space-y-4">
+      {/* Mobile: Collapsible filters button */}
+      <div className="md:hidden">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setShowFilters(!showFilters)}
+          className="w-full font-serif flex items-center justify-center gap-2"
+          data-testid="button-toggle-garden-filters"
+        >
+          <SlidersHorizontal className="w-4 h-4" />
+          Filters
+          {(selectedCategory !== "All" || selectedExamLevel !== "All Levels") && (
+            <span className="bg-primary/20 text-primary text-xs px-1.5 py-0.5 rounded">Active</span>
+          )}
+          <ChevronDown className={cn("w-4 h-4 transition-transform", showFilters && "rotate-180")} />
+        </Button>
+      </div>
+
+      {/* Filters - always visible on desktop, collapsible on mobile */}
+      <div className={cn("space-y-4", !showFilters && "hidden md:block")}>
         <div className="flex flex-wrap gap-2">
           {categories.map((category) => (
             <Button
