@@ -243,7 +243,7 @@ export default function Landing() {
                     <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
                       <Check className="w-3 h-3 text-emerald-600" />
                     </span>
-                    <span className="text-sm font-serif text-stone-700">Unlimited quizzes (guests limited to 4)</span>
+                    <span className="text-sm font-serif text-stone-700">20 questions per day (guests limited to 4 quizzes)</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
