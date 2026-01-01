@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap, Minimize2, Undo2 } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap, Minimize2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
 import { playCelebrationSound, unlockAudio } from "@/lib/sounds";
@@ -361,15 +361,6 @@ export default function Quiz() {
       recordReview({ figureId: currentFigure.id, quality: correct ? 4 : 1 });
     }
     // Wait for user to click "Next Question" button
-  };
-
-  const clearAnswer = () => {
-    // If the previous answer was correct, decrement the score
-    if (isCorrect) {
-      setScore(s => Math.max(0, s - 1));
-    }
-    setSelectedAnswer(null);
-    setIsCorrect(null);
   };
 
   const goToNextQuestion = () => {
@@ -864,16 +855,7 @@ export default function Quiz() {
                               <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
                             </p>
                           )}
-                          <div className="flex items-center justify-center gap-3 flex-wrap">
-                            <Button 
-                              variant="outline"
-                              onClick={clearAnswer}
-                              className="font-serif min-h-[48px] px-4"
-                              data-testid="button-change-answer"
-                            >
-                              <Undo2 className="w-4 h-4 mr-2" />
-                              Change Answer
-                            </Button>
+                          <div className="flex items-center justify-center gap-4">
                             <Button 
                               onClick={goToNextQuestion}
                               className="font-serif min-h-[48px] px-6"
@@ -971,23 +953,12 @@ export default function Quiz() {
                       <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
                     </p>
                   )}
-                  <div className="flex items-center justify-center gap-3 flex-wrap">
-                    <Button 
-                      variant="outline"
-                      onClick={clearAnswer}
-                      className="font-serif min-h-[48px] px-4"
-                      data-testid="button-change-answer-fullscreen"
-                    >
-                      <Undo2 className="w-4 h-4 mr-2" />
-                      Change Answer
-                    </Button>
-                    <Button 
-                      onClick={goToNextQuestion}
-                      className="font-serif min-h-[48px] px-6"
-                    >
-                      {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
-                    </Button>
-                  </div>
+                  <Button 
+                    onClick={goToNextQuestion}
+                    className="font-serif min-h-[48px] px-6"
+                  >
+                    {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
+                  </Button>
                 </div>
               </CardFooter>
             )}
