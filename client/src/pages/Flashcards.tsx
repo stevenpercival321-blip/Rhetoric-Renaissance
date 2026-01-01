@@ -16,7 +16,9 @@ import {
   Scroll,
   Brain,
   Clock,
-  LogIn
+  LogIn,
+  Maximize2,
+  Minimize2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -41,6 +43,7 @@ export default function Flashcards() {
   const [isShuffled, setIsShuffled] = useState(false);
   const [shuffledIndices, setShuffledIndices] = useState<number[]>([]);
   const [spacedRepMode, setSpacedRepMode] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const filteredFigures = useMemo(() => {
     let pool = figures;
@@ -176,6 +179,16 @@ export default function Flashcards() {
       setLearningCards(new Set(progress.learning));
     }
   }, [isGuest]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isFullscreen) {
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isFullscreen]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
@@ -500,6 +513,145 @@ export default function Flashcards() {
           Next <ChevronRight className="w-5 h-5" />
         </Button>
       </div>
+
+      <div className="flex justify-center mt-4">
+        <Button
+          variant="outline"
+          onClick={() => setIsFullscreen(true)}
+          className="font-serif"
+          data-testid="button-fullscreen-mode"
+        >
+          <Maximize2 className="w-4 h-4 mr-2" /> Focus Mode
+        </Button>
+      </div>
+
+      {isFullscreen && (
+        <div className="fixed inset-0 z-[100] bg-stone-100 flex flex-col items-center justify-center p-4" data-testid="fullscreen-flashcards">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsFullscreen(false)}
+            className="absolute top-4 right-4 font-serif"
+            data-testid="button-exit-fullscreen"
+          >
+            <Minimize2 className="w-5 h-5 mr-1" /> Exit
+          </Button>
+
+          <div className="text-center mb-4 text-sm text-muted-foreground font-serif">
+            {currentIndex + 1} / {displayFigures.length}
+          </div>
+
+          <div className="w-full max-w-lg" style={{ perspective: "1000px" }}>
+            <motion.div
+              key={`fullscreen-${currentFigure?.id}-${currentIndex}`}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x > 80) {
+                  handlePrevious();
+                } else if (info.offset.x < -80) {
+                  handleNext();
+                }
+              }}
+              style={{ touchAction: "pan-y" }}
+            >
+              <div
+                className="relative cursor-pointer select-none"
+                onClick={handleFlip}
+                style={{ 
+                  transformStyle: "preserve-3d",
+                  transition: "transform 0.6s",
+                  transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
+                }}
+              >
+                <Card className="min-h-[400px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl" style={{ backfaceVisibility: "hidden" }}>
+                  <CardContent className="p-8 text-center">
+                    <div className="space-y-4">
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
+                        {currentFigure?.category} • {currentFigure?.difficulty}
+                      </p>
+                      <h3 className="text-4xl font-serif font-bold text-primary">
+                        {currentFigure?.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground font-serif italic">
+                        ({currentFigure?.pronunciation})
+                      </p>
+                      <p className="text-sm text-muted-foreground font-serif mt-8">
+                        Tap to flip • Swipe to navigate
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="min-h-[400px] flex flex-col justify-center border-2 border-stone-300 bg-white shadow-xl absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
+                  <CardContent className="p-8 text-center">
+                    <div className="space-y-4 max-h-[350px] overflow-y-auto">
+                      <h3 className="text-2xl font-serif font-bold text-primary">
+                        {currentFigure?.name}
+                      </h3>
+                      <p className="text-lg font-serif text-foreground leading-relaxed">
+                        {currentFigure?.definition}
+                      </p>
+                      <div className="pt-4 border-t border-stone-200">
+                        <blockquote className="text-base font-serif italic text-stone-600">
+                          "{currentFigure?.example}"
+                        </blockquote>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          — {currentFigure?.exampleSource}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="flex gap-4 mt-6">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => { handleLearning(); setIsFlipped(false); }}
+              className="font-serif text-amber-700 border-amber-300 hover:bg-amber-50 min-h-[56px] min-w-[140px]"
+            >
+              <X className="w-5 h-5 mr-2" /> Learning
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => { handleKnown(); setIsFlipped(false); }}
+              className="font-serif text-emerald-700 border-emerald-300 hover:bg-emerald-50 min-h-[56px] min-w-[140px]"
+            >
+              <Check className="w-5 h-5 mr-2" /> Know It
+            </Button>
+          </div>
+
+          <div className="flex gap-2 mt-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handlePrevious}
+              disabled={currentIndex === 0}
+              className="font-serif min-h-[44px]"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleNext}
+              disabled={currentIndex === displayFigures.length - 1}
+              className="font-serif min-h-[44px]"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
