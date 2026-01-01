@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { figures, Figure } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap } from "lucide-react";
+import { CheckCircle2, XCircle, RefreshCw, Trophy, Swords, User, Bot, Skull, Crown, Scroll, BookOpen, Users, LogIn, Info, GraduationCap, Minimize2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import confetti from "canvas-confetti";
 import { playCelebrationSound, unlockAudio } from "@/lib/sounds";
@@ -82,6 +82,22 @@ export default function Quiz() {
   
   // Settings
   const [showExplanations, setShowExplanations] = useState(true);
+  
+  // Focus mode
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const lastTapTime = useRef<number>(0);
+
+  const handleQuizTap = useCallback(() => {
+    const now = Date.now();
+    const timeSinceLastTap = now - lastTapTime.current;
+    
+    if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
+      setIsFullscreen(true);
+      trackEvent('quiz_focus_mode', 'Quiz', 'double_tap');
+    }
+    
+    lastTapTime.current = now;
+  }, []);
   
   // Daily quiz limit tracking for free users
   const [dailyQuizCount, setDailyQuizCount] = useState(0);
@@ -785,7 +801,10 @@ export default function Quiz() {
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
         >
-          <Card className="border-stone-300 bg-card/60 shadow-lg backdrop-blur-sm overflow-hidden min-h-[400px] flex flex-col">
+          <Card 
+            className="border-stone-300 bg-card/60 shadow-lg backdrop-blur-sm overflow-hidden min-h-[400px] flex flex-col"
+            onClick={handleQuizTap}
+          >
             <CardHeader className="text-center py-8 pb-4 flex-grow flex flex-col justify-center">
               <CardTitle className="text-lg font-serif text-muted-foreground mb-6">
                 Which figure is used here?
@@ -794,6 +813,7 @@ export default function Quiz() {
                 "{selectedExamples[currentQuestionIndex]?.text || currentFigure?.example}"
               </blockquote>
               <p className="text-sm text-muted-foreground mt-6 font-medium">— {selectedExamples[currentQuestionIndex]?.source || currentFigure?.exampleSource}</p>
+              <p className="text-xs text-muted-foreground/60 mt-4 md:hidden">Double-tap for focus</p>
             </CardHeader>
             
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-white/40">
@@ -863,6 +883,86 @@ export default function Quiz() {
           </Card>
         </motion.div>
       </AnimatePresence>
+
+      {isFullscreen && (
+        <div className="fixed inset-0 z-[100] bg-stone-100 flex flex-col items-center justify-center p-4" data-testid="fullscreen-quiz">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsFullscreen(false)}
+            className="absolute top-4 right-4 font-serif z-10"
+            data-testid="button-exit-quiz-fullscreen"
+          >
+            <Minimize2 className="w-5 h-5 mr-1" /> Exit
+          </Button>
+
+          <div className="text-center mb-6 text-sm text-muted-foreground font-serif">
+            Question {currentQuestionIndex + 1} of {quizQuestions.length}
+          </div>
+
+          <Card className="w-full max-w-lg border-2 border-stone-300 bg-white shadow-xl">
+            <CardHeader className="text-center py-8">
+              <CardTitle className="text-lg font-serif text-muted-foreground mb-6">
+                Which figure is used here?
+              </CardTitle>
+              <blockquote className="text-2xl font-serif italic text-foreground leading-relaxed px-4">
+                "{selectedExamples[currentQuestionIndex]?.text || currentFigure?.example}"
+              </blockquote>
+              <p className="text-sm text-muted-foreground mt-6 font-medium">
+                — {selectedExamples[currentQuestionIndex]?.source || currentFigure?.exampleSource}
+              </p>
+            </CardHeader>
+            
+            <CardContent className="grid grid-cols-1 gap-3 p-6 bg-white/40">
+              {options.map((option) => (
+                <Button
+                  key={option.id}
+                  variant="outline"
+                  className={cn(
+                    "h-16 text-lg font-serif transition-all duration-300 justify-between px-6 whitespace-normal leading-tight text-left",
+                    selectedAnswer === option.id
+                      ? option.id === currentFigure?.id
+                        ? "bg-emerald-100 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500"
+                        : "bg-red-100 border-red-500 text-red-900 ring-1 ring-red-500"
+                      : "hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+                  )}
+                  onClick={() => handleAnswer(option.id)}
+                  disabled={selectedAnswer !== null}
+                >
+                  <span className="font-semibold">
+                    {(() => {
+                      const altName = option.alsoKnownAs?.split(',')[0].trim();
+                      const isSingleWord = altName && !altName.includes(' ') && !altName.includes('-');
+                      return isSingleWord ? `${option.name} (${altName})` : option.name;
+                    })()}
+                  </span>
+                  {selectedAnswer === option.id && (
+                    option.id === currentFigure?.id ? <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" /> : <XCircle className="w-6 h-6 text-red-600 shrink-0" />
+                  )}
+                </Button>
+              ))}
+            </CardContent>
+
+            {selectedAnswer && (
+              <CardFooter className="bg-paper/80 border-t border-stone-200 p-4 flex-col gap-4">
+                <div className="text-center space-y-4 w-full">
+                  {showExplanations && (
+                    <p className="text-stone-700 font-serif text-sm">
+                      <span className="font-bold text-primary">{currentFigure?.name}:</span> {currentFigure?.definition}
+                    </p>
+                  )}
+                  <Button 
+                    onClick={goToNextQuestion}
+                    className="font-serif min-h-[48px] px-6"
+                  >
+                    {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
+                  </Button>
+                </div>
+              </CardFooter>
+            )}
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
