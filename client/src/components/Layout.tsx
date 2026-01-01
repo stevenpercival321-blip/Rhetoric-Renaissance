@@ -1,5 +1,6 @@
 import React from "react";
 import Navigation from "./Navigation";
+import MobileBottomNav from "./MobileBottomNav";
 import bgImage from "@assets/generated_images/aged_parchment_paper_texture_with_subtle_ink_stains.png";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -21,9 +22,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <Navigation />
       
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-8 pb-24 md:pb-8">
         {children}
       </main>
+
+      <MobileBottomNav />
 
       <footer className="py-8 text-center text-muted-foreground text-sm font-serif border-t border-stone-300/50 mt-12 space-y-2">
         <p>Inspired by Tudor Rhetoric & The Garden of Eloquence (1577)</p>

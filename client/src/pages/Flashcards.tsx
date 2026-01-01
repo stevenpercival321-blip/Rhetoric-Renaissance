@@ -334,9 +334,19 @@ export default function Flashcards() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.2 }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(_, info) => {
+              if (info.offset.x > 80) {
+                handlePrevious();
+              } else if (info.offset.x < -80) {
+                handleNext();
+              }
+            }}
           >
             <div
-              className="relative cursor-pointer"
+              className="relative cursor-pointer select-none"
               onClick={handleFlip}
               style={{ 
                 transformStyle: "preserve-3d",
@@ -367,7 +377,7 @@ export default function Flashcards() {
                       ({currentFigure?.pronunciation})
                     </p>
                     <p className="text-sm text-muted-foreground font-serif mt-8">
-                      Click to reveal definition
+                      Tap to flip • Swipe to navigate
                     </p>
                   </div>
                 </CardContent>

@@ -838,7 +838,7 @@ export default function Quiz() {
                           <div className="flex items-center justify-center gap-4">
                             <Button 
                               onClick={goToNextQuestion}
-                              className="font-serif"
+                              className="font-serif min-h-[48px] px-6"
                               data-testid="button-next-question"
                             >
                               {currentQuestionIndex < quizQuestions.length - 1 ? "Next Question" : "See Results"}
