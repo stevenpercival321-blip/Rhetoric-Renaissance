@@ -344,6 +344,7 @@ export default function Flashcards() {
                 handleNext();
               }
             }}
+            style={{ touchAction: "pan-y" }}
           >
             <div
               className="relative cursor-pointer select-none"
