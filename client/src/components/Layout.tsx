@@ -1,6 +1,7 @@
 import React from "react";
 import Navigation from "./Navigation";
 import MobileBottomNav from "./MobileBottomNav";
+import InstallPrompt from "./InstallPrompt";
 import bgImage from "@assets/generated_images/aged_parchment_paper_texture_with_subtle_ink_stains.png";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <MobileBottomNav />
+      <InstallPrompt />
 
       <footer className="py-8 text-center text-muted-foreground text-sm font-serif border-t border-stone-300/50 mt-12 space-y-2">
         <p>Inspired by Tudor Rhetoric & The Garden of Eloquence (1577)</p>
