@@ -217,7 +217,7 @@ export default function Landing() {
             <>
               <div className="flex flex-col items-center gap-2">
                 <a href="/login" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full sm:w-auto min-w-[220px] text-xl px-10 py-6 font-serif bg-primary hover:bg-primary/90" data-testid="button-login">
+                  <Button size="lg" className="w-full sm:w-auto min-w-[220px] text-xl px-10 py-6 font-serif bg-emerald-600 hover:bg-emerald-700 text-white" data-testid="button-login">
                     <Scroll className="w-5 h-5 mr-2" />
                     Begin Your Study
                   </Button>
@@ -264,7 +264,7 @@ export default function Landing() {
                     <span className="text-sm font-serif text-stone-700">Sync across all your devices</span>
                   </li>
                 </ul>
-                <p className="text-xs text-stone-500 mt-4 pt-3 border-t border-stone-100 text-center">No purchase necessary — completely free</p>
+                <p className="text-xs text-stone-500 mt-4 pt-3 border-t border-stone-100 text-center">No purchase necessary</p>
               </div>
             </>
           )}
