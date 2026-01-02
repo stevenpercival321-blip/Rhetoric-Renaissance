@@ -59,29 +59,6 @@ export default function Flashcards() {
     touchStartY.current = e.touches[0].clientY;
   }, []);
 
-  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
-    const deltaX = touchEndX - touchStartX.current;
-    const deltaY = touchEndY - touchStartY.current;
-    
-    // Only trigger swipe if horizontal movement is greater than vertical (not scrolling)
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
-      if (deltaX > 0) {
-        handlePrevious();
-        setIsFlipped(false);
-      } else {
-        handleNext();
-        setIsFlipped(false);
-      }
-    }
-    
-    touchStartX.current = null;
-    touchStartY.current = null;
-  }, []);
-
   const filteredFigures = useMemo(() => {
     let pool = figures;
     
@@ -123,6 +100,35 @@ export default function Flashcards() {
     }
     return filteredFigures;
   }, [filteredFigures, isShuffled, shuffledIndices, spacedRepMode, dueFigures]);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const deltaX = touchEndX - touchStartX.current;
+    const deltaY = touchEndY - touchStartY.current;
+    
+    // Only trigger swipe if horizontal movement is greater than vertical (not scrolling)
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+      if (deltaX > 0) {
+        // Swipe right - go to previous card
+        if (currentIndex > 0) {
+          setCurrentIndex(prev => prev - 1);
+          setIsFlipped(false);
+        }
+      } else {
+        // Swipe left - go to next card
+        if (currentIndex < displayFigures.length - 1) {
+          setCurrentIndex(prev => prev + 1);
+          setIsFlipped(false);
+        }
+      }
+    }
+    
+    touchStartX.current = null;
+    touchStartY.current = null;
+  }, [currentIndex, displayFigures.length]);
 
   const currentFigure = displayFigures[currentIndex];
 
