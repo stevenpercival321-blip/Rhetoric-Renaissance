@@ -20,7 +20,8 @@ import {
   Maximize2,
   Minimize2,
   SlidersHorizontal,
-  ChevronDown
+  ChevronDown,
+  GraduationCap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -31,6 +32,7 @@ import { updateGuestFlashcardProgress, getGuestFlashcardProgress } from "@/lib/g
 import ExpertTip from "@/components/ExpertTip";
 
 type Difficulty = "Apprentice" | "Scholar" | "Master" | "All";
+type ExamLevelFilter = "All" | "GCSE" | "A-Level";
 
 export default function Flashcards() {
   const { isPremium, user, isGuest, isAuthenticated } = useAuth();
@@ -38,6 +40,7 @@ export default function Flashcards() {
   
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>("All");
+  const [examLevelFilter, setExamLevelFilter] = useState<ExamLevelFilter>("All");
   const [isFlipped, setIsFlipped] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [knownCards, setKnownCards] = useState<Set<string>>(new Set());
@@ -92,8 +95,17 @@ export default function Flashcards() {
       pool = pool.filter(f => f.category === selectedCategory);
     }
     
+    // Filter by exam level
+    if (examLevelFilter !== "All") {
+      if (examLevelFilter === "GCSE") {
+        pool = pool.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher");
+      } else if (examLevelFilter === "A-Level") {
+        pool = pool.filter(f => f.examLevel === "GCSE Core" || f.examLevel === "GCSE Higher" || f.examLevel === "A-Level");
+      }
+    }
+    
     return pool;
-  }, [isPremium, selectedDifficulty, selectedCategory]);
+  }, [isPremium, selectedDifficulty, selectedCategory, examLevelFilter]);
 
   const dueFigures = useMemo(() => {
     if (!user || dueCards.length === 0) return [];
@@ -210,7 +222,14 @@ export default function Flashcards() {
     setShuffledIndices([]);
     setSelectedCategory("All");
     setSelectedDifficulty("All");
+    setExamLevelFilter("All");
     setSpacedRepMode(false);
+  };
+
+  const handleExamLevelChange = (level: ExamLevelFilter) => {
+    setExamLevelFilter(level);
+    setCurrentIndex(0);
+    setIsFlipped(false);
   };
 
   const toggleSpacedRepMode = () => {
@@ -343,6 +362,25 @@ export default function Flashcards() {
 
         {!spacedRepMode && (
           <>
+            <div className="space-y-2">
+              <p className="text-sm font-serif text-muted-foreground text-center">Exam Level</p>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {(["All", "GCSE", "A-Level"] as ExamLevelFilter[]).map((level) => (
+                  <Button
+                    key={level}
+                    variant={examLevelFilter === level ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => handleExamLevelChange(level)}
+                    className="font-serif"
+                    data-testid={`button-exam-${level.toLowerCase()}`}
+                  >
+                    <GraduationCap className="w-3 h-3 mr-1" />
+                    {level}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
             <div className="flex flex-wrap gap-2 justify-center">
               {(["All", "Apprentice", "Scholar", "Master"] as Difficulty[]).map((level) => {
                 const isLocked = !isPremium && level !== "Apprentice" && level !== "All";
