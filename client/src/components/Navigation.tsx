@@ -19,6 +19,7 @@ export default function Navigation() {
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
     { href: "/history", label: "History", icon: History },
     { href: "/progress", label: "Progress", icon: BarChart3 },
+    { href: "/blog", label: "Blog", icon: PenLine },
   ];
 
   const guestLinks = [
@@ -27,6 +28,7 @@ export default function Navigation() {
     { href: "/flashcards", label: "Flashcards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
     { href: "/history", label: "History", icon: History },
+    { href: "/blog", label: "Blog", icon: PenLine },
   ];
 
   const publicLinks = [
