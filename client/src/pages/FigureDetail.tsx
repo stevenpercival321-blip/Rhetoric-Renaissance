@@ -147,7 +147,7 @@ export default function FigureDetail() {
         </div>
       </nav>
 
-      <header className="space-y-5 border-b border-stone-300 pb-8 bg-white/60 -mx-4 px-4 py-6 rounded-lg shadow-sm">
+      <header className="readable-box space-y-5">
         <div className="flex items-center gap-3 flex-wrap">
           <span className="p-2.5 bg-primary/15 rounded-lg text-primary">
             {categoryIcons[figure.category]}
@@ -195,7 +195,7 @@ export default function FigureDetail() {
         </p>
       </header>
 
-      <section className="space-y-4 bg-white/50 -mx-4 px-4 py-5 rounded-lg">
+      <section className="readable-box space-y-4">
         <h2 className="text-3xl font-serif font-bold text-primary">Definition</h2>
         {(() => {
           const { modern, peacham } = splitDefinition(figure.definition);
@@ -214,20 +214,20 @@ export default function FigureDetail() {
         })()}
       </section>
 
-      <section className="space-y-4 bg-white/50 -mx-4 px-4 py-5 rounded-lg">
+      <section className="readable-box space-y-4">
         <h2 className="text-3xl font-serif font-bold text-primary">Etymology</h2>
         <p className="text-xl text-stone-800 font-serif leading-relaxed">
           {figure.etymology}
         </p>
       </section>
 
-      <section className="space-y-4">
+      <section className="readable-box space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-serif font-bold text-primary">Examples</h2>
           <SuggestQuote figureId={figure.id} figureName={figure.name} />
         </div>
         
-        <Card className="bg-white/80 border-stone-300 shadow-sm">
+        <Card className="bg-stone-50 border-stone-200 shadow-sm">
           <CardContent className="p-6">
             <div className="flex gap-3">
               <Quote className="w-8 h-8 text-primary/40 flex-shrink-0" />
@@ -261,9 +261,9 @@ export default function FigureDetail() {
         )}
       </section>
 
-      <section className="space-y-4">
+      <section className="readable-box space-y-4">
         <h2 className="text-2xl font-serif font-bold text-primary">How to Use {figure.name}</h2>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             <strong>{figure.name}</strong> is classified as a figure of <strong>{figure.category}</strong>, 
             meaning it primarily functions to {
@@ -285,7 +285,7 @@ export default function FigureDetail() {
       </section>
 
       {(figure.primarySources && figure.primarySources.length > 0) || (figure.modernReferences && figure.modernReferences.length > 0) ? (
-        <section className="space-y-4 bg-stone-50/50 rounded-lg p-6 border border-stone-200">
+        <section className="readable-box space-y-4">
           <div className="flex items-center gap-2">
             <Library className="w-5 h-5 text-primary" />
             <h2 className="text-xl font-serif font-bold text-primary">Sources & References</h2>

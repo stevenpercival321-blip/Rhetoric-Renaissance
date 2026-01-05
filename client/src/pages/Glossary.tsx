@@ -51,14 +51,14 @@ const suffixes: RootEntry[] = [
 
 function RootCard({ entry, type }: { entry: RootEntry; type: "prefix" | "suffix" }) {
   return (
-    <div className="bg-card/50 border border-stone-300 rounded-lg p-4 hover:border-primary/30 transition-colors" data-testid={`root-card-${entry.root.toLowerCase().replace(/[^a-z]/g, '')}`}>
+    <div className="readable-box-sm hover:border-primary/30 transition-colors" data-testid={`root-card-${entry.root.toLowerCase().replace(/[^a-z]/g, '')}`}>
       <div className="flex items-start justify-between mb-2">
         <h3 className="text-xl font-serif font-bold text-primary">{entry.root}</h3>
-        <span className="text-xs px-2 py-1 rounded bg-stone-100 text-stone-600 font-mono">
+        <span className="text-xs px-2 py-1 rounded bg-stone-100 text-stone-700 font-mono">
           {entry.figures.length} figures
         </span>
       </div>
-      <p className="text-sm text-muted-foreground font-serif italic mb-3">
+      <p className="text-sm text-stone-600 font-serif italic mb-3">
         "{entry.meaning}"
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -86,20 +86,20 @@ export default function Glossary() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-12">
-      <header className="text-center space-y-4 border-b border-stone-300 pb-8">
+      <header className="readable-box text-center space-y-4">
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
           Glossary of Roots
         </h1>
-        <p className="text-lg text-muted-foreground font-serif max-w-3xl mx-auto">
+        <p className="text-lg text-stone-700 font-serif max-w-3xl mx-auto">
           Many rhetorical figures share common Greek and Latin roots. Understanding these 
           prefixes and suffixes will help you decode unfamiliar terms and remember their meanings.
         </p>
-        <p className="text-sm text-muted-foreground font-serif">
+        <p className="text-sm text-stone-600 font-serif">
           {prefixes.length} prefixes • {suffixes.length} suffixes • Click any figure to learn more
         </p>
       </header>
 
-      <section className="bg-paper/60 border border-stone-300 rounded-lg p-6">
+      <section className="readable-box">
         <h2 className="text-xl font-serif font-bold text-primary mb-4">How to Use This Guide</h2>
         <div className="prose prose-stone max-w-none font-serif text-sm">
           <p>

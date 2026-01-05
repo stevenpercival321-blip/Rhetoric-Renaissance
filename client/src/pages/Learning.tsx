@@ -26,24 +26,24 @@ export default function Learning() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-12">
-      <header className="text-center space-y-4 border-b border-stone-300 pb-8">
+      <header className="readable-box text-center space-y-4">
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
           The Science of Learning Rhetoric
         </h1>
-        <p className="text-lg text-muted-foreground font-serif max-w-3xl mx-auto">
+        <p className="text-lg text-stone-700 font-serif max-w-3xl mx-auto">
           How gamification and spaced repetition transform the way you master 
           rhetorical figures from Tudor England and the Renaissance.
         </p>
       </header>
 
-      <section className="space-y-6">
+      <section className="readable-box space-y-6">
         <div className="flex items-center gap-3">
           <span className="p-3 bg-primary/10 rounded-lg text-primary">
             <Brain className="w-6 h-6" />
           </span>
           <h2 className="text-2xl font-serif font-bold text-primary">Why Traditional Memorization Fails</h2>
         </div>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             For centuries, students have struggled to memorize rhetorical figures through rote 
             repetition. You might recognize a term like <Link href="/figure/alliteration" className="text-primary hover:underline">alliteration</Link> or 
@@ -59,14 +59,14 @@ export default function Learning() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="readable-box space-y-6">
         <div className="flex items-center gap-3">
           <span className="p-3 bg-primary/10 rounded-lg text-primary">
             <Repeat className="w-6 h-6" />
           </span>
           <h2 className="text-2xl font-serif font-bold text-primary">Spaced Repetition: The Memory Algorithm</h2>
         </div>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             <strong>Spaced repetition</strong> is a learning technique that presents information at 
             strategically increasing intervals. When you first learn a figure like 
@@ -122,14 +122,14 @@ export default function Learning() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="readable-box space-y-6">
         <div className="flex items-center gap-3">
           <span className="p-3 bg-primary/10 rounded-lg text-primary">
             <Trophy className="w-6 h-6" />
           </span>
           <h2 className="text-2xl font-serif font-bold text-primary">Gamification: Making Learning Engaging</h2>
         </div>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             <strong>Gamification</strong> applies game design elements to educational contexts. 
             Rather than passively reading definitions, you actively engage with rhetorical figures 
@@ -189,14 +189,14 @@ export default function Learning() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="readable-box space-y-6">
         <div className="flex items-center gap-3">
           <span className="p-3 bg-primary/10 rounded-lg text-primary">
             <BookOpen className="w-6 h-6" />
           </span>
           <h2 className="text-2xl font-serif font-bold text-primary">Active Recall vs. Passive Review</h2>
         </div>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             One of the most powerful findings in learning science is the <strong>testing effect</strong>. 
             Simply being tested on information—even before you feel ready—dramatically improves retention 
@@ -211,9 +211,9 @@ export default function Learning() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="readable-box space-y-6">
         <h2 className="text-2xl font-serif font-bold text-primary">The Wit and Word Approach</h2>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             Our platform combines these evidence-based techniques:
           </p>
@@ -232,9 +232,9 @@ export default function Learning() {
         </div>
       </section>
 
-      <section className="space-y-6 border-t border-stone-300 pt-8">
+      <section className="readable-box space-y-6">
         <h2 className="text-2xl font-serif font-bold text-primary">Academic References</h2>
-        <div className="prose prose-stone prose-sm max-w-none font-serif">
+        <div className="prose prose-stone prose-sm max-w-none font-serif text-stone-800">
           <p className="text-muted-foreground italic mb-4">
             The learning techniques used in Wit and Word are grounded in peer-reviewed cognitive science research:
           </p>

@@ -41,21 +41,21 @@ export default function Figures() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-12">
-      <header className="text-center space-y-4 border-b border-stone-300 pb-8">
+      <header className="readable-box text-center space-y-4">
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
           Complete Guide to Rhetorical Figures
         </h1>
-        <p className="text-lg text-muted-foreground font-serif max-w-3xl mx-auto">
+        <p className="text-lg text-stone-700 font-serif max-w-3xl mx-auto">
           Explore over 200 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), 
           the definitive Renaissance guide to the art of persuasion used by Shakespeare, 
           Marlowe, and the greatest writers of the Tudor era.
         </p>
-        <p className="text-sm text-muted-foreground font-serif">
+        <p className="text-sm text-stone-600 font-serif">
           {figures.length} figures of speech • 5 categories • Examples from Shakespeare & Classical Literature
         </p>
       </header>
 
-      <nav className="bg-paper/60 border border-stone-300 rounded-lg p-6">
+      <nav className="readable-box">
         <h2 className="text-xl font-serif font-bold text-primary mb-4">Categories</h2>
         <ul className="grid grid-cols-1 md:grid-cols-5 gap-4">
           {figuresByCategory.map(({ category, figures: catFigures }) => (
@@ -73,9 +73,9 @@ export default function Figures() {
         </ul>
       </nav>
 
-      <section className="space-y-4">
+      <section className="readable-box space-y-4">
         <h2 className="text-2xl font-serif font-bold text-primary">What Are Rhetorical Figures?</h2>
-        <div className="prose prose-stone max-w-none font-serif">
+        <div className="prose prose-stone max-w-none font-serif text-stone-800">
           <p>
             Rhetorical figures, also known as figures of speech or schemes, are deliberate 
             departures from ordinary language use designed to create emphasis, clarity, or 
