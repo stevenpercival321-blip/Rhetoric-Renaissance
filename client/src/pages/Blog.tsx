@@ -20,20 +20,24 @@ const blogPosts: BlogPost[] = [
   {
     id: "1",
     slug: "why-rhetoric-matters-gcse-english",
-    title: "Why Rhetoric Matters: A Secret Weapon for GCSE English Success",
-    excerpt: "Discover how understanding rhetorical devices can transform your essays from good to outstanding, and why examiners love to see them used well.",
+    title: "Why Rhetoric Matters: How Rhetorical Devices Are Tested in GCSE English",
+    excerpt: "Rhetorical devices aren't just fancy terms—they're explicitly tested in your GCSE exams. Here's what the mark schemes actually say and how to use this knowledge.",
     content: `
-## The Hidden Language of Persuasion
+## What the Exam Boards Actually Test
 
-When Shakespeare wrote "To be, or not to be," he wasn't just pondering existence—he was using **antithesis**, one of the most powerful rhetorical devices in the English language. And here's the exciting part: you can use these same techniques to dramatically improve your GCSE English grades.
+When Shakespeare wrote "To be, or not to be," he wasn't just pondering existence—he was using **antithesis**, one of the most powerful rhetorical devices in the English language. And here's the important part: **identifying and using these devices is explicitly tested in your GCSE English exams**.
 
-### What Are Rhetorical Devices?
+### The Evidence: What Mark Schemes Say
 
-Rhetorical devices are techniques that writers and speakers use to persuade, engage, and move their audience. They've been studied since ancient Greece, and the Tudor scholars who compiled works like Henry Peacham's "The Garden of Eloquence" (1577) catalogued over 200 of them.
+Don't just take our word for it. The exam boards are clear about what they're looking for:
 
-But here's what most students don't realise: **examiners actively look for these devices in your essays**.
+**AQA English Language** ([Assessment Objectives](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)) states that students must demonstrate they can "use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation" (AO6). For top marks (Grade 7-9), examiners look for "sustained crafting of linguistic devices."
 
-### Three Devices That Will Transform Your Writing
+**AQA's Paper 2, Question 5** specifically tests persuasive writing where rhetorical devices earn marks. According to [Save My Exams](https://www.savemyexams.com/gcse/english-language/aqa/17/revision-notes/paper-2/question-5/paper-2-question-5-persuasive-language-techniques/), students should use techniques including rhetorical questions, emotive language, and the rule of three.
+
+**For analysis tasks**, students must explain *how and why* rhetorical devices persuade audiences—not just identify them. Higher grades require explaining the effect of devices on readers.
+
+### Three Devices Worth Learning
 
 **1. Anaphora (Repetition at the Start)**
 
@@ -53,27 +57,33 @@ Placing opposing ideas side by side creates emphasis and clarity. "It was the be
 
 In your essays: "While the protagonist seeks freedom, the antagonist represents constraint."
 
-### Why This Matters for Your Exams
+### How This Helps Your Grades
 
-AQA, Edexcel, and OCR all reward students who can:
-- Identify rhetorical devices in texts
-- Explain their effects on readers
-- Use sophisticated language in their own writing
+According to [Revision World](https://revisionworld.com/gcse-revision/english-language-gcse/writing/rhetorical-devices), rhetorical devices are "linguistic devices that make your language more persuasive and convincing." The exam boards reward students who can:
 
-By learning even a handful of these devices, you're gaining tools that set you apart from other candidates.
+- **Identify** rhetorical devices in texts (reading analysis)
+- **Explain their effects** on readers (not just name them)
+- **Use them effectively** in their own writing (persuasive/creative writing)
 
-### Start Your Journey
+This isn't about learning fancy terms to impress examiners. It's about understanding *how* effective writing works—skills that are directly assessed in your exams.
 
-The Garden of Eloquence app is designed to help you master these devices through:
-- **Flashcards** for quick revision
-- **Quizzes** to test your knowledge
-- **Real examples** from Shakespeare, speeches, and literature
+### Start Practising
 
-Whether you're preparing for GCSE or A-Level, understanding rhetoric isn't just about passing exams—it's about becoming a more persuasive, eloquent communicator for life.
+The Garden of Eloquence is designed to help you recognise and use these devices through:
+- **Flashcards** for learning the terminology
+- **Quizzes** with real examples from literature
+- **210 figures** from Henry Peacham's 1577 rhetorical handbook
+
+Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you both analyse texts more deeply and write more persuasively.
 
 ---
 
-*Ready to explore the garden? Start with our [collection of 210 rhetorical figures](/figures) or test yourself with a [quick quiz](/quiz).*
+*Ready to explore? Start with our [collection of rhetorical figures](/figures) or test yourself with a [quick quiz](/quiz).*
+
+**Sources:**
+- [AQA GCSE English Language Specification](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)
+- [Save My Exams: Persuasive Language Techniques](https://www.savemyexams.com/gcse/english-language/aqa/17/revision-notes/paper-2/question-5/paper-2-question-5-persuasive-language-techniques/)
+- [Revision World: Rhetorical Devices](https://revisionworld.com/gcse-revision/english-language-gcse/writing/rhetorical-devices)
     `,
     author: "The Wit & Word Team",
     date: "2026-01-05",
