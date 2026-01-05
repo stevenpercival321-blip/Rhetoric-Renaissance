@@ -31,7 +31,7 @@ When Shakespeare wrote "To be, or not to be," he wasn't just pondering existence
 
 Don't just take our word for it. The exam boards are clear about what they're looking for:
 
-**AQA English Language** ([Assessment Objectives](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)) states that students must demonstrate they can "use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation" (AO6). For top marks (Grade 7-9), examiners look for "sustained crafting of linguistic devices."
+**AQA English Language Mark Scheme** ([Official PDF](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-87002-MS-JUN23.PDF)) explicitly states that for **Upper Level 4 marks (22-24 out of 24)** in the writing questions, examiners look for "extensive and ambitious vocabulary with sustained crafting of linguistic devices." This is the highest tier of assessment for vocabulary and language use.
 
 **AQA's Paper 2, Question 5** specifically tests persuasive writing where rhetorical devices earn marks. According to [Save My Exams](https://www.savemyexams.com/gcse/english-language/aqa/17/revision-notes/paper-2/question-5/paper-2-question-5-persuasive-language-techniques/), students should use techniques including rhetorical questions, emotive language, and the rule of three.
 
@@ -81,8 +81,8 @@ Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you b
 *Ready to explore? Start with our [collection of rhetorical figures](/figures) or test yourself with a [quick quiz](/quiz).*
 
 **Sources:**
-- [AQA GCSE English Language Specification](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)
-- [Save My Exams: Persuasive Language Techniques](https://www.savemyexams.com/gcse/english-language/aqa/17/revision-notes/paper-2/question-5/paper-2-question-5-persuasive-language-techniques/)
+- [AQA GCSE English Language 8700 Mark Scheme (June 2023 PDF)](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-87002-MS-JUN23.PDF) - see Level 4 descriptors for "sustained crafting of linguistic devices"
+- [AQA Assessment Resources Page](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700/assessment-resources)
 - [Revision World: Rhetorical Devices](https://revisionworld.com/gcse-revision/english-language-gcse/writing/rhetorical-devices)
     `,
     author: "The Wit & Word Team",
