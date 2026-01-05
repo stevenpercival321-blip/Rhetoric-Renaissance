@@ -107,7 +107,7 @@ export default function Blog() {
           ← Back to Blog
         </Button>
 
-        <article className="prose prose-stone max-w-none">
+        <article className="readable-box prose prose-stone max-w-none">
           <div className="not-prose mb-8">
             <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-serif rounded-full mb-4">
               {selectedPost.category}
@@ -132,7 +132,7 @@ export default function Blog() {
           </div>
 
           <div 
-            className="font-serif text-lg leading-relaxed space-y-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-foreground [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:text-stone-700 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>strong]:text-primary"
+            className="font-serif text-lg leading-relaxed space-y-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-foreground [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:text-stone-800 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>strong]:text-primary"
             dangerouslySetInnerHTML={{ 
               __html: selectedPost.content
                 .replace(/^## (.*$)/gm, '<h2>$1</h2>')
@@ -164,12 +164,12 @@ export default function Blog() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <div className="text-center space-y-4">
+      <div className="readable-box text-center space-y-4">
         <div className="flex items-center justify-center gap-2 mb-2">
           <Feather className="w-8 h-8 text-primary rotate-[-45deg]" />
         </div>
         <h1 className="text-4xl font-serif font-bold text-primary">The Eloquence Blog</h1>
-        <p className="text-xl text-muted-foreground font-serif max-w-2xl mx-auto">
+        <p className="text-xl text-stone-700 font-serif max-w-2xl mx-auto">
           Tips, insights, and inspiration for mastering the art of rhetoric and excelling in English
         </p>
       </div>

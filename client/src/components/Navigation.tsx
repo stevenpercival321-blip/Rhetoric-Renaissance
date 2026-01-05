@@ -4,6 +4,7 @@ import { Feather, Scroll, GraduationCap, LogOut, Crown, Layers, Brain, BarChart3
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import type { User } from "@shared/schema";
+import AccessibilityPanel from "./AccessibilityPanel";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -173,6 +174,8 @@ export default function Navigation() {
               </a>
             </div>
           )}
+          
+          <AccessibilityPanel />
         </div>
       </div>
     </nav>
