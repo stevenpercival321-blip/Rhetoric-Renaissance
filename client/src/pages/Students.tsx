@@ -265,7 +265,7 @@ export default function Students() {
           unlimited quizzes, and spaced repetition to remember everything for your exams.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-          <Link href="/garden">
+          <Link href="/figures">
             <Button size="lg" className="font-serif bg-primary hover:bg-primary/90" data-testid="button-start-learning">
               <BookOpen className="w-5 h-5 mr-2" />
               Start Learning Free
