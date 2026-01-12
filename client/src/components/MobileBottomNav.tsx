@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Scroll, GraduationCap, Layers, BarChart3, Home } from "lucide-react";
+import { Scroll, GraduationCap, Layers, BarChart3, Home, PenLine } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -16,6 +16,7 @@ export default function MobileBottomNav() {
     { href: "/garden", label: "Garden", icon: Scroll },
     { href: "/flashcards", label: "Cards", icon: Layers },
     { href: "/quiz", label: "Quiz", icon: GraduationCap },
+    { href: "/blog", label: "Blog", icon: PenLine },
     ...(isAuthenticated ? [{ href: "/progress", label: "Progress", icon: BarChart3 }] : []),
   ];
 
