@@ -18,6 +18,171 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    id: "3",
+    slug: "5-rhetorical-devices-gcse-english",
+    title: "5 Rhetorical Devices That Appear in Every GCSE English Paper",
+    excerpt: "These five techniques show up again and again in GCSE English exams. Master them and you'll be ready to analyse any unseen text or craft persuasive writing that scores top marks.",
+    content: `
+## The Essential Five
+
+Whether you're sitting AQA, Edexcel, OCR, or WJEC, certain rhetorical devices appear so frequently in GCSE English papers that learning them is practically guaranteed to pay off. These aren't obscure terms you'll use once—they're the bread and butter of language analysis.
+
+Here are the five devices you absolutely must know, with examples from real texts and tips for using them in your own writing.
+
+---
+
+### 1. Metaphor
+
+**What it is:** Describing something as if it literally *is* something else, without using "like" or "as."
+
+**Why examiners love it:** Metaphor appears in almost every literary text and most non-fiction extracts. Being able to identify and analyse metaphors shows sophisticated understanding of how writers create meaning.
+
+**Examples from set texts:**
+
+- *"Life's but a walking shadow"* — Macbeth
+- *"The world is a stage"* — As You Like It  
+- *"Mr Birling is described as a 'hard-headed businessman'"* — An Inspector Calls
+
+**How to analyse it:**
+
+Don't just identify the metaphor—explain *why* the writer chose that comparison. Ask yourself: What qualities does the metaphor emphasise? What feelings does it create?
+
+> **Example analysis:** "Shakespeare's metaphor comparing life to a 'walking shadow' suggests life is insubstantial and fleeting. The word 'shadow' implies something without real form or permanence, reflecting Macbeth's nihilistic state of mind after Lady Macbeth's death."
+
+**In your own writing:** Use metaphors to make abstract ideas concrete. Instead of "I felt nervous," try "My stomach was a washing machine."
+
+---
+
+### 2. Repetition
+
+**What it is:** Deliberately repeating words, phrases, or structures for emphasis.
+
+**Why examiners love it:** Repetition is everywhere—speeches, articles, poetry, prose. Spotting patterns of repetition shows you understand how writers build rhythm and emphasis.
+
+**Key types to know:**
+
+- **Anaphora** — repetition at the start of sentences: *"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight..."*
+- **Tricolon** — three items in a row (rule of three): *"Blood, sweat, and tears"*
+- **Epizeuxis** — immediate repetition: *"Never, never, never give up"*
+
+**Examples from GCSE texts:**
+
+- *"It's my child. It's your child."* — An Inspector Calls (Sheila's repetition emphasises shared responsibility)
+- *"Tomorrow, and tomorrow, and tomorrow"* — Macbeth (the repetition suggests endless, meaningless time)
+
+**How to analyse it:**
+
+Ask: What effect does the repetition create? Does it build to a climax? Create a sense of urgency? Hammer home a point?
+
+> **Example analysis:** "Priestley's repetition of 'my child' and 'your child' creates a rhythmic insistence that forces the Birlings to confront their shared guilt. The parallel structure emphasises equality of responsibility."
+
+**In Paper 2 writing:** Use the rule of three in your persuasive writing. It's simple but effective: *"This policy is unfair, unworkable, and unnecessary."*
+
+---
+
+### 3. Rhetorical Questions
+
+**What it is:** A question asked for effect, not expecting an answer.
+
+**Why examiners love it:** Rhetorical questions appear constantly in persuasive texts (Paper 2) and in dramatic speeches. They're easy to spot but require thoughtful analysis.
+
+**Examples:**
+
+- *"Who is here so vile that will not love his country?"* — Julius Caesar
+- *"Do we really want our children growing up in a world where...?"* — Common in opinion articles
+
+**How to analyse it:**
+
+Consider: What answer is the reader supposed to think? How does the question manipulate the audience?
+
+> **Example analysis:** "The rhetorical question 'Do we really want...' assumes the reader will answer 'no.' By framing the argument as a question rather than a statement, the writer makes the reader feel they've reached the conclusion themselves, making the persuasion more effective."
+
+**In Paper 2 writing:** Open or close paragraphs with rhetorical questions to engage your reader. *"Is this really the future we want?"*
+
+---
+
+### 4. Emotive Language
+
+**What it is:** Words deliberately chosen to provoke an emotional response.
+
+**Why examiners love it:** Every persuasive text uses emotive language. Analysing word choice is central to the AQA Paper 2 Question 3 ("How does the writer use language...?").
+
+**Examples:**
+
+- *"Innocent children are suffering"* — "innocent" and "suffering" trigger sympathy
+- *"Brutal, senseless violence"* — "brutal" and "senseless" trigger outrage
+- *"Heartwarming reunion"* — "heartwarming" triggers positive emotion
+
+**How to analyse it:**
+
+Identify the emotion being triggered and explain *how* the word creates it.
+
+> **Example analysis:** "The writer's use of 'innocent' before 'children' is deliberately emotive. While all children are technically innocent, the explicit adjective reminds readers of their vulnerability, increasing sympathy and making readers more likely to support the charity."
+
+**In Paper 2 writing:** Choose your adjectives carefully. "The government's plan" is neutral. "The government's reckless plan" is emotive.
+
+---
+
+### 5. Contrast / Antithesis
+
+**What it is:** Placing opposing ideas side by side for emphasis.
+
+**Why examiners love it:** Contrast is fundamental to literature (good vs evil, light vs dark) and persuasive writing (before vs after, us vs them). It appears everywhere.
+
+**Examples from set texts:**
+
+- *"Fair is foul, and foul is fair"* — Macbeth (antithesis showing moral confusion)
+- *"It was the best of times, it was the worst of times"* — A Tale of Two Cities
+- The contrast between the Birlings' comfortable home and Eva Smith's poverty — An Inspector Calls
+
+**How to analyse it:**
+
+Explain what the contrast highlights and why it matters.
+
+> **Example analysis:** "The antithesis 'fair is foul, and foul is fair' immediately establishes the play's theme of moral inversion. By placing opposites together, Shakespeare suggests that in Macbeth's Scotland, traditional values will be overturned—what should be good becomes evil."
+
+**In Paper 2 writing:** Use contrast to strengthen arguments: *"While some enjoy record profits, others struggle to heat their homes."*
+
+---
+
+## Quick Reference Table
+
+| Device | What It Does | Spot It In... |
+|--------|--------------|---------------|
+| Metaphor | Compares directly (X *is* Y) | Poetry, prose, speeches |
+| Repetition | Emphasises through patterns | Speeches, persuasive articles |
+| Rhetorical Question | Engages reader, implies answer | Opinion pieces, drama |
+| Emotive Language | Triggers emotional response | Charity appeals, news articles |
+| Contrast/Antithesis | Highlights difference | Literature themes, arguments |
+
+---
+
+## How to Use This in Your Exam
+
+**For reading questions:**
+1. Identify the device
+2. Quote the example (keep it short)
+3. Explain the effect on the reader
+4. Link to the writer's purpose or the text's themes
+
+**For writing questions:**
+- Use at least 2-3 of these devices consciously
+- The rule of three + a rhetorical question in your conclusion = strong finish
+
+---
+
+*Want to practise identifying these devices? Try our [quick quiz](/quiz) or explore all [210 rhetorical figures](/figures) in the Garden of Eloquence.*
+
+**Sources:**
+- [AQA GCSE English Language Specification](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)
+- [Edexcel GCSE English Language Specification](https://qualifications.pearson.com/en/qualifications/edexcel-gcses/english-language-2015.html)
+    `,
+    author: "The Wit & Word Team",
+    date: "2026-01-28",
+    readTime: "8 min read",
+    category: "GCSE Revision"
+  },
+  {
     id: "2",
     slug: "cognitive-benefits-rhetorical-devices",
     title: "The Cognitive Benefits of Learning Rhetorical Devices: What Science Says",
