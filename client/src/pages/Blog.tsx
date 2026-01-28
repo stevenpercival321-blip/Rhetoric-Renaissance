@@ -145,15 +145,17 @@ Explain what the contrast highlights and why it matters.
 
 ---
 
-## Quick Reference Table
+## Quick Reference
 
-| Device | What It Does | Spot It In... |
-|--------|--------------|---------------|
-| Metaphor | Compares directly (X *is* Y) | Poetry, prose, speeches |
-| Repetition | Emphasises through patterns | Speeches, persuasive articles |
-| Rhetorical Question | Engages reader, implies answer | Opinion pieces, drama |
-| Emotive Language | Triggers emotional response | Charity appeals, news articles |
-| Contrast/Antithesis | Highlights difference | Literature themes, arguments |
+**Metaphor** — Compares directly (X *is* Y) — Find it in poetry, prose, speeches
+
+**Repetition** — Emphasises through patterns — Find it in speeches, persuasive articles
+
+**Rhetorical Question** — Engages reader, implies answer — Find it in opinion pieces, drama
+
+**Emotive Language** — Triggers emotional response — Find it in charity appeals, news articles
+
+**Contrast/Antithesis** — Highlights difference — Find it in literature themes, arguments
 
 ---
 
