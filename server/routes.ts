@@ -159,10 +159,148 @@ const pageSEOData: Record<string, PageSEO> = {
   }
 };
 
+function generateFiguresListHtml(): string {
+  const baseUrl = 'https://www.witandword.co.uk';
+  const categories = ['Grammar', 'Rhetoric', 'Logos', 'Pathos', 'Ethos'];
+  
+  let figureLinks = '';
+  categories.forEach(category => {
+    const categoryFigures = figures.filter(f => f.category === category);
+    if (categoryFigures.length > 0) {
+      figureLinks += `<h2>${category}</h2><ul>`;
+      categoryFigures.forEach(f => {
+        figureLinks += `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a> - ${escapeHtml(f.definition.slice(0, 100))}${f.definition.length > 100 ? '...' : ''}</li>`;
+      });
+      figureLinks += '</ul>';
+    }
+  });
+  
+  return figureLinks;
+}
+
+function generateStructuredData(seo: PageSEO): string {
+  const baseUrl = 'https://www.witandword.co.uk';
+  
+  if (seo.path === '/figures') {
+    const itemListElements = figures.slice(0, 50).map((f, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": f.name,
+      "url": `${baseUrl}/figure/${f.id}`
+    }));
+    
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Rhetorical Figures from The Garden of Eloquence",
+      "description": "210 figures of speech catalogued by Henry Peacham in 1577",
+      "numberOfItems": figures.length,
+      "itemListElement": itemListElements
+    });
+  }
+  
+  if (seo.path === '/') {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Wit and Word",
+      "alternateName": "The Garden of Eloquence",
+      "url": baseUrl,
+      "description": seo.description,
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${baseUrl}/figures?search={search_term_string}`,
+        "query-input": "required name=search_term_string"
+      }
+    });
+  }
+  
+  if (seo.path === '/blog') {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "The Eloquence Blog",
+      "description": seo.description,
+      "url": `${baseUrl}/blog`,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Wit and Word"
+      }
+    });
+  }
+  
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": seo.title,
+    "description": seo.description,
+    "url": `${baseUrl}${seo.path}`
+  });
+}
+
 function generatePageHtml(seo: PageSEO): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}${seo.path}`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
+  const structuredData = generateStructuredData(seo);
+  
+  let additionalContent = '';
+  
+  if (seo.path === '/figures') {
+    additionalContent = generateFiguresListHtml();
+  } else if (seo.path === '/') {
+    additionalContent = `
+    <nav>
+      <h2>Explore Rhetorical Devices</h2>
+      <ul>
+        <li><a href="${baseUrl}/figures">Browse All 210 Figures</a></li>
+        <li><a href="${baseUrl}/students">For GCSE & A-Level Students</a></li>
+        <li><a href="${baseUrl}/educators">For Teachers & Educators</a></li>
+        <li><a href="${baseUrl}/blog">Revision Tips & Insights</a></li>
+        <li><a href="${baseUrl}/glossary">Greek & Latin Roots Glossary</a></li>
+      </ul>
+    </nav>
+    <section>
+      <h2>Popular Rhetorical Devices</h2>
+      <ul>
+        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Comparing unlike things directly</li>
+        <li><a href="${baseUrl}/figure/simile">Simile</a> - Comparison using like or as</li>
+        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Repeated consonant sounds</li>
+        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Deliberate exaggeration</li>
+        <li><a href="${baseUrl}/figure/anaphora">Anaphora</a> - Repeated words at sentence starts</li>
+        <li><a href="${baseUrl}/figure/antithesis">Antithesis</a> - Contrasting ideas in parallel</li>
+        <li><a href="${baseUrl}/figure/irony">Irony</a> - Meaning opposite of words</li>
+        <li><a href="${baseUrl}/figure/personification">Personification</a> - Giving human traits to objects</li>
+      </ul>
+    </section>`;
+  } else if (seo.path === '/students') {
+    additionalContent = `
+    <section>
+      <h2>GCSE English Revision</h2>
+      <p>Master the persuasive techniques tested by AQA, Edexcel, and OCR exam boards. Our interactive quizzes and flashcards help you identify and analyse rhetorical devices in unseen texts.</p>
+      <ul>
+        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Essential for Paper 1 and Paper 2</li>
+        <li><a href="${baseUrl}/figure/simile">Simile</a> - Common in fiction and non-fiction</li>
+        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Sound device for emphasis</li>
+        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Exaggeration for effect</li>
+        <li><a href="${baseUrl}/figure/rhetorical-question">Rhetorical Question</a> - Engaging the reader</li>
+      </ul>
+    </section>
+    <section>
+      <h2>A-Level English Language</h2>
+      <p>Deepen your understanding with 210 figures of speech from classical rhetoric. Perfect for Language Investigation and directed writing tasks.</p>
+    </section>`;
+  } else if (seo.path === '/blog') {
+    additionalContent = `
+    <section>
+      <h2>Latest Articles</h2>
+      <ul>
+        <li><a href="${baseUrl}/blog#gcse-devices">5 Rhetorical Devices That Appear in Every GCSE English Paper</a></li>
+        <li><a href="${baseUrl}/blog#cognitive-benefits">The Cognitive Benefits of Learning Rhetorical Devices</a></li>
+        <li><a href="${baseUrl}/blog#rhetoric-revision">Why Rhetoric Matters: The Secret to Better Writing</a></li>
+      </ul>
+    </section>`;
+  }
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -184,11 +322,27 @@ function generatePageHtml(seo: PageSEO): string {
   <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
   <meta name="twitter:image" content="${imageUrl}" />
   <link rel="canonical" href="${pageUrl}" />
+  <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>
-  <h1>${escapeHtml(seo.h1)}</h1>
-  <p>${escapeHtml(seo.content)}</p>
-  <p><a href="${pageUrl}">View on Wit and Word</a></p>
+  <header>
+    <a href="${baseUrl}">Wit and Word - The Garden of Eloquence</a>
+  </header>
+  <main>
+    <h1>${escapeHtml(seo.h1)}</h1>
+    <p>${escapeHtml(seo.content)}</p>
+    ${additionalContent}
+  </main>
+  <footer>
+    <nav>
+      <a href="${baseUrl}/figures">All Figures</a> |
+      <a href="${baseUrl}/students">For Students</a> |
+      <a href="${baseUrl}/educators">For Educators</a> |
+      <a href="${baseUrl}/blog">Blog</a> |
+      <a href="${baseUrl}/glossary">Glossary</a>
+    </nav>
+    <p>Based on Henry Peacham's Garden of Eloquence (1577)</p>
+  </footer>
 </body>
 </html>`;
 }
@@ -199,6 +353,31 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   const title = `${figure.name} - Rhetorical Figure | Wit and Word`;
   const description = `${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''} Example: "${figure.example}" — ${figure.exampleSource}`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
+  
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": figure.name,
+    "description": figure.definition,
+    ...(figure.alsoKnownAs && { "alternateName": figure.alsoKnownAs }),
+    "inDefinedTermSet": {
+      "@type": "DefinedTermSet",
+      "name": "The Garden of Eloquence",
+      "description": "Henry Peacham's catalogue of rhetorical figures (1577)"
+    },
+    "termCode": figure.id,
+    "url": pageUrl
+  });
+  
+  const relatedFigures = figures
+    .filter(f => f.category === figure.category && f.id !== figure.id)
+    .slice(0, 5);
+  
+  const relatedLinks = relatedFigures.length > 0 
+    ? `<section><h2>Related ${figure.category} Figures</h2><ul>${relatedFigures.map(f => 
+        `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a></li>`
+      ).join('')}</ul></section>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -220,12 +399,35 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${imageUrl}" />
   <link rel="canonical" href="${pageUrl}" />
+  <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>
-  <h1>${escapeHtml(figure.name)}</h1>
-  <p>${escapeHtml(figure.definition)}</p>
-  <blockquote>"${escapeHtml(figure.example)}" — ${escapeHtml(figure.exampleSource)}</blockquote>
-  <p><a href="${pageUrl}">View on Wit and Word</a></p>
+  <header>
+    <a href="${baseUrl}">Wit and Word - The Garden of Eloquence</a>
+  </header>
+  <main>
+    <article>
+      <h1>${escapeHtml(figure.name)}</h1>
+      <p><strong>Category:</strong> ${escapeHtml(figure.category)}</p>
+      ${figure.pronunciation ? `<p><strong>Pronunciation:</strong> ${escapeHtml(figure.pronunciation)}</p>` : ''}
+      ${figure.etymology ? `<p><strong>Etymology:</strong> ${escapeHtml(figure.etymology)}</p>` : ''}
+      <h2>Definition</h2>
+      <p>${escapeHtml(figure.definition)}</p>
+      <h2>Example</h2>
+      <blockquote>"${escapeHtml(figure.example)}" — ${escapeHtml(figure.exampleSource)}</blockquote>
+      ${figure.alsoKnownAs ? `<p><strong>Also Known As:</strong> ${escapeHtml(figure.alsoKnownAs)}</p>` : ''}
+    </article>
+    ${relatedLinks}
+  </main>
+  <footer>
+    <nav>
+      <a href="${baseUrl}/figures">All Figures</a> |
+      <a href="${baseUrl}/students">For Students</a> |
+      <a href="${baseUrl}/educators">For Educators</a> |
+      <a href="${baseUrl}/blog">Blog</a>
+    </nav>
+    <p>Based on Henry Peacham's Garden of Eloquence (1577)</p>
+  </footer>
 </body>
 </html>`;
 }
