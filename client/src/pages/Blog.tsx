@@ -173,7 +173,7 @@ Explain what the contrast highlights and why it matters.
 
 ---
 
-*Want to practise identifying these devices? Try our [quick quiz](/quiz) or explore all [210 rhetorical figures](/figures) in the Garden of Eloquence.*
+*Want to practise identifying these devices? Explore all [210 rhetorical figures](/figures) in the Garden of Eloquence, or [sign up free](/login) to access quizzes and flashcards.*
 
 **Sources:**
 - [AQA GCSE English Language Specification](https://www.aqa.org.uk/subjects/english/gcse/english-language-8700)
@@ -254,7 +254,7 @@ Learning rhetorical devices isn't just exam preparation—it's cognitive trainin
 
 ---
 
-*Build your rhetorical vocabulary with our [210 figures from The Garden of Eloquence](/figures), or test your pattern recognition with a [quick quiz](/quiz).*
+*Build your rhetorical vocabulary with our [210 figures from The Garden of Eloquence](/figures), or [sign up free](/login) to access quizzes and flashcards.*
 
 **References:**
 
@@ -335,7 +335,7 @@ Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you b
 
 ---
 
-*Ready to explore? Start with our [collection of rhetorical figures](/figures) or test yourself with a [quick quiz](/quiz).*
+*Ready to explore? Start with our [collection of rhetorical figures](/figures), or [sign up free](/login) to access quizzes and flashcards.*
 
 **Sources:**
 - [AQA GCSE English Language 8700 Mark Scheme (June 2023 PDF)](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-87002-MS-JUN23.PDF) - see Level 4 descriptors for "sustained crafting of linguistic devices"
