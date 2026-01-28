@@ -78,11 +78,126 @@ function unsubscribeHtml(success: boolean, message: string): string {
 </html>`;
 }
 
+interface PageSEO {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  content: string;
+}
+
+const pageSEOData: Record<string, PageSEO> = {
+  '/': {
+    title: 'Wit and Word - GCSE & A-Level English Rhetoric Revision',
+    description: 'Master 210 rhetorical devices for GCSE and A-Level English. Covers AQA, Edexcel, OCR specifications. Interactive quizzes with examples from Shakespeare, Macbeth, and set texts.',
+    path: '/',
+    h1: 'Master Rhetorical Devices for GCSE & A-Level English',
+    content: 'Learn 210 figures of speech from Henry Peacham\'s Garden of Eloquence (1577). Interactive flashcards, quizzes, and examples from Shakespeare and set texts.'
+  },
+  '/figures': {
+    title: 'Complete Guide to 210 Rhetorical Figures | Wit and Word',
+    description: 'Explore 210 rhetorical devices from Henry Peacham\'s Garden of Eloquence (1577). Definitions, examples from Shakespeare, and etymology for GCSE and A-Level English revision.',
+    path: '/figures',
+    h1: 'Complete Guide to Rhetorical Figures',
+    content: 'Browse all 210 figures of speech organised by category: Grammar, Rhetoric, Logos, Pathos, and Ethos. Each figure includes definitions, pronunciation, etymology, and examples from Shakespeare and classical literature.'
+  },
+  '/students': {
+    title: 'GCSE & A-Level English Revision for Students | Wit and Word',
+    description: 'Free rhetorical devices revision for GCSE and A-Level English students. Learn persuasive techniques tested by AQA, Edexcel, and OCR with interactive quizzes and flashcards.',
+    path: '/students',
+    h1: 'English Revision for GCSE & A-Level Students',
+    content: 'Master the rhetorical devices you need for your English exams. Interactive learning with examples from Macbeth, An Inspector Calls, and other set texts.'
+  },
+  '/educators': {
+    title: 'Rhetorical Devices Teaching Resources | Wit and Word',
+    description: 'Teaching resources for rhetoric and persuasive language. Help your GCSE and A-Level students master figures of speech with our interactive learning platform.',
+    path: '/educators',
+    h1: 'Resources for English Teachers & Educators',
+    content: 'Support your students\' learning of rhetorical devices with our comprehensive platform featuring 210 figures of speech, quizzes, and flashcards.'
+  },
+  '/blog': {
+    title: 'English Revision Blog - GCSE & A-Level Tips | Wit and Word',
+    description: 'Tips, insights, and revision guides for GCSE and A-Level English. Learn about rhetorical devices, exam techniques, and how to analyse language effectively.',
+    path: '/blog',
+    h1: 'The Eloquence Blog',
+    content: 'Revision tips, exam techniques, and insights for mastering rhetoric and excelling in English.'
+  },
+  '/glossary': {
+    title: 'Glossary of Greek & Latin Roots in Rhetoric | Wit and Word',
+    description: 'Learn the Greek and Latin roots used in rhetorical figure names. Understanding prefixes and suffixes helps you decode and remember 210 figures of speech.',
+    path: '/glossary',
+    h1: 'Glossary of Greek & Latin Roots',
+    content: 'Decode rhetorical terminology by learning common prefixes like ana-, epi-, meta- and suffixes like -logia, -phora, -strophe.'
+  },
+  '/learning': {
+    title: 'The Science of Learning Rhetoric | Wit and Word',
+    description: 'Discover how spaced repetition and gamification help you master rhetorical figures. Evidence-based learning techniques for memorising literary devices.',
+    path: '/learning',
+    h1: 'The Science of Learning Rhetoric',
+    content: 'How gamification and spaced repetition transform the way you master rhetorical figures from Tudor England and the Renaissance.'
+  },
+  '/why-rhetoric': {
+    title: 'Why Learn Rhetorical Devices? | Wit and Word',
+    description: 'Discover why learning rhetorical devices improves your writing, analysis skills, and exam performance. The timeless art of persuasion explained.',
+    path: '/why-rhetoric',
+    h1: 'Why Learn Rhetorical Devices?',
+    content: 'Understanding rhetoric improves your writing, sharpens your analysis, and helps you excel in English exams.'
+  },
+  '/who-benefits': {
+    title: 'Who Benefits from Learning Rhetoric? | Wit and Word',
+    description: 'Students, writers, teachers, and professionals all benefit from mastering rhetorical devices. Learn how eloquence enriches communication.',
+    path: '/who-benefits',
+    h1: 'Who Benefits from Rhetorical Mastery?',
+    content: 'The art of eloquent expression enriches communication for students, educators, writers, and professionals.'
+  },
+  '/about-research': {
+    title: 'Our Research Methodology | Wit and Word',
+    description: 'Learn about the scholarly sources behind Wit and Word, including Henry Peacham\'s Garden of Eloquence (1577) and modern rhetorical scholarship.',
+    path: '/about-research',
+    h1: 'About Our Research',
+    content: 'Our content is based on Henry Peacham\'s Garden of Eloquence (1577) and verified against modern rhetorical scholarship.'
+  }
+};
+
+function generatePageHtml(seo: PageSEO): string {
+  const baseUrl = 'https://www.witandword.co.uk';
+  const pageUrl = `${baseUrl}${seo.path}`;
+  const imageUrl = `${baseUrl}/opengraph.jpg`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(seo.title)}</title>
+  <meta name="description" content="${escapeHtml(seo.description)}" />
+  <meta property="og:title" content="${escapeHtml(seo.title)}" />
+  <meta property="og:description" content="${escapeHtml(seo.description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:image" content="${imageUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Wit and Word - The Garden of Eloquence" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(seo.title)}" />
+  <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
+  <meta name="twitter:image" content="${imageUrl}" />
+  <link rel="canonical" href="${pageUrl}" />
+</head>
+<body>
+  <h1>${escapeHtml(seo.h1)}</h1>
+  <p>${escapeHtml(seo.content)}</p>
+  <p><a href="${pageUrl}">View on Wit and Word</a></p>
+</body>
+</html>`;
+}
+
 function generateSocialBotHtml(figure: typeof figures[0]): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
-  const title = `${figure.name} - The Garden of Eloquence`;
-  const description = `"${figure.example}" — ${figure.exampleSource}. ${figure.definition}`;
+  const title = `${figure.name} - Rhetorical Figure | Wit and Word`;
+  const description = `${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''} Example: "${figure.example}" — ${figure.exampleSource}`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
 
   return `<!DOCTYPE html>
@@ -118,6 +233,27 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+
+  // SEO handler for key public pages - serves unique meta tags to Googlebot
+  const seoPages = ['/', '/figures', '/students', '/educators', '/blog', '/glossary', '/learning', '/why-rhetoric', '/who-benefits', '/about-research'];
+  
+  seoPages.forEach(pagePath => {
+    app.get(pagePath, (req: Request, res: Response, next: NextFunction) => {
+      const userAgent = req.get('User-Agent');
+      
+      if (!isSocialBot(userAgent)) {
+        return next();
+      }
+
+      const seo = pageSEOData[pagePath];
+      if (!seo) {
+        return next();
+      }
+
+      const html = generatePageHtml(seo);
+      res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
+    });
+  });
 
   // Social media bot handler for figure pages - serves dynamic OG tags
   app.get('/figure/:id', (req: Request, res: Response, next: NextFunction) => {
