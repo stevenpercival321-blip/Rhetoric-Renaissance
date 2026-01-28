@@ -88,74 +88,74 @@ interface PageSEO {
 
 const pageSEOData: Record<string, PageSEO> = {
   '/': {
-    title: 'Wit and Word - GCSE & A-Level English Rhetoric Revision',
-    description: 'Master 210 rhetorical devices for GCSE and A-Level English. Covers AQA, Edexcel, OCR specifications. Interactive quizzes with examples from Shakespeare, Macbeth, and set texts.',
+    title: 'Rhetorical Devices & Persuasive Techniques - GCSE & A-Level English Revision',
+    description: 'Free revision guide to 210 rhetorical devices and persuasive techniques for GCSE English Language and A-Level. AQA, Edexcel, OCR exam boards. Examples from Macbeth, An Inspector Calls, and Paper 2 texts.',
     path: '/',
-    h1: 'Master Rhetorical Devices for GCSE & A-Level English',
-    content: 'Learn 210 figures of speech from Henry Peacham\'s Garden of Eloquence (1577). Interactive flashcards, quizzes, and examples from Shakespeare and set texts.'
+    h1: 'Rhetorical Devices & Persuasive Techniques for GCSE and A-Level English',
+    content: 'The complete guide to language techniques for your English exams. Learn metaphors, similes, alliteration, hyperbole, and 200+ more persuasive devices with definitions and examples from Shakespeare and set texts.'
   },
   '/figures': {
-    title: 'Complete Guide to 210 Rhetorical Figures | Wit and Word',
-    description: 'Explore 210 rhetorical devices from Henry Peacham\'s Garden of Eloquence (1577). Definitions, examples from Shakespeare, and etymology for GCSE and A-Level English revision.',
+    title: 'List of 210 Rhetorical Devices with Examples - GCSE English Revision',
+    description: 'Complete list of rhetorical devices and language techniques for GCSE and A-Level English. Definitions, examples, and how to identify them in unseen texts. AQA Paper 2, Edexcel Language Analysis.',
     path: '/figures',
-    h1: 'Complete Guide to Rhetorical Figures',
-    content: 'Browse all 210 figures of speech organised by category: Grammar, Rhetoric, Logos, Pathos, and Ethos. Each figure includes definitions, pronunciation, etymology, and examples from Shakespeare and classical literature.'
+    h1: 'Complete List of Rhetorical Devices and Language Techniques',
+    content: 'Browse 210 persuasive techniques used in GCSE English Language Paper 1 and Paper 2. Each device includes a clear definition, example from literature, and tips for identifying it in exam texts.'
   },
   '/students': {
-    title: 'GCSE & A-Level English Revision for Students | Wit and Word',
-    description: 'Free rhetorical devices revision for GCSE and A-Level English students. Learn persuasive techniques tested by AQA, Edexcel, and OCR with interactive quizzes and flashcards.',
+    title: 'GCSE English Language Revision - Rhetorical Devices & Language Techniques',
+    description: 'GCSE and A-Level English revision made easy. Master persuasive techniques, language devices, and rhetorical figures tested by AQA, Edexcel, and OCR. Free quizzes and flashcards.',
     path: '/students',
-    h1: 'English Revision for GCSE & A-Level Students',
-    content: 'Master the rhetorical devices you need for your English exams. Interactive learning with examples from Macbeth, An Inspector Calls, and other set texts.'
+    h1: 'GCSE & A-Level English Language Revision',
+    content: 'Everything you need to identify and analyse language techniques in your English exams. Interactive quizzes test your knowledge of metaphors, similes, alliteration, rhetorical questions, and more.'
   },
   '/educators': {
-    title: 'Rhetorical Devices Teaching Resources | Wit and Word',
-    description: 'Teaching resources for rhetoric and persuasive language. Help your GCSE and A-Level students master figures of speech with our interactive learning platform.',
+    title: 'Rhetorical Devices Teaching Resources - GCSE English | Wit and Word',
+    description: 'Free teaching resources for GCSE and A-Level English Language. Help students master persuasive techniques and rhetorical devices with interactive quizzes and comprehensive definitions.',
     path: '/educators',
-    h1: 'Resources for English Teachers & Educators',
-    content: 'Support your students\' learning of rhetorical devices with our comprehensive platform featuring 210 figures of speech, quizzes, and flashcards.'
+    h1: 'Teaching Resources for GCSE & A-Level English',
+    content: 'Support your students with 210 rhetorical devices, interactive quizzes, and spaced repetition flashcards. Covers all language techniques tested by AQA, Edexcel, and OCR exam boards.'
   },
   '/blog': {
-    title: 'English Revision Blog - GCSE & A-Level Tips | Wit and Word',
-    description: 'Tips, insights, and revision guides for GCSE and A-Level English. Learn about rhetorical devices, exam techniques, and how to analyse language effectively.',
+    title: 'GCSE English Revision Tips - Language Techniques Blog | Wit and Word',
+    description: 'Revision tips and exam techniques for GCSE and A-Level English. How to identify rhetorical devices, analyse language, and write about persuasive techniques in your essays.',
     path: '/blog',
-    h1: 'The Eloquence Blog',
-    content: 'Revision tips, exam techniques, and insights for mastering rhetoric and excelling in English.'
+    h1: 'GCSE & A-Level English Revision Blog',
+    content: 'Expert revision tips for English Language exams. Learn how to spot persuasive techniques in unseen texts, write effective analysis paragraphs, and boost your marks.'
   },
   '/glossary': {
-    title: 'Glossary of Greek & Latin Roots in Rhetoric | Wit and Word',
-    description: 'Learn the Greek and Latin roots used in rhetorical figure names. Understanding prefixes and suffixes helps you decode and remember 210 figures of speech.',
+    title: 'Language Techniques Glossary - Greek & Latin Roots | Wit and Word',
+    description: 'Learn the meaning behind rhetorical device names. Understanding Greek and Latin roots like meta-, hyper-, and -phora helps you remember and identify language techniques in exams.',
     path: '/glossary',
-    h1: 'Glossary of Greek & Latin Roots',
-    content: 'Decode rhetorical terminology by learning common prefixes like ana-, epi-, meta- and suffixes like -logia, -phora, -strophe.'
+    h1: 'Language Techniques Glossary - Greek & Latin Roots',
+    content: 'Decode the names of rhetorical devices by learning common prefixes and suffixes. Knowing that "hyper" means "over" helps you remember hyperbole means exaggeration.'
   },
   '/learning': {
-    title: 'The Science of Learning Rhetoric | Wit and Word',
-    description: 'Discover how spaced repetition and gamification help you master rhetorical figures. Evidence-based learning techniques for memorising literary devices.',
+    title: 'How to Revise Rhetorical Devices - Study Techniques | Wit and Word',
+    description: 'Evidence-based revision techniques for learning rhetorical devices. How spaced repetition and active recall help you remember language techniques for your GCSE and A-Level English exams.',
     path: '/learning',
-    h1: 'The Science of Learning Rhetoric',
-    content: 'How gamification and spaced repetition transform the way you master rhetorical figures from Tudor England and the Renaissance.'
+    h1: 'How to Revise Rhetorical Devices Effectively',
+    content: 'Research-backed study methods help you memorise language techniques faster and remember them longer. Our flashcards use spaced repetition to boost your retention.'
   },
   '/why-rhetoric': {
-    title: 'Why Learn Rhetorical Devices? | Wit and Word',
-    description: 'Discover why learning rhetorical devices improves your writing, analysis skills, and exam performance. The timeless art of persuasion explained.',
+    title: 'Why Learn Rhetorical Devices for GCSE English? | Wit and Word',
+    description: 'Why rhetorical devices matter for your GCSE and A-Level English exams. Understanding persuasive techniques improves your language analysis and helps you write more persuasively.',
     path: '/why-rhetoric',
-    h1: 'Why Learn Rhetorical Devices?',
-    content: 'Understanding rhetoric improves your writing, sharpens your analysis, and helps you excel in English exams.'
+    h1: 'Why Learn Rhetorical Devices for Your English Exams?',
+    content: 'Knowing rhetorical devices helps you analyse texts more effectively and write more persuasively. These skills are essential for GCSE English Language Paper 1 and Paper 2.'
   },
   '/who-benefits': {
-    title: 'Who Benefits from Learning Rhetoric? | Wit and Word',
-    description: 'Students, writers, teachers, and professionals all benefit from mastering rhetorical devices. Learn how eloquence enriches communication.',
+    title: 'Who Should Learn Rhetorical Devices? GCSE & A-Level Students | Wit and Word',
+    description: 'Rhetorical devices are essential for GCSE English Language, A-Level English, and anyone who wants to write more persuasively. Learn who benefits most from studying rhetoric.',
     path: '/who-benefits',
-    h1: 'Who Benefits from Rhetorical Mastery?',
-    content: 'The art of eloquent expression enriches communication for students, educators, writers, and professionals.'
+    h1: 'Who Benefits from Learning Rhetorical Devices?',
+    content: 'GCSE and A-Level English students, essay writers, public speakers, and anyone who wants to communicate more effectively. Rhetoric is a skill that lasts a lifetime.'
   },
   '/about-research': {
-    title: 'Our Research Methodology | Wit and Word',
-    description: 'Learn about the scholarly sources behind Wit and Word, including Henry Peacham\'s Garden of Eloquence (1577) and modern rhetorical scholarship.',
+    title: 'Our Sources - Henry Peacham\'s Garden of Eloquence | Wit and Word',
+    description: 'Our rhetorical devices come from Henry Peacham\'s Garden of Eloquence (1577), a trusted scholarly source used in universities. Verified against modern rhetorical scholarship.',
     path: '/about-research',
-    h1: 'About Our Research',
-    content: 'Our content is based on Henry Peacham\'s Garden of Eloquence (1577) and verified against modern rhetorical scholarship.'
+    h1: 'About Our Research and Sources',
+    content: 'All 210 rhetorical devices are sourced from Henry Peacham\'s Garden of Eloquence (1577) and verified against modern academic sources. Accurate, scholarly content for serious students.'
   }
 };
 
@@ -182,7 +182,7 @@ function generateStructuredData(seo: PageSEO): string {
   const baseUrl = 'https://www.witandword.co.uk';
   
   if (seo.path === '/figures') {
-    const itemListElements = figures.slice(0, 50).map((f, i) => ({
+    const itemListElements = figures.map((f, i) => ({
       "@type": "ListItem",
       "position": i + 1,
       "name": f.name,
@@ -192,8 +192,8 @@ function generateStructuredData(seo: PageSEO): string {
     return JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Rhetorical Figures from The Garden of Eloquence",
-      "description": "210 figures of speech catalogued by Henry Peacham in 1577",
+      "name": "Complete List of Rhetorical Devices for GCSE and A-Level English",
+      "description": "210 language techniques and persuasive devices with definitions and examples. Essential revision for AQA, Edexcel, and OCR English exams.",
       "numberOfItems": figures.length,
       "itemListElement": itemListElements
     });
@@ -202,16 +202,57 @@ function generateStructuredData(seo: PageSEO): string {
   if (seo.path === '/') {
     return JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Wit and Word",
-      "alternateName": "The Garden of Eloquence",
-      "url": baseUrl,
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Wit and Word",
+          "alternateName": "GCSE English Rhetorical Devices Revision",
+          "url": baseUrl,
+          "description": seo.description,
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": `${baseUrl}/figures?search={search_term_string}`,
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Course",
+          "name": "Rhetorical Devices for GCSE & A-Level English",
+          "description": "Master 210 persuasive techniques and language devices tested in GCSE and A-Level English Language exams",
+          "provider": {
+            "@type": "Organization",
+            "name": "Wit and Word"
+          },
+          "educationalLevel": "GCSE, A-Level",
+          "about": ["Rhetorical Devices", "Persuasive Techniques", "Language Analysis", "English Language"],
+          "teaches": ["Metaphor", "Simile", "Alliteration", "Hyperbole", "Rhetorical Question", "Anaphora", "Antithesis"],
+          "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "online",
+            "courseWorkload": "Self-paced"
+          }
+        }
+      ]
+    });
+  }
+  
+  if (seo.path === '/students') {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "GCSE & A-Level English Language Revision",
       "description": seo.description,
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": `${baseUrl}/figures?search={search_term_string}`,
-        "query-input": "required name=search_term_string"
-      }
+      "url": `${baseUrl}/students`,
+      "educationalLevel": ["GCSE", "A-Level"],
+      "learningResourceType": "Revision Guide",
+      "about": ["Rhetorical Devices", "Persuasive Techniques", "Language Analysis"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "GCSE and A-Level English students"
+      },
+      "assesses": ["Language Analysis", "Identifying Persuasive Techniques", "Writing Skills"],
+      "competencyRequired": "Basic English reading comprehension"
     });
   }
   
@@ -219,12 +260,29 @@ function generateStructuredData(seo: PageSEO): string {
     return JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "The Eloquence Blog",
+      "name": "GCSE English Revision Tips and Exam Techniques",
       "description": seo.description,
       "url": `${baseUrl}/blog`,
+      "about": ["GCSE English", "A-Level English", "Rhetorical Devices", "Exam Revision"],
       "publisher": {
         "@type": "Organization",
         "name": "Wit and Word"
+      }
+    });
+  }
+  
+  if (seo.path === '/educators') {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Rhetorical Devices Teaching Resources",
+      "description": seo.description,
+      "url": `${baseUrl}/educators`,
+      "educationalLevel": ["GCSE", "A-Level"],
+      "learningResourceType": "Teaching Resource",
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "teacher"
       }
     });
   }
@@ -234,7 +292,8 @@ function generateStructuredData(seo: PageSEO): string {
     "@type": "WebPage",
     "name": seo.title,
     "description": seo.description,
-    "url": `${baseUrl}${seo.path}`
+    "url": `${baseUrl}${seo.path}`,
+    "about": "GCSE and A-Level English revision"
   });
 }
 
@@ -250,45 +309,88 @@ function generatePageHtml(seo: PageSEO): string {
     additionalContent = generateFiguresListHtml();
   } else if (seo.path === '/') {
     additionalContent = `
-    <nav>
-      <h2>Explore Rhetorical Devices</h2>
-      <ul>
-        <li><a href="${baseUrl}/figures">Browse All 210 Figures</a></li>
-        <li><a href="${baseUrl}/students">For GCSE & A-Level Students</a></li>
-        <li><a href="${baseUrl}/educators">For Teachers & Educators</a></li>
-        <li><a href="${baseUrl}/blog">Revision Tips & Insights</a></li>
-        <li><a href="${baseUrl}/glossary">Greek & Latin Roots Glossary</a></li>
-      </ul>
-    </nav>
     <section>
-      <h2>Popular Rhetorical Devices</h2>
-      <ul>
-        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Comparing unlike things directly</li>
-        <li><a href="${baseUrl}/figure/simile">Simile</a> - Comparison using like or as</li>
-        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Repeated consonant sounds</li>
-        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Deliberate exaggeration</li>
-        <li><a href="${baseUrl}/figure/anaphora">Anaphora</a> - Repeated words at sentence starts</li>
-        <li><a href="${baseUrl}/figure/antithesis">Antithesis</a> - Contrasting ideas in parallel</li>
-        <li><a href="${baseUrl}/figure/irony">Irony</a> - Meaning opposite of words</li>
-        <li><a href="${baseUrl}/figure/personification">Personification</a> - Giving human traits to objects</li>
-      </ul>
-    </section>`;
-  } else if (seo.path === '/students') {
-    additionalContent = `
+      <h2>What Are Rhetorical Devices?</h2>
+      <p>Rhetorical devices (also called persuasive techniques or language techniques) are tools writers use to persuade, engage, and move their readers. In your GCSE and A-Level English exams, you need to identify these devices in unseen texts and explain their effects.</p>
+    </section>
     <section>
-      <h2>GCSE English Revision</h2>
-      <p>Master the persuasive techniques tested by AQA, Edexcel, and OCR exam boards. Our interactive quizzes and flashcards help you identify and analyse rhetorical devices in unseen texts.</p>
+      <h2>Essential Language Techniques for GCSE English</h2>
+      <p>These are the most common persuasive devices you'll encounter in AQA, Edexcel, and OCR English Language papers:</p>
       <ul>
-        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Essential for Paper 1 and Paper 2</li>
-        <li><a href="${baseUrl}/figure/simile">Simile</a> - Common in fiction and non-fiction</li>
-        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Sound device for emphasis</li>
-        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Exaggeration for effect</li>
-        <li><a href="${baseUrl}/figure/rhetorical-question">Rhetorical Question</a> - Engaging the reader</li>
+        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Comparing two unlike things directly (e.g., "Life is a journey")</li>
+        <li><a href="${baseUrl}/figure/simile">Simile</a> - Comparison using "like" or "as" (e.g., "She ran like the wind")</li>
+        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Repeated consonant sounds at the start of words (e.g., "Peter Piper picked")</li>
+        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Deliberate exaggeration for effect (e.g., "I've told you a million times")</li>
+        <li><a href="${baseUrl}/figure/anaphora">Anaphora</a> - Repeating words at the start of sentences for emphasis</li>
+        <li><a href="${baseUrl}/figure/antithesis">Antithesis</a> - Contrasting ideas in parallel structure (e.g., "It was the best of times, it was the worst of times")</li>
+        <li><a href="${baseUrl}/figure/rhetorical-question">Rhetorical Question</a> - Questions asked for effect, not expecting an answer</li>
+        <li><a href="${baseUrl}/figure/emotive-language">Emotive Language</a> - Words chosen to provoke an emotional response</li>
+        <li><a href="${baseUrl}/figure/triplet">Rule of Three (Tricolon)</a> - Grouping ideas in threes for impact</li>
+        <li><a href="${baseUrl}/figure/personification">Personification</a> - Giving human qualities to non-human things</li>
       </ul>
     </section>
     <section>
+      <h2>GCSE English Language Paper 2</h2>
+      <p>Paper 2 (Writers' Viewpoints and Perspectives) tests your ability to identify persuasive techniques in non-fiction texts. You'll need to analyse how writers use language to influence readers.</p>
+      <p><a href="${baseUrl}/figures">Browse all 210 language techniques</a> | <a href="${baseUrl}/students">GCSE revision guide</a></p>
+    </section>
+    <section>
+      <h2>Set Text Examples</h2>
+      <p>See how Shakespeare and other set text authors use rhetorical devices:</p>
+      <ul>
+        <li><strong>Macbeth:</strong> "Is this a dagger which I see before me?" - <a href="${baseUrl}/figure/rhetorical-question">Rhetorical Question</a></li>
+        <li><strong>Romeo and Juliet:</strong> "Parting is such sweet sorrow" - <a href="${baseUrl}/figure/oxymoron">Oxymoron</a></li>
+        <li><strong>An Inspector Calls:</strong> "We are members of one body" - <a href="${baseUrl}/figure/metaphor">Metaphor</a></li>
+        <li><strong>A Christmas Carol:</strong> "A squeezing, wrenching, grasping, scraping, clutching, covetous old sinner" - <a href="${baseUrl}/figure/accumulation">Accumulation</a></li>
+      </ul>
+    </section>
+    <nav>
+      <h2>Start Your Revision</h2>
+      <ul>
+        <li><a href="${baseUrl}/figures">Complete List of 210 Rhetorical Devices</a></li>
+        <li><a href="${baseUrl}/students">GCSE & A-Level Revision Guide</a></li>
+        <li><a href="${baseUrl}/blog">Exam Tips & Revision Strategies</a></li>
+        <li><a href="${baseUrl}/glossary">Greek & Latin Roots Glossary</a></li>
+      </ul>
+    </nav>`;
+  } else if (seo.path === '/students') {
+    additionalContent = `
+    <section>
+      <h2>AQA GCSE English Language</h2>
+      <p>AQA English Language (8700) tests your ability to analyse language in both fiction and non-fiction texts. Paper 1 focuses on explorations in creative reading, while Paper 2 covers writers' viewpoints and perspectives.</p>
+      <h3>Key Language Techniques for AQA</h3>
+      <ul>
+        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> - Creates vivid imagery by comparing unlike things</li>
+        <li><a href="${baseUrl}/figure/simile">Simile</a> - Makes comparisons explicit with "like" or "as"</li>
+        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> - Creates rhythm and emphasis through repeated sounds</li>
+        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> - Exaggerates for dramatic or humorous effect</li>
+        <li><a href="${baseUrl}/figure/rhetorical-question">Rhetorical Question</a> - Engages the reader directly</li>
+        <li><a href="${baseUrl}/figure/emotive-language">Emotive Language</a> - Appeals to readers' emotions</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Edexcel GCSE English Language</h2>
+      <p>Edexcel English Language focuses on reading and writing skills across fiction, non-fiction, and transactional texts. Understanding persuasive techniques is essential for both papers.</p>
+    </section>
+    <section>
+      <h2>OCR GCSE English Language</h2>
+      <p>OCR English Language emphasises close reading and analysis of language. You'll need to identify how writers craft their texts using rhetorical devices.</p>
+    </section>
+    <section>
       <h2>A-Level English Language</h2>
-      <p>Deepen your understanding with 210 figures of speech from classical rhetoric. Perfect for Language Investigation and directed writing tasks.</p>
+      <p>A-Level English Language goes deeper into linguistic analysis. Understanding the full range of rhetorical devices helps you write sophisticated essays for coursework and exams.</p>
+      <ul>
+        <li><a href="${baseUrl}/figure/chiasmus">Chiasmus</a> - Reversed parallel structure (ABBA pattern)</li>
+        <li><a href="${baseUrl}/figure/anadiplosis">Anadiplosis</a> - Repeating the end word at the start of the next clause</li>
+        <li><a href="${baseUrl}/figure/litotes">Litotes</a> - Understatement through double negatives</li>
+        <li><a href="${baseUrl}/figure/synecdoche">Synecdoche</a> - Using a part to represent the whole</li>
+        <li><a href="${baseUrl}/figure/metonymy">Metonymy</a> - Substituting a related term for the original</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How to Analyse Language in Your Exam</h2>
+      <p>Use the WHAT-HOW-WHY structure: identify WHAT technique is used, explain HOW it works, and analyse WHY the writer chose it.</p>
+      <p><a href="${baseUrl}/blog">Read our exam technique guides</a></p>
     </section>`;
   } else if (seo.path === '/blog') {
     additionalContent = `
@@ -350,8 +452,10 @@ function generatePageHtml(seo: PageSEO): string {
 function generateSocialBotHtml(figure: typeof figures[0]): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
-  const title = `${figure.name} - Rhetorical Figure | Wit and Word`;
-  const description = `${figure.definition.slice(0, 150)}${figure.definition.length > 150 ? '...' : ''} Example: "${figure.example}" — ${figure.exampleSource}`;
+  const alsoKnownAs = figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : '';
+  const title = `${figure.name}${alsoKnownAs} - Definition & Examples | GCSE English`;
+  const shortDef = figure.definition.slice(0, 120);
+  const description = `What is ${figure.name.toLowerCase()}? ${shortDef}${figure.definition.length > 120 ? '...' : ''} Example: "${figure.example.slice(0, 50)}..." Learn this language technique for GCSE English.`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
   
   const structuredData = JSON.stringify({
@@ -362,8 +466,8 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
     ...(figure.alsoKnownAs && { "alternateName": figure.alsoKnownAs }),
     "inDefinedTermSet": {
       "@type": "DefinedTermSet",
-      "name": "The Garden of Eloquence",
-      "description": "Henry Peacham's catalogue of rhetorical figures (1577)"
+      "name": "Rhetorical Devices for GCSE and A-Level English",
+      "description": "Language techniques and persuasive devices tested in English exams"
     },
     "termCode": figure.id,
     "url": pageUrl
@@ -371,11 +475,11 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   
   const relatedFigures = figures
     .filter(f => f.category === figure.category && f.id !== figure.id)
-    .slice(0, 5);
+    .slice(0, 8);
   
   const relatedLinks = relatedFigures.length > 0 
-    ? `<section><h2>Related ${figure.category} Figures</h2><ul>${relatedFigures.map(f => 
-        `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a></li>`
+    ? `<section><h2>Related Language Techniques</h2><p>More ${figure.category.toLowerCase()} devices for your English revision:</p><ul>${relatedFigures.map(f => 
+        `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a>${f.alsoKnownAs ? ` (${escapeHtml(f.alsoKnownAs)})` : ''}</li>`
       ).join('')}</ul></section>`
     : '';
 
@@ -393,7 +497,7 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   <meta property="og:image" content="${imageUrl}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:site_name" content="Wit and Word - The Garden of Eloquence" />
+  <meta property="og:site_name" content="Wit and Word - GCSE English Revision" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
@@ -403,30 +507,50 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 </head>
 <body>
   <header>
-    <a href="${baseUrl}">Wit and Word - The Garden of Eloquence</a>
+    <a href="${baseUrl}">Wit and Word - GCSE & A-Level English Revision</a>
   </header>
   <main>
     <article>
-      <h1>${escapeHtml(figure.name)}</h1>
-      <p><strong>Category:</strong> ${escapeHtml(figure.category)}</p>
-      ${figure.pronunciation ? `<p><strong>Pronunciation:</strong> ${escapeHtml(figure.pronunciation)}</p>` : ''}
-      ${figure.etymology ? `<p><strong>Etymology:</strong> ${escapeHtml(figure.etymology)}</p>` : ''}
-      <h2>Definition</h2>
+      <h1>${escapeHtml(figure.name)}${figure.alsoKnownAs ? ` (${escapeHtml(figure.alsoKnownAs)})` : ''}</h1>
+      <p><strong>Language Technique Category:</strong> ${escapeHtml(figure.category)}</p>
+      ${figure.pronunciation ? `<p><strong>How to Pronounce:</strong> ${escapeHtml(figure.pronunciation)}</p>` : ''}
+      
+      <h2>What is ${escapeHtml(figure.name)}?</h2>
       <p>${escapeHtml(figure.definition)}</p>
-      <h2>Example</h2>
+      
+      <h2>Example of ${escapeHtml(figure.name)}</h2>
       <blockquote>"${escapeHtml(figure.example)}" — ${escapeHtml(figure.exampleSource)}</blockquote>
-      ${figure.alsoKnownAs ? `<p><strong>Also Known As:</strong> ${escapeHtml(figure.alsoKnownAs)}</p>` : ''}
+      
+      ${figure.etymology ? `<h2>Etymology (Word Origin)</h2><p>${escapeHtml(figure.etymology)}</p>` : ''}
+      
+      <section>
+        <h2>How to Use This in Your GCSE English Exam</h2>
+        <p>When you identify ${escapeHtml(figure.name.toLowerCase())} in a text, explain:</p>
+        <ul>
+          <li><strong>What:</strong> Identify the specific words or phrase</li>
+          <li><strong>How:</strong> Explain how the technique works</li>
+          <li><strong>Why:</strong> Analyse why the writer chose this effect</li>
+        </ul>
+      </section>
     </article>
     ${relatedLinks}
+    <section>
+      <h2>More GCSE English Revision</h2>
+      <ul>
+        <li><a href="${baseUrl}/figures">Complete List of 210 Language Techniques</a></li>
+        <li><a href="${baseUrl}/students">GCSE & A-Level Revision Guide</a></li>
+        <li><a href="${baseUrl}/blog">Exam Tips and Revision Strategies</a></li>
+      </ul>
+    </section>
   </main>
   <footer>
     <nav>
-      <a href="${baseUrl}/figures">All Figures</a> |
-      <a href="${baseUrl}/students">For Students</a> |
-      <a href="${baseUrl}/educators">For Educators</a> |
-      <a href="${baseUrl}/blog">Blog</a>
+      <a href="${baseUrl}/figures">All Language Techniques</a> |
+      <a href="${baseUrl}/students">GCSE Revision</a> |
+      <a href="${baseUrl}/educators">For Teachers</a> |
+      <a href="${baseUrl}/blog">Revision Tips</a>
     </nav>
-    <p>Based on Henry Peacham's Garden of Eloquence (1577)</p>
+    <p>Rhetorical devices from Henry Peacham's Garden of Eloquence (1577) - Essential revision for GCSE and A-Level English</p>
   </footer>
 </body>
 </html>`;
