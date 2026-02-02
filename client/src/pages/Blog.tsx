@@ -18,6 +18,173 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    id: "4",
+    slug: "rhetorical-devices-in-speeches",
+    title: "Rhetorical Devices in Speeches: From Churchill to Greta Thunberg",
+    excerpt: "The greatest speeches in history share the same persuasive techniques. Learn to identify anaphora, tricolon, and rhetorical questions in famous speeches—then use them in your own Paper 2 writing.",
+    content: `
+## Why Speeches Are Perfect for Learning Rhetoric
+
+Speeches are rhetoric in its purest form. Unlike novels or poems, speeches are designed to persuade an audience in real time. Every word must work hard. That's why studying famous speeches is one of the best ways to learn rhetorical devices—and it's directly relevant to your GCSE English Paper 2, which often includes speech extracts.
+
+Let's analyse how speakers from different eras use the same core techniques to move their audiences.
+
+---
+
+## Winston Churchill: "We Shall Fight on the Beaches" (1940)
+
+Churchill's wartime speeches are a masterclass in rhetoric. Delivered to Parliament on 4th June 1940, this speech rallied Britain during its darkest hour.
+
+### Anaphora (Repetition at the Start)
+
+> "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender."
+
+**What it is:** [Anaphora](/figure/anaphora) is the repetition of words at the beginning of successive clauses.
+
+**Effect:** The repeated "we shall fight" creates a drumbeat of defiance. Each repetition builds intensity, making the message impossible to ignore. By the time Churchill reaches "we shall never surrender," the audience feels the inevitability of British resistance.
+
+**Exam tip:** When analysing anaphora, count the repetitions and explain how they build to a climax.
+
+### Tricolon (Rule of Three)
+
+> "...we shall defend our Island, whatever the cost may be."
+
+Churchill frequently groups ideas in threes. The structure "on the beaches... on the landing grounds... in the fields" follows this pattern.
+
+**What it is:** [Tricolon](/figure/triplet) is grouping three parallel elements together for rhythmic effect.
+
+**Effect:** Three items feel complete and memorable. Our brains find patterns of three satisfying—it's why fairy tales have three wishes and slogans use three words ("Just Do It").
+
+---
+
+## Martin Luther King Jr.: "I Have a Dream" (1963)
+
+King's speech at the March on Washington is perhaps the most studied speech in the English-speaking world. It demonstrates how rhetorical devices can inspire social change.
+
+### Anaphora (Again)
+
+> "I have a dream that one day this nation will rise up... I have a dream that one day on the red hills of Georgia... I have a dream that one day even the state of Mississippi... I have a dream that my four little children..."
+
+**Effect:** King repeats "I have a dream" eight times in the speech's climax. Each repetition paints a different vision of racial equality, building an overwhelming picture of hope. The repetition makes the dream feel not just possible but inevitable.
+
+**GCSE analysis:** "King's use of anaphora creates a visionary quality. Each 'I have a dream' introduces a specific, concrete image of equality, transforming an abstract concept into something the audience can visualise. The cumulative effect is emotionally overwhelming."
+
+### Allusion (Reference to Shared Knowledge)
+
+> "Five score years ago, a great American, in whose symbolic shadow we stand today, signed the Emancipation Proclamation."
+
+**What it is:** [Allusion](/figure/allusion) is a reference to something the audience already knows—here, Lincoln's Gettysburg Address ("Four score and seven years ago").
+
+**Effect:** By echoing Lincoln's famous opening, King connects his civil rights cause to the abolition of slavery. He positions himself in a lineage of American leaders fighting for freedom. The audience recognises the reference and feels the historical weight.
+
+---
+
+## Greta Thunberg: "How Dare You" (2019)
+
+Thunberg's speech to the UN Climate Action Summit shows that rhetorical devices aren't relics of the past—they're used by activists today.
+
+### Rhetorical Questions
+
+> "How dare you? You have stolen my dreams and my childhood with your empty words."
+
+**What it is:** [Rhetorical questions](/figure/rhetorical-question) are questions asked for effect, not expecting an answer.
+
+**Effect:** "How dare you?" isn't really a question—it's an accusation. The rhetorical question forces the audience to confront their actions without giving them room to defend themselves. It's more powerful than a statement like "You should be ashamed" because it makes listeners answer the question internally.
+
+### Emotive Language
+
+> "People are suffering. People are dying. Entire ecosystems are collapsing."
+
+**What it is:** [Emotive language](/figure/emotive-language) uses words deliberately chosen to provoke an emotional response.
+
+**Effect:** Thunberg's word choices—"suffering," "dying," "collapsing"—are visceral and urgent. She uses short, stark sentences (asyndeton—the deliberate omission of conjunctions) to create a sense of crisis. There's no room for the audience to feel comfortable.
+
+### Anaphora (Yes, Again)
+
+> "You say you hear us and that you understand the urgency. But no matter how sad and angry I am, I do not want to believe that. Because if you really understood the situation and still kept on failing to act, then you would be evil."
+
+The pattern of "you say... you understand... you..." drives home the accusation through repetition.
+
+**Key point:** Notice how all three speakers—Churchill, King, and Thunberg—use anaphora. It's one of the most effective rhetorical devices because repetition is fundamental to persuasion.
+
+---
+
+## Barack Obama: "Yes We Can" (2008)
+
+Obama's campaign speeches show how rhetorical devices work in modern political oratory.
+
+### Epistrophe (Repetition at the End)
+
+> "It was a creed written into the founding documents that declared the destiny of a nation: Yes, we can. It was whispered by slaves and abolitionists as they blazed a trail towards freedom through the darkest of nights: Yes, we can. It was sung by immigrants as they struck out from distant shores... Yes, we can."
+
+**What it is:** [Epistrophe](/figure/epistrophe) is the repetition of words at the *end* of successive clauses (the opposite of anaphora).
+
+**Effect:** Each historical moment builds to the same conclusion—"Yes, we can." The repeated ending creates a refrain the audience can join, turning a speech into a collective chant. It also suggests that Obama's campaign is the continuation of a long American story.
+
+### Antithesis (Contrasting Ideas)
+
+> "There is not a liberal America and a conservative America—there is the United States of America."
+
+**What it is:** [Antithesis](/figure/antithesis) places contrasting ideas in parallel structure.
+
+**Effect:** By first stating the division ("liberal America and conservative America") and then denying it ("there is the United States of America"), Obama emphasises unity. The parallel structure makes the contrast memorable.
+
+---
+
+## What These Speeches Have in Common
+
+Despite spanning nearly 80 years and addressing vastly different topics, these speeches share the same core techniques:
+
+| Device | Churchill | King | Thunberg | Obama |
+|--------|-----------|------|----------|-------|
+| Anaphora | ✓ | ✓ | ✓ | |
+| Tricolon | ✓ | ✓ | ✓ | ✓ |
+| Rhetorical Questions | | | ✓ | |
+| Emotive Language | ✓ | ✓ | ✓ | ✓ |
+| Epistrophe | | | | ✓ |
+| Antithesis | | ✓ | | ✓ |
+
+**The lesson:** Great speakers don't reinvent the wheel. They use the same proven devices that have worked for thousands of years. Learning these techniques helps you both analyse speeches in your exams and write more persuasively yourself.
+
+---
+
+## Using This in Your GCSE Exam
+
+### For Paper 2 Reading (Analysing Non-Fiction)
+
+If you get a speech extract, look for:
+1. **Repetition patterns** (anaphora, epistrophe, tricolon)
+2. **Questions** (rhetorical questions engage the audience)
+3. **Emotive word choices** (identify specific words and explain their effect)
+4. **Contrasts** (antithesis creates memorable phrases)
+
+**Model paragraph:**
+
+> "Thunberg's use of the rhetorical question 'How dare you?' immediately establishes an accusatory tone. Rather than stating that world leaders have failed, she forces them to confront their inaction through a question that implies they already know the answer. The question is not seeking information—it is expressing outrage. This is more effective than a direct accusation because it makes the audience complicit in answering."
+
+### For Paper 2 Writing (Persuasive Writing)
+
+Use at least 2-3 devices consciously:
+- Open with a rhetorical question: *"Do we really want to be the generation that looked away?"*
+- Use the rule of three: *"This affects our health, our economy, and our children's future."*
+- Build to a climax with anaphora: *"We must act now. We must act together. We must act decisively."*
+
+---
+
+*Want to learn more rhetorical devices? Explore all [210 figures from The Garden of Eloquence](/figures), or [sign up free](/login) to test yourself with quizzes and flashcards.*
+
+**Sources:**
+- Churchill, W. (1940). "We Shall Fight on the Beaches." Speech to the House of Commons.
+- King, M.L. Jr. (1963). "I Have a Dream." Speech at the March on Washington.
+- Thunberg, G. (2019). "How Dare You." Speech at the UN Climate Action Summit.
+- Obama, B. (2008). "Yes We Can." New Hampshire Primary Speech.
+    `,
+    author: "The Wit & Word Team",
+    date: "2026-02-02",
+    readTime: "7 min read",
+    category: "Speech Analysis"
+  },
+  {
     id: "3",
     slug: "5-rhetorical-devices-gcse-english",
     title: "5 Rhetorical Devices That Appear in Every GCSE English Paper",
