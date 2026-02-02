@@ -135,14 +135,12 @@ Obama's campaign speeches show how rhetorical devices work in modern political o
 
 Despite spanning nearly 80 years and addressing vastly different topics, these speeches share the same core techniques:
 
-| Device | Churchill | King | Thunberg | Obama |
-|--------|-----------|------|----------|-------|
-| Anaphora | ✓ | ✓ | ✓ | |
-| Tricolon | ✓ | ✓ | ✓ | ✓ |
-| Rhetorical Questions | | | ✓ | |
-| Emotive Language | ✓ | ✓ | ✓ | ✓ |
-| Epistrophe | | | | ✓ |
-| Antithesis | | ✓ | | ✓ |
+- **Anaphora** — Used by Churchill, King, and Thunberg
+- **Tricolon** — Used by all four speakers
+- **Rhetorical Questions** — Used by Thunberg
+- **Emotive Language** — Used by all four speakers
+- **Epistrophe** — Used by Obama
+- **Antithesis** — Used by King and Obama
 
 **The lesson:** Great speakers don't reinvent the wheel. They use the same proven devices that have worked for thousands of years. Learning these techniques helps you both analyse speeches in your exams and write more persuasively yourself.
 
