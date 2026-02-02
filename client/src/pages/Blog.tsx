@@ -47,13 +47,13 @@ Churchill's wartime speeches are a masterclass in rhetoric. Delivered to Parliam
 
 ### Tricolon (Rule of Three)
 
-> "...we shall defend our Island, whatever the cost may be."
+> "Never in the field of human conflict was so much owed by so many to so few."
 
-Churchill frequently groups ideas in threes. The structure "on the beaches... on the landing grounds... in the fields" follows this pattern.
+From Churchill's tribute to RAF pilots (20th August 1940), this line uses a perfect tricolon: "so much... so many... so few."
 
 **What it is:** [Tricolon](/figure/triplet) is grouping three parallel elements together for rhythmic effect.
 
-**Effect:** Three items feel complete and memorable. Our brains find patterns of three satisfying—it's why fairy tales have three wishes and slogans use three words ("Just Do It").
+**Effect:** The three "so" phrases create a memorable rhythm that lodges in the listener's mind. The contrast between "many" and "few" is emphasised by the tricolon structure, making the pilots' sacrifice feel both vast and personal.
 
 ---
 
