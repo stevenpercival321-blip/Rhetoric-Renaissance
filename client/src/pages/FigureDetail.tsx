@@ -35,6 +35,17 @@ function splitDefinition(definition: string): { modern: string; peacham: string 
   return { modern: definition, peacham: null };
 }
 
+const GENERIC_SOURCE_PATTERN = /generic|common|modern english|classic example|modern usage|traditional|everyday|tudor example|rhetorical example|political example|renaissance poetry|logic example|proverb|vow|illustration|constructed|typical/i;
+
+function getAuthorRef(source: string): string {
+  if (GENERIC_SOURCE_PATTERN.test(source)) return "the writer";
+  // Strip parenthetical labels like "(Classic Example)"
+  const cleaned = source.replace(/\s*\([^)]*\)\s*/g, '').trim();
+  // Take just the first segment before a comma (e.g. "Macbeth, Act 1" → "Macbeth")
+  const firstPart = cleaned.split(',')[0].trim();
+  return firstPart || "the writer";
+}
+
 export default function FigureDetail() {
   const { id } = useParams<{ id: string }>();
   const figure = figures.find(f => f.id === id);
@@ -329,7 +340,7 @@ export default function FigureDetail() {
               <div>
                 <span className="font-serif font-semibold text-stone-800">WHY — </span>
                 <span className="font-serif text-stone-700">
-                  Consider why {figure.exampleSource.split(',')[0].split('(')[0].trim()} chose {figure.name.toLowerCase()} here rather than stating the idea plainly. The technique {
+                  Consider why {getAuthorRef(figure.exampleSource)} chose {figure.name.toLowerCase()} here rather than stating the idea plainly. The technique {
                     figure.category === "Grammar" ? "shapes the reader's experience of pace and emphasis" :
                     figure.category === "Rhetoric" ? "makes the idea more memorable and persuasive than a plain statement would" :
                     figure.category === "Logos" ? "makes the argument feel logical and difficult to dismiss" :
