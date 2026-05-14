@@ -454,10 +454,86 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
   const alsoKnownAs = figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : '';
   const title = `${figure.name}${alsoKnownAs} - Definition & Examples | GCSE English`;
-  const shortDef = figure.definition.slice(0, 120);
-  const description = `What is ${figure.name.toLowerCase()}? ${shortDef}${figure.definition.length > 120 ? '...' : ''} Example: "${figure.example.slice(0, 50)}..." Learn this language technique for GCSE English.`;
+  const shortDef = figure.definition.slice(0, 130);
+  const description = `What is ${figure.name.toLowerCase()}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs.toLowerCase()})` : ''}? ${shortDef}${figure.definition.length > 130 ? '...' : ''} With examples from literature and GCSE exam tips.`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
-  
+
+  const examLevelLabel = figure.examLevel === 'GCSE Core' ? 'GCSE Core (essential for all students)'
+    : figure.examLevel === 'GCSE Higher' ? 'GCSE Higher Tier'
+    : figure.examLevel === 'A-Level' ? 'A-Level English Language & Literature'
+    : 'GCSE & A-Level English';
+
+  const difficultyLabel = figure.difficulty === 'Apprentice' ? 'foundational'
+    : figure.difficulty === 'Scholar' ? 'intermediate'
+    : 'advanced';
+
+  const categoryDescription: Record<string, string> = {
+    Grammar: 'a grammatical figure — it works by altering the expected form or structure of words and sentences to create a particular effect',
+    Rhetoric: 'a rhetorical scheme — it works through the arrangement and repetition of words to create rhythm, emphasis, or persuasive force',
+    Logos: 'a figure of logical appeal — it constructs or presents an argument in a way designed to appeal to reason and evidence',
+    Pathos: 'a figure of emotional appeal — it is designed to evoke a feeling in the audience, such as sympathy, fear, indignation, or joy',
+    Ethos: 'a figure of ethical appeal — it works to establish the speaker\'s credibility, authority, or moral character',
+  };
+
+  const categoryExamTip: Record<string, string> = {
+    Grammar: `When you spot ${escapeHtml(figure.name.toLowerCase())} in an unseen text, focus your analysis on why the writer chose to alter the normal grammatical pattern. This kind of structural deviation draws the reader's eye and creates emphasis — explain the specific effect it has on pace, tone, or meaning.`,
+    Rhetoric: `In GCSE Paper 2 (Writers' Viewpoints and Perspectives) and A-Level Language Analysis, identifying ${escapeHtml(figure.name.toLowerCase())} shows your ability to move beyond surface features. Discuss how the patterning of language shapes the reader's experience — what mood, argument, or feeling does it reinforce?`,
+    Logos: `Examiners reward students who can identify how a writer constructs an argument. When you find ${escapeHtml(figure.name.toLowerCase())} in a non-fiction text, explain how it strengthens or structures the writer's reasoning, and consider whether it makes the argument more or less convincing.`,
+    Pathos: `Emotional appeal is central to persuasive writing. When ${escapeHtml(figure.name.toLowerCase())} appears in a speech, article, or literary text, analyse the specific emotion the writer is targeting and how effectively the technique achieves it. Higher-mark answers connect the technique directly to the writer's purpose.`,
+    Ethos: `Writers use figures of ethical appeal to build trust or authority. When you identify ${escapeHtml(figure.name.toLowerCase())}, consider what impression the writer is trying to create of themselves and how this serves their overall purpose — whether to persuade, reassure, or position themselves as credible.`,
+  };
+
+  const firstSentence = escapeHtml(figure.definition.split('.')[0]);
+  const categoryIdentifyTip: Record<string, string> = {
+    Grammar: `Look for places where the sentence structure feels unusual — where a writer has broken a grammatical convention deliberately. ${escapeHtml(figure.name)} involves: ${firstSentence}.`,
+    Rhetoric: `Look for patterns in the language — repetition, mirroring, or parallel structure. ${escapeHtml(figure.name)} is characterised by: ${firstSentence}.`,
+    Logos: `Look for the logical structure of the argument — how claims are set up, supported, or deflected. ${escapeHtml(figure.name)} involves: ${firstSentence}.`,
+    Pathos: `Look for language that is charged with feeling — strong adjectives, vivid imagery, or direct address. ${escapeHtml(figure.name)} works by: ${firstSentence}.`,
+    Ethos: `Look for moments where the writer draws attention to their own authority, experience, or values. ${escapeHtml(figure.name)} involves: ${firstSentence}.`,
+  };
+
+  const whatHowWhy = {
+    what: `Point to the exact word, phrase, or passage where you see ${escapeHtml(figure.name.toLowerCase())} in use. Name the technique clearly — examiners reward precise use of terminology.`,
+    how: `Explain how ${escapeHtml(figure.name.toLowerCase())} works in this specific context. ${categoryDescription[figure.category] || `It functions as a ${escapeHtml(figure.category.toLowerCase())} device`}. Describe what the writer is doing with the language at this moment.`,
+    why: `Analyse the effect on the reader. What does the use of ${escapeHtml(figure.name.toLowerCase())} make the reader think, feel, or understand? Connect it to the writer's purpose — to argue, to persuade, to create atmosphere, or to characterise.`,
+  };
+
+  const additionalExamplesHtml = figure.additionalExamples && figure.additionalExamples.length > 0
+    ? `<h2>More Examples of ${escapeHtml(figure.name)} in Literature</h2>
+       <p>Here are further examples from literary texts, speeches, and set texts that GCSE and A-Level students commonly study:</p>
+       ${figure.additionalExamples.map(ex =>
+         `<blockquote>"${escapeHtml(ex.text)}" <cite>— ${escapeHtml(ex.source)}</cite></blockquote>`
+       ).join('\n       ')}`
+    : '';
+
+  const etymologyHtml = figure.etymology
+    ? `<h2>Word Origin of ${escapeHtml(figure.name)}</h2>
+       <p>${escapeHtml(figure.etymology)}. Understanding the etymology helps you remember the meaning: the root reveals the core action the figure performs on language.</p>`
+    : '';
+
+  const relatedFigures = figures
+    .filter(f => f.category === figure.category && f.id !== figure.id)
+    .slice(0, 8);
+
+  const relatedLinksHtml = relatedFigures.length > 0
+    ? `<section>
+        <h2>Related ${escapeHtml(figure.category)} Techniques</h2>
+        <p>These language techniques belong to the same category as ${escapeHtml(figure.name)} and are often tested alongside it in GCSE and A-Level exams:</p>
+        <ul>${relatedFigures.map(f =>
+          `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a>${f.alsoKnownAs ? ` (also known as ${escapeHtml(f.alsoKnownAs)})` : ''} — ${escapeHtml(f.definition.slice(0, 80))}${f.definition.length > 80 ? '...' : ''}</li>`
+        ).join('')}</ul>
+       </section>`
+    : '';
+
+  const primarySourcesHtml = figure.primarySources && figure.primarySources.length > 0
+    ? `<section>
+        <h2>Scholarly Sources</h2>
+        <ul>${figure.primarySources.map(s =>
+          `<li>${escapeHtml(s.author)}, <em>${escapeHtml(s.work)}</em> (${escapeHtml(String(s.year))})${s.note ? ` — ${escapeHtml(s.note)}` : ''}</li>`
+        ).join('')}</ul>
+       </section>`
+    : '';
+
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "DefinedTerm",
@@ -467,21 +543,19 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
     "inDefinedTermSet": {
       "@type": "DefinedTermSet",
       "name": "Rhetorical Devices for GCSE and A-Level English",
-      "description": "Language techniques and persuasive devices tested in English exams"
+      "url": `${baseUrl}/figures`,
+      "description": "210 language techniques and persuasive devices from Henry Peacham's Garden of Eloquence, essential for GCSE and A-Level English revision"
     },
     "termCode": figure.id,
-    "url": pageUrl
+    "url": pageUrl,
+    "educationalLevel": figure.examLevel || "Secondary",
+    "teaches": `How to identify and analyse ${figure.name} in literary and non-fiction texts`,
+    "hasPart": figure.additionalExamples?.slice(0, 3).map(ex => ({
+      "@type": "Quotation",
+      "text": ex.text,
+      "citation": ex.source
+    })) || []
   });
-  
-  const relatedFigures = figures
-    .filter(f => f.category === figure.category && f.id !== figure.id)
-    .slice(0, 8);
-  
-  const relatedLinks = relatedFigures.length > 0 
-    ? `<section><h2>Related Language Techniques</h2><p>More ${figure.category.toLowerCase()} devices for your English revision:</p><ul>${relatedFigures.map(f => 
-        `<li><a href="${baseUrl}/figure/${f.id}">${escapeHtml(f.name)}</a>${f.alsoKnownAs ? ` (${escapeHtml(f.alsoKnownAs)})` : ''}</li>`
-      ).join('')}</ul></section>`
-    : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -507,39 +581,67 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 </head>
 <body>
   <header>
-    <a href="${baseUrl}">Wit and Word - GCSE & A-Level English Revision</a>
+    <nav><a href="${baseUrl}">Wit and Word</a> › <a href="${baseUrl}/figures">All Figures</a> › ${escapeHtml(figure.name)}</nav>
   </header>
   <main>
     <article>
       <h1>${escapeHtml(figure.name)}${figure.alsoKnownAs ? ` (${escapeHtml(figure.alsoKnownAs)})` : ''}</h1>
-      <p><strong>Language Technique Category:</strong> ${escapeHtml(figure.category)}</p>
-      ${figure.pronunciation ? `<p><strong>How to Pronounce:</strong> ${escapeHtml(figure.pronunciation)}</p>` : ''}
-      
+      <p><strong>Category:</strong> ${escapeHtml(figure.category)} | <strong>Level:</strong> ${escapeHtml(examLevelLabel)} | <strong>Difficulty:</strong> ${escapeHtml(difficultyLabel)}</p>
+      ${figure.pronunciation ? `<p><strong>Pronunciation:</strong> ${escapeHtml(figure.pronunciation)}</p>` : ''}
+      ${figure.alsoKnownAs ? `<p><strong>Also known as:</strong> ${escapeHtml(figure.alsoKnownAs)}</p>` : ''}
+
       <h2>What is ${escapeHtml(figure.name)}?</h2>
       <p>${escapeHtml(figure.definition)}</p>
-      
+      <p>${escapeHtml(figure.name)} is ${escapeHtml(categoryDescription[figure.category] || `a figure of ${figure.category.toLowerCase()}`)}, making it a ${escapeHtml(difficultyLabel)}-level technique${figure.examLevel ? ` most relevant to students studying at ${escapeHtml(figure.examLevel)} level` : ''}. It was catalogued by Henry Peacham in <em>The Garden of Eloquence</em> (1577) as part of his comprehensive survey of rhetorical devices used by classical orators and Renaissance writers.</p>
+
+      ${etymologyHtml}
+
       <h2>Example of ${escapeHtml(figure.name)}</h2>
-      <blockquote>"${escapeHtml(figure.example)}" — ${escapeHtml(figure.exampleSource)}</blockquote>
-      
-      ${figure.etymology ? `<h2>Etymology (Word Origin)</h2><p>${escapeHtml(figure.etymology)}</p>` : ''}
-      
+      <blockquote>"${escapeHtml(figure.example)}" <cite>— ${escapeHtml(figure.exampleSource)}</cite></blockquote>
+
+      ${additionalExamplesHtml}
+
+      <h2>How to Identify ${escapeHtml(figure.name)} in a Text</h2>
+      <p>${categoryIdentifyTip[figure.category] || `Look carefully at the structure and word choice of the passage.`}</p>
+      <p>When scanning an unseen text in your exam, ask yourself: does the writer appear to be using a deliberate pattern, repetition, or structural choice here? If the effect matches the definition of ${escapeHtml(figure.name)} — ${firstSentence} — you have likely found it.</p>
+
       <section>
-        <h2>How to Use This in Your GCSE English Exam</h2>
-        <p>When you identify ${escapeHtml(figure.name.toLowerCase())} in a text, explain:</p>
+        <h2>How to Analyse ${escapeHtml(figure.name)} in Your Exam (WHAT, HOW, WHY)</h2>
+        <p>Examiners at GCSE and A-Level want you to go beyond simply naming a technique. Use the WHAT–HOW–WHY framework to structure a high-scoring analytical point:</p>
         <ul>
-          <li><strong>What:</strong> Identify the specific words or phrase</li>
-          <li><strong>How:</strong> Explain how the technique works</li>
-          <li><strong>Why:</strong> Analyse why the writer chose this effect</li>
+          <li><strong>WHAT:</strong> ${whatHowWhy.what}</li>
+          <li><strong>HOW:</strong> ${whatHowWhy.how}</li>
+          <li><strong>WHY:</strong> ${whatHowWhy.why}</li>
         </ul>
+        <p>${categoryExamTip[figure.category] || ''}</p>
+      </section>
+
+      <section>
+        <h2>Exam Advice for ${escapeHtml(examLevelLabel)}</h2>
+        ${figure.examLevel === 'GCSE Core' || figure.examLevel === 'GCSE Higher' ? `
+        <p>${escapeHtml(figure.name)} is a technique you may encounter in both AQA, Edexcel, and OCR English Language and English Literature papers. In Language papers, it is most likely to appear in the reading section (analysing a non-fiction or literary non-fiction extract) and the writing section (when crafting your own persuasive or descriptive piece). In Literature papers, look for it when analysing the language of poems, plays, or prose.</p>
+        <p>For AQA English Language Paper 2 Question 3 (language analysis) and Question 4 (comparison), identifying ${escapeHtml(figure.name.toLowerCase())} and explaining its effect on the reader is exactly the kind of evidence that moves answers into the higher mark bands.</p>
+        ` : figure.examLevel === 'A-Level' ? `
+        <p>${escapeHtml(figure.name)} is particularly valuable at A-Level, where examiners expect students to discuss a wide range of linguistic and rhetorical features with precision and depth. At this level, you should not only identify the technique but also consider its historical and cultural context, the writer's likely intent, and how a reader's interpretation might vary.</p>
+        <p>In A-Level Language Investigation and Comparative Study tasks, awareness of ${escapeHtml(figure.name.toLowerCase())} demonstrates the kind of sophisticated linguistic toolkit that distinguishes top-grade responses.</p>
+        ` : `
+        <p>${escapeHtml(figure.name)} may appear across GCSE and A-Level English papers. Whether you are analysing an unseen extract, writing a comparative essay, or crafting your own persuasive piece, knowing this technique gives you a precise term for a common but powerful effect.</p>
+        `}
       </section>
     </article>
-    ${relatedLinks}
+
+    ${relatedLinksHtml}
+
+    ${primarySourcesHtml}
+
     <section>
-      <h2>More GCSE English Revision</h2>
+      <h2>Practice ${escapeHtml(figure.name)} with Interactive Quizzes</h2>
+      <p>The best way to remember rhetorical devices is to practise identifying them. Wit and Word offers free interactive quizzes covering all 210 figures from Peacham's Garden of Eloquence, with examples drawn from Shakespeare, Dickens, and other set texts.</p>
       <ul>
-        <li><a href="${baseUrl}/figures">Complete List of 210 Language Techniques</a></li>
-        <li><a href="${baseUrl}/students">GCSE & A-Level Revision Guide</a></li>
-        <li><a href="${baseUrl}/blog">Exam Tips and Revision Strategies</a></li>
+        <li><a href="${baseUrl}/figures">Browse all 210 language techniques</a></li>
+        <li><a href="${baseUrl}/students">GCSE &amp; A-Level revision guide</a></li>
+        <li><a href="${baseUrl}/blog">Exam tips and revision strategies</a></li>
+        <li><a href="${baseUrl}/glossary">Rhetorical devices glossary</a></li>
       </ul>
     </section>
   </main>
@@ -548,9 +650,10 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
       <a href="${baseUrl}/figures">All Language Techniques</a> |
       <a href="${baseUrl}/students">GCSE Revision</a> |
       <a href="${baseUrl}/educators">For Teachers</a> |
-      <a href="${baseUrl}/blog">Revision Tips</a>
+      <a href="${baseUrl}/blog">Revision Tips</a> |
+      <a href="${baseUrl}/glossary">Glossary</a>
     </nav>
-    <p>Rhetorical devices from Henry Peacham's Garden of Eloquence (1577) - Essential revision for GCSE and A-Level English</p>
+    <p>Wit and Word — 210 rhetorical devices from Henry Peacham's Garden of Eloquence (1577). Essential revision for GCSE and A-Level English.</p>
   </footer>
 </body>
 </html>`;
