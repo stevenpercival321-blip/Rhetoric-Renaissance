@@ -57,8 +57,8 @@ export default function FigureDetail() {
 
   const seoTitle = figure 
     ? figure.alsoKnownAs 
-      ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique | Wit & Word`
-      : `${figure.name}: GCSE Examples & Exam Technique | Wit & Word`
+      ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique`
+      : `${figure.name}: GCSE Examples & Exam Technique`
     : "Figure Not Found";
   
   const seoDescription = figure 

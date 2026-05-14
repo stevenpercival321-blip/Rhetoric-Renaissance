@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
+# Private app pages — not useful in search results
+Disallow: /quiz
+Disallow: /home
+Disallow: /settings
+Disallow: /progress
+Disallow: /flashcards
+Disallow: /challenge
+Disallow: /friends
+Disallow: /login
+Disallow: /checkout-success
+Disallow: /checkout-cancel
+Disallow: /cancel-subscription
+Disallow: /peacham1
+Disallow: /api/
+
 Sitemap: https://www.witandword.co.uk/sitemap.xml

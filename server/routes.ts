@@ -426,6 +426,7 @@ function generatePageHtml(seo: PageSEO): string {
   <link rel="canonical" href="${pageUrl}" />
   <script type="application/ld+json">${structuredData}</script>
   <script type="application/ld+json">${faqData}</script>
+  <script type="application/ld+json">${breadcrumbData}</script>
 </head>
 <body>
   <header>
@@ -594,6 +595,16 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
     ]
   });
 
+  const breadcrumbData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${baseUrl}` },
+      { "@type": "ListItem", "position": 2, "name": "All Figures", "item": `${baseUrl}/figures` },
+      { "@type": "ListItem", "position": 3, "name": figure.name, "item": pageUrl }
+    ]
+  });
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -697,6 +708,50 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 }
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
+
+  // Dynamic sitemap — always reflects current figure data and lastmod dates
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const baseUrl = 'https://www.witandword.co.uk';
+    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
+    const corePages = [
+      { path: '/',               priority: '1.0', changefreq: 'weekly' },
+      { path: '/figures',        priority: '0.95', changefreq: 'weekly' },
+      { path: '/students',       priority: '0.90', changefreq: 'weekly' },
+      { path: '/educators',      priority: '0.85', changefreq: 'weekly' },
+      { path: '/glossary',       priority: '0.85', changefreq: 'weekly' },
+      { path: '/blog',           priority: '0.80', changefreq: 'weekly' },
+      { path: '/learning',       priority: '0.75', changefreq: 'monthly' },
+      { path: '/why-rhetoric',   priority: '0.70', changefreq: 'monthly' },
+      { path: '/who-benefits',   priority: '0.70', changefreq: 'monthly' },
+      { path: '/about-research', priority: '0.65', changefreq: 'monthly' },
+      { path: '/privacy',        priority: '0.20', changefreq: 'yearly' },
+      { path: '/terms',          priority: '0.20', changefreq: 'yearly' },
+    ];
+
+    const coreXml = corePages.map(p => `  <url>
+    <loc>${baseUrl}${p.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`).join('\n');
+
+    const figureXml = figures.map(f => `  <url>
+    <loc>${baseUrl}/figure/${f.id}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>`).join('\n');
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${coreXml}
+${figureXml}
+</urlset>`;
+
+    res.set('Content-Type', 'application/xml').send(xml);
+  });
+
   // Auth middleware
   await setupAuth(app);
 
