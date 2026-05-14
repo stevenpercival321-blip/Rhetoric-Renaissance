@@ -425,6 +425,7 @@ function generatePageHtml(seo: PageSEO): string {
   <meta name="twitter:image" content="${imageUrl}" />
   <link rel="canonical" href="${pageUrl}" />
   <script type="application/ld+json">${structuredData}</script>
+  <script type="application/ld+json">${faqData}</script>
 </head>
 <body>
   <header>
@@ -453,9 +454,10 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
   const alsoKnownAs = figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : '';
-  const title = `${figure.name}${alsoKnownAs} - Definition & Examples | GCSE English`;
-  const shortDef = figure.definition.slice(0, 130);
-  const description = `What is ${figure.name.toLowerCase()}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs.toLowerCase()})` : ''}? ${shortDef}${figure.definition.length > 130 ? '...' : ''} With examples from literature and GCSE exam tips.`;
+  const title = figure.alsoKnownAs
+    ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique | Wit & Word`
+    : `${figure.name}: GCSE Examples & Exam Technique | Wit & Word`;
+  const description = `${figure.name}${alsoKnownAs} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
 
   const examLevelLabel = figure.examLevel === 'GCSE Core' ? 'GCSE Core (essential for all students)'
@@ -555,6 +557,41 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
       "text": ex.text,
       "citation": ex.source
     })) || []
+  });
+
+  const identifyAnswer = (categoryIdentifyTip[figure.category] || `Look for the deliberate use of ${figure.name.toLowerCase()} — ${firstSentence.toLowerCase()}.`) +
+    ` When scanning an unseen text, ask yourself whether the writer appears to be using a deliberate structural or linguistic choice here that matches this pattern.`;
+
+  const examAnswer = `Use the WHAT–HOW–WHY framework. First, WHAT: name ${figure.name.toLowerCase()} and point to the exact word, phrase, or passage. Then, HOW: explain how it works — ${(categoryDescription[figure.category] || `it functions as a ${figure.category.toLowerCase()} device`).replace(/^a /, '')}. Finally, WHY: analyse the effect on the reader — what does this make them think, feel, or understand, and how does it serve the writer's purpose?`;
+
+  const faqData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `What is ${figure.name.toLowerCase()}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs.toLowerCase()})` : ''}?`,
+        "acceptedAnswer": { "@type": "Answer", "text": figure.definition }
+      },
+      {
+        "@type": "Question",
+        "name": `How do you identify ${figure.name.toLowerCase()} in a text?`,
+        "acceptedAnswer": { "@type": "Answer", "text": identifyAnswer }
+      },
+      {
+        "@type": "Question",
+        "name": `How do you write about ${figure.name.toLowerCase()} in a GCSE exam?`,
+        "acceptedAnswer": { "@type": "Answer", "text": examAnswer }
+      },
+      {
+        "@type": "Question",
+        "name": `Can you give an example of ${figure.name.toLowerCase()} in literature?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `"${figure.example}" — ${figure.exampleSource}${figure.additionalExamples && figure.additionalExamples.length > 0 ? `. Another example: "${figure.additionalExamples[0].text}" — ${figure.additionalExamples[0].source}` : ''}`
+        }
+      }
+    ]
   });
 
   return `<!DOCTYPE html>

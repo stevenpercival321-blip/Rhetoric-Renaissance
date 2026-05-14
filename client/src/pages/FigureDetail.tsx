@@ -57,14 +57,12 @@ export default function FigureDetail() {
 
   const seoTitle = figure 
     ? figure.alsoKnownAs 
-      ? `${figure.name} (${figure.alsoKnownAs}) - Rhetorical Figure`
-      : `${figure.name} - Rhetorical Figure`
+      ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique | Wit & Word`
+      : `${figure.name}: GCSE Examples & Exam Technique | Wit & Word`
     : "Figure Not Found";
   
   const seoDescription = figure 
-    ? figure.alsoKnownAs
-      ? `${figure.name} (${figure.alsoKnownAs}) is a rhetorical device: ${figure.definition.slice(0, 100)}${figure.definition.length > 100 ? '...' : ''}`
-      : `${figure.name} is a rhetorical device: ${figure.definition.slice(0, 120)}${figure.definition.length > 120 ? '...' : ''}`
+    ? `${figure.name}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : ''} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`
     : "The requested rhetorical figure was not found.";
 
   useSEO({
