@@ -1,6 +1,6 @@
 import { figures } from "@/lib/data";
 import { Link, useParams } from "wouter";
-import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Quote, Scroll, Library } from "lucide-react";
+import { BookOpen, Feather, Scale, Heart, Users, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Quote, Scroll, Library, GraduationCap, CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSEO } from "@/hooks/useSEO";
 import ReportFigure from "@/components/ReportFigure";
@@ -261,26 +261,89 @@ export default function FigureDetail() {
         )}
       </section>
 
-      <section className="readable-box space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-primary">How to Use {figure.name}</h2>
-        <div className="prose prose-stone max-w-none font-serif text-stone-800">
-          <p>
-            <strong>{figure.name}</strong> is classified as a figure of <strong>{figure.category}</strong>, 
-            meaning it primarily functions to {
-              figure.category === "Grammar" ? "modify the structure or form of words and sentences" :
-              figure.category === "Rhetoric" ? "enhance the style and arrangement of language for persuasive effect" :
-              figure.category === "Logos" ? "construct and present reasoned arguments" :
-              figure.category === "Pathos" ? "evoke emotional responses in the audience" :
-              "establish the speaker's credibility and character"
-            }.
+      <section className="readable-box space-y-6">
+        <div className="flex items-center gap-2">
+          <GraduationCap className="w-6 h-6 text-primary" />
+          <h2 className="text-2xl font-serif font-bold text-primary">Exam Guidance</h2>
+          {figure.examLevel && (
+            <span className={`ml-auto text-xs px-2.5 py-1 rounded font-serif ${
+              figure.examLevel === "GCSE Core" ? "bg-green-100 text-green-800 border border-green-200" :
+              figure.examLevel === "GCSE Higher" ? "bg-blue-100 text-blue-800 border border-blue-200" :
+              figure.examLevel === "A-Level" ? "bg-purple-100 text-purple-800 border border-purple-200" :
+              "bg-stone-100 text-stone-700 border border-stone-200"
+            }`}>
+              {figure.examLevel}
+            </span>
+          )}
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-5 space-y-3">
+          <h3 className="font-serif font-semibold text-stone-800 text-base">How to identify it</h3>
+          <p className="font-serif text-stone-700 leading-relaxed text-base">
+            {figure.category === "Grammar" && <>Look for places where the sentence structure feels unusual — where a writer has broken a grammatical convention deliberately. <strong>{figure.name}</strong> involves: {figure.definition.split('.')[0]}.</>}
+            {figure.category === "Rhetoric" && <>Look for patterns in the language — repetition, mirroring, or parallel structure. <strong>{figure.name}</strong> is characterised by: {figure.definition.split('.')[0]}.</>}
+            {figure.category === "Logos" && <>Look for the logical structure of the argument — how claims are set up, supported, or dismissed. <strong>{figure.name}</strong> involves: {figure.definition.split('.')[0]}.</>}
+            {figure.category === "Pathos" && <>Look for language that is charged with feeling — strong adjectives, vivid imagery, or direct address. <strong>{figure.name}</strong> works by: {figure.definition.split('.')[0]}.</>}
+            {figure.category === "Ethos" && <>Look for moments where the writer draws attention to their own authority, experience, or values. <strong>{figure.name}</strong> involves: {figure.definition.split('.')[0]}.</>}
           </p>
-          <p>
-            This device was catalogued by Henry Peacham in "The Garden of Eloquence" (1577) as a 
-            {figure.difficulty === "Apprentice" ? " foundational" : 
-             figure.difficulty === "Scholar" ? " intermediate" : " advanced"} rhetorical technique. 
-            Writers like Shakespeare, Marlowe, and other Renaissance masters employed {figure.name.toLowerCase()} 
-            to add depth and persuasive power to their works.
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-serif font-semibold text-stone-800 text-base">WHAT – HOW – WHY: the examiner's framework</h3>
+          <p className="font-serif text-stone-600 text-sm leading-relaxed">Go beyond naming the technique. Structure your analysis point around three steps:</p>
+          <div className="space-y-3">
+            <div className="flex gap-3">
+              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+              <div>
+                <span className="font-serif font-semibold text-stone-800">WHAT — </span>
+                <span className="font-serif text-stone-700">Point to the exact word, phrase, or passage where {figure.name.toLowerCase()} appears. Name the technique clearly — examiners reward precise terminology.</span>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <CheckCircle2 className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
+              <div>
+                <span className="font-serif font-semibold text-stone-800">HOW — </span>
+                <span className="font-serif text-stone-700">Explain how {figure.name.toLowerCase()} works in this context. It is {
+                  figure.category === "Grammar" ? "a grammatical figure that alters the expected structure of words or sentences" :
+                  figure.category === "Rhetoric" ? "a rhetorical scheme that works through the arrangement and patterning of language" :
+                  figure.category === "Logos" ? "a figure of logical appeal that constructs or presents an argument" :
+                  figure.category === "Pathos" ? "a figure of emotional appeal designed to evoke a feeling in the reader" :
+                  "a figure of ethical appeal that establishes the speaker's credibility or character"
+                }. Describe what the writer is doing with the language at this moment.</span>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <CheckCircle2 className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
+              <div>
+                <span className="font-serif font-semibold text-stone-800">WHY — </span>
+                <span className="font-serif text-stone-700">Analyse the effect on the reader. What does the use of {figure.name.toLowerCase()} make the reader think, feel, or understand? Connect it to the writer's purpose — to argue, persuade, create atmosphere, or characterise.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-stone-50 border border-stone-200 rounded-lg p-5 space-y-2">
+          <h3 className="font-serif font-semibold text-stone-800 text-base">
+            {figure.examLevel === "GCSE Core" || figure.examLevel === "GCSE Higher" ? "GCSE exam tip" :
+             figure.examLevel === "A-Level" ? "A-Level exam tip" : "Exam tip"}
+          </h3>
+          <p className="font-serif text-stone-700 leading-relaxed text-base">
+            {figure.category === "Grammar" && <>When you spot <strong>{figure.name.toLowerCase()}</strong> in an unseen text, focus your analysis on why the writer chose to alter the normal grammatical pattern. This kind of structural deviation draws the reader's attention and creates emphasis — explain the specific effect it has on pace, tone, or meaning.</>}
+            {figure.category === "Rhetoric" && <>In GCSE Paper 2 (Writers' Viewpoints and Perspectives) and A-Level Language Analysis, identifying <strong>{figure.name.toLowerCase()}</strong> shows your ability to move beyond surface features. Discuss how the patterning of language shapes the reader's experience — what mood, argument, or feeling does it reinforce?</>}
+            {figure.category === "Logos" && <>Examiners reward students who can identify how a writer constructs an argument. When you find <strong>{figure.name.toLowerCase()}</strong> in a non-fiction text, explain how it strengthens or structures the writer's reasoning — and consider whether it makes the argument more or less convincing.</>}
+            {figure.category === "Pathos" && <>Emotional appeal is central to persuasive writing. When <strong>{figure.name.toLowerCase()}</strong> appears in a speech, article, or literary text, analyse the specific emotion the writer is targeting and how effectively the technique achieves it. Higher-mark answers connect the technique directly to the writer's purpose.</>}
+            {figure.category === "Ethos" && <>Writers use figures of ethical appeal to build trust or authority. When you identify <strong>{figure.name.toLowerCase()}</strong>, consider what impression the writer is trying to create of themselves, and how this serves their overall purpose — whether to persuade, reassure, or position themselves as credible.</>}
           </p>
+          {(figure.examLevel === "GCSE Core" || figure.examLevel === "GCSE Higher") && (
+            <p className="font-serif text-stone-600 text-sm leading-relaxed mt-2">
+              For AQA English Language Paper 2 Question 3 (language analysis) and Question 4 (comparison), identifying {figure.name.toLowerCase()} and explaining its effect is exactly the kind of evidence that moves answers into the higher mark bands. The same applies to Edexcel and OCR equivalents.
+            </p>
+          )}
+          {figure.examLevel === "A-Level" && (
+            <p className="font-serif text-stone-600 text-sm leading-relaxed mt-2">
+              At A-Level, go further: consider the historical and cultural context of the technique, the writer's likely intent, and how a reader's interpretation might vary. Awareness of {figure.name.toLowerCase()} in Language Investigation and Comparative Study tasks demonstrates the sophisticated linguistic toolkit examiners look for in top-grade responses.
+            </p>
+          )}
         </div>
       </section>
 
