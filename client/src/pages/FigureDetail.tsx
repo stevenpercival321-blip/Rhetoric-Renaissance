@@ -289,34 +289,54 @@ export default function FigureDetail() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-serif font-semibold text-stone-800 text-base">WHAT – HOW – WHY: the examiner's framework</h3>
-          <p className="font-serif text-stone-600 text-sm leading-relaxed">Go beyond naming the technique. Structure your analysis point around three steps:</p>
+          <h3 className="font-serif font-semibold text-stone-800 text-base">WHAT – HOW – WHY: worked example</h3>
+          <p className="font-serif text-stone-600 text-sm leading-relaxed">
+            Here is how to apply the framework to the example above — <em>"{figure.example.length > 80 ? figure.example.slice(0, 80) + '…' : figure.example}"</em> ({figure.exampleSource}):
+          </p>
           <div className="space-y-3">
             <div className="flex gap-3">
               <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
               <div>
                 <span className="font-serif font-semibold text-stone-800">WHAT — </span>
-                <span className="font-serif text-stone-700">Point to the exact word, phrase, or passage where {figure.name.toLowerCase()} appears. Name the technique clearly — examiners reward precise terminology.</span>
+                <span className="font-serif text-stone-700">
+                  The writer uses <strong>{figure.name.toLowerCase()}</strong> in the {
+                    figure.category === "Grammar" ? "grammatical structure" :
+                    figure.category === "Pathos" ? "emotionally charged language" :
+                    figure.category === "Logos" ? "logical construction" :
+                    figure.category === "Ethos" ? "appeal to authority" :
+                    "arrangement of language"
+                  }: "{figure.example.length > 60 ? figure.example.slice(0, 60) + '…' : figure.example}". Name the technique precisely — examiners reward accurate use of terminology.
+                </span>
               </div>
             </div>
             <div className="flex gap-3">
               <CheckCircle2 className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
               <div>
                 <span className="font-serif font-semibold text-stone-800">HOW — </span>
-                <span className="font-serif text-stone-700">Explain how {figure.name.toLowerCase()} works in this context. It is {
-                  figure.category === "Grammar" ? "a grammatical figure that alters the expected structure of words or sentences" :
-                  figure.category === "Rhetoric" ? "a rhetorical scheme that works through the arrangement and patterning of language" :
-                  figure.category === "Logos" ? "a figure of logical appeal that constructs or presents an argument" :
-                  figure.category === "Pathos" ? "a figure of emotional appeal designed to evoke a feeling in the reader" :
-                  "a figure of ethical appeal that establishes the speaker's credibility or character"
-                }. Describe what the writer is doing with the language at this moment.</span>
+                <span className="font-serif text-stone-700">
+                  {figure.name} works by {figure.definition.split('.')[0].charAt(0).toLowerCase() + figure.definition.split('.')[0].slice(1)}. In this example, the {
+                    figure.category === "Grammar" ? "structure of the sentence itself carries the meaning" :
+                    figure.category === "Rhetoric" ? "patterning of the language creates cumulative force" :
+                    figure.category === "Logos" ? "logic of the construction makes the point hard to refute" :
+                    figure.category === "Pathos" ? "choice of words targets the reader's emotions directly" :
+                    "speaker's positioning establishes trust with the audience"
+                  }.
+                </span>
               </div>
             </div>
             <div className="flex gap-3">
               <CheckCircle2 className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
               <div>
                 <span className="font-serif font-semibold text-stone-800">WHY — </span>
-                <span className="font-serif text-stone-700">Analyse the effect on the reader. What does the use of {figure.name.toLowerCase()} make the reader think, feel, or understand? Connect it to the writer's purpose — to argue, persuade, create atmosphere, or characterise.</span>
+                <span className="font-serif text-stone-700">
+                  Consider why {figure.exampleSource.split(',')[0].split('(')[0].trim()} chose {figure.name.toLowerCase()} here rather than stating the idea plainly. The technique {
+                    figure.category === "Grammar" ? "shapes the reader's experience of pace and emphasis" :
+                    figure.category === "Rhetoric" ? "makes the idea more memorable and persuasive than a plain statement would" :
+                    figure.category === "Logos" ? "makes the argument feel logical and difficult to dismiss" :
+                    figure.category === "Pathos" ? "creates an emotional bond between writer and reader that plain language cannot achieve" :
+                    "positions the writer as trustworthy, making the reader more receptive to what follows"
+                  }. What specific feeling, belief, or understanding is the writer trying to create at this moment?
+                </span>
               </div>
             </div>
           </div>
@@ -328,20 +348,61 @@ export default function FigureDetail() {
              figure.examLevel === "A-Level" ? "A-Level exam tip" : "Exam tip"}
           </h3>
           <p className="font-serif text-stone-700 leading-relaxed text-base">
-            {figure.category === "Grammar" && <>When you spot <strong>{figure.name.toLowerCase()}</strong> in an unseen text, focus your analysis on why the writer chose to alter the normal grammatical pattern. This kind of structural deviation draws the reader's attention and creates emphasis — explain the specific effect it has on pace, tone, or meaning.</>}
-            {figure.category === "Rhetoric" && <>In GCSE Paper 2 (Writers' Viewpoints and Perspectives) and A-Level Language Analysis, identifying <strong>{figure.name.toLowerCase()}</strong> shows your ability to move beyond surface features. Discuss how the patterning of language shapes the reader's experience — what mood, argument, or feeling does it reinforce?</>}
-            {figure.category === "Logos" && <>Examiners reward students who can identify how a writer constructs an argument. When you find <strong>{figure.name.toLowerCase()}</strong> in a non-fiction text, explain how it strengthens or structures the writer's reasoning — and consider whether it makes the argument more or less convincing.</>}
-            {figure.category === "Pathos" && <>Emotional appeal is central to persuasive writing. When <strong>{figure.name.toLowerCase()}</strong> appears in a speech, article, or literary text, analyse the specific emotion the writer is targeting and how effectively the technique achieves it. Higher-mark answers connect the technique directly to the writer's purpose.</>}
-            {figure.category === "Ethos" && <>Writers use figures of ethical appeal to build trust or authority. When you identify <strong>{figure.name.toLowerCase()}</strong>, consider what impression the writer is trying to create of themselves, and how this serves their overall purpose — whether to persuade, reassure, or position themselves as credible.</>}
+            {/* Vary by difficulty AND category for more distinct advice */}
+            {figure.difficulty === "Apprentice" && figure.category === "Grammar" && <>
+              <strong>{figure.name}</strong> is one of the most accessible grammatical figures to spot in an unseen text. Because it works at the level of sentence structure, you can often identify it even before you fully understand a passage. Once you find it, explain how the structural choice controls the reader's pace or emphasis — this alone can earn marks in the analysis questions.
+            </>}
+            {figure.difficulty === "Apprentice" && figure.category === "Rhetoric" && <>
+              <strong>{figure.name}</strong> is a foundational rhetorical technique — one examiners expect GCSE students to recognise reliably. When you identify it, don't just name it: show how the pattern in the language reinforces the writer's message. A strong answer links the technique directly to purpose and effect.
+            </>}
+            {figure.difficulty === "Apprentice" && figure.category === "Pathos" && <>
+              <strong>{figure.name}</strong> is a key technique for emotional appeal, and one of the most commonly rewarded in GCSE analysis tasks. When you find it, identify the specific emotion being targeted — is it sympathy, fear, anger, pride? Then explain how the language achieves that effect and why the writer needs that emotional response from the reader at this point.
+            </>}
+            {figure.difficulty === "Apprentice" && figure.category === "Logos" && <>
+              <strong>{figure.name}</strong> is a straightforward logical device that strengthens an argument. When you find it in a non-fiction text, explain both what the argument is and how this technique makes it more persuasive — examiners want to see that you understand the reasoning, not just the label.
+            </>}
+            {figure.difficulty === "Apprentice" && figure.category === "Ethos" && <>
+              <strong>{figure.name}</strong> is a technique for establishing credibility — and it appears frequently in speeches, opinion articles, and non-fiction writing. When you identify it, ask: what does the writer want the reader to think of them? How does this trust or authority serve their overall argument?
+            </>}
+            {figure.difficulty === "Scholar" && figure.category === "Grammar" && <>
+              <strong>{figure.name}</strong> is an intermediate grammatical figure that rewards close reading. Because it manipulates sentence structure in a less obvious way than basic figures, identifying it accurately shows sophisticated analytical skill. Explain not just what it does but why the writer would prefer this structural choice over a simpler alternative.
+            </>}
+            {figure.difficulty === "Scholar" && figure.category === "Rhetoric" && <>
+              Identifying <strong>{figure.name}</strong> in an unseen text places you in the higher mark bands for GCSE Paper 2 and A-Level Language work. It is more subtle than basic repetition or contrast, so naming it precisely and explaining how the pattern shapes meaning will distinguish your answer from less specific responses.
+            </>}
+            {figure.difficulty === "Scholar" && figure.category === "Pathos" && <>
+              <strong>{figure.name}</strong> creates emotional effect through a more nuanced mechanism than straightforward emotive vocabulary. When you find it, explain how the technique works indirectly — how does the form itself generate feeling, rather than just the words? This level of analysis is what moves GCSE and A-Level answers into the top grades.
+            </>}
+            {figure.difficulty === "Scholar" && figure.category === "Logos" && <>
+              <strong>{figure.name}</strong> is an intermediate logical figure. Beyond identifying it, consider whether the argument it constructs is actually sound — does the reasoning hold up, or is the writer using the technique to make a weak claim appear strong? Evaluating the effectiveness of the argument, not just describing it, is what examiners look for at higher levels.
+            </>}
+            {figure.difficulty === "Scholar" && figure.category === "Ethos" && <>
+              <strong>{figure.name}</strong> works to establish credibility in a more sophisticated way than simply claiming expertise. When you analyse it, consider how the technique positions the writer in relation to the reader — is it inclusive, authoritative, humble? The specific relationship it creates matters as much as the fact that it builds trust.
+            </>}
+            {figure.difficulty === "Master" && figure.category === "Grammar" && <>
+              <strong>{figure.name}</strong> is an advanced grammatical figure that most students will not recognise without dedicated study. Identifying and accurately explaining it in an exam will mark your response as exceptionally well-informed. At A-Level, connect it to the wider stylistic choices of the text — why might this writer favour structural complexity here?
+            </>}
+            {figure.difficulty === "Master" && figure.category === "Rhetoric" && <>
+              <strong>{figure.name}</strong> is an advanced rhetorical technique rarely discussed in standard GCSE or A-Level teaching. If you encounter it in an exam, describing it as a deliberate and sophisticated patterning of language — and explaining its specific effect — will set your analysis apart. At A-Level, consider whether it appears across a whole text as part of the writer's characteristic style.
+            </>}
+            {figure.difficulty === "Master" && figure.category === "Pathos" && <>
+              <strong>{figure.name}</strong> creates emotional effect through an advanced mechanism. At A-Level, the best responses will consider not just what emotion is evoked but how the technique manipulates the reader's response — and whether that manipulation is appropriate to the writer's purpose and context. Does it feel earned, or does it risk appearing manipulative?
+            </>}
+            {figure.difficulty === "Master" && figure.category === "Logos" && <>
+              <strong>{figure.name}</strong> is a sophisticated logical figure. At A-Level, analysing it requires you to evaluate the quality of the reasoning, not just its presence. Ask: does the technique strengthen a genuine argument, or is it used to disguise logical gaps? This kind of critical evaluation distinguishes the highest-grade responses.
+            </>}
+            {figure.difficulty === "Master" && figure.category === "Ethos" && <>
+              <strong>{figure.name}</strong> is a nuanced ethical appeal that operates below the surface of the text. At A-Level, explore how it positions the speaker within a specific social, political, or cultural context — credibility is never neutral. Consider how a different audience might read the appeal differently.
+            </>}
           </p>
           {(figure.examLevel === "GCSE Core" || figure.examLevel === "GCSE Higher") && (
             <p className="font-serif text-stone-600 text-sm leading-relaxed mt-2">
-              For AQA English Language Paper 2 Question 3 (language analysis) and Question 4 (comparison), identifying {figure.name.toLowerCase()} and explaining its effect is exactly the kind of evidence that moves answers into the higher mark bands. The same applies to Edexcel and OCR equivalents.
+              For AQA English Language Paper 2 Question 3 and Question 4, identifying {figure.name.toLowerCase()} and explaining its effect is exactly the kind of evidence that pushes answers into the higher mark bands. The same applies to the equivalent questions in Edexcel and OCR papers.
             </p>
           )}
           {figure.examLevel === "A-Level" && (
             <p className="font-serif text-stone-600 text-sm leading-relaxed mt-2">
-              At A-Level, go further: consider the historical and cultural context of the technique, the writer's likely intent, and how a reader's interpretation might vary. Awareness of {figure.name.toLowerCase()} in Language Investigation and Comparative Study tasks demonstrates the sophisticated linguistic toolkit examiners look for in top-grade responses.
+              At A-Level, go beyond identification: consider the writer's intent, the historical and cultural context of the technique, and how different readers might respond. In Language Investigation and Comparative Study tasks, precise use of {figure.name.toLowerCase()} as a technical term shows the kind of linguistic sophistication that characterises top-grade responses.
             </p>
           )}
         </div>
