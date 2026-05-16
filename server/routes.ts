@@ -669,13 +669,13 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
       <section>
         <h2>Exam Advice for ${escapeHtml(examLevelLabel)}</h2>
         ${figure.examLevel === 'GCSE Core' || figure.examLevel === 'GCSE Higher' ? `
-        <p>${escapeHtml(figure.name)} is a technique you may encounter in both AQA, Edexcel, and OCR English Language and English Literature papers. In Language papers, it is most likely to appear in the reading section (analysing a non-fiction or literary non-fiction extract) and the writing section (when crafting your own persuasive or descriptive piece). In Literature papers, look for it when analysing the language of poems, plays, or prose.</p>
+        <p>This technique — ${escapeHtml(figure.name.toLowerCase())} — may appear in AQA, Edexcel, and OCR English Language and English Literature papers. In Language papers, it is most likely to feature in the reading section (analysing a non-fiction or literary non-fiction extract) and the writing section (when crafting your own persuasive or descriptive piece). In Literature papers, look for it when analysing the language of poems, plays, or prose.</p>
         <p>For AQA English Language Paper 2 Question 3 (language analysis) and Question 4 (comparison), identifying ${escapeHtml(figure.name.toLowerCase())} and explaining its effect on the reader is exactly the kind of evidence that moves answers into the higher mark bands.</p>
         ` : figure.examLevel === 'A-Level' ? `
-        <p>${escapeHtml(figure.name)} is particularly valuable at A-Level, where examiners expect students to discuss a wide range of linguistic and rhetorical features with precision and depth. At this level, you should not only identify the technique but also consider its historical and cultural context, the writer's likely intent, and how a reader's interpretation might vary.</p>
+        <p>At A-Level, ${escapeHtml(figure.name.toLowerCase())} is particularly valuable: examiners expect students to discuss a wide range of linguistic and rhetorical features with precision and depth. You should not only identify the technique but also consider its historical and cultural context, the writer's likely intent, and how a reader's interpretation might vary.</p>
         <p>In A-Level Language Investigation and Comparative Study tasks, awareness of ${escapeHtml(figure.name.toLowerCase())} demonstrates the kind of sophisticated linguistic toolkit that distinguishes top-grade responses.</p>
         ` : `
-        <p>${escapeHtml(figure.name)} may appear across GCSE and A-Level English papers. Whether you are analysing an unseen extract, writing a comparative essay, or crafting your own persuasive piece, knowing this technique gives you a precise term for a common but powerful effect.</p>
+        <p>This technique — ${escapeHtml(figure.name.toLowerCase())} — may appear across GCSE and A-Level English papers. Whether you are analysing an unseen extract, writing a comparative essay, or crafting your own persuasive piece, knowing it gives you a precise term for a common but powerful effect.</p>
         `}
       </section>
     </article>
