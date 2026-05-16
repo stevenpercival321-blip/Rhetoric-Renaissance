@@ -29,7 +29,7 @@ const FREE_MAX_QUESTIONS = 10;
 const FREE_DAILY_QUESTION_LIMIT = 20;
 const FREE_DIFFICULTIES: Difficulty[] = ["Apprentice"];
 const GUEST_QUIZ_STORAGE_KEY = "witandword_guest_quiz_usage";
-const GUEST_TOTAL_QUIZ_LIMIT = 4;
+const GUEST_TOTAL_QUIZ_LIMIT = 2;
 
 function getGuestDailyUsage(): { date: string; count: number } {
   try {
