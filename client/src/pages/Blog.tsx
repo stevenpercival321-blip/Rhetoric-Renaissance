@@ -18,6 +18,206 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    id: "6",
+    slug: "language-techniques-commonly-confused-gcse",
+    title: "Metaphor or Simile? Hyperbole or Exaggeration? 6 Language Technique Mix-Ups Explained",
+    excerpt: "These six pairs of language techniques trip up GCSE students every year. Here's exactly how to tell them apart — and how to explain the difference in your exam.",
+    content: `
+## Why These Mix-Ups Matter
+
+Calling a metaphor a simile, or saying "exaggeration" when you mean hyperbole, costs you marks in two ways: you lose the credit for correct terminology, and you signal to the examiner that you're not quite sure what you're analysing.
+
+The good news is that these confusions are extremely common — and once you understand the actual distinction, they're easy to get right. Here are the six pairs that trip students up most often.
+
+---
+
+## 1. Hyperbole vs Exaggeration
+
+**The confusion:** Many students write "the writer uses exaggeration" when they mean hyperbole. Their teacher then asks: "but what's the *technique* called?"
+
+**The distinction:**
+
+[Hyperbole](/figure/hyperbole) is the *rhetorical technique* — the deliberate, formal use of extreme overstatement for effect.
+
+Exaggeration is an *everyday word* for saying something more than it is. Colloquially, it describes what hyperbole *does*. But "exaggeration" on its own is not a named rhetorical technique — it's a description of behaviour.
+
+**The rule:** In an exam, always use "hyperbole." "The writer uses exaggeration" describes the effect; "the writer uses hyperbole" names the technique.
+
+**Quick test:** If you can swap the word "hyperbole" in and the sentence still makes sense, you're using the right term. "The writer uses hyperbole to exaggerate the scale of the problem" — both words can appear in the same sentence because they're doing different jobs.
+
+**Exam-ready example:**
+
+> "I have told you a million times." — Common expression
+
+"The writer uses *hyperbole* ('a million times') to express frustration. The extreme exaggeration makes the repetition feel endless, conveying the speaker's exhaustion far more forcefully than a literal count would."
+
+**Is exaggeration a language feature?** It can be — but only when it's *deliberate* and *rhetorical*. Accidental overstatement isn't a language feature. When a writer consciously exaggerates for effect, the correct term is hyperbole.
+
+---
+
+## 2. Anaphora vs Repetition
+
+**The confusion:** "The writer uses repetition of 'tomorrow'" — correct, but vague. "The writer uses anaphora" — precise, and worth more marks.
+
+**The distinction:**
+
+Repetition is the general term for any word or phrase repeated in a text.
+
+[Anaphora](/figure/anaphora) is a *specific type* of repetition: the repetition of words at the **start** of successive clauses or sentences.
+
+All anaphora is repetition. Not all repetition is anaphora.
+
+**The rule:** If the repeated word appears at the *beginning* of multiple lines or clauses, it's anaphora — use that term. "Repetition" is only appropriate when you can't name the specific pattern.
+
+**The spectrum of repetition types:**
+
+- **Anaphora** — repeated at the *start*: "We shall fight... we shall fight... we shall fight"
+- **Epistrophe (Epiphora)** — repeated at the *end*: "government of the people, by the people, for the people"
+- **[Epizeuxis](/figure/epizeuxis)** — immediate repetition with nothing in between: "Never, never, never, never, never"
+- **[Anadiplosis](/figure/anadiplosis)** — last word of one clause becomes first of next: "Fear leads to anger, anger leads to hate"
+
+**Exam-ready example:**
+
+> "Tomorrow, and tomorrow, and tomorrow" — Macbeth, Act 5
+
+"Shakespeare uses *anaphora* — the repetition of 'tomorrow' at the start of each clause — to strip the word of its hopeful connotation. Rather than anticipating the future, Macbeth uses it to express futility: each 'tomorrow' sounds more hollow than the last."
+
+---
+
+## 3. Metaphor vs Simile
+
+**The confusion:** Both compare two unlike things. Students often label one as the other, or describe a simile as "an indirect metaphor."
+
+**The distinction:**
+
+A [simile](/figure/simile) makes a comparison using **"like" or "as"** — the comparison is *explicit*.
+
+A [metaphor](/figure/metaphor) makes a comparison **without** "like" or "as" — the two things are *equated directly*.
+
+**The quick test:**
+
+- "Life is *like* a journey" — simile (the word "like" is there)
+- "Life is a journey" — metaphor (direct equation, no "like" or "as")
+
+**Why it matters beyond terminology:**
+
+The choice between simile and metaphor is itself meaningful, and examiners reward students who notice it. Metaphors are more absolute — they state that something *is* something else, with no hedging. Similes preserve a slight distance. When Shakespeare says "Juliet is the sun," he doesn't say she is *like* the sun — the metaphor claims complete equivalence.
+
+**Exam-ready example:**
+
+> "Shall I compare thee to a summer's day?" — Shakespeare, Sonnet 18
+
+"Shakespeare opens with a *simile* — the word 'compare' signals an explicit comparison. Notably, he then abandons it: 'thou art more lovely and more temperate.' The shift from simile to direct statement performs the poem's argument — the beloved exceeds any comparison."
+
+---
+
+## 4. Antithesis vs Oxymoron
+
+**The confusion:** Both involve opposites. Students frequently label antithesis as oxymoron and vice versa.
+
+**The distinction:**
+
+An [oxymoron](/figure/oxymoron) places contradictory terms **next to each other** — usually in a two-word phrase: "bitter-sweet," "deafening silence," "living death."
+
+[Antithesis](/figure/antithesis) places contrasting **ideas** in **parallel grammatical structures** — it operates at the level of clauses or sentences, not just words.
+
+**The size test:**
+
+- Two words side by side with contradictory meanings → **oxymoron**
+- Two clauses or sentences contrasting ideas in parallel → **antithesis**
+
+**Examples:**
+
+Oxymoron: "So foul and fair a day I have not seen." (Macbeth) — "foul" and "fair" are contradictory adjectives placed together.
+
+Antithesis: "It was the best of times, it was the worst of times." (Dickens) — two full clauses, each making an opposing claim in identical grammatical structure.
+
+**Exam-ready example:**
+
+> "Fair is foul, and foul is fair." — Macbeth, Act 1, Scene 1
+
+"The witches' chant uses *antithesis* — not oxymoron. The two clauses ('fair is foul' / 'foul is fair') are placed in opposition using identical grammatical structure. The antithesis inverts moral order entirely: what is good is simultaneously evil, and vice versa. This is reinforced by the [chiasmus](/figure/chiasmus) — the ABBA reversal of the words — which enacts the theme of inversion structurally."
+
+---
+
+## 5. Alliteration vs Assonance
+
+**The confusion:** Both involve sound patterns. Students often describe assonance as "a type of alliteration" or mix up which is which.
+
+**The distinction:**
+
+[Alliteration](/figure/alliteration) is the repetition of **consonant sounds** at the **start** of words.
+
+[Assonance](/figure/assonance) is the repetition of **vowel sounds** within words (not necessarily at the start).
+
+**The memory trick:**
+
+- **A**lliteration → consonants at the **s**tart (A for Alliteration, think of the way the word starts with a hard sound)
+- **A**ssonance → **vowel** sounds (both Assonance and vowel have the letter A; assonance sounds "open," like a vowel)
+
+**Examples:**
+
+Alliteration: "Double, double toil and trouble" — the repeated "d" and "t" consonant sounds at the start of words.
+
+Assonance: "Out, damned spot!" — the short, clipped "ou" and "a" vowel sounds echo across the phrase.
+
+**An important note:** Alliteration is about sound, not spelling. "Knife" and "knight" both start with a K-sound alliteration even though the letter K is silent — it's the *sound* that matters.
+
+**Exam-ready example:**
+
+> "The fair breeze blew, the white foam flew" — Coleridge, The Rime of the Ancient Mariner
+
+"Coleridge uses both *alliteration* ('breeze blew,' 'foam flew' — repeated 'b' and 'f' consonant sounds) and *assonance* (the long 'ew' vowel sound across 'blew' and 'flew'). Together they create a flowing, musical rhythm that mimics the ease of the ship's movement."
+
+---
+
+## 6. Anaphora vs Epistrophe (Epiphora)
+
+**The confusion:** Both involve repetition in a series of clauses. Students often call epistrophe "anaphora" because they only know one term for this pattern.
+
+**The distinction:**
+
+Anaphora repeats at the **beginning** of clauses.
+
+Epistrophe (also called epiphora) repeats at the **end** of clauses.
+
+**The memory trick:** Think of "epi-" as "upon" or "after" — epistrophe comes *after*, so it repeats at the *end*.
+
+**Examples:**
+
+Anaphora: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields." (Churchill) — "we shall fight" repeated at the *start*.
+
+Epistrophe: "...government of the people, by the people, for the people." (Lincoln) — "the people" repeated at the *end*.
+
+**Why it matters:** The choice of where to place repetition shapes the effect differently. Anaphora creates a drumbeat of launching energy — the audience anticipates each new clause. Epistrophe creates a landing, a resolution — each clause builds to the same conclusion.
+
+**Exam-ready example:**
+
+> "...of the people, by the people, for the people" — Lincoln, Gettysburg Address
+
+"Lincoln uses *epistrophe* — the phrase 'the people' is repeated at the end of three successive clauses. Unlike anaphora, where repetition launches each idea, epistrophe creates a sense of arrival: every clause resolves on the same phrase, hammering home the democratic principle. The triple repetition also functions as a [tricolon](/figure/tricolon), lending the phrase a natural, satisfying rhythm."
+
+---
+
+## Quick Reference: The Six Pairs
+
+- **Hyperbole** = the named technique / **Exaggeration** = the everyday description of what it does
+- **Anaphora** = repetition at the *start* / **Repetition** = any repeated word (use the specific term when you can)
+- **Metaphor** = direct equation without "like/as" / **Simile** = comparison using "like" or "as"
+- **Oxymoron** = two contradictory *words* together / **Antithesis** = two contrasting *clauses* in parallel
+- **Alliteration** = repeated *consonant* sounds at the start / **Assonance** = repeated *vowel* sounds within words
+- **Anaphora** = repetition at the *start* / **Epistrophe** = repetition at the *end*
+
+---
+
+*Explore full definitions and exam examples for every technique at the [Garden of Eloquence](/figures), or [sign up free](/login) to practise with interactive quizzes.*
+    `,
+    author: "The Wit & Word Team",
+    date: "2026-05-16",
+    readTime: "9 min read",
+    category: "Exam Technique"
+  },
+  {
     id: "5",
     slug: "language-techniques-macbeth-gcse",
     title: "Language Techniques in Macbeth: 20 Key Examples for GCSE",
