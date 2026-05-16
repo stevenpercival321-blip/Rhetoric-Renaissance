@@ -128,15 +128,15 @@ An [oxymoron](/figure/oxymoron) places contradictory terms **next to each other*
 
 **Examples:**
 
-Oxymoron: "So foul and fair a day I have not seen." (Macbeth) — "foul" and "fair" are contradictory adjectives placed together.
+Oxymoron: "Parting is such sweet sorrow." (Romeo and Juliet, Act 2, Scene 2) — "sweet" and "sorrow" are contradictory terms pressed together into a single two-word phrase.
 
-Antithesis: "It was the best of times, it was the worst of times." (Dickens) — two full clauses, each making an opposing claim in identical grammatical structure.
+Antithesis: "It was the best of times, it was the worst of times." (Dickens, A Tale of Two Cities) — two full clauses, each making an opposing claim in identical grammatical structure.
 
 **Exam-ready example:**
 
 > "Fair is foul, and foul is fair." — Macbeth, Act 1, Scene 1
 
-"The witches' chant uses *antithesis* — not oxymoron. The two clauses ('fair is foul' / 'foul is fair') are placed in opposition using identical grammatical structure. The antithesis inverts moral order entirely: what is good is simultaneously evil, and vice versa. This is reinforced by the [chiasmus](/figure/chiasmus) — the ABBA reversal of the words — which enacts the theme of inversion structurally."
+"The witches' chant uses *antithesis* — two clauses placed in opposition with identical grammatical structure ('fair is foul' / 'foul is fair'). This is not an oxymoron, because the contradictory ideas are spread across two full clauses rather than compressed into a single phrase. The antithesis inverts moral order entirely, and is reinforced by the [chiasmus](/figure/chiasmus) — the ABBA reversal — which structurally enacts the theme of inversion."
 
 ---
 
