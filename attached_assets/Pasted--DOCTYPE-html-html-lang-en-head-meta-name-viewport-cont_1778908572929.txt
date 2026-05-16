@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metaphor: GCSE Examples &amp; Exam Technique | Wit &amp; Word</title>
+  <meta name="description" content="Metaphor — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks." />
+  <meta property="og:title" content="Metaphor: GCSE Examples &amp; Exam Technique | Wit &amp; Word" />
+  <meta property="og:description" content="Metaphor — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.witandword.co.uk/figure/metaphor" />
+  <meta property="og:image" content="https://www.witandword.co.uk/opengraph.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Wit and Word - GCSE English Revision" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Metaphor: GCSE Examples &amp; Exam Technique | Wit &amp; Word" />
+  <meta name="twitter:description" content="Metaphor — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks." />
+  <meta name="twitter:image" content="https://www.witandword.co.uk/opengraph.jpg" />
+  <link rel="canonical" href="https://www.witandword.co.uk/figure/metaphor" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Metaphor","description":"The artificial translation of one word from its proper signification to another not proper, but yet nigh and like. Peacham teaches that memory and judgement work together in framing metaphors: memory presents the comparison, and judgement applies it aptly.","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Rhetorical Devices for GCSE and A-Level English","url":"https://www.witandword.co.uk/figures","description":"210 language techniques and persuasive devices from Henry Peacham's Garden of Eloquence, essential for GCSE and A-Level English revision"},"termCode":"metaphor","url":"https://www.witandword.co.uk/figure/metaphor","educationalLevel":"GCSE Core","teaches":"How to identify and analyse Metaphor in literary and non-fiction texts","hasPart":[{"@type":"Quotation","text":"Life's but a walking shadow, a poor player.","citation":"Macbeth, Act 5, Scene 5"},{"@type":"Quotation","text":"Juliet is the sun.","citation":"Romeo and Juliet, Act 2, Scene 2"},{"@type":"Quotation","text":"The Lord is my shepherd.","citation":"Psalm 23:1 (KJV)"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is metaphor?","acceptedAnswer":{"@type":"Answer","text":"The artificial translation of one word from its proper signification to another not proper, but yet nigh and like. Peacham teaches that memory and judgement work together in framing metaphors: memory presents the comparison, and judgement applies it aptly."}},{"@type":"Question","name":"How do you identify metaphor in a text?","acceptedAnswer":{"@type":"Answer","text":"Look for patterns in the language — repetition, mirroring, or parallel structure. Metaphor is characterised by: The artificial translation of one word from its proper signification to another not proper, but yet nigh and like. When scanning an unseen text, ask yourself whether the writer appears to be using a deliberate structural or linguistic choice here that matches this pattern."}},{"@type":"Question","name":"How do you write about metaphor in a GCSE exam?","acceptedAnswer":{"@type":"Answer","text":"Use the WHAT–HOW–WHY framework. First, WHAT: name metaphor and point to the exact word, phrase, or passage. Then, HOW: explain how it works — rhetorical scheme — it works through the arrangement and repetition of words to create rhythm, emphasis, or persuasive force. Finally, WHY: analyse the effect on the reader — what does this make them think, feel, or understand, and how does it serve the writer's purpose?"}},{"@type":"Question","name":"Can you give an example of metaphor in literature?","acceptedAnswer":{"@type":"Answer","text":"\"All the world's a stage.\" — As You Like It, Act 2, Scene 7. Another example: \"Life's but a walking shadow, a poor player.\" — Macbeth, Act 5, Scene 5"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.witandword.co.uk"},{"@type":"ListItem","position":2,"name":"All Figures","item":"https://www.witandword.co.uk/figures"},{"@type":"ListItem","position":3,"name":"Metaphor","item":"https://www.witandword.co.uk/figure/metaphor"}]}</script>
+</head>
+<body>
+  <header>
+    <nav><a href="https://www.witandword.co.uk">Wit and Word</a> › <a href="https://www.witandword.co.uk/figures">All Figures</a> › Metaphor</nav>
+  </header>
+  <main>
+    <article>
+      <h1>Metaphor</h1>
+      <p><strong>Category:</strong> Rhetoric | <strong>Level:</strong> GCSE Core (essential for all students) | <strong>Difficulty:</strong> foundational</p>
+      <p><strong>Pronunciation:</strong> met-uh-fawr</p>
+      
+
+      <h2>What is Metaphor?</h2>
+      <p>The artificial translation of one word from its proper signification to another not proper, but yet nigh and like. Peacham teaches that memory and judgement work together in framing metaphors: memory presents the comparison, and judgement applies it aptly.</p>
+      <p>Metaphor is a rhetorical scheme — it works through the arrangement and repetition of words to create rhythm, emphasis, or persuasive force, making it a foundational-level technique most relevant to students studying at GCSE Core level. It was catalogued by Henry Peacham in <em>The Garden of Eloquence</em> (1577) as part of his comprehensive survey of rhetorical devices used by classical orators and Renaissance writers.</p>
+
+      <h2>Word Origin of Metaphor</h2>
+       <p>Greek: metapherein (to transfer). Understanding the etymology helps you remember the meaning: the root reveals the core action the figure performs on language.</p>
+
+      <h2>Example of Metaphor</h2>
+      <blockquote>"All the world&#039;s a stage." <cite>— As You Like It, Act 2, Scene 7</cite></blockquote>
+
+      <h2>More Examples of Metaphor in Literature</h2>
+       <p>Here are further examples from literary texts, speeches, and set texts that GCSE and A-Level students commonly study:</p>
+       <blockquote>"Life&#039;s but a walking shadow, a poor player." <cite>— Macbeth, Act 5, Scene 5</cite></blockquote>
+       <blockquote>"Juliet is the sun." <cite>— Romeo and Juliet, Act 2, Scene 2</cite></blockquote>
+       <blockquote>"The Lord is my shepherd." <cite>— Psalm 23:1 (KJV)</cite></blockquote>
+       <blockquote>"Hope is the thing with feathers." <cite>— Emily Dickinson</cite></blockquote>
+       <blockquote>"Look like the innocent flower, But be the serpent under&#039;t" <cite>— Macbeth, Act 1, Scene 5</cite></blockquote>
+       <blockquote>"These violent delights have violent ends" <cite>— Romeo and Juliet, Act 2, Scene 6</cite></blockquote>
+       <blockquote>"The cold within him froze his old features" <cite>— A Christmas Carol, Stave 1</cite></blockquote>
+       <blockquote>"Satan&#039;s signature upon a face" <cite>— The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1</cite></blockquote>
+       <blockquote>"O, beware, my lord, of jealousy; It is the green-eyed monster which doth mock the meat it feeds on" <cite>— Othello, Act 3, Scene 3</cite></blockquote>
+       <blockquote>"Her voice is full of money." <cite>— The Great Gatsby, Chapter 7</cite></blockquote>
+
+      <h2>How to Identify Metaphor in a Text</h2>
+      <p>Look for patterns in the language — repetition, mirroring, or parallel structure. Metaphor is characterised by: The artificial translation of one word from its proper signification to another not proper, but yet nigh and like.</p>
+      <p>When scanning an unseen text in your exam, ask yourself: does the writer appear to be using a deliberate pattern, repetition, or structural choice here? If the effect matches the definition of Metaphor — The artificial translation of one word from its proper signification to another not proper, but yet nigh and like — you have likely found it.</p>
+
+      <section>
+        <h2>How to Analyse Metaphor in Your Exam (WHAT, HOW, WHY)</h2>
+        <p>Examiners at GCSE and A-Level want you to go beyond simply naming a technique. Use the WHAT–HOW–WHY framework to structure a high-scoring analytical point:</p>
+        <ul>
+          <li><strong>WHAT:</strong> Point to the exact word, phrase, or passage where you see metaphor in use. Name the technique clearly — examiners reward precise use of terminology.</li>
+          <li><strong>HOW:</strong> Explain how metaphor works in this specific context. a rhetorical scheme — it works through the arrangement and repetition of words to create rhythm, emphasis, or persuasive force. Describe what the writer is doing with the language at this moment.</li>
+          <li><strong>WHY:</strong> Analyse the effect on the reader. What does the use of metaphor make the reader think, feel, or understand? Connect it to the writer's purpose — to argue, to persuade, to create atmosphere, or to characterise.</li>
+        </ul>
+        <p>In GCSE Paper 2 (Writers' Viewpoints and Perspectives) and A-Level Language Analysis, identifying metaphor shows your ability to move beyond surface features. Discuss how the patterning of language shapes the reader's experience — what mood, argument, or feeling does it reinforce?</p>
+      </section>
+
+      <section>
+        <h2>Exam Advice for GCSE Core (essential for all students)</h2>
+        
+        <p>Metaphor is a technique you may encounter in both AQA, Edexcel, and OCR English Language and English Literature papers. In Language papers, it is most likely to appear in the reading section (analysing a non-fiction or literary non-fiction extract) and the writing section (when crafting your own persuasive or descriptive piece). In Literature papers, look for it when analysing the language of poems, plays, or prose.</p>
+        <p>For AQA English Language Paper 2 Question 3 (language analysis) and Question 4 (comparison), identifying metaphor and explaining its effect on the reader is exactly the kind of evidence that moves answers into the higher mark bands.</p>
+        
+      </section>
+    </article>
+
+    <section>
+        <h2>Related Rhetoric Techniques</h2>
+        <p>These language techniques belong to the same category as Metaphor and are often tested alongside it in GCSE and A-Level exams:</p>
+        <ul><li><a href="https://www.witandword.co.uk/figure/accumulation">Accumulation (Congeries)</a> (also known as Heaping Up) — Heaping up praise or accusation to emphasize a point by gathering many words or ...</li><li><a href="https://www.witandword.co.uk/figure/aenigma">Ænigma</a> (also known as Enigma, Riddle) — A kind of allegory differing only in obscurity; a sentence or form of speech so ...</li><li><a href="https://www.witandword.co.uk/figure/alliteration">Alliteration</a> — The repetition of the same initial consonant sound in successive words. Peacham ...</li><li><a href="https://www.witandword.co.uk/figure/allegory">Allegory</a> — An extended metaphor in which characters and actions stand for abstract concepts...</li><li><a href="https://www.witandword.co.uk/figure/amplification">Amplification</a> — Expanding an idea or statement to increase its rhetorical effect, making ideas m...</li><li><a href="https://www.witandword.co.uk/figure/anadiplosis">Anadiplosis</a> (also known as Word Chain) — Repetition of the last word of one clause at the beginning of the next, creating...</li><li><a href="https://www.witandword.co.uk/figure/anaphora">Anaphora (Epanaphora)</a> (also known as Repetition at the Start) — Repetition of a word or phrase at the beginning of successive clauses. Peacham p...</li><li><a href="https://www.witandword.co.uk/figure/antanaclasis">Antanaclasis</a> (also known as Double Meaning Pun) — Repetition of a word in two different senses. Peacham places this among figures ...</li></ul>
+       </section>
+
+    <section>
+        <h2>Scholarly Sources</h2>
+        <ul><li>Henry Peacham, <em>The Garden of Eloquence</em> (1577) — Listed as first of the Tropes of Words</li><li>George Puttenham, <em>The Arte of English Poesie</em> (1589)</li><li>Quintilian, <em>Institutio Oratoria</em> (c. 95 AD)</li></ul>
+       </section>
+
+    <section>
+      <h2>Practice Metaphor with Interactive Quizzes</h2>
+      <p>The best way to remember rhetorical devices is to practise identifying them. Wit and Word offers free interactive quizzes covering all 210 figures from Peacham's Garden of Eloquence, with examples drawn from Shakespeare, Dickens, and other set texts.</p>
+      <ul>
+        <li><a href="https://www.witandword.co.uk/figures">Browse all 210 language techniques</a></li>
+        <li><a href="https://www.witandword.co.uk/students">GCSE &amp; A-Level revision guide</a></li>
+        <li><a href="https://www.witandword.co.uk/blog">Exam tips and revision strategies</a></li>
+        <li><a href="https://www.witandword.co.uk/glossary">Rhetorical devices glossary</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <nav>
+      <a href="https://www.witandword.co.uk/figures">All Language Techniques</a> |
+      <a href="https://www.witandword.co.uk/students">GCSE Revision</a> |
+      <a href="https://www.witandword.co.uk/educators">For Teachers</a> |
+      <a href="https://www.witandword.co.uk/blog">Revision Tips</a> |
+      <a href="https://www.witandword.co.uk/glossary">Glossary</a>
+    </nav>
+    <p>Wit and Word — 210 rhetorical devices from Henry Peacham's Garden of Eloquence (1577). Essential revision for GCSE and A-Level English.</p>
+  </footer>
+
+</body></html>
