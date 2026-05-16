@@ -565,23 +565,35 @@ export default function FigureDetail() {
 
       <footer className="text-center py-8 border-t border-stone-300 space-y-4 bg-paper/40 -mx-4 px-4 rounded-lg">
         <Scroll className="w-10 h-10 mx-auto text-primary" />
-        <h2 className="text-xl font-serif font-bold text-primary">Practice {figure.name}</h2>
+        <h2 className="text-xl font-serif font-bold text-primary">Test Yourself on {figure.name}</h2>
         <p className="text-muted-foreground font-serif max-w-xl mx-auto">
-          Test your knowledge of {figure.name} and {figures.length - 1} other rhetorical figures 
-          with our interactive flashcards and quizzes.
+          Can you identify {figure.name} in an unseen passage? Take a quiz to find out — then try the other {figures.length - 1} rhetorical figures in the Garden.
         </p>
         {isAuthenticated || isGuest ? (
-          <Link href="/quiz">
-            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-              Start Quiz
-            </button>
-          </Link>
+          <>
+            <Link href="/quiz">
+              <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+                Start Quiz
+              </button>
+            </Link>
+            {!isPremium && (figure.difficulty === "Scholar" || figure.difficulty === "Master") && (
+              <p className="text-sm text-amber-700 font-serif mt-2">
+                <span className="font-semibold">{figure.name}</span> is a {figure.difficulty}-level figure.{" "}
+                <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to include it in your quizzes.
+              </p>
+            )}
+          </>
         ) : (
-          <a href="/login">
-            <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
-              Start Learning Free
-            </button>
-          </a>
+          <>
+            <a href="/login">
+              <button className="mt-4 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-serif hover:bg-primary/90 transition-colors">
+                Sign Up Free to Take the Quiz
+              </button>
+            </a>
+            <p className="text-sm text-muted-foreground font-serif">
+              Free access includes 49 figures and 20 questions per day. No card required.
+            </p>
+          </>
         )}
       </footer>
     </article>

@@ -566,9 +566,15 @@ export default function Quiz() {
                     })}
                 </div>
                 {!isPremium && (
-                  <p className="text-sm text-amber-600 font-serif">
-                    <Link href="/upgrade" className="underline hover:no-underline">Upgrade</Link> to unlock Scholar & Master difficulties
-                  </p>
+                  <div className="text-sm font-serif space-y-1 pt-1">
+                    <p className="text-stone-600">
+                      <span className="font-semibold text-blue-700">Scholar:</span> intermediate figures with harder recognition questions.{" "}
+                      <span className="font-semibold text-amber-700">Master:</span> advanced figures most students never encounter.
+                    </p>
+                    <p>
+                      <Link href="/upgrade" className="text-amber-600 underline hover:no-underline font-semibold">Upgrade from £3.99/month</Link> to unlock both levels.
+                    </p>
+                  </div>
                 )}
             </div>
 
@@ -746,13 +752,32 @@ export default function Quiz() {
             </Button>
           </Link>
         ) : (
-          <Link href="/upgrade">
-            <Button variant="outline" className="mt-6 min-w-[220px] font-serif border-amber-500/50 text-amber-700 hover:bg-amber-50" data-testid="button-upgrade-for-challenge">
-              <Lock className="w-4 h-4 mr-2" /> Unlock Friend Challenges
-            </Button>
-          </Link>
+          <div className="w-full max-w-md mx-auto mt-2 p-5 bg-amber-50 border border-amber-200 rounded-xl text-left space-y-3" data-testid="upgrade-card-results">
+            <div className="flex items-start gap-3">
+              <Crown className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-serif font-semibold text-amber-900 text-base">
+                  {score === quizQuestions.length
+                    ? "Perfect score — ready for Scholar level?"
+                    : score >= quizQuestions.length * 0.7
+                    ? "Strong result — unlock the next challenge"
+                    : "Unlimited practice awaits"}
+                </p>
+                <p className="text-sm text-amber-700 mt-1 leading-relaxed">
+                  {score >= quizQuestions.length * 0.7
+                    ? "You've shown real aptitude. Scholar & Master difficulty unlocks 161 more figures and harder questions — from £3.99/month or £9.99 one-time."
+                    : "All 210 figures, unlimited daily questions, and Scholar & Master difficulty levels — from £3.99/month or £9.99 one-time."}
+                </p>
+              </div>
+            </div>
+            <Link href="/upgrade">
+              <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white font-serif" data-testid="button-upgrade-results">
+                <Crown className="w-4 h-4 mr-2" /> Unlock Scholar's License
+              </Button>
+            </Link>
+          </div>
         )}
-        
+
         <Button onClick={resetGame} className="mt-4 min-w-[220px] bg-primary text-primary-foreground font-serif">
           <RefreshCw className="w-4 h-4 mr-2" /> Return to Menu
         </Button>
