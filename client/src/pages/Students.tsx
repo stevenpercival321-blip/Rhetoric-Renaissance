@@ -65,7 +65,7 @@ const keyFigures = [
   { name: "Antithesis", level: "GCSE Higher", example: '"It was the best of times, it was the worst of times"' },
   { name: "Anaphora", level: "GCSE Higher", example: '"We shall fight on the beaches, we shall fight..."' },
   { name: "Chiasmus", level: "A-Level", example: '"Ask not what your country can do for you..."' },
-  { name: "Zeugma", level: "A-Level", example: '"She lowered her standards and her neckline"' },
+  { name: "Semantic Field", level: "GCSE Higher", example: '"thick night", "dark", "black desires" — Macbeth\'s field of evil' },
 ];
 
 export default function Students() {
