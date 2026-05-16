@@ -37,13 +37,96 @@ function splitDefinition(definition: string): { modern: string; peacham: string 
 
 const GENERIC_SOURCE_PATTERN = /generic|common|modern english|classic example|modern usage|traditional|everyday|tudor example|rhetorical example|political example|renaissance poetry|logic example|proverb|vow|illustration|constructed|typical/i;
 
+// Maps lowercased substrings of work titles to their authors
+const WORK_TO_AUTHOR: Record<string, string> = {
+  // Shakespeare — plays
+  "macbeth": "Shakespeare",
+  "hamlet": "Shakespeare",
+  "othello": "Shakespeare",
+  "romeo and juliet": "Shakespeare",
+  "king lear": "Shakespeare",
+  "the tempest": "Shakespeare",
+  "merchant of venice": "Shakespeare",
+  "midsummer night's dream": "Shakespeare",
+  "as you like it": "Shakespeare",
+  "twelfth night": "Shakespeare",
+  "winter's tale": "Shakespeare",
+  "much ado about nothing": "Shakespeare",
+  "king john": "Shakespeare",
+  "henry iv": "Shakespeare",
+  "henry v": "Shakespeare",
+  "richard ii": "Shakespeare",
+  "richard iii": "Shakespeare",
+  "measure for measure": "Shakespeare",
+  "taming of the shrew": "Shakespeare",
+  "julius caesar": "Shakespeare",
+  "coriolanus": "Shakespeare",
+  "antony and cleopatra": "Shakespeare",
+  "comedy of errors": "Shakespeare",
+  "love's labour's lost": "Shakespeare",
+  "pericles": "Shakespeare",
+  "cymbeline": "Shakespeare",
+  "merry wives": "Shakespeare",
+  "troilus and cressida": "Shakespeare",
+  // Shakespeare — sonnets
+  "sonnet": "Shakespeare",
+  // Dickens
+  "christmas carol": "Dickens",
+  "pickwick papers": "Dickens",
+  "great expectations": "Dickens",
+  "oliver twist": "Dickens",
+  "bleak house": "Dickens",
+  "david copperfield": "Dickens",
+  "tale of two cities": "Dickens",
+  "little dorrit": "Dickens",
+  "dombey and son": "Dickens",
+  "hard times": "Dickens",
+  // Poe
+  "the raven": "Poe",
+  "tell-tale heart": "Poe",
+  "annabel lee": "Poe",
+  "the bells": "Poe",
+  // Tennyson
+  "the princess": "Tennyson",
+  "in memoriam": "Tennyson",
+  "the charge of the light brigade": "Tennyson",
+  // Milton
+  "paradise lost": "Milton",
+  "paradise regained": "Milton",
+  // Keats
+  "ode to a nightingale": "Keats",
+  "ode on a grecian urn": "Keats",
+  "la belle dame": "Keats",
+  "endymion": "Keats",
+  // Fitzgerald
+  "great gatsby": "Fitzgerald",
+  // Stevenson
+  "jekyll and hyde": "Stevenson",
+  "dr jekyll": "Stevenson",
+  // Others
+  "confessions of an english opium": "De Quincey",
+  "garden of eloquence": "Peacham",
+  "faerie queene": "Spenser",
+};
+
+// Known author names to detect anywhere in a source string
+const KNOWN_AUTHORS = /\b(Shakespeare|Dickens|Keats|Milton|Austen|Poe|Tennyson|Fitzgerald|De Quincey|Stevenson|Peacham|Chaucer|Spenser|Donne|Herbert|Marvell|Wordsworth|Coleridge|Byron|Shelley|Browning|Hardy|Conrad|George Eliot|Eliot|Woolf|Joyce|Hemingway|Orwell|Thoreau|Virgil|Homer|Cicero|Ovid|Horace|Aristotle|Plato)\b/;
+
 function getAuthorRef(source: string): string {
   if (GENERIC_SOURCE_PATTERN.test(source)) return "the writer";
-  // Strip parenthetical labels like "(Classic Example)"
-  const cleaned = source.replace(/\s*\([^)]*\)\s*/g, '').trim();
-  // Take just the first segment before a comma (e.g. "Macbeth, Act 1" → "Macbeth")
-  const firstPart = cleaned.split(',')[0].trim();
-  return firstPart || "the writer";
+
+  // 1. Check for an explicit known author name anywhere in the source string
+  //    (handles "(Shakespeare)", "Edgar Allan Poe", "Alfred, Lord Tennyson", etc.)
+  const authorMatch = source.match(KNOWN_AUTHORS);
+  if (authorMatch) return authorMatch[1];
+
+  // 2. Check work-title → author mapping
+  const lower = source.toLowerCase();
+  for (const [work, author] of Object.entries(WORK_TO_AUTHOR)) {
+    if (lower.includes(work)) return author;
+  }
+
+  return "the writer";
 }
 
 export default function FigureDetail() {
