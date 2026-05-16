@@ -18,6 +18,170 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    id: "7",
+    slug: "what-is-a-semantic-field-definition-examples-gcse",
+    title: "What is a Semantic Field? Definition, Examples & GCSE Exam Tips",
+    excerpt: "A semantic field is one of the most powerful — and most underused — language techniques in GCSE English analysis. Here's what it is, how to spot it, and exactly how to write about it for top marks.",
+    content: `
+## Is Semantic Field a Language Technique?
+
+Yes. A semantic field is a recognised language technique, and one of the most rewarding to identify and analyse in your GCSE English exams. It appears in non-fiction writing, poetry, prose, and speeches — and examiners consistently reward students who can name it precisely and explain its effect.
+
+---
+
+## What is a Semantic Field? Definition
+
+A [semantic field](/figure/semantic-field) is a group of words in a text that share a common theme, topic, or area of meaning.
+
+When a writer uses multiple words from the same category — words about darkness, or war, or money, or nature — those words form a semantic field. The pattern is deliberate: by clustering related vocabulary, the writer creates atmosphere, reinforces a theme, or steers the reader's emotions in a particular direction.
+
+**Simple definition:** A semantic field is a set of words in a text that all relate to the same concept or topic.
+
+**The key insight:** It's not about individual word choices — it's about the *pattern* of word choices across a whole text or passage.
+
+---
+
+## Semantic Field Examples in Literature
+
+### Example 1: Semantic Field of Darkness in Macbeth
+
+In Macbeth, Shakespeare builds a semantic field of darkness and evil that runs throughout the entire play:
+
+> "Come, thick night... the dunnest smoke of hell... black and deep desires... Stars, hide your fires."
+
+**Words in the field:** "thick night," "dunnest smoke of hell," "black," "deep," "hide," "fires" (suppressed).
+
+These words don't just describe darkness — they map the moral corruption of the play. The semantic field begins with the witches in Act 1 and darkens progressively as Macbeth's crimes accumulate. By the time Lady Macbeth is sleepwalking in Act 5, she cannot escape the darkness she invited in.
+
+---
+
+### Example 2: Semantic Field of Commerce in The Merchant of Venice
+
+Shakespeare uses a semantic field of trade and commerce to reveal character and theme:
+
+> "I will buy with you, sell with you, talk with you, walk with you... but I will not eat with you, drink with you, nor pray with you." — Shylock, Act 1, Scene 3
+
+**Words in the field:** "buy," "sell," "bond," "ducats," "forfeit," "worth," "value," "rate," "interest."
+
+The commercial semantic field shows that Shylock's world is governed by transaction. When Portia asks Shylock for mercy, he responds in the language of contracts and debts. The field reveals what he values — and what the play questions: can human relationships be reduced to financial ones?
+
+---
+
+### Example 3: Semantic Field of Disease in Hamlet
+
+> "Something is rotten in the state of Denmark." — Marcellus, Act 1, Scene 4
+
+Hamlet is saturated with a semantic field of disease and corruption: "rank," "unweeded garden," "ulcerous," "blastments," "corrupt," "rotten," "canker."
+
+The disease imagery is not accidental. Shakespeare uses it to suggest that Denmark's political corruption has spread like an infection — it cannot be treated without radical intervention.
+
+---
+
+### Example 4: Semantic Field of Poverty in A Christmas Carol
+
+Dickens builds a semantic field of destitution around the Cratchit family that contrasts sharply with Scrooge's wealth:
+
+> "Ragged," "bare," "patched," "threadbare," "want," "need," "cold," "hunger."
+
+By clustering these words around the same family, Dickens makes poverty feel systemic rather than individual. The semantic field asks the reader: if one person's dinner is so elaborate it cannot be eaten, and another family's is so meagre it must be eked out — who is responsible?
+
+---
+
+## Semantic Field of War: War Poetry Examples
+
+War poetry is one of the richest sources of semantic fields for GCSE students — particularly for AQA Anthology questions.
+
+### Wilfred Owen — Dulce et Decorum Est
+
+Owen constructs a semantic field of physical suffering and bodily damage:
+
+> "Guttering, choking, drowning... writhing, flound'ring... white eyes writhing... blood-shod... froth-corrupted lungs... vile, incurable sores."
+
+**Words in the field:** "guttering," "choking," "drowning," "writhing," "blood," "froth-corrupted," "sores," "helpless."
+
+The effect is visceral and cumulative. Each word adds to the horror. By the time Owen addresses the reader in the final stanza — "you" — the semantic field has made you a witness to an unbearable scene. The technique forces the reader to experience what the soldiers experienced, rather than merely read about it.
+
+### The Semantic Field Shift
+
+One advanced technique worth noting: writers sometimes *shift* semantic fields to create contrast. Owen begins Dulce et Decorum Est with a semantic field of exhaustion ("bent double," "knock-kneed," "limped," "lame") and then ruptures it with a semantic field of panic and gas attack. The shift is as disorienting as the attack itself.
+
+---
+
+## What is the Effect of a Semantic Field?
+
+This is what examiners actually want you to explain. Identifying a semantic field is only step one — the marks come from explaining *why* it matters.
+
+**Common effects of semantic fields:**
+
+- **Creates atmosphere** — A semantic field of cold, darkness, and silence makes a setting feel threatening before anything frightening actually happens.
+- **Reinforces theme** — A semantic field of commerce in a play about justice suggests the two concepts are in conflict throughout.
+- **Reveals character** — A character who consistently uses a semantic field of war in everyday conversation reveals how they see the world.
+- **Accumulates emotional pressure** — The more words from the same field pile up, the stronger the reader's emotional response.
+- **Creates dramatic contrast** — A sudden shift away from an established semantic field signals a turning point.
+
+---
+
+## How to Use "Semantic Field" in a Sentence
+
+Students often ask how to write about this technique in an analysis paragraph. Here are worked examples:
+
+**Basic identification:**
+> "Dickens uses a semantic field of poverty — 'ragged,' 'threadbare,' 'want' — to describe the Cratchit family."
+
+**With effect:**
+> "Dickens creates a semantic field of poverty through words such as 'ragged,' 'threadbare,' and 'want.' The accumulation of these related terms suggests that the Cratchits' hardship is not one problem but a condition that touches every aspect of their lives."
+
+**Advanced (with purpose and reader effect):**
+> "Shakespeare constructs a semantic field of disease — 'rotten,' 'ulcerous,' 'canker,' 'corrupt' — that spreads through Hamlet like the political corruption it describes. By choosing words that evoke physical illness to describe a moral failing, Shakespeare implies that Denmark's problems cannot be addressed through reason alone: they require, like a disease, aggressive treatment."
+
+---
+
+## Semantic Field Meaning GCSE: What You Need to Know for Your Exam
+
+### AQA English Language Paper 2
+
+A semantic field is most likely to appear in the reading questions (Q3 and Q4) when you are analysing a non-fiction extract or comparing two texts. If a writer is trying to argue a position, they will often use words from the same semantic field to build a consistent emotional or logical case.
+
+**What to do:** When you spot several words relating to the same idea — war, danger, childhood, nature, money — name the semantic field, list two or three examples, and then explain what the pattern *achieves* overall.
+
+### AQA English Literature
+
+In set text analysis, the semantic field approach is particularly powerful for tracking how a writer develops a theme across a whole text. In Macbeth, the semantic field of darkness is not just a mood choice in Act 1 — it is the backbone of the entire play's moral argument.
+
+### The Examiner's Expectation
+
+Students who say "the writer uses lots of words related to war" are describing a semantic field without naming it. Students who say "the writer constructs a semantic field of war through words such as..." are demonstrating precise technical knowledge. The second student scores higher — even if their analysis of the effect is identical.
+
+---
+
+## Model Exam Paragraph
+
+**Question:** How does Owen present the suffering of soldiers in Dulce et Decorum Est?
+
+**Answer:**
+
+"Owen builds a semantic field of physical deterioration from the poem's opening lines — 'blood-shod,' 'limped,' 'bent double,' 'guttering' — that accumulates across the poem until it reaches its most extreme expression in the gas attack stanza. The effect is one of relentless, inescapable suffering: each new word added to the field increases the pressure on the reader, so that by the time Owen uses the direct address 'you' in the final stanza, the semantic field has made the reader feel personally implicated. The technique is more effective than straightforward description because it works cumulatively — no single word is as powerful as the pattern they form together."
+
+---
+
+## Quick Summary: Semantic Field
+
+- **What it is:** A group of words in a text that share a common theme or area of meaning
+- **Yes, it is a language technique** — and a high-value one in GCSE analysis
+- **How to spot it:** Look for clusters of related vocabulary (darkness words, war words, money words, nature words)
+- **What to say about the effect:** It creates atmosphere, reinforces theme, reveals character, or builds emotional pressure
+- **In a sentence:** "The writer constructs a semantic field of [theme] through words such as '...', '...', and '...' — this suggests that..."
+
+---
+
+*Explore the full definition of semantic field — and all 210 rhetorical devices — in the [Garden of Eloquence](/figures), or [sign up free](/login) to practise identifying them with interactive quizzes and flashcards.*
+    `,
+    author: "The Wit & Word Team",
+    date: "2026-05-16",
+    readTime: "10 min read",
+    category: "Language Techniques"
+  },
+  {
     id: "6",
     slug: "language-techniques-commonly-confused-gcse",
     title: "Metaphor or Simile? Hyperbole or Exaggeration? 6 Language Technique Mix-Ups Explained",
