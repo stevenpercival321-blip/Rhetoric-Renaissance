@@ -144,7 +144,7 @@ export const figures: Figure[] = [
     ],
     category: "Logos",
     difficulty: "Scholar",
-    examLevel: "Advanced",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of reason and confirmation" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" }
@@ -1017,7 +1017,7 @@ export const figures: Figure[] = [
     ],
     category: "Pathos",
     difficulty: "Scholar",
-    examLevel: "Advanced",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of interruption and silence" },
       { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Figure of Silence'" },
@@ -2218,7 +2218,7 @@ export const figures: Figure[] = [
     ],
     category: "Logos",
     difficulty: "Scholar",
-    examLevel: "Advanced",
+    examLevel: "A-Level",
     primarySources: [
       { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed among figures of explication and definition" },
       { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550" },
