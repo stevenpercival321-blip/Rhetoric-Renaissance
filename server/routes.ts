@@ -404,6 +404,19 @@ function generatePageHtml(seo: PageSEO): string {
     </section>`;
   }
 
+  const breadcrumbItems: Array<{[key: string]: string | number}> = [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl }
+  ];
+  if (seo.path !== '/') {
+    const pageName = seo.h1 || seo.title.split(' - ')[0];
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": pageName, "item": pageUrl });
+  }
+  const breadcrumbData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbItems
+  });
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -425,7 +438,6 @@ function generatePageHtml(seo: PageSEO): string {
   <meta name="twitter:image" content="${imageUrl}" />
   <link rel="canonical" href="${pageUrl}" />
   <script type="application/ld+json">${structuredData}</script>
-  <script type="application/ld+json">${faqData}</script>
   <script type="application/ld+json">${breadcrumbData}</script>
 </head>
 <body>
@@ -778,6 +790,29 @@ ${figureXml}
       const html = generatePageHtml(seo);
       res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
     });
+  });
+
+  // Redirect common alternative names to their canonical figure IDs
+  const FIGURE_ALIASES: Record<string, string> = {
+    'rhetorical-question': 'erotema',
+    'emotive-language': 'pathopoeia',
+    'triplet': 'tricolon',
+    'congeries': 'accumulation',
+  };
+  app.get('/figure/:id', (req: Request, res: Response, next: NextFunction) => {
+    const alias = FIGURE_ALIASES[req.params.id];
+    if (alias) {
+      return res.redirect(301, `/figure/${alias}`);
+    }
+    next();
+  });
+
+  // Block literal search template URL from indexing
+  app.get('/figures', (req: Request, res: Response, next: NextFunction) => {
+    if (req.query.search === '{search_term_string}') {
+      return res.redirect(301, '/figures');
+    }
+    next();
   });
 
   // Social media bot handler for figure pages - serves dynamic OG tags

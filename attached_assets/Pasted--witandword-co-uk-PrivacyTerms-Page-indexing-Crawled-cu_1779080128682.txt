@@ -1,0 +1,169 @@
+
+
+witandword.co.uk
+
+PrivacyTerms
+Page indexing
+
+Crawled - currently not indexed
+Last update: 5/15/26
+info
+Crawled - currently not indexed
+These pages aren't indexed or served on Google
+
+Validation Failed
+Started: 5/14/26
+Failed: 5/16/26
+Affected pages
+67
+2/17/26
+2/28/26
+3/11/26
+3/22/26
+4/2/26
+4/13/26
+4/24/26
+5/5/26
+75
+50
+25
+0
+Examples
+
+URL	Last crawled
+https://www.witandword.co.uk/figure/anacoenosis
+May 16, 2026
+https://www.witandword.co.uk/figure/ellipsis
+May 16, 2026
+https://www.witandword.co.uk/figure/antirrhesis
+May 16, 2026
+https://www.witandword.co.uk/figure/dendrographia
+May 16, 2026
+https://www.witandword.co.uk/figure/chorographia
+May 16, 2026
+https://www.witandword.co.uk/figure/articulus
+May 16, 2026
+https://www.witandword.co.uk/figure/commoratio
+May 16, 2026
+https://www.witandword.co.uk/figure/erotema
+May 16, 2026
+https://www.witandword.co.uk/figure/aposiopesis
+May 16, 2026
+https://www.witandword.co.uk/figure/aetiologia
+May 16, 2026
+https://www.witandword.co.uk/figure/conduplicatio
+May 15, 2026
+https://www.witandword.co.uk/figure/climax
+May 15, 2026
+https://www.witandword.co.uk/figure/asphalia
+May 15, 2026
+https://www.witandword.co.uk/figure/kenning
+May 14, 2026
+https://www.witandword.co.uk/figure/epithet
+May 14, 2026
+https://www.witandword.co.uk/figure/aporia
+Mar 20, 2026
+http://www.witandword.co.uk/
+Mar 20, 2026
+https://www.witandword.co.uk/figure/apocope
+Feb 28, 2026
+https://www.witandword.co.uk/figure/inclusio
+Feb 19, 2026
+https://www.witandword.co.uk/figure/ploce
+Feb 18, 2026
+https://www.witandword.co.uk/figure/consonance
+Feb 18, 2026
+https://www.witandword.co.uk/figure/apodixis
+Feb 18, 2026
+https://www.witandword.co.uk/figure/apocarteresis
+Feb 18, 2026
+https://www.witandword.co.uk/figures?search={search_term_string}
+Feb 18, 2026
+https://www.witandword.co.uk/figure/epanalepsis
+Feb 12, 2026
+https://www.witandword.co.uk/figure/omoeoptoton
+Feb 12, 2026
+https://www.witandword.co.uk/figure/prosopographia
+Feb 12, 2026
+https://www.witandword.co.uk/figure/acyrologia
+Feb 10, 2026
+https://www.witandword.co.uk/figure/emotive-language
+Feb 8, 2026
+https://www.witandword.co.uk/figure/rhetorical-question
+Feb 8, 2026
+https://www.witandword.co.uk/figures?search={search_term_string}
+Feb 8, 2026
+https://www.witandword.co.uk/figure/hypophora
+Feb 8, 2026
+https://www.witandword.co.uk/figure/triplet
+Feb 8, 2026
+https://www.witandword.co.uk/figure/pragmatographia
+Feb 7, 2026
+https://www.witandword.co.uk/figure/chronographia
+Feb 6, 2026
+https://www.witandword.co.uk/figure/antanaclasis
+Feb 6, 2026
+https://www.witandword.co.uk/figure/metonymy
+Feb 5, 2026
+https://www.witandword.co.uk/figure/effictio
+Jan 25, 2026
+https://www.witandword.co.uk/figure/cacophony
+Jan 25, 2026
+https://www.witandword.co.uk/figure/antapodosis
+Jan 25, 2026
+https://www.witandword.co.uk/figure/antiphrasis
+Jan 25, 2026
+https://www.witandword.co.uk/figure/anadiplosis
+Jan 25, 2026
+https://www.witandword.co.uk/figure/antonomasia
+Jan 15, 2026
+https://www.witandword.co.uk/figure/diasyrmus
+Jan 13, 2026
+https://www.witandword.co.uk/glossary
+Dec 31, 2025
+https://www.witandword.co.uk/learning
+Dec 31, 2025
+https://www.witandword.co.uk/figure/synecdoche
+Dec 30, 2025
+https://www.witandword.co.uk/figure/litotes
+Dec 30, 2025
+https://www.witandword.co.uk/figure/sarcasmus
+Dec 30, 2025
+https://www.witandword.co.uk/figure/simile
+Dec 24, 2025
+https://www.witandword.co.uk/about-research
+Dec 21, 2025
+https://www.witandword.co.uk/friends
+Dec 21, 2025
+https://www.witandword.co.uk/upgrade
+Dec 21, 2025
+https://www.witandword.co.uk/history
+Dec 21, 2025
+https://www.witandword.co.uk/who-benefits
+Dec 21, 2025
+https://www.witandword.co.uk/why-rhetoric
+Dec 21, 2025
+https://www.witandword.co.uk/figure/chiasmus
+Dec 18, 2025
+https://www.witandword.co.uk/figure/irony
+Dec 18, 2025
+https://www.witandword.co.uk/figure/metaphor
+Dec 18, 2025
+https://www.witandword.co.uk/figure/anthropomorphism
+Dec 15, 2025
+https://www.witandword.co.uk/figure/prosthesis
+Dec 14, 2025
+https://www.witandword.co.uk/figure/icon
+Dec 14, 2025
+https://www.witandword.co.uk/figure/catacosmesis
+Dec 14, 2025
+https://www.witandword.co.uk/figure/pathopoeia
+Dec 14, 2025
+https://www.witandword.co.uk/figure/congeries
+Dec 14, 2025
+https://www.witandword.co.uk/figure/onomatopoeia
+Dec 14, 2025
+https://www.witandword.co.uk/figure/personification
+Dec 14, 2025
+Rows per page:
+1-67 of 67

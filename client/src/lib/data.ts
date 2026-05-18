@@ -4687,6 +4687,38 @@ export const figures: Figure[] = [
     ]
   },
   {
+    id: "personification",
+    name: "Personification",
+    alsoKnownAs: "Prosopopoeia",
+    pronunciation: "per-son-ih-fih-KAY-shun",
+    definition: "Attributing human qualities, emotions, or actions to non-human things, abstract ideas, or inanimate objects. Peacham lists this among the most vivid figures of description, noting it serveth to give life and presence to absent or abstract things, making the imagination of the hearer far more affected than any plain statement could achieve.",
+    etymology: "Latin: persona (person, mask) + facere (to make)",
+    example: "Death, be not proud, though some have called thee Mighty and dreadful, for thou art not so.",
+    exampleSource: "John Donne, Holy Sonnet 10 (c. 1609)",
+    additionalExamples: [
+      { text: "Is this a dagger which I see before me, The handle toward my hand?", source: "Macbeth, Act 2, Scene 1" },
+      { text: "O, pardon me, thou bleeding piece of earth, That I am meek and gentle with these butchers!", source: "Julius Caesar, Act 3, Scene 1" },
+      { text: "Because I could not stop for Death – He kindly stopped for me – The Carriage held but just Ourselves – And Immortality.", source: "Emily Dickinson, Because I Could Not Stop for Death (c. 1863)" },
+      { text: "The fog comes on little cat feet. It sits looking over harbour and city on silent haunches and then moves on.", source: "Carl Sandburg, Fog (1916)" },
+      { text: "Time, you old gipsy man, Will you not stay, Put up your caravan just for one day?", source: "Ralph Hodgson, Time, You Old Gipsy Man (1917)" },
+      { text: "Nature's first green is gold, Her hardest hue to hold.", source: "Robert Frost, Nothing Gold Can Stay (1923)" },
+      { text: "Stealthy, crouching, the tide came in.", source: "D.H. Lawrence" },
+      { text: "The wind was a torrent of darkness among the gusty trees, The moon was a ghostly galleon tossed upon cloudy seas.", source: "Alfred Noyes, The Highwayman (1906)" }
+    ],
+    category: "Pathos",
+    difficulty: "Apprentice",
+    examLevel: "GCSE Core",
+    primarySources: [
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Listed under Prosopopoeia — giving voice, life, and human qualities to absent or non-human things" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Called 'the Counterfeit in Personation'" },
+      { author: "Quintilian", work: "Institutio Oratoria", year: "c. 95 AD" }
+    ],
+    modernReferences: [
+      "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)",
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ]
+  },
+  {
     id: "periphrasis",
     name: "Periphrasis",
     pronunciation: "puh-rif-ruh-sis",
