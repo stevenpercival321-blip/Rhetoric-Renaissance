@@ -16,6 +16,7 @@ interface SocialShareProps {
   variant?: "default" | "outline" | "ghost";
   size?: "default" | "sm" | "lg" | "icon";
   className?: string;
+  forceDropdown?: boolean;
 }
 
 export default function SocialShare({ 
@@ -25,7 +26,8 @@ export default function SocialShare({
   hashtags = ["GardenOfEloquence", "Rhetoric", "Shakespeare"],
   variant = "outline",
   size = "sm",
-  className = ""
+  className = "",
+  forceDropdown = false
 }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
 
@@ -62,7 +64,7 @@ export default function SocialShare({
     }
   };
 
-  if (typeof navigator !== 'undefined' && 'share' in navigator) {
+  if (!forceDropdown && typeof navigator !== 'undefined' && 'share' in navigator) {
     return (
       <Button 
         variant={variant} 

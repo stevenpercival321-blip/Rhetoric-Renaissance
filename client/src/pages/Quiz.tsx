@@ -742,6 +742,7 @@ export default function Quiz() {
             text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Can you beat it?`}
             url={`https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`}
             hashtags={["GardenOfEloquence", "Rhetoric", "Shakespeare", "Quiz"]}
+            forceDropdown={true}
           />
         </div>
 
