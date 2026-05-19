@@ -12,6 +12,11 @@ export interface PrimarySource {
 
 export type ExamLevel = "GCSE Core" | "GCSE Higher" | "A-Level" | "Advanced";
 
+export interface FigureFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface Figure {
   id: string;
   name: string;
@@ -22,6 +27,7 @@ export interface Figure {
   example: string;
   exampleSource: string;
   additionalExamples?: AdditionalExample[];
+  faqs?: FigureFAQ[];
   category: "Grammar" | "Rhetoric" | "Logos" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
   examLevel?: ExamLevel;
@@ -5328,11 +5334,34 @@ export const figures: Figure[] = [
   {
     id: "semantic-field",
     name: "Semantic Field",
+    alsoKnownAs: "Lexical Field",
     pronunciation: "suh-man-tik feeld",
-    definition: "A group of words that share a common theme or area of meaning. Writers use semantic fields to create atmosphere, reinforce themes, or evoke particular ideas through the accumulation of related vocabulary. A text about war might use words like 'battle', 'conflict', 'struggle', 'fight', 'enemy' to build a cohesive semantic field.",
+    definition: "A group of words that share a common theme or area of meaning, also known as a lexical field. Semantic field is a language technique (not a structural one) — it concerns word choice and vocabulary. Writers use semantic fields to create atmosphere, reinforce themes, or evoke particular ideas through the accumulation of related vocabulary. A text about war might use words like 'battle', 'conflict', 'struggle', 'fight', 'enemy' to build a cohesive semantic field of conflict.",
     etymology: "Greek: semantikos (significant) + Old English: feld (open land)",
     example: "Fair is foul, and foul is fair: Hover through the fog and filthy air.",
     exampleSource: "Macbeth, Act 1, Scene 1",
+    faqs: [
+      {
+        question: "Is semantic field a language or structural technique?",
+        answer: "Semantic field is a language technique, not a structural one. It relates to word choice (lexis/diction) — the vocabulary a writer selects. Structural techniques concern the organisation and ordering of a text, such as stanza form, sentence length, or paragraph breaks. When analysing semantic field in an exam, always frame it as part of your language analysis: 'The writer uses a semantic field of [theme] through the words [x], [y], and [z]...'"
+      },
+      {
+        question: "What is the effect of semantic field on the reader?",
+        answer: "A semantic field creates a cumulative effect that is more powerful than any single word choice. It can: (1) establish atmosphere and mood — a semantic field of darkness creates a sinister tone; (2) reinforce character identity — a semantic field of light associated with Juliet suggests purity and hope; (3) build tension through repeated associations that accumulate throughout the text; (4) signal a writer's central theme or preoccupation — if blood imagery recurs throughout Macbeth, it tells us guilt and violence are central concerns."
+      },
+      {
+        question: "What is a semantic field in Macbeth?",
+        answer: "Shakespeare uses several powerful semantic fields in Macbeth. The semantic field of darkness (night, fog, filthy, dark, shadow, murky, thick) creates a pervasive atmosphere of evil and moral corruption. The semantic field of blood (blood, bloody, bleed, bloodstained, crimson) reinforces the theme of guilt and irreversible violence. The semantic field of unnaturalness (unnatural, disorder, strange, confused) reflects the disruption of the natural order caused by Duncan's murder. These overlapping semantic fields work together to reinforce Macbeth's psychological deterioration."
+      },
+      {
+        question: "Can a semantic field be just two words?",
+        answer: "Yes — a semantic field only requires two or more words from the same area of meaning. Even two related words (such as 'cold' and 'dark') begin to establish a semantic field, though the effect is more powerful and easier to identify with three or more. In GCSE exams, aim to identify at least three words from the same semantic field and explain their cumulative effect rather than analysing each word in isolation."
+      },
+      {
+        question: "What is the difference between a semantic field and a motif?",
+        answer: "A motif is a recurring image, symbol, or idea throughout a text (for example, blood as a motif in Macbeth). A semantic field is the cluster of related vocabulary words used to create that idea. They often overlap — the motif of blood in Macbeth creates a semantic field of blood-related words — but semantic field focuses specifically on the vocabulary choices, while motif refers to the broader recurring theme or image. In a language analysis exam, you would comment on the semantic field; in a thematic essay, you might discuss the motif."
+      }
+    ],
     additionalExamples: [
       { text: "Light, brightness, sun, stars, shine, radiant, fair, beauty.", source: "Romeo and Juliet (words associated with Juliet)" },
       { text: "The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait.", source: "A Christmas Carol, Stave 1" },

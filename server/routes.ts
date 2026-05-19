@@ -764,34 +764,42 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 
   const examAnswer = `Use the WHAT–HOW–WHY framework. First, WHAT: name ${figure.name.toLowerCase()} and point to the exact word, phrase, or passage. Then, HOW: explain how it works — ${(categoryDescription[figure.category] || `it functions as a ${figure.category.toLowerCase()} device`).replace(/^a /, '')}. Finally, WHY: analyse the effect on the reader — what does this make them think, feel, or understand, and how does it serve the writer's purpose?`;
 
+  const baseFAQs = [
+    {
+      "@type": "Question",
+      "name": `What is ${figure.name.toLowerCase()}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs.toLowerCase()})` : ''}?`,
+      "acceptedAnswer": { "@type": "Answer", "text": figure.definition }
+    },
+    {
+      "@type": "Question",
+      "name": `How do you identify ${figure.name.toLowerCase()} in a text?`,
+      "acceptedAnswer": { "@type": "Answer", "text": identifyAnswer }
+    },
+    {
+      "@type": "Question",
+      "name": `How do you write about ${figure.name.toLowerCase()} in a GCSE exam?`,
+      "acceptedAnswer": { "@type": "Answer", "text": examAnswer }
+    },
+    {
+      "@type": "Question",
+      "name": `Can you give an example of ${figure.name.toLowerCase()} in literature?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `"${figure.example}" — ${figure.exampleSource}${figure.additionalExamples && figure.additionalExamples.length > 0 ? `. Another example: "${figure.additionalExamples[0].text}" — ${figure.additionalExamples[0].source}` : ''}`
+      }
+    }
+  ];
+
+  const customFAQs = (figure.faqs || []).map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+  }));
+
   const faqData = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": `What is ${figure.name.toLowerCase()}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs.toLowerCase()})` : ''}?`,
-        "acceptedAnswer": { "@type": "Answer", "text": figure.definition }
-      },
-      {
-        "@type": "Question",
-        "name": `How do you identify ${figure.name.toLowerCase()} in a text?`,
-        "acceptedAnswer": { "@type": "Answer", "text": identifyAnswer }
-      },
-      {
-        "@type": "Question",
-        "name": `How do you write about ${figure.name.toLowerCase()} in a GCSE exam?`,
-        "acceptedAnswer": { "@type": "Answer", "text": examAnswer }
-      },
-      {
-        "@type": "Question",
-        "name": `Can you give an example of ${figure.name.toLowerCase()} in literature?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `"${figure.example}" — ${figure.exampleSource}${figure.additionalExamples && figure.additionalExamples.length > 0 ? `. Another example: "${figure.additionalExamples[0].text}" — ${figure.additionalExamples[0].source}` : ''}`
-        }
-      }
-    ]
+    "mainEntity": [...baseFAQs, ...customFAQs]
   });
 
   const breadcrumbData = JSON.stringify({
