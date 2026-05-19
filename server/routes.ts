@@ -257,18 +257,48 @@ function generateStructuredData(seo: PageSEO): string {
   }
   
   if (seo.path === '/blog') {
-    return JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "GCSE English Revision Tips and Exam Techniques",
-      "description": seo.description,
-      "url": `${baseUrl}/blog`,
-      "about": ["GCSE English", "A-Level English", "Rhetorical Devices", "Exam Revision"],
-      "publisher": {
-        "@type": "Organization",
-        "name": "Wit and Word"
+    return JSON.stringify([
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "GCSE English Revision Tips and Exam Techniques",
+        "description": seo.description,
+        "url": `${baseUrl}/blog`,
+        "about": ["GCSE English", "A-Level English", "Rhetorical Devices", "Exam Revision"],
+        "publisher": { "@type": "Organization", "name": "Wit and Word" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a semantic field?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A semantic field is a group of words in a text that share a common theme, topic, or area of meaning. When a writer clusters related vocabulary — words about darkness, war, money, or nature — those words form a semantic field. The pattern is deliberate: by grouping related words, the writer creates atmosphere, reinforces a theme, or steers the reader's emotions in a particular direction." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is semantic field a language technique or a structural technique?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Semantic field is a language technique, not a structural technique. It describes a pattern of word choices — the way a writer clusters related vocabulary to build atmosphere or reinforce meaning. Because it operates at the level of individual words and their shared meanings (their semantics), it is classified as a language technique in GCSE English exams. When a question asks 'how does the writer use language?', semantic field is a strong and highly rewarded answer." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a semantic field example in Macbeth?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In Macbeth, Shakespeare builds a semantic field of darkness and evil that runs throughout the play: 'Come, thick night... the dunnest smoke of hell... black and deep desires... Stars, hide your fires.' Words such as 'thick night', 'dunnest smoke of hell', 'black', and 'deep desires' form a semantic field of darkness and moral corruption. The field begins with the witches in Act 1 and deepens as Macbeth's crimes accumulate." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the effect of a semantic field?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A semantic field creates atmosphere, reinforces theme, reveals character, and builds emotional pressure on the reader. The effect is cumulative: no single word is as powerful as the pattern they form together. Common effects include: creating a threatening atmosphere before anything frightening happens, suggesting a theme runs through the entire text, revealing what a character values, and building an emotional response that grows stronger as more words from the same field appear." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you write about a semantic field in a GCSE exam?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use this structure: 'The writer constructs a semantic field of [theme] through words such as \"...\", \"...\", and \"...\" — this suggests that...' For example: 'Dickens creates a semantic field of poverty through words such as \"ragged\", \"threadbare\", and \"want\". The accumulation of these related terms suggests that the Cratchits' hardship is not one problem but a condition that touches every aspect of their lives.' Name the semantic field, list two or three examples, and explain what the overall pattern achieves." }
+          }
+        ]
       }
-    });
+    ]);
   }
   
   if (seo.path === '/educators') {

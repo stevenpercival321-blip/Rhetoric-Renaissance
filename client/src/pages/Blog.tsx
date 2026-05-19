@@ -29,6 +29,23 @@ Yes. A semantic field is a recognised language technique, and one of the most re
 
 ---
 
+## Is Semantic Field Language or Structure?
+
+**Semantic field is a language technique, not a structural technique.**
+
+In GCSE English, examiners divide analytical frameworks into two broad categories:
+
+- **Language techniques** — choices about *words*: imagery, tone, diction, figurative language, and patterns of vocabulary
+- **Structural techniques** — choices about *organisation*: how a text begins and ends, how paragraphs are sequenced, shifts in perspective or tense, repetition of whole sections
+
+Semantic field belongs firmly in the **language** category. It describes a pattern of *word choices* — the way a writer clusters related vocabulary to build atmosphere or reinforce meaning. Because it operates at the level of individual words and their shared meanings (their *semantics*), it is a language technique, not a structural one.
+
+**The one exception to know:** If an examiner asks you to discuss *structure*, you might note that a semantic field *shifts* at a key moment in the text — for example, Owen's move from a field of exhaustion to a field of panic in *Dulce et Decorum Est*. That shift is both a language pattern and a structural turning point. But the semantic field itself remains a language technique; the shift is what gives it structural significance.
+
+**Bottom line for your exam:** When a question asks "how does the writer use language?", semantic field is a strong answer. When a question asks "how is the text structured?", focus on organisation — but you can briefly note how a semantic field evolves or changes across the text.
+
+---
+
 ## What is a Semantic Field? Definition
 
 A [semantic field](/figure/semantic-field) is a group of words in a text that share a common theme, topic, or area of meaning.
