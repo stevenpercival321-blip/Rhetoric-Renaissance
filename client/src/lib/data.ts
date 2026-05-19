@@ -358,6 +358,7 @@ export const figures: Figure[] = [
       { text: "The only thing we have to fear is fear itself.", source: "Franklin D. Roosevelt, Inaugural Address (1933, influential through present)" },
       { text: "My conscience hath a thousand several tongues, and every tongue brings in a several tale, and every tale condemns me for a villain.", source: "Richard III, Act 5, Scene 3" },
       { text: "Information is not knowledge. Knowledge is not wisdom. Wisdom is not truth.", source: "Frank Zappa, Packard Goose (1979)" },
+      { text: "We know what we are, but know not what we may be.", source: "Shakespeare, Hamlet, Act 4, Scene 5" },
       { text: "Suffering breeds character; character breeds faith; faith will not disappoint.", source: "Jesse Jackson, Democratic National Convention (1988)" },
       { text: "Tonight, we are a country awakened to danger and called to defend freedom. And defend freedom we will.", source: "George W. Bush, Address to Congress (2001)" }
     ],
@@ -423,7 +424,8 @@ export const figures: Figure[] = [
       { text: "Yes we can. Yes we can. Yes we can.", source: "Barack Obama, 2008" },
       { text: "It is a far, far better thing that I do, than I have ever done; it is a far, far better rest that I go to, than I have ever known.", source: "A Tale of Two Cities, Charles Dickens" },
       { text: "I will honour Christmas in my heart, and try to keep it all the year. I will live in the Past, the Present, and the Future.", source: "A Christmas Carol, Stave 4" },
-      { text: "In every cry of every Man, In every Infant's cry of fear, In every voice, in every ban", source: "Blake, London" }
+      { text: "In every cry of every Man, In every Infant's cry of fear, In every voice, in every ban", source: "Blake, London" },
+      { text: "I am the master of my fate, I am the captain of my soul.", source: "W.E. Henley, Invictus (1875)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -580,7 +582,8 @@ export const figures: Figure[] = [
       { text: "To infinity and beyond!", source: "Buzz Lightyear, Toy Story (1995)" },
       { text: "The Ring is trying to get back to its master.", source: "Gandalf, The Lord of the Rings: The Fellowship of the Ring (2001)" },
       { text: "The house breathed around her, its old bones creaking.", source: "Modern gothic literature style (2000s)" },
-      { text: "My computer hates me today.", source: "Common modern expression (1990s-present)" }
+      { text: "My computer hates me today.", source: "Common modern expression (1990s-present)" },
+      { text: "Golden slumbers kiss your eyes, / Smiles awake you when you rise.", source: "Thomas Dekker, Patient Grissel (1603)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -762,7 +765,8 @@ export const figures: Figure[] = [
       { text: "When they go low, we go high.", source: "Michelle Obama, Democratic National Convention (2016)" },
       { text: "Fair is foul, and foul is fair", source: "Macbeth, Act 1, Scene 1" },
       { text: "All animals are equal, but some animals are more equal than others", source: "Animal Farm, Chapter 10" },
-      { text: "I learned to recognise the thorough and primitive duality of man", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 10" }
+      { text: "I learned to recognise the thorough and primitive duality of man", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 10" },
+      { text: "Night's candles are burnt out, and jocund day / Stands tiptoe on the misty mountain tops.", source: "Romeo and Juliet, Act 3, Scene 5" }
     ],
     category: "Logos",
     difficulty: "Scholar",
@@ -1046,7 +1050,8 @@ export const figures: Figure[] = [
       { text: "Wilson! Wilson, I'm sorry! Wilson!", source: "Chuck Noland, Cast Away (2000)" },
       { text: "Stella! Hey, Stella!", source: "Stanley Kowalski, A Streetcar Named Desire (1951)" },
       { text: "O, Fortuna! Like the moon, ever changing.", source: "Carl Orff, Carmina Burana (1937, widely used in modern film)" },
-      { text: "Hello, darkness, my old friend, I've come to talk with you again.", source: "Simon & Garfunkel, The Sound of Silence (1964)" }
+      { text: "Hello, darkness, my old friend, I've come to talk with you again.", source: "Simon & Garfunkel, The Sound of Silence (1964)" },
+      { text: "Hark, hark! the lark at heaven's gate sings, and Phoebus 'gins arise.", source: "Shakespeare, Cymbeline, Act 2, Scene 3" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -1258,7 +1263,8 @@ export const figures: Figure[] = [
       { text: "Reduce. Reuse. Recycle.", source: "Environmental Campaign Slogan (1970s-present)" },
       { text: "Government of the people, by the people, for the people.", source: "Abraham Lincoln, Gettysburg Address (1863)" },
       { text: "Blood, toil, tears, sweat.", source: "Winston Churchill, First Speech as Prime Minister (1940)" },
-      { text: "Vaulting ambition, which o'erleaps itself", source: "Macbeth, Act 1, Scene 7" }
+      { text: "Vaulting ambition, which o'erleaps itself", source: "Macbeth, Act 1, Scene 7" },
+      { text: "Eye hath not seen, nor ear heard, neither have entered into the heart of man, the things which God hath prepared for them that love him.", source: "1 Corinthians 2:9 (KJV)" }
     ],
     category: "Grammar",
     difficulty: "Scholar",
@@ -1668,7 +1674,8 @@ export const figures: Figure[] = [
       { text: "When the going gets tough, the tough get going.", source: "Joseph P. Kennedy (popularized 1960s)" },
       { text: "You forget what you want to remember, and you remember what you want to forget.", source: "Cormac McCarthy, The Road (2006)" },
       { text: "In America, you can always find a party. In Soviet Russia, party always finds you.", source: "Yakov Smirnoff, Comedy Routine (1980s)" },
-      { text: "She loved me for the dangers I had passed, And I loved her that she did pity them", source: "Othello, Act 1, Scene 3" }
+      { text: "She loved me for the dangers I had passed, And I loved her that she did pity them", source: "Othello, Act 1, Scene 3" },
+      { text: "Beauty is truth, truth beauty — that is all / Ye know on earth, and all ye need to know.", source: "John Keats, Ode on a Grecian Urn (1820)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -1795,7 +1802,8 @@ export const figures: Figure[] = [
       { text: "I came, I saw, I conquered... I am Iron Man.", source: "Tony Stark, Iron Man (2008)" },
       { text: "Good, better, best. Never let it rest. Till your good is better and your better is best.", source: "Tim Duncan (attributed, 2000s)" },
       { text: "Interested, intrigued, invested, obsessed.", source: "Modern Marketing Pattern (2010s)" },
-      { text: "From crawling to walking to running to flying.", source: "Inspirational Speech Pattern (Modern Motivational Speaking)" }
+      { text: "From crawling to walking to running to flying.", source: "Inspirational Speech Pattern (Modern Motivational Speaking)" },
+      { text: "Tribulation worketh patience; and patience, experience; and experience, hope.", source: "Romans 5:3-4 (KJV)" }
     ],
     category: "Logos",
     difficulty: "Scholar",
@@ -2752,7 +2760,8 @@ export const figures: Figure[] = [
       { text: "O, horror, horror, horror!", source: "Macbeth, Act 2, Scene 3" },
       { text: "Never, never, never, never, never!", source: "King Lear, Act 5, Scene 3" },
       { text: "O night, night, night!", source: "Othello, Act 5, Scene 2" },
-      { text: "Then kill, kill, kill, kill, kill, kill!", source: "King Lear, Act 4, Scene 6" }
+      { text: "Then kill, kill, kill, kill, kill, kill!", source: "King Lear, Act 4, Scene 6" },
+      { text: "Holy, holy, holy, is the LORD of hosts: the whole earth is full of his glory.", source: "Isaiah 6:3 (KJV)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -2781,7 +2790,8 @@ export const figures: Figure[] = [
       { text: "Is this a dagger which I see before me?", source: "Macbeth, Act 2, Scene 1" },
       { text: "Canst thou draw out leviathan with an hook?", source: "Job 41:1 (KJV)" },
       { text: "Am I my brother's keeper?", source: "Genesis 4:9 (KJV)" },
-      { text: "What is a man, if his chief good and market of his time be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" }
+      { text: "What is a man, if his chief good and market of his time be but to sleep and feed?", source: "Hamlet, Act 4, Scene 4" },
+      { text: "What is life if, full of care, we have no time to stand and stare?", source: "W.H. Davies, Leisure (1911)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3470,7 +3480,8 @@ export const figures: Figure[] = [
       { text: "I am not bound to please thee with my answers.", source: "The Merchant of Venice, Act 4, Scene 1" },
       { text: "O wonderful son, that can so astonish a mother!", source: "Hamlet, Act 3, Scene 2" },
       { text: "A fine volley of words, gentlemen, and quickly shot off.", source: "Two Gentlemen of Verona, Act 2, Scene 4" },
-      { text: "Honest Iago", source: "Othello (Dramatic Irony - Iago is anything but honest)" }
+      { text: "Honest Iago", source: "Othello (Dramatic Irony - Iago is anything but honest)" },
+      { text: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source: "Jane Austen, Pride and Prejudice (1813)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3528,7 +3539,8 @@ export const figures: Figure[] = [
       { text: "I was not born yesterday.", source: "Common Expression" },
       { text: "It is no small thing to cross the ocean.", source: "Classical Rhetoric" },
       { text: "Not bad, not bad at all.", source: "Common Understatement" },
-      { text: "I am not unmindful that some of you have come here out of great trials and tribulations.", source: "Martin Luther King Jr., I Have a Dream (1963)" }
+      { text: "I am not unmindful that some of you have come here out of great trials and tribulations.", source: "Martin Luther King Jr., I Have a Dream (1963)" },
+      { text: "It is no small thing when they, who are so fresh from God, love us.", source: "Charles Dickens, The Old Curiosity Shop (1841)" }
     ],
     category: "Logos",
     difficulty: "Scholar",
@@ -3770,7 +3782,9 @@ export const figures: Figure[] = [
       { text: "The cold within him froze his old features", source: "A Christmas Carol, Stave 1" },
       { text: "Satan's signature upon a face", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 1" },
       { text: "O, beware, my lord, of jealousy; It is the green-eyed monster which doth mock the meat it feeds on", source: "Othello, Act 3, Scene 3" },
-      { text: "Her voice is full of money.", source: "The Great Gatsby, Chapter 7" }
+      { text: "Her voice is full of money.", source: "The Great Gatsby, Chapter 7" },
+      { text: "The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.", source: "Milton, Paradise Lost, Book I" },
+      { text: "The LORD is my light and my salvation.", source: "Psalm 27:1 (KJV)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -3850,7 +3864,8 @@ export const figures: Figure[] = [
       { text: "The crown must decide. (for the monarch)", source: "Political Rhetoric" },
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "The White House announced today. (for the President)", source: "Modern Political Usage" },
-      { text: "All hands on deck. (for sailors)", source: "Nautical Usage" }
+      { text: "All hands on deck. (for sailors)", source: "Nautical Usage" },
+      { text: "The sceptre shall not depart from Judah.", source: "Genesis 49:10 (KJV)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -4109,7 +4124,8 @@ export const figures: Figure[] = [
       { text: "The murmuring surge, That on the unnumber'd idle pebbles chafes.", source: "King Lear, Act 4, Scene 6" },
       { text: "The buzzing night-flies bite him.", source: "Antony and Cleopatra, Act 3, Scene 13" },
       { text: "Ding, dong, bell.", source: "The Tempest, Act 1, Scene 2" },
-      { text: "The shard-borne beetle with his drowsy hums", source: "Macbeth, Act 3, Scene 2" }
+      { text: "The shard-borne beetle with his drowsy hums", source: "Macbeth, Act 3, Scene 2" },
+      { text: "The murmuring of innumerable bees.", source: "Alfred Lord Tennyson, The Princess (1847)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -4191,7 +4207,8 @@ export const figures: Figure[] = [
       { text: "O miserable abundance, O beggarly riches!", source: "John Donne, Devotions" },
       { text: "O loving hate! O heavy lightness!", source: "Romeo and Juliet, Act 1, Scene 1" },
       { text: "Disgustful curiosity", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 2" },
-      { text: "Cold pastoral", source: "Keats, Ode on a Grecian Urn" }
+      { text: "Cold pastoral", source: "Keats, Ode on a Grecian Urn" },
+      { text: "Parting is such sweet sorrow, that I shall say good night till it be morrow.", source: "Romeo and Juliet, Act 2, Scene 2" }
     ],
     category: "Logos",
     difficulty: "Scholar",
@@ -4326,7 +4343,8 @@ export const figures: Figure[] = [
       { text: "The first shall be last; and the last shall be first.", source: "Matthew 19:30 (KJV)" },
       { text: "What a strange drowsiness possesses them! Methinks I am too savage.", source: "The Tempest, Act 3, Scene 3" },
       { text: "More matter with less art.", source: "Hamlet, Act 2, Scene 2" },
-      { text: "I am bound upon a wheel of fire", source: "King Lear, Act 4, Scene 7" }
+      { text: "I am bound upon a wheel of fire", source: "King Lear, Act 4, Scene 7" },
+      { text: "Give, and it shall be given unto you; good measure, pressed down, and shaken together, and running over.", source: "Luke 6:38 (KJV)" }
     ],
     category: "Logos",
     difficulty: "Scholar",
@@ -4671,7 +4689,8 @@ export const figures: Figure[] = [
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "O, what a fall was there, my countrymen!", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "How sharper than a serpent's tooth it is To have a thankless child!", source: "King Lear, Act 1, Scene 4" },
-      { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" }
+      { text: "If you have tears, prepare to shed them now.", source: "Julius Caesar, Act 3, Scene 2" },
+      { text: "The world is so full of a number of things, I'm sure we should all be as happy as kings.", source: "Robert Louis Stevenson, A Child's Garden of Verses (1885)" }
     ],
     category: "Pathos",
     difficulty: "Scholar",
@@ -4889,7 +4908,8 @@ export const figures: Figure[] = [
       { text: "And Joshua, and all Israel with him, and the people, and the elders, and the judges, and the officers.", source: "Joshua 8:33 (KJV)" },
       { text: "I said in my haste, All men are liars.", source: "Psalm 116:11 (KJV)" },
       { text: "And the rain descended, and the floods came, and the winds blew.", source: "Matthew 7:25 (KJV)" },
-      { text: "Sins and crimes and follies and misfortunes and errors.", source: "Classical Rhetoric" }
+      { text: "Sins and crimes and follies and misfortunes and errors.", source: "Classical Rhetoric" },
+      { text: "I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.", source: "Psalm 139:14 (KJV)" }
     ],
     category: "Grammar",
     difficulty: "Master",
@@ -5319,7 +5339,8 @@ export const figures: Figure[] = [
       { text: "The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait.", source: "A Christmas Carol, Stave 1" },
       { text: "Fire and brimstone... furnace... burning... Hell... flames.", source: "Religious rhetoric" },
       { text: "Nature imagery: tree, roots, growth, blossom, wither, decay.", source: "Common literary analysis" },
-      { text: "The fog and filthy air... instruments of darkness... murky... midnight.", source: "Macbeth" }
+      { text: "The fog and filthy air... instruments of darkness... murky... midnight.", source: "Macbeth" },
+      { text: "A thing of beauty is a joy for ever: its loveliness increases; it will never pass into nothingness.", source: "John Keats, Endymion (1818)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
@@ -5377,7 +5398,9 @@ export const figures: Figure[] = [
       { text: "Hard and sharp as flint", source: "A Christmas Carol, Stave 1" },
       { text: "Solitary as an oyster", source: "A Christmas Carol, Stave 1" },
       { text: "Like a district of some city in a nightmare", source: "The Strange Case of Dr Jekyll and Mr Hyde, Chapter 4" },
-      { text: "In my younger and more vulnerable years my father gave me some advice... 'reserving judgments is a matter of infinite hope'", source: "The Great Gatsby, Chapter 1" }
+      { text: "In my younger and more vulnerable years my father gave me some advice... 'reserving judgments is a matter of infinite hope'", source: "The Great Gatsby, Chapter 1" },
+      { text: "My heart is like a singing bird / Whose nest is in a watered shoot.", source: "Christina Rossetti, A Birthday (1861)" },
+      { text: "To me every hour of the light and dark is a miracle.", source: "Walt Whitman, Miracles (1881)" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
@@ -5620,7 +5643,8 @@ export const figures: Figure[] = [
       { text: "The crown will find an heir (crown for monarchy).", source: "Renaissance Drama" },
       { text: "Grey hairs should be respected (grey hairs for the elderly).", source: "Classical Rhetoric" },
       { text: "Lend me your ears", source: "Julius Caesar, Act 3, Scene 2" },
-      { text: "The eyes of Doctor T.J. Eckleburg", source: "The Great Gatsby (eyes representing God/morality)" }
+      { text: "The eyes of Doctor T.J. Eckleburg", source: "The Great Gatsby (eyes representing God/morality)" },
+      { text: "England expects every man to do his duty.", source: "Admiral Horatio Nelson, Battle of Trafalgar (1805)" }
     ],
     category: "Rhetoric",
     difficulty: "Master",
@@ -5917,7 +5941,8 @@ export const figures: Figure[] = [
       { text: "Father, Son, and Holy Ghost.", source: "Matthew 28:19 (KJV)" },
       { text: "Friends, Romans, countrymen, lend me your ears.", source: "Julius Caesar, Act 3, Scene 2" },
       { text: "Tell me and I forget. Teach me and I remember. Involve me and I learn.", source: "Benjamin Franklin" },
-      { text: "Never in the field of human conflict was so much owed by so many to so few.", source: "Winston Churchill, 1940" }
+      { text: "Never in the field of human conflict was so much owed by so many to so few.", source: "Winston Churchill, 1940" },
+      { text: "Every day, in every way, I am getting better and better.", source: "Émile Coué, Self Mastery Through Conscious Autosuggestion (1922)" }
     ],
     category: "Rhetoric",
     difficulty: "Scholar",
