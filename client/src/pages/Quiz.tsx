@@ -761,7 +761,8 @@ export default function Quiz() {
             <button
               onClick={async () => {
                 const url = `https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`;
-                await navigator.clipboard.writeText(url);
+                const text = `I scored ${score}/${quizQuestions.length} on the ${difficulty} quiz in the Garden of Eloquence! Can you beat it?\n${url}`;
+                await navigator.clipboard.writeText(text);
                 setCopiedLink(true);
                 setTimeout(() => setCopiedLink(false), 2000);
               }}
@@ -769,7 +770,7 @@ export default function Quiz() {
               data-testid="button-share-copy"
             >
               {copiedLink ? <Check className="w-4 h-4 text-green-600" /> : <LinkIcon className="w-4 h-4" />}
-              {copiedLink ? "Copied!" : "Copy Link"}
+              {copiedLink ? "Copied!" : "Copy & Paste"}
             </button>
           </div>
         </div>
