@@ -5334,7 +5334,6 @@ export const figures: Figure[] = [
     example: "Fair is foul, and foul is fair: Hover through the fog and filthy air.",
     exampleSource: "Macbeth, Act 1, Scene 1",
     additionalExamples: [
-      { text: "Is this a dagger which I see before me... the blade, the dudgeon gouts of blood... bloody business... the blood-bolter'd Banquo.", source: "Macbeth" },
       { text: "Light, brightness, sun, stars, shine, radiant, fair, beauty.", source: "Romeo and Juliet (words associated with Juliet)" },
       { text: "The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait.", source: "A Christmas Carol, Stave 1" },
       { text: "Fire and brimstone... furnace... burning... Hell... flames.", source: "Religious rhetoric" },
