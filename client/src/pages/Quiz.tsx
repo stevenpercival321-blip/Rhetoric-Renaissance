@@ -15,7 +15,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";
 import { Lock } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import SocialShare from "@/components/SocialShare";
+import { Facebook, MessageCircle, Link as LinkIcon, Check } from "lucide-react";
 import { saveGuestQuizResult, getGuestStats, incrementGuestQuizAttempts } from "@/lib/guestStorage";
 import { useSpacedRepetition } from "@/hooks/useSpacedRepetition";
 import ReportFigure from "@/components/ReportFigure";
@@ -71,6 +71,7 @@ export default function Quiz() {
   const [quizQuestions, setQuizQuestions] = useState<Figure[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [opponentScore, setOpponentScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
@@ -736,14 +737,41 @@ export default function Quiz() {
            "The first step on a noble journey. Try again, brave scholar!"}
         </div>
 
-        <div className="mt-6">
-          <SocialShare 
-            title={`I scored ${score}/${quizQuestions.length} on the ${difficulty} quiz — can you beat it?`}
-            text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Can you beat it?`}
-            url={`https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`}
-            hashtags={["GardenOfEloquence", "Rhetoric", "Shakespeare", "Quiz"]}
-            forceDropdown={true}
-          />
+        <div className="mt-6 space-y-2">
+          <p className="text-xs text-muted-foreground font-serif text-center">Share your result</p>
+          <div className="flex gap-2 justify-center flex-wrap">
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-stone-300 text-sm font-serif text-stone-700 hover:bg-stone-100 transition-colors"
+              data-testid="button-share-facebook"
+            >
+              <Facebook className="w-4 h-4 text-blue-600" /> Facebook
+            </a>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`I scored ${score}/${quizQuestions.length} on the ${difficulty} quiz in the Garden of Eloquence! Can you beat it? https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-stone-300 text-sm font-serif text-stone-700 hover:bg-stone-100 transition-colors"
+              data-testid="button-share-whatsapp"
+            >
+              <MessageCircle className="w-4 h-4 text-green-600" /> WhatsApp
+            </a>
+            <button
+              onClick={async () => {
+                const url = `https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`;
+                await navigator.clipboard.writeText(url);
+                setCopiedLink(true);
+                setTimeout(() => setCopiedLink(false), 2000);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-stone-300 text-sm font-serif text-stone-700 hover:bg-stone-100 transition-colors"
+              data-testid="button-share-copy"
+            >
+              {copiedLink ? <Check className="w-4 h-4 text-green-600" /> : <LinkIcon className="w-4 h-4" />}
+              {copiedLink ? "Copied!" : "Copy Link"}
+            </button>
+          </div>
         </div>
 
         {isPremium ? (
