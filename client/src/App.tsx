@@ -36,7 +36,7 @@ import Friends from "@/pages/Friends";
 import Admin from "@/pages/Admin";
 import Students from "@/pages/Students";
 import CancelSubscription from "@/pages/CancelSubscription";
-import Blog from "@/pages/Blog";
+import Blog, { BlogPostPage } from "@/pages/Blog";
 import Layout from "@/components/Layout";
 import CookieConsent from "@/components/CookieConsent";
 import StreakPreview from "@/components/StreakPreview";
@@ -76,6 +76,7 @@ function Router() {
         <Route path="/about-research" component={AboutResearch} />
         <Route path="/friends" component={Friends} />
         <Route path="/students" component={Students} />
+        <Route path="/blog/:slug" component={BlogPostPage} />
         <Route path="/blog" component={Blog} />
         <Route path="/challenge" component={Challenge} />
         <Route path="/" component={Landing} />

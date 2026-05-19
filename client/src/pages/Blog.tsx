@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useParams, Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, ArrowRight, BookOpen, Feather } from "lucide-react";
@@ -16,7 +15,7 @@ interface BlogPost {
   category: string;
 }
 
-const blogPosts: BlogPost[] = [
+export const blogPosts: BlogPost[] = [
   {
     id: "7",
     slug: "what-is-a-semantic-field-definition-examples-gcse",
@@ -1153,76 +1152,89 @@ Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you b
   }
 ];
 
-export default function Blog() {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+function renderPostContent(content: string) {
+  return content
+    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-primary underline hover:no-underline">$1</a>')
+    .replace(/^- (.*$)/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/^(?!<[hup])/gm, '<p>')
+    .replace(/(?<![>])$/gm, '</p>')
+    .replace(/<p><\/p>/g, '')
+    .replace(/<p>(<[hul])/g, '$1')
+    .replace(/(<\/[hul][^>]*>)<\/p>/g, '$1')
+    .replace(/---/g, '<hr class="my-8 border-stone-300">');
+}
 
-  if (selectedPost) {
+function PostArticle({ post }: { post: BlogPost }) {
+  return (
+    <article className="readable-box prose prose-stone max-w-none">
+      <div className="not-prose mb-8">
+        <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-serif rounded-full mb-4">
+          {post.category}
+        </span>
+        <h1 className="text-4xl font-serif font-bold text-primary mb-4">
+          {post.title}
+        </h1>
+        <div className="flex items-center gap-4 text-muted-foreground text-sm font-serif">
+          <span className="flex items-center gap-1">
+            <Calendar className="w-4 h-4" />
+            {new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </span>
+          <span className="flex items-center gap-1">
+            <Clock className="w-4 h-4" />
+            {post.readTime}
+          </span>
+        </div>
+      </div>
+      <div
+        className="font-serif text-lg leading-relaxed space-y-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-foreground [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:text-stone-800 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>strong]:text-primary"
+        dangerouslySetInnerHTML={{ __html: renderPostContent(post.content) }}
+      />
+      <div className="not-prose mt-12 pt-8 border-t border-stone-300">
+        <p className="text-sm text-muted-foreground font-serif">Written by {post.author}</p>
+      </div>
+    </article>
+  );
+}
+
+export function BlogPostPage() {
+  const params = useParams<{ slug: string }>();
+  const post = blogPosts.find(p => p.slug === params.slug);
+
+  if (!post) {
     return (
-      <div className="max-w-3xl mx-auto space-y-8">
-        <Button 
-          variant="ghost" 
-          onClick={() => setSelectedPost(null)}
-          className="font-serif"
-          data-testid="button-back-to-blog"
-        >
-          ← Back to Blog
-        </Button>
-
-        <article className="readable-box prose prose-stone max-w-none">
-          <div className="not-prose mb-8">
-            <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-serif rounded-full mb-4">
-              {selectedPost.category}
-            </span>
-            <h1 className="text-4xl font-serif font-bold text-primary mb-4">
-              {selectedPost.title}
-            </h1>
-            <div className="flex items-center gap-4 text-muted-foreground text-sm font-serif">
-              <span className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
-                {new Date(selectedPost.date).toLocaleDateString('en-GB', { 
-                  day: 'numeric', 
-                  month: 'long', 
-                  year: 'numeric' 
-                })}
-              </span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
-                {selectedPost.readTime}
-              </span>
-            </div>
-          </div>
-
-          <div 
-            className="font-serif text-lg leading-relaxed space-y-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-foreground [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:text-stone-800 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>strong]:text-primary"
-            dangerouslySetInnerHTML={{ 
-              __html: selectedPost.content
-                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-primary underline hover:no-underline">$1</a>')
-                .replace(/^- (.*$)/gm, '<li>$1</li>')
-                .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
-                .replace(/\n\n/g, '</p><p>')
-                .replace(/^(?!<[hup])/gm, '<p>')
-                .replace(/(?<![>])$/gm, '</p>')
-                .replace(/<p><\/p>/g, '')
-                .replace(/<p>(<[hul])/g, '$1')
-                .replace(/(<\/[hul][^>]*>)<\/p>/g, '$1')
-                .replace(/---/g, '<hr class="my-8 border-stone-300">')
-            }}
-          />
-
-          <div className="not-prose mt-12 pt-8 border-t border-stone-300">
-            <p className="text-sm text-muted-foreground font-serif">
-              Written by {selectedPost.author}
-            </p>
-          </div>
-        </article>
+      <div className="max-w-3xl mx-auto text-center space-y-4 py-16">
+        <h1 className="text-2xl font-serif text-primary">Article not found</h1>
+        <Link href="/blog" className="text-primary underline font-serif">← Back to Blog</Link>
       </div>
     );
   }
 
+  return (
+    <div className="max-w-3xl mx-auto space-y-8">
+      <div className="flex items-center gap-2 text-sm font-serif text-muted-foreground">
+        <Link href="/blog" className="hover:text-primary transition-colors">The Eloquence Blog</Link>
+        <span>›</span>
+        <span className="text-foreground">{post.title}</span>
+      </div>
+      <PostArticle post={post} />
+      <div className="pt-4 border-t border-stone-200">
+        <Link href="/blog">
+          <Button variant="ghost" className="font-serif" data-testid="button-back-to-blog">
+            ← Back to Blog
+          </Button>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function Blog() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="readable-box text-center space-y-4">
@@ -1237,45 +1249,38 @@ export default function Blog() {
 
       <div className="grid gap-6">
         {blogPosts.map((post) => (
-          <Card 
-            key={post.id} 
-            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:border-primary/30"
-            onClick={() => setSelectedPost(post)}
-            data-testid={`blog-post-${post.slug}`}
-          >
-            <CardHeader>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-serif rounded-full">
-                  {post.category}
-                </span>
-                <span className="text-xs text-muted-foreground font-serif flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {post.readTime}
-                </span>
-              </div>
-              <CardTitle className="text-2xl font-serif text-primary hover:text-primary/80 transition-colors">
-                {post.title}
-              </CardTitle>
-              <CardDescription className="text-base font-serif">
-                {post.excerpt}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground font-serif flex items-center gap-1">
-                  <Calendar className="w-4 h-4" />
-                  {new Date(post.date).toLocaleDateString('en-GB', { 
-                    day: 'numeric', 
-                    month: 'long', 
-                    year: 'numeric' 
-                  })}
-                </span>
-                <span className="text-primary font-serif text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
-                  Read more <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </CardContent>
-          </Card>
+          <Link key={post.id} href={`/blog/${post.slug}`} data-testid={`blog-post-${post.slug}`}>
+            <Card className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:border-primary/30">
+              <CardHeader>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-serif rounded-full">
+                    {post.category}
+                  </span>
+                  <span className="text-xs text-muted-foreground font-serif flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    {post.readTime}
+                  </span>
+                </div>
+                <CardTitle className="text-2xl font-serif text-primary hover:text-primary/80 transition-colors">
+                  {post.title}
+                </CardTitle>
+                <CardDescription className="text-base font-serif">
+                  {post.excerpt}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground font-serif flex items-center gap-1">
+                    <Calendar className="w-4 h-4" />
+                    {new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  </span>
+                  <span className="text-primary font-serif text-sm flex items-center gap-1">
+                    Read more <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
 

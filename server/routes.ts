@@ -327,6 +327,163 @@ function generateStructuredData(seo: PageSEO): string {
   });
 }
 
+const blogPostMetadata = [
+  {
+    slug: "what-is-a-semantic-field-definition-examples-gcse",
+    title: "What is a Semantic Field? Definition, Examples & GCSE Exam Tips",
+    excerpt: "A semantic field is one of the most powerful — and most underused — language techniques in GCSE English analysis. Here's what it is, how to spot it, and exactly how to write about it for top marks.",
+    date: "2026-05-16",
+    author: "The Wit & Word Team",
+    category: "Language Techniques"
+  },
+  {
+    slug: "language-techniques-commonly-confused-gcse",
+    title: "Metaphor or Simile? Hyperbole or Exaggeration? 6 Language Technique Mix-Ups Explained",
+    excerpt: "These six pairs of language techniques trip up GCSE students every year. Here's exactly how to tell them apart — and how to explain the difference in your exam.",
+    date: "2026-05-16",
+    author: "The Wit & Word Team",
+    category: "Exam Technique"
+  },
+  {
+    slug: "language-techniques-macbeth-gcse",
+    title: "Language Techniques in Macbeth: 20 Key Examples for GCSE",
+    excerpt: "From 'Fair is foul' to 'Tomorrow, and tomorrow, and tomorrow' — master the rhetorical devices Shakespeare uses in Macbeth and learn exactly how to write about them in your GCSE English exam.",
+    date: "2026-05-14",
+    author: "The Wit & Word Team",
+    category: "Set Text Analysis"
+  },
+  {
+    slug: "rhetorical-devices-in-speeches",
+    title: "Rhetorical Devices in Speeches: From Churchill to Greta Thunberg",
+    excerpt: "The greatest speeches in history share the same persuasive techniques. Learn to identify anaphora, tricolon, and rhetorical questions in famous speeches—then use them in your own Paper 2 writing.",
+    date: "2026-02-02",
+    author: "The Wit & Word Team",
+    category: "Speech Analysis"
+  },
+  {
+    slug: "5-rhetorical-devices-gcse-english",
+    title: "5 Rhetorical Devices That Appear in Every GCSE English Paper",
+    excerpt: "These five techniques show up again and again in GCSE English exams. Master them and you'll be ready to analyse any unseen text or craft persuasive writing that scores top marks.",
+    date: "2026-01-28",
+    author: "The Wit & Word Team",
+    category: "GCSE Revision"
+  },
+  {
+    slug: "cognitive-benefits-rhetorical-devices",
+    title: "The Cognitive Benefits of Learning Rhetorical Devices: What Science Says",
+    excerpt: "Learning rhetorical devices doesn't just help with exams—it strengthens your brain. Here's what cognitive science research tells us about pattern recognition, memory, and language mastery.",
+    date: "2026-01-12",
+    author: "The Wit & Word Team",
+    category: "Learning Science"
+  },
+  {
+    slug: "why-rhetoric-matters-gcse-english",
+    title: "Why Rhetoric Matters: How Rhetorical Devices Are Tested in GCSE English",
+    excerpt: "Rhetorical devices aren't just fancy terms — they're explicitly tested in your GCSE exams. Here's what the mark schemes actually say and how to use this knowledge.",
+    date: "2026-01-05",
+    author: "The Wit & Word Team",
+    category: "Study Tips"
+  }
+];
+
+function generateBlogPostHtml(post: typeof blogPostMetadata[0]): string {
+  const baseUrl = 'https://www.witandword.co.uk';
+  const pageUrl = `${baseUrl}/blog/${post.slug}`;
+  const imageUrl = `${baseUrl}/opengraph.jpg`;
+  const dateFormatted = new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        "headline": post.title,
+        "description": post.excerpt,
+        "datePublished": post.date,
+        "dateModified": post.date,
+        "author": { "@type": "Organization", "name": "Wit and Word", "url": baseUrl },
+        "publisher": { "@type": "Organization", "name": "Wit and Word", "logo": { "@type": "ImageObject", "url": imageUrl } },
+        "url": pageUrl,
+        "mainEntityOfPage": pageUrl,
+        "image": imageUrl,
+        "articleSection": post.category
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${baseUrl}/blog` },
+          { "@type": "ListItem", "position": 3, "name": post.title, "item": pageUrl }
+        ]
+      }
+    ]
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(post.title)} | Wit and Word</title>
+  <meta name="description" content="${escapeHtml(post.excerpt)}" />
+  <link rel="canonical" href="${pageUrl}" />
+  <meta property="og:title" content="${escapeHtml(post.title)}" />
+  <meta property="og:description" content="${escapeHtml(post.excerpt)}" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="${imageUrl}" />
+  <meta property="article:published_time" content="${post.date}T00:00:00Z" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(post.title)}" />
+  <meta name="twitter:description" content="${escapeHtml(post.excerpt)}" />
+  <meta name="twitter:image" content="${imageUrl}" />
+  <script type="application/ld+json">${structuredData}</script>
+  <style>
+    body { font-family: Georgia, serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #1c1917; }
+    header { margin-bottom: 40px; }
+    nav { margin-bottom: 16px; font-size: 14px; }
+    nav a { color: #78350f; text-decoration: none; }
+    .category { background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 12px; font-size: 14px; display: inline-block; margin-bottom: 12px; }
+    h1 { color: #78350f; font-size: 2em; margin: 12px 0; line-height: 1.3; }
+    .meta { color: #78716c; font-size: 14px; margin-bottom: 32px; }
+    p { line-height: 1.8; margin-bottom: 16px; }
+    ul { padding-left: 24px; }
+    li { margin-bottom: 8px; }
+    a { color: #78350f; }
+    footer { margin-top: 60px; border-top: 1px solid #e7e5e4; padding-top: 20px; font-size: 14px; color: #78716c; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><a href="${baseUrl}">Wit and Word</a> › <a href="${baseUrl}/blog">The Eloquence Blog</a> › ${escapeHtml(post.title)}</nav>
+    <span class="category">${escapeHtml(post.category)}</span>
+    <h1>${escapeHtml(post.title)}</h1>
+    <div class="meta">By ${escapeHtml(post.author)} · ${dateFormatted}</div>
+  </header>
+  <main>
+    <p>${escapeHtml(post.excerpt)}</p>
+    <p>Wit and Word is a free revision tool covering 210 rhetorical devices from Henry Peacham's Garden of Eloquence — with interactive quizzes and spaced repetition flashcards for GCSE and A-Level English.</p>
+    <ul>
+      <li><a href="${baseUrl}/figures">Browse all 210 language techniques</a></li>
+      <li><a href="${baseUrl}/blog">More exam tips and revision strategies</a></li>
+      <li><a href="${baseUrl}/students">GCSE &amp; A-Level revision guide</a></li>
+      <li><a href="${baseUrl}/glossary">Rhetorical devices glossary</a></li>
+    </ul>
+  </main>
+  <footer>
+    <nav>
+      <a href="${baseUrl}/figures">All Language Techniques</a> |
+      <a href="${baseUrl}/students">GCSE Revision</a> |
+      <a href="${baseUrl}/blog">Revision Tips</a> |
+      <a href="${baseUrl}/glossary">Glossary</a>
+    </nav>
+    <p>Wit and Word — 210 rhetorical devices from Henry Peacham's Garden of Eloquence (1577).</p>
+  </footer>
+</body>
+</html>`;
+}
+
 function generatePageHtml(seo: PageSEO): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}${seo.path}`;
@@ -789,9 +946,17 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     <priority>0.85</priority>
   </url>`).join('\n');
 
+    const blogXml = blogPostMetadata.map(p => `  <url>
+    <loc>https://www.witandword.co.uk/blog/${p.slug}</loc>
+    <lastmod>${p.date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>`).join('\n');
+
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${coreXml}
+${blogXml}
 ${figureXml}
 </urlset>`;
 
@@ -820,6 +985,20 @@ ${figureXml}
       const html = generatePageHtml(seo);
       res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
     });
+  });
+
+  // Bot handler for individual blog post pages
+  app.get('/blog/:slug', (req: Request, res: Response, next: NextFunction) => {
+    const userAgent = req.get('User-Agent');
+    if (!isSocialBot(userAgent)) {
+      return next();
+    }
+    const post = blogPostMetadata.find(p => p.slug === req.params.slug);
+    if (!post) {
+      return next();
+    }
+    const html = generateBlogPostHtml(post);
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
   });
 
   // Redirect common alternative names to their canonical figure IDs
