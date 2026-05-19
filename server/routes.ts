@@ -947,11 +947,22 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     <priority>${p.priority}</priority>
   </url>`).join('\n');
 
+    const getFigurePriority = (f: typeof figures[0]) => {
+      if (f.difficulty === 'Apprentice') return '0.92';
+      if (f.difficulty === 'Scholar') return '0.82';
+      return '0.70';
+    };
+    const getFigureChangefreq = (f: typeof figures[0]) => {
+      if (f.difficulty === 'Apprentice') return 'weekly';
+      if (f.difficulty === 'Scholar') return 'monthly';
+      return 'yearly';
+    };
+
     const figureXml = figures.map(f => `  <url>
     <loc>${baseUrl}/figure/${f.id}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <changefreq>${getFigureChangefreq(f)}</changefreq>
+    <priority>${getFigurePriority(f)}</priority>
   </url>`).join('\n');
 
     const blogXml = blogPostMetadata.map(p => `  <url>

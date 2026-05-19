@@ -9,11 +9,15 @@ Disallow: /progress
 Disallow: /flashcards
 Disallow: /challenge
 Disallow: /friends
+Disallow: /history
 Disallow: /login
 Disallow: /checkout-success
 Disallow: /checkout-cancel
 Disallow: /cancel-subscription
 Disallow: /peacham1
 Disallow: /api/
+
+# Block parameterised search URLs — Google should index /figures not /figures?search=...
+Disallow: /figures?
 
 Sitemap: https://www.witandword.co.uk/sitemap.xml
