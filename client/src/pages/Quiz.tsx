@@ -738,9 +738,9 @@ export default function Quiz() {
 
         <div className="mt-6">
           <SocialShare 
-            title="My Quiz Results - Garden of Eloquence"
-            text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Test your knowledge of rhetorical figures.`}
-            url={typeof window !== 'undefined' ? window.location.origin : 'https://www.witandword.co.uk'}
+            title={`I scored ${score}/${quizQuestions.length} on the ${difficulty} quiz — can you beat it?`}
+            text={`I scored ${score}/${quizQuestions.length} on the ${difficulty} ${gameMode === "battle" ? "battle" : "quiz"} in the Garden of Eloquence! Can you beat it?`}
+            url={`https://www.witandword.co.uk/quiz/result?score=${score}&total=${quizQuestions.length}&difficulty=${encodeURIComponent(difficulty)}`}
             hashtags={["GardenOfEloquence", "Rhetoric", "Shakespeare", "Quiz"]}
           />
         </div>

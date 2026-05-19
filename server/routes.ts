@@ -1007,6 +1007,55 @@ ${figureXml}
   });
 
   // Bot handler for individual blog post pages
+  // Social bot handler for shared quiz results — generates score-specific OG tags
+  app.get('/quiz/result', (req: Request, res: Response, next: NextFunction) => {
+    const userAgent = req.get('User-Agent');
+    if (!isSocialBot(userAgent)) {
+      return next();
+    }
+    const score = parseInt(req.query.score as string) || 0;
+    const total = parseInt(req.query.total as string) || 10;
+    const difficulty = (req.query.difficulty as string) || 'Apprentice';
+    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+
+    const rankLabel = pct === 100 ? 'Master of Rhetoric'
+      : pct >= 80 ? 'Scholar of Rhetoric'
+      : pct >= 60 ? 'Apprentice Rhetorician'
+      : 'Rhetoric Student';
+
+    const ogTitle = `I scored ${score}/${total} on the ${difficulty} quiz — can you beat it? | Wit & Word`;
+    const ogDesc = `${score} out of ${total} correct — ${rankLabel}. Test your own knowledge of rhetorical figures from Shakespeare, Dickens & Milton. Free to play at Wit & Word.`;
+    const canonicalUrl = `https://www.witandword.co.uk/quiz/result?score=${score}&total=${total}&difficulty=${encodeURIComponent(difficulty)}`;
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${ogTitle}</title>
+  <meta name="description" content="${ogDesc}" />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:title" content="${ogTitle}" />
+  <meta property="og:description" content="${ogDesc}" />
+  <meta property="og:image" content="https://www.witandword.co.uk/og-image.png" />
+  <meta property="og:site_name" content="Wit and Word — Garden of Eloquence" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${ogTitle}" />
+  <meta name="twitter:description" content="${ogDesc}" />
+  <meta name="twitter:image" content="https://www.witandword.co.uk/og-image.png" />
+</head>
+<body>
+  <h1>Quiz Result: ${score}/${total} — ${difficulty} Level</h1>
+  <p>${ogDesc}</p>
+  <p><a href="https://www.witandword.co.uk/figures">Browse all 210 rhetorical figures</a> or <a href="https://www.witandword.co.uk/">take the quiz yourself</a>.</p>
+</body>
+</html>`;
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
+  });
+
   app.get('/blog/:slug', (req: Request, res: Response, next: NextFunction) => {
     const userAgent = req.get('User-Agent');
     if (!isSocialBot(userAgent)) {
