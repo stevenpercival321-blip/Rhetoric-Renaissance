@@ -13,7 +13,7 @@ import { db } from "./db";
 import { magicLinkTokens, users } from "@shared/schema";
 import { eq, and, gt, isNull, or } from "drizzle-orm";
 
-const SOCIAL_BOT_UA = /Googlebot|Google-InspectionTool|Google-Safety|bingbot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
+const SOCIAL_BOT_UA = /Googlebot|Google-InspectionTool|Google-Safety|bingbot|facebookexternalhit|FacebookBot|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
 
 function isSocialBot(userAgent: string | undefined): boolean {
   return userAgent ? SOCIAL_BOT_UA.test(userAgent) : false;
