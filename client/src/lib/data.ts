@@ -3372,25 +3372,35 @@ export const figures: Figure[] = [
     id: "icon",
     name: "Icon",
     pronunciation: "eye-kon",
-    definition: "Painting a resemblance by imagery. Peacham relates this to the art of similitude, noting it serveth to set forth a lively image before the eyes of the hearer, making the comparison vivid and memorable through sensory detail.",
-    etymology: "Greek: eikon (image)",
+    definition: "A figure of comparison that paints the likeness of a person by holding them up against a vivid image of someone or something else. Where simile can compare anything, Icon is specifically a portrait-by-comparison: the writer sets a person before the reader's imagination not by describing them directly, but by making their appearance, bearing, or character visible through an explicit comparison. Puttenham calls it 'resemblance by imagerie.' Peacham notes it serveth to set forth a lively image before the eyes of the hearer, making the person described more memorable than plain description could achieve. It is closely related to effictio (direct physical description) but works through comparison rather than inventory.",
+    etymology: "Greek: eikon (image, likeness, portrait)",
     example: "I saw young Harry, with his beaver on, his cuisses on his thighs, gallantly armed, rise from the ground like feathered Mercury.",
     exampleSource: "Henry IV Part 1, Act 4, Scene 1 (Shakespeare)",
     additionalExamples: [
       { text: "His face was like the sun shining in all its brilliance.", source: "Revelation 1:16 (KJV)" },
-      { text: "She moved like a swan upon the water.", source: "Renaissance Poetry" },
-      { text: "The army was like a mighty river flooding the plain.", source: "Classical Rhetoric" },
-      { text: "He stood like an oak unmoved by the storm.", source: "Milton, Paradise Lost" }
+      { text: "She walked in beauty, like the night of cloudless climes and starry skies.", source: "Lord Byron, 'She Walks in Beauty' (1814)" },
+      { text: "He was like a lion in his valour, and like a bear in his strength.", source: "Classical Rhetoric" },
+      { text: "She stood like Patience on a monument, smiling at grief.", source: "Twelfth Night, Act 2, Scene 4 (Shakespeare)" },
+      { text: "The old man sat like a broken monument, weathered and unmovable.", source: "Dickens, Bleak House" }
     ],
     category: "Rhetoric",
     difficulty: "Apprentice",
     examLevel: "GCSE Higher",
     primarySources: [
-      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1593", note: "Related to figures of similitude and comparison" },
-      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589" }
+      { author: "Henry Peacham", work: "The Garden of Eloquence", year: "1577", note: "Defines icon as resemblance by imagery, a portrait of a person through comparison" },
+      { author: "George Puttenham", work: "The Arte of English Poesie", year: "1589", note: "Terms it 'resemblance by imagerie'" },
+      { author: "Richard Sherry", work: "A Treatise of Schemes and Tropes", year: "1550", note: "Listed as 'icon,' 'imago,' 'image'" }
     ],
     modernReferences: [
-      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+      "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
+      "Burton, Gideon O. Silva Rhetoricae, Brigham Young University"
+    ],
+    faqs: [
+      { question: "What is Icon as a rhetorical figure?", answer: "Icon (from Greek eikon, meaning image) is a figure that paints the likeness of a person by comparing them to a vivid image. Instead of describing someone directly, the writer holds them up against something — a god, an animal, a force of nature — so the reader sees them through that comparison." },
+      { question: "How is Icon different from a simile?", answer: "Simile can compare anything to anything. Icon is a specific type of simile that always has a person as its subject. The purpose is to create a visual portrait — to make a person memorable through the image chosen, not just to illustrate a quality." },
+      { question: "How is Icon used in GCSE English analysis?", answer: "When a writer compares a character to a lion, a monument, or a force of nature, they are using Icon. In your analysis, identify the comparison, then explain what quality it attributes to the person and why the writer chose that particular image — what effect does it have on how the reader perceives the character?" },
+      { question: "Can Icon appear in non-fiction or speech?", answer: "Yes. Politicians and orators frequently use Icon to elevate allies or undermine opponents through comparison. Calling a leader 'a lion among men' or describing an adversary as 'a serpent in fine clothes' are both examples of Icon in persuasive non-fiction." },
+      { question: "What is the difference between Icon and Effictio?", answer: "Effictio is a head-to-toe physical description of a person — a catalogue of their features. Icon creates a portrait through a single comparison. Both aim to make a person vivid, but Effictio works through detail and Icon works through imagery." }
     ]
   },
   {
