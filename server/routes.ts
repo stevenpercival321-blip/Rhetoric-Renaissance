@@ -1081,7 +1081,7 @@ ${figureXml}
   app.get('/figure/:id', (req: Request, res: Response, next: NextFunction) => {
     const alias = FIGURE_ALIASES[req.params.id];
     if (alias) {
-      return res.redirect(301, `/figure/${alias}`);
+      return res.redirect(301, `https://www.witandword.co.uk/figure/${alias}`);
     }
     next();
   });

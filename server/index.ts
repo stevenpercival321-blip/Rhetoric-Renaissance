@@ -76,12 +76,15 @@ async function initStripe() {
     res.status(200).json({ status: 'ok', timestamp: Date.now() });
   });
 
-  // Redirect non-www to www in production (fixes Google Search Console 404s)
+  // Redirect HTTP → HTTPS and non-www → www in production
   if (process.env.NODE_ENV === 'production') {
     app.use((req, res, next) => {
       const host = req.get('host') || '';
-      // Redirect witandword.co.uk to www.witandword.co.uk
-      if (host === 'witandword.co.uk') {
+      const proto = req.get('x-forwarded-proto') || 'https';
+      const cleanHost = host.replace(/:443$/, '').replace(/:80$/, '');
+      const isHttp = proto === 'http';
+      const isNonWww = cleanHost === 'witandword.co.uk';
+      if (isHttp || isNonWww) {
         return res.redirect(301, `https://www.witandword.co.uk${req.originalUrl}`);
       }
       next();
