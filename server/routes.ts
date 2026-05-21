@@ -892,10 +892,14 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
   const baseUrl = 'https://www.witandword.co.uk';
   const pageUrl = `${baseUrl}/figure/${figure.id}`;
   const alsoKnownAs = figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : '';
-  const title = figure.alsoKnownAs
-    ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique | Wit & Word`
-    : `${figure.name}: GCSE Examples & Exam Technique | Wit & Word`;
-  const description = `${figure.name}${alsoKnownAs} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`;
+  const title = figure.seoTitle
+    ? figure.seoTitle
+    : figure.alsoKnownAs
+      ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique | Wit & Word`
+      : `${figure.name}: GCSE Examples & Exam Technique | Wit & Word`;
+  const description = figure.seoDescription
+    ? figure.seoDescription
+    : `${figure.name}${alsoKnownAs} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`;
   const imageUrl = `${baseUrl}/opengraph.jpg`;
 
   const examLevelLabel = figure.examLevel === 'GCSE Core' ? 'GCSE Core (essential for all students)'

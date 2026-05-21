@@ -28,6 +28,8 @@ export interface Figure {
   exampleSource: string;
   additionalExamples?: AdditionalExample[];
   faqs?: FigureFAQ[];
+  seoTitle?: string;
+  seoDescription?: string;
   category: "Grammar" | "Rhetoric" | "Logos" | "Pathos" | "Ethos";
   difficulty: "Apprentice" | "Scholar" | "Master";
   examLevel?: ExamLevel;
@@ -5696,6 +5698,8 @@ export const figures: Figure[] = [
     name: "Semantic Field",
     alsoKnownAs: "Lexical Field",
     pronunciation: "suh-man-tik feeld",
+    seoTitle: "Semantic Field: Language Technique (Not Structural) — GCSE Guide | Wit & Word",
+    seoDescription: "Semantic field is a language technique, not a structural one. It is a group of related words sharing a theme — e.g. 'battle', 'conflict', 'fight', 'enemy' form a semantic field of war. GCSE definition, Macbeth examples, effect on reader, and how to write about it for top marks.",
     definition: "A group of words that share a common theme or area of meaning, also known as a lexical field. Semantic field is a language technique (not a structural one) — it concerns word choice and vocabulary. Writers use semantic fields to create atmosphere, reinforce themes, or evoke particular ideas through the accumulation of related vocabulary. A text about war might use words like 'battle', 'conflict', 'struggle', 'fight', 'enemy' to build a cohesive semantic field of conflict.",
     etymology: "Greek: semantikos (significant) + Old English: feld (open land)",
     example: "Fair is foul, and foul is fair: Hover through the fog and filthy air.",
