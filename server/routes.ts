@@ -599,10 +599,233 @@ function generatePageHtml(seo: PageSEO): string {
     <section>
       <h2>Latest Articles</h2>
       <ul>
-        <li><a href="${baseUrl}/blog#gcse-devices">5 Rhetorical Devices That Appear in Every GCSE English Paper</a></li>
-        <li><a href="${baseUrl}/blog#cognitive-benefits">The Cognitive Benefits of Learning Rhetorical Devices</a></li>
-        <li><a href="${baseUrl}/blog#rhetoric-revision">Why Rhetoric Matters: The Secret to Better Writing</a></li>
+        <li><a href="${baseUrl}/blog/5-rhetorical-devices-gcse-english">5 Rhetorical Devices That Appear in Every GCSE English Paper</a></li>
+        <li><a href="${baseUrl}/blog/language-techniques-macbeth-gcse">Language Techniques in Macbeth: 20 Key Examples for GCSE</a></li>
+        <li><a href="${baseUrl}/blog/rhetorical-devices-in-speeches">Rhetorical Devices in Speeches: From Churchill to Greta Thunberg</a></li>
+        <li><a href="${baseUrl}/blog/cognitive-benefits-rhetorical-devices">The Cognitive Benefits of Learning Rhetorical Devices</a></li>
+        <li><a href="${baseUrl}/blog/why-rhetoric-matters-gcse-english">Why Rhetoric Matters: How Rhetorical Devices Are Tested in GCSE English</a></li>
+        <li><a href="${baseUrl}/blog/what-is-a-semantic-field-definition-examples-gcse">What is a Semantic Field? Definition, Examples &amp; GCSE Exam Tips</a></li>
+        <li><a href="${baseUrl}/blog/language-techniques-commonly-confused-gcse">Metaphor or Simile? Hyperbole or Exaggeration? 6 Language Technique Mix-Ups Explained</a></li>
       </ul>
+    </section>`;
+  } else if (seo.path === '/who-benefits') {
+    additionalContent = `
+    <section>
+      <h2>GCSE English Students</h2>
+      <p>Rhetorical devices are directly tested in every GCSE English Language and English Literature specification in England. AQA, Edexcel, and OCR all require students to identify language techniques and explain their effects on readers. The highest mark bands — Level 3 and Level 4 — consistently reward students who name techniques precisely ("anaphora", "antithesis", "tricolon") rather than describing them vaguely ("repetition", "opposites").</p>
+      <p>GCSE students benefit most from learning the core techniques first: <a href="${baseUrl}/figure/metaphor">metaphor</a>, <a href="${baseUrl}/figure/simile">simile</a>, <a href="${baseUrl}/figure/alliteration">alliteration</a>, <a href="${baseUrl}/figure/hyperbole">hyperbole</a>, <a href="${baseUrl}/figure/anaphora">anaphora</a>, and <a href="${baseUrl}/figure/antithesis">antithesis</a>. These appear in almost every exam paper, across both Language and Literature.</p>
+    </section>
+    <section>
+      <h2>A-Level English Students</h2>
+      <p>A-Level English Language and English Literature expect students to deploy a significantly wider and more sophisticated vocabulary of techniques. At A-Level, it is not enough to identify a device — you need to analyse its function in context, consider alternative interpretations, and connect it to the writer's broader purpose and historical context.</p>
+      <p>Techniques like <a href="${baseUrl}/figure/chiasmus">chiasmus</a>, <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a>, <a href="${baseUrl}/figure/litotes">litotes</a>, <a href="${baseUrl}/figure/prosopopoeia">prosopopoeia</a>, and <a href="${baseUrl}/figure/epistrophe">epistrophe</a> distinguish A-Level candidates who demonstrate genuine linguistic range. A student who can label "antimetabole" in a Kennedy speech is signalling the kind of expertise that earns top marks.</p>
+    </section>
+    <section>
+      <h2>Debaters and Public Speakers</h2>
+      <p>Rhetoric originated in ancient Athens as the art of persuasion. Before it was tested in exams, it was the core curriculum for anyone who needed to speak in public — lawyers, politicians, priests, and philosophers. The same techniques that Shakespeare used to move theatre audiences are the ones professional communicators use today.</p>
+      <p>Debaters benefit from learning <a href="${baseUrl}/figure/tricolon">tricolon</a> (grouping arguments in threes), <a href="${baseUrl}/figure/anaphora">anaphora</a> (building emphasis through repetition), and <a href="${baseUrl}/figure/antithesis">antithesis</a> (presenting contrasts that force a choice). Knowing these devices both helps you use them in your own speeches and helps you recognise — and counter — them when your opponent uses them.</p>
+    </section>
+    <section>
+      <h2>Essay Writers and Academics</h2>
+      <p>Academic writing benefits from rhetorical awareness too. A well-placed <a href="${baseUrl}/figure/chiasmus">chiasmus</a> can make a thesis statement memorable. <a href="${baseUrl}/figure/anaphora">Anaphora</a> can build the cumulative force of an argument. Understanding when and why to use these devices — and equally when not to — is part of developing a mature academic voice.</p>
+      <p>Close reading is also essential for academic work. Students who can identify a semantic field in a primary text, or note that an author uses <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a> at a key turning point, will write more perceptive literary essays than those who only comment on plot and theme.</p>
+    </section>
+    <section>
+      <h2>Anyone Who Reads Critically</h2>
+      <p>Rhetoric isn't only useful for writing. Understanding persuasive techniques makes you a more critical reader of newspapers, political speeches, advertising, and social media. When you can identify that an article is using emotive language to bypass your reason, or that a politician is employing false antithesis to eliminate middle-ground options, you can make more informed judgements.</p>
+      <p>Henry Peacham compiled the original <em>Garden of Eloquence</em> in 1577 precisely because he believed that understanding rhetoric was essential for educated citizens. That conviction holds today: the ability to recognise, analyse, and deploy persuasive language is one of the most transferable skills in the curriculum.</p>
+      <p><a href="${baseUrl}/figures">Browse all 210 rhetorical devices</a> or <a href="${baseUrl}/login">sign up free</a> to practise with interactive quizzes and flashcards.</p>
+    </section>`;
+  } else if (seo.path === '/educators') {
+    additionalContent = `
+    <section>
+      <h2>Curriculum Coverage: AQA, Edexcel, and OCR</h2>
+      <p>Wit and Word covers all the language techniques required by the major GCSE and A-Level English specifications. The 210 rhetorical devices in the Garden of Eloquence include every technique named in AQA English Language (8700) and English Literature (8702), Edexcel English Language (1EN0) and English Literature (1ET0), and OCR English Language (J351) and English Literature (H472).</p>
+      <p>The exam-level tagging system organises figures into three tiers: GCSE Core (essential for all students), GCSE Higher Tier (for students aiming at grades 7–9), and A-Level (advanced techniques for sixth-form study). This makes it straightforward to differentiate resources for mixed-ability classes.</p>
+    </section>
+    <section>
+      <h2>Using Wit and Word in the Classroom</h2>
+      <p>The site works well as a complement to direct teaching rather than a replacement for it. Lesson starters can use the Figure of the Day feature to introduce a new device each session without preparation. Students can then look up a full definition, etymology, and worked examples independently — freeing classroom time for discussion and extended writing practice.</p>
+      <p>The quiz feature allows teachers to set specific categories of figures (Grammar, Rhetoric, Logos, Pathos, Ethos) aligned to current schemes of work. Spaced repetition flashcards ensure students revisit techniques at the intervals most likely to consolidate long-term memory — reducing the need for last-minute cramming before exams.</p>
+    </section>
+    <section>
+      <h2>Key Language Techniques by Exam Paper</h2>
+      <h3>AQA English Language Paper 1 (Fiction and Creative Writing)</h3>
+      <ul>
+        <li><a href="${baseUrl}/figure/metaphor">Metaphor</a> and <a href="${baseUrl}/figure/simile">Simile</a> — imagery in literary fiction</li>
+        <li><a href="${baseUrl}/figure/personification">Personification</a> — giving human qualities to objects or nature</li>
+        <li><a href="${baseUrl}/figure/alliteration">Alliteration</a> and <a href="${baseUrl}/figure/assonance">Assonance</a> — sound patterns and atmosphere</li>
+        <li><a href="${baseUrl}/figure/oxymoron">Oxymoron</a> — compressed contradiction for dramatic effect</li>
+      </ul>
+      <h3>AQA English Language Paper 2 (Non-Fiction and Persuasive Writing)</h3>
+      <ul>
+        <li><a href="${baseUrl}/figure/anaphora">Anaphora</a> — repetition at the start of clauses (Churchill, MLK)</li>
+        <li><a href="${baseUrl}/figure/antithesis">Antithesis</a> — contrasting ideas in parallel structure</li>
+        <li><a href="${baseUrl}/figure/hyperbole">Hyperbole</a> — exaggeration for rhetorical emphasis</li>
+        <li><a href="${baseUrl}/figure/tricolon">Tricolon (Rule of Three)</a> — groups of three for rhythm and impact</li>
+        <li><a href="${baseUrl}/figure/erotema">Rhetorical Question</a> — questions asked for effect, not answer</li>
+      </ul>
+    </section>
+    <section>
+      <h2>The WHAT–HOW–WHY Framework</h2>
+      <p>Every figure page on Wit and Word uses the WHAT–HOW–WHY analytical framework that matches the assessment objectives across all major exam boards:</p>
+      <ul>
+        <li><strong>WHAT</strong> — name the technique precisely and identify the exact word or phrase</li>
+        <li><strong>HOW</strong> — explain how the technique works in context (its function as a grammatical, rhetorical, logical, emotional, or ethical device)</li>
+        <li><strong>WHY</strong> — analyse the effect on the reader and connect it to the writer's purpose</li>
+      </ul>
+      <p>This framework mirrors the level descriptors used in AQA mark schemes, where upper-band responses must show "perceptive, detailed" analysis connected to "considered, developed" interpretations. Teaching students to consistently apply WHAT–HOW–WHY — rather than simply naming devices — is the single most effective way to move them into the upper mark bands.</p>
+    </section>
+    <section>
+      <h2>Historical Context: Henry Peacham's Garden of Eloquence (1577)</h2>
+      <p>The 210 figures catalogued on this site are drawn from Henry Peacham's <em>Garden of Eloquence</em> (1577), one of the most comprehensive rhetorical handbooks of the Elizabethan period. Peacham was a contemporary of Shakespeare, and many of the examples he used to illustrate his figures appear in the works that GCSE and A-Level students study today.</p>
+      <p>Using Peacham's taxonomy gives students access to the same analytical vocabulary that Renaissance scholars used — and helps them understand that rhetorical analysis is not a modern exam construct but a discipline with a 2,500-year history stretching back through Erasmus, Cicero, and Aristotle to ancient Greece.</p>
+    </section>`;
+  } else if (seo.path === '/glossary') {
+    additionalContent = `
+    <section>
+      <h2>Why Greek and Latin Roots Help You Remember Rhetorical Devices</h2>
+      <p>Most rhetorical devices have names that come from ancient Greek or Latin — and those names are not arbitrary labels. Each name describes what the device <em>does</em> to language. Once you know that "hyper" means "over" in Greek, you immediately understand why "hyperbole" means deliberate exaggeration. Once you know that "ana" means "back" and "phora" means "carrying", you understand why "anaphora" means carrying a word back to the beginning of the next clause.</p>
+      <p>Students who understand these roots remember the devices more reliably and can often work out the meaning of an unfamiliar term they've never seen before. This is a significant advantage in exams.</p>
+    </section>
+    <section>
+      <h2>Common Greek Prefixes in Rhetorical Devices</h2>
+      <ul>
+        <li><strong>ana-</strong> (back, again, up): <a href="${baseUrl}/figure/anaphora">anaphora</a> (carrying back), <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a> (doubling back), <a href="${baseUrl}/figure/anastrophe">anastrophe</a> (turning back)</li>
+        <li><strong>anti-</strong> (against, opposite): <a href="${baseUrl}/figure/antithesis">antithesis</a> (placing against), <a href="${baseUrl}/figure/antimetabole">antimetabole</a> (reversing against), anticlimax (against the peak)</li>
+        <li><strong>epi-</strong> (upon, after, at): <a href="${baseUrl}/figure/epistrophe">epistrophe</a> (turning at the end), <a href="${baseUrl}/figure/epizeuxis">epizeuxis</a> (fastening upon), <a href="${baseUrl}/figure/epithet">epithet</a> (placed upon)</li>
+        <li><strong>hyper-</strong> (over, beyond, excessive): <a href="${baseUrl}/figure/hyperbole">hyperbole</a> (over-throwing, i.e., exaggerating), hypercatalectic (syllables beyond the norm)</li>
+        <li><strong>meta-</strong> (beyond, between, change): <a href="${baseUrl}/figure/metaphor">metaphor</a> (carrying beyond/across), <a href="${baseUrl}/figure/metonymy">metonymy</a> (change of name), metalepsis (change through participation)</li>
+        <li><strong>para-</strong> (beside, alongside, beyond): <a href="${baseUrl}/figure/paradox">paradox</a> (beyond opinion), parison (beside equality), paraphrase (beside phrase)</li>
+        <li><strong>syn-/sym-</strong> (together, with): <a href="${baseUrl}/figure/synecdoche">synecdoche</a> (taking together), <a href="${baseUrl}/figure/symploce">symploce</a> (interweaving together)</li>
+        <li><strong>hypo-</strong> (under, beneath, less): <a href="${baseUrl}/figure/hypophora">hypophora</a> (carrying under), hyperbaton (stepping under/beyond)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Common Greek Suffixes in Rhetorical Devices</h2>
+      <ul>
+        <li><strong>-phora / -phor</strong> (carrying, bearing): anaphora (carrying back), <a href="${baseUrl}/figure/metaphor">metaphor</a> (carrying across), epistrophe uses -strophe (turning), but "phora" appears in anaphora, cataphora, and diaphora</li>
+        <li><strong>-sis</strong> (process, action, condition): <a href="${baseUrl}/figure/antithesis">antithesis</a> (act of opposing), <a href="${baseUrl}/figure/synthesis">synthesis</a> (act of putting together), nemesis (act of dealing out), emphasis (act of showing in)</li>
+        <li><strong>-ploce / -plex</strong> (weaving, folding): <a href="${baseUrl}/figure/symploce">symploce</a> (weaving together), <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a> (doubling — the -osis suffix meaning process)</li>
+        <li><strong>-lepsis / -lepsy</strong> (taking, seizing): <a href="${baseUrl}/figure/syllepsis">syllepsis</a> (taking together), zeugma (yoke — similar), prolepsis (taking before)</li>
+        <li><strong>-strophe</strong> (turning): <a href="${baseUrl}/figure/epistrophe">epistrophe</a> (turning at the end), anastrophe (turning back), catastrophe (turning down)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Common Latin Roots in Rhetorical Devices</h2>
+      <ul>
+        <li><strong>ad-</strong> (to, towards): <a href="${baseUrl}/figure/adynaton">adynaton</a> (impossibility — from Greek via Latin), adage, address</li>
+        <li><strong>climax</strong> (Latin from Greek "ladder"): <a href="${baseUrl}/figure/climax">climax</a> (ascending ladder of intensity), anticlimax (descending or disappointing resolution)</li>
+        <li><strong>figura</strong> (figure, shape, form): "figure of speech" comes from Latin <em>figura</em>, meaning a shape or form given to language</li>
+        <li><strong>personare</strong> (to sound through a mask): <a href="${baseUrl}/figure/prosopopoeia">prosopopoeia</a> (making a person speak) — related to persona (mask), personification</li>
+        <li><strong>replicare</strong> (to fold back, repeat): <a href="${baseUrl}/figure/epizeuxis">epizeuxis</a>, anadiplosis — the Latin tradition of "reduplication" captures immediate repetition</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Memory Tips Using Roots</h2>
+      <p>Here are some worked examples of how knowing the root makes the definition obvious:</p>
+      <ul>
+        <li><strong>Hyperbole</strong> — "hyper" (over) + "bole" (throwing, from ballein) = throwing over, i.e., overshooting the truth. Exaggeration.</li>
+        <li><strong>Metaphor</strong> — "meta" (across/beyond) + "phora" (carrying) = carrying meaning across from one thing to another. A direct comparison.</li>
+        <li><strong>Anaphora</strong> — "ana" (back) + "phora" (carrying) = carrying a word back to the start of the next clause. Repetition at the beginning.</li>
+        <li><strong>Antithesis</strong> — "anti" (against) + "thesis" (placing) = placing ideas against each other. Contrast in parallel structure.</li>
+        <li><strong>Synecdoche</strong> — "syn" (together) + "ekdoche" (taking) = taking the whole together from a part, or a part from the whole.</li>
+        <li><strong>Epizeuxis</strong> — "epi" (upon) + "zeuxis" (yoking/fastening) = yoking words directly on top of each other. Immediate repetition.</li>
+      </ul>
+      <p><a href="${baseUrl}/figures">Explore all 210 rhetorical devices</a> with full etymologies, examples, and exam tips.</p>
+    </section>`;
+  } else if (seo.path === '/learning') {
+    additionalContent = `
+    <section>
+      <h2>The Problem with Traditional Revision</h2>
+      <p>Most students revise rhetorical devices the same way: they read a list, maybe highlight it, and hope they'll remember the terms on exam day. The problem is that reading and highlighting are forms of <em>passive encoding</em> — you recognise information but haven't committed it to long-term memory. Under exam conditions, that recognition disappears.</p>
+      <p>Cognitive science is clear on this: the most effective way to retain information is through <strong>active retrieval practice</strong> — being forced to recall a piece of knowledge from memory rather than recognising it on a page. Every time you successfully retrieve a piece of information, you strengthen the neural pathway associated with it.</p>
+    </section>
+    <section>
+      <h2>Spaced Repetition: The Science Behind the Flashcards</h2>
+      <p>Wit and Word's flashcard system uses <strong>spaced repetition</strong> — the technique with the strongest evidence base in educational psychology for long-term memory retention. The core idea is simple: information should be reviewed at increasing intervals over time.</p>
+      <p>When you correctly identify a rhetorical device in a flashcard session, the algorithm schedules that card for review after a longer interval — perhaps 3 days, then 7, then 14, then 30. When you get one wrong, the interval resets. This means you spend your revision time on the cards you actually need to practise, not the ones you already know.</p>
+      <p>The specific algorithm used here is based on <strong>SM-2</strong> (SuperMemo 2), the same algorithm used by Anki — the most widely studied spaced repetition software in the world. Research consistently shows that spaced repetition produces 200–400% better long-term retention compared to massed practice (cramming).</p>
+    </section>
+    <section>
+      <h2>How to Use This Site for Maximum Retention</h2>
+      <h3>Step 1: Learn in Categories</h3>
+      <p>Don't try to learn all 210 devices at once. Start with GCSE Core figures — the ~49 devices most likely to appear in your exams. Within those, group by category: figures of repetition (<a href="${baseUrl}/figure/anaphora">anaphora</a>, <a href="${baseUrl}/figure/epizeuxis">epizeuxis</a>, <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a>), figures of comparison (<a href="${baseUrl}/figure/metaphor">metaphor</a>, <a href="${baseUrl}/figure/simile">simile</a>, <a href="${baseUrl}/figure/analogy">analogy</a>), figures of contrast (<a href="${baseUrl}/figure/antithesis">antithesis</a>, <a href="${baseUrl}/figure/oxymoron">oxymoron</a>, <a href="${baseUrl}/figure/paradox">paradox</a>).</p>
+      <p>Learning in categories makes use of <strong>chunking</strong> — the cognitive strategy of grouping related items together. Your working memory can only hold about 7 items at a time (Miller's Law), but if those 7 items are organised into categories, each "chunk" can represent a much larger set of related knowledge.</p>
+      <h3>Step 2: Use the Quizzes for Active Recall</h3>
+      <p>After reading a definition, close it and test yourself: can you define the term from memory? Can you identify an example? Can you generate your own example? This kind of active retrieval is far more effective than re-reading the definition. Use the quiz feature to test yourself on whichever category you're currently studying.</p>
+      <h3>Step 3: Use Flashcards Daily for Maintenance</h3>
+      <p>Once you've learned a set of devices, add them to your spaced repetition queue. Even five minutes of flashcard practice per day will maintain your knowledge across the entire revision period — and mean you arrive in the exam hall with all 49 core devices easily accessible.</p>
+    </section>
+    <section>
+      <h2>Connecting Devices to Texts</h2>
+      <p>The most powerful form of revision is connecting abstract definitions to concrete examples from the texts you're studying. When you first read the definition of <a href="${baseUrl}/figure/anadiplosis">anadiplosis</a>, it may feel abstract. When you then read "blood will have blood" from Macbeth and recognise it immediately — "blood" is passed from the end of the first clause to the start of the second — the technique becomes vivid and memorable.</p>
+      <p>Every definition page on this site includes literary examples. When you encounter a device you're studying in a set text, note it and add your own example to your revision notes. That moment of independent recognition is one of the strongest learning experiences available.</p>
+    </section>`;
+  } else if (seo.path === '/why-rhetoric') {
+    additionalContent = `
+    <section>
+      <h2>What the Exam Mark Schemes Actually Require</h2>
+      <p>It is worth reading what the AQA English Language mark scheme actually says about the highest mark band. For the reading questions, Level 4 responses are described as "perceptive, detailed" with "sophisticated and accurate" use of subject terminology. For the writing questions, Level 4 requires "extensive and ambitious vocabulary with sustained crafting of linguistic devices."</p>
+      <p>The phrase "sustained crafting of linguistic devices" is significant. It doesn't reward students who accidentally use a metaphor; it rewards students who deploy devices deliberately and can explain why. That is the difference between a student who says "I felt lost" and one who writes "I was a ship without a compass" — and then, in a literature essay, can identify that the same technique is being used when Macbeth compares himself to one who has "waded so far" that it would be "as tedious" to go back as forward.</p>
+    </section>
+    <section>
+      <h2>Rhetoric and the English Language Tradition</h2>
+      <p>Rhetoric has been the core of formal education in the Western tradition for over 2,500 years. Ancient Greek schools taught <em>logos</em> (logical appeal), <em>pathos</em> (emotional appeal), and <em>ethos</em> (ethical appeal) — the three pillars that Aristotle identified in his <em>Rhetoric</em> (c.350 BC). Roman schools added a systematic taxonomy of specific figures: Cicero, Quintilian, and later Erasmus each compiled their own catalogues of rhetorical devices.</p>
+      <p>In Elizabethan England, rhetoric was one of the seven liberal arts. Henry Peacham's <em>Garden of Eloquence</em> (1577) — the source of Wit and Word's 210 figures — was written precisely to make this scholarly tradition accessible. Shakespeare and his contemporaries would have learned these devices in grammar school. When Shakespeare wrote "To be or not to be" as an antithesis, he wasn't being casually clever — he was deploying a technique he had studied formally.</p>
+    </section>
+    <section>
+      <h2>Rhetoric in Modern Life</h2>
+      <p>Rhetorical devices are not confined to literature classes. They appear in every newspaper, every political speech, every advertisement, every social media post that is trying to persuade you of something. Understanding them is a form of media literacy.</p>
+      <p>When a politician uses <a href="${baseUrl}/figure/anaphora">anaphora</a> in a speech — "We shall fight on the beaches, we shall fight on the landing grounds..." — knowing the device allows you to appreciate the craft, but also to recognise the technique being used to build emotional intensity. When an advertisement uses a false antithesis to present only two options ("You're either with us or against us"), you can identify the logical structure and evaluate whether it's sound.</p>
+      <p>This critical dimension is why rhetoric has been valued for millennia beyond its exam usefulness. It teaches you not just to write persuasively, but to read persuasion critically.</p>
+    </section>
+    <section>
+      <h2>How Knowing Rhetoric Improves Every Type of Writing</h2>
+      <p>The devices described in Wit and Word are not only useful in analytical essays. They improve every kind of extended writing:</p>
+      <ul>
+        <li><strong>Persuasive writing (Paper 2)</strong>: <a href="${baseUrl}/figure/tricolon">Tricolon</a>, <a href="${baseUrl}/figure/anaphora">anaphora</a>, and <a href="${baseUrl}/figure/antithesis">antithesis</a> give persuasive paragraphs rhythm, momentum, and memorable contrasts.</li>
+        <li><strong>Descriptive writing (Paper 1)</strong>: <a href="${baseUrl}/figure/metaphor">Metaphor</a>, <a href="${baseUrl}/figure/personification">personification</a>, and <a href="${baseUrl}/figure/sensory-imagery">sensory imagery</a> create the vivid, immersive scenes that mark band 4 descriptive writing.</li>
+        <li><strong>Literary essays</strong>: Knowing the precise name for what a writer is doing moves your analysis from "the writer uses description" to "Shakespeare uses prosopopoeia to make the night itself an agent of concealment, as if the physical world is collaborating in the murder."</li>
+        <li><strong>Creative writing</strong>: Understanding <a href="${baseUrl}/figure/asyndeton">asyndeton</a> (deliberate omission of conjunctions) and <a href="${baseUrl}/figure/polysyndeton">polysyndeton</a> (deliberate repetition of conjunctions) gives you control over the pace and rhythm of your prose.</li>
+      </ul>
+      <p><a href="${baseUrl}/figures">Explore all 210 rhetorical devices</a> — each with definitions, literary examples, and exam technique guides.</p>
+    </section>`;
+  } else if (seo.path === '/about-research') {
+    additionalContent = `
+    <section>
+      <h2>Henry Peacham and the Garden of Eloquence</h2>
+      <p>Henry Peacham (c.1546–c.1634) was an Elizabethan rhetorician and schoolmaster who compiled <em>The Garden of Eloquence</em> in 1577, with an expanded edition in 1593. His book is one of the most comprehensive rhetorical handbooks in the English language — it catalogues and defines approximately 180 figures of speech drawn from classical Greek and Latin sources, with original English examples that reflect the language of his contemporaries, including Shakespeare.</p>
+      <p>Peacham's work stands in a tradition that stretches from Aristotle's <em>Rhetoric</em> (c.350 BC) through Cicero's <em>De Oratore</em> (55 BC), Quintilian's <em>Institutio Oratoria</em> (c.95 AD), and Erasmus's <em>De Copia</em> (1512). His innovation was to present this classical material in English rather than Latin, making it accessible to students who had not studied Latin formally — exactly the audience that a modern revision site serves.</p>
+    </section>
+    <section>
+      <h2>Our Approach to Definitions</h2>
+      <p>Each of the 210 figures on this site is defined using a multi-source approach:</p>
+      <ul>
+        <li><strong>Peacham's original definition</strong> is consulted first, where available via the Perseus Digital Library's edition of the text (licensed under Creative Commons Attribution-ShareAlike 3.0)</li>
+        <li><strong>Modern rhetorical scholarship</strong> — including Corbett and Connors' <em>Classical Rhetoric for the Modern Student</em> (1999), Lanham's <em>A Handlist of Rhetorical Terms</em> (1991), and Burton's <em>Silva Rhetoricae</em> (Brigham Young University) — is used to verify and supplement Peacham</li>
+        <li><strong>Exam board specifications</strong> from AQA, Edexcel, and OCR are cross-referenced to ensure that the definitions and terminology match what students will encounter in their mark schemes</li>
+      </ul>
+      <p>Where Peacham's Tudor English requires significant adaptation for modern readability, we have preserved his scholarly framing — including his notes on appropriate use, his cautions about overuse, and his practical advice on when a figure is most effective — while making the language accessible to contemporary students.</p>
+    </section>
+    <section>
+      <h2>Literary Examples: Copyright and Attribution</h2>
+      <p>The literary examples used on this site are drawn primarily from works in the public domain in both the United Kingdom and the United States:</p>
+      <ul>
+        <li>William Shakespeare (1564–1616) — all works public domain</li>
+        <li>John Milton (1608–1674) — all works public domain</li>
+        <li>John Keats (1795–1821), Percy Bysshe Shelley (1792–1822), William Blake (1757–1827)</li>
+        <li>Charles Dickens (1812–1870), Jane Austen (1775–1817), Thomas Hardy (1840–1928)</li>
+        <li>The King James Bible (1611) — public domain</li>
+        <li>F. Scott Fitzgerald, <em>The Great Gatsby</em> (1925) — US public domain since 2021</li>
+      </ul>
+      <p>Short quotations (one to two sentences) from works still under copyright — including speeches by Churchill, King, and Obama — are used under the fair use and fair dealing provisions applicable to educational commentary. All quotations are attributed to their sources.</p>
+    </section>
+    <section>
+      <h2>Accuracy and Ongoing Review</h2>
+      <p>Rhetorical terminology is not entirely standardised across traditions. Some devices have multiple names — <a href="${baseUrl}/figure/tricolon">tricolon</a> is also called "triplet" or "the rule of three"; <a href="${baseUrl}/figure/epistrophe">epistrophe</a> is also called "epiphora." Where multiple names are in common use, the most widely recognised name is used as the primary term and alternatives are noted.</p>
+      <p>Some classical figures have no direct modern equivalent and are not tested in current GCSE or A-Level specifications. These are included in the Garden of Eloquence for completeness and for the benefit of students pursuing A-Level, university study, or independent scholarly interest. The exam-level tagging system clearly distinguishes GCSE Core, GCSE Higher, and A-Level figures.</p>
+      <p>Corrections, additions, and scholarly feedback are welcomed via the report function available on each figure page. The site is actively maintained and updated as new exam specifications, scholarship, or errors come to our attention.</p>
     </section>`;
   }
 
