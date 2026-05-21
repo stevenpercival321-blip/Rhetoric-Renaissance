@@ -1351,6 +1351,92 @@ ${figureXml}
     res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
   });
 
+  // Bot handler for /upgrade — unique title/description for Googlebot
+  app.get('/upgrade', (req: Request, res: Response, next: NextFunction) => {
+    if (!isSocialBot(req.get('User-Agent'))) return next();
+    const baseUrl = 'https://www.witandword.co.uk';
+    const title = "Scholar's License — Unlock All 210 Rhetorical Figures | Wit & Word";
+    const description = "Upgrade to the Scholar's License and access all 210 rhetorical figures from Henry Peacham's Garden of Eloquence, unlimited quizzes, battle mode, and exam-level difficulties. One-time payment or monthly plan. 14-day money-back guarantee.";
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${baseUrl}/upgrade">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${baseUrl}/upgrade">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${baseUrl}/opengraph.jpg">
+<meta property="og:site_name" content="Wit &amp; Word — The Garden of Eloquence">
+</head>
+<body>
+<h1>${title}</h1>
+<p>${description}</p>
+<p>Wit &amp; Word offers a free tier with 49 foundational figures, and a Scholar's License giving full access to all 210 rhetorical devices catalogued by Henry Peacham in 1577. Premium features include unlimited quiz questions, challenge-a-friend battle mode, Scholar and Master difficulty levels, and spaced repetition flashcards.</p>
+<p><a href="${baseUrl}">Return to Wit &amp; Word — The Garden of Eloquence</a></p>
+</body>
+</html>`);
+  });
+
+  // Bot handler for /history — unique title/description for Googlebot
+  app.get('/history', (req: Request, res: Response, next: NextFunction) => {
+    if (!isSocialBot(req.get('User-Agent'))) return next();
+    const baseUrl = 'https://www.witandword.co.uk';
+    const title = "The History of Rhetoric — From Ancient Greece to Tudor England | Wit & Word";
+    const description = "Explore the history of rhetoric from Aristotle and Cicero through to Henry Peacham's Garden of Eloquence (1577). Learn how the art of persuasion shaped ancient law courts, Renaissance literature, and Shakespeare's plays.";
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${baseUrl}/history">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${baseUrl}/history">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${baseUrl}/opengraph.jpg">
+<meta property="og:site_name" content="Wit &amp; Word — The Garden of Eloquence">
+</head>
+<body>
+<h1>${title}</h1>
+<p>${description}</p>
+<p>From the law courts of ancient Syracuse to the stages of Elizabethan England, the art of persuasion has shaped human thought for over two millennia. This page traces the great tradition of rhetoric — from Corax and Tisias, through Aristotle's <em>Rhetoric</em> and Cicero's <em>De Oratore</em>, to Quintilian, the medieval trivium, and Henry Peacham's landmark English handbook, the <em>Garden of Eloquence</em>.</p>
+<p><a href="${baseUrl}/figures">Explore all 210 rhetorical figures</a> | <a href="${baseUrl}">Return to Wit &amp; Word</a></p>
+</body>
+</html>`);
+  });
+
+  // Bot handler for /friends — unique title/description for Googlebot
+  app.get('/friends', (req: Request, res: Response, next: NextFunction) => {
+    if (!isSocialBot(req.get('User-Agent'))) return next();
+    const baseUrl = 'https://www.witandword.co.uk';
+    const title = "Friends & Recommended Links | Wit & Word — The Garden of Eloquence";
+    const description = "Websites and blogs recommended by Wit & Word. Thoughtful writing on mindfulness, literature, and the life of the mind.";
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${baseUrl}/friends">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${baseUrl}/friends">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${baseUrl}/opengraph.jpg">
+<meta property="og:site_name" content="Wit &amp; Word — The Garden of Eloquence">
+</head>
+<body>
+<h1>${title}</h1>
+<p>${description}</p>
+<p><a href="${baseUrl}">Return to Wit &amp; Word — The Garden of Eloquence</a></p>
+</body>
+</html>`);
+  });
+
   // Magic link auth routes
   app.post('/api/auth/magic-link', async (req: Request, res: Response) => {
     try {
