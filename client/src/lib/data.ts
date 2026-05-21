@@ -157,6 +157,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is aetiologia?", answer: "Aetiologia (from Greek: aitia, cause + logos, description) is the figure of assigning a cause or reason for a statement or action. Peacham noted it 'is used when we render a reason of that which we have said, and thereby confirm and strengthen our speech.' When a speaker gives a reason — 'I love thee not, therefore pursue me not' (A Midsummer Night's Dream) — they are using aetiologia to make their position more credible and persuasive." },
+      { question: "How is aetiologia different from simply giving reasons?", answer: "Any argument involves giving reasons, but aetiologia is a specific rhetorical figure — a deliberate and often brief coupling of a statement with its cause. The key is that the reason is presented as self-evidently sufficient, not as one of several factors to be weighed. 'With great power comes great responsibility' is aetiologia: the cause (power) is offered as the immediate and sufficient reason for the claim (responsibility). The brevity creates authority." },
+      { question: "How is aetiologia used in persuasion and argument?", answer: "Aetiologia strengthens an argument by giving it a causal foundation — the claim is not asserted baldly but grounded in something prior. 'Because I'm Batman' (popular cultural shorthand) parodies aetiologia: the reason offered is tautological. Effective aetiologia offers a reason the audience will find compelling: MLK's 'because we refuse to believe that the bank of justice is bankrupt' grounds his demands in a moral premise." },
+      { question: "What is a famous literary example of aetiologia?", answer: "'What's in a name? That which we call a rose by any other name would smell as sweet' (Romeo and Juliet) is aetiologia: the claim (names are arbitrary) is supported by a reason (the rose's smell is independent of its name). The figure makes Juliet's argument feel logical rather than merely sentimental. She is not just expressing love; she is demonstrating a philosophical position through a causal chain." },
+      { question: "How do you analyse aetiologia in A-Level English?", answer: "Identify the claim and its stated cause, then ask whether the cause actually supports the claim. Aetiologia can be logically sound or rhetorically impressive but logically weak. When analysing, consider: does the reason offered genuinely explain the claim, or does it only appear to? Does the brevity of the causal link create false certainty? Strong aetiologia reveals genuine understanding; weak aetiologia can expose a writer's or character's assumptions." }
     ]
   },
   {
@@ -632,6 +639,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ],
+    faqs: [
+      { question: "What is antimetabole?", answer: "Antimetabole (also known as reverse repetition) is the repetition of words in successive clauses in reverse grammatical order: A-B then B-A. 'I wasted time, and now doth time waste me' (Richard II) reverses subject and object to create a striking counterchange. Peacham called it a figure of counterchange, noting how the reversal creates a memorable paradox or insight." },
+      { question: "What is the difference between antimetabole and chiasmus?", answer: "Both figures involve crossing or reversing elements, so they overlap. Antimetabole repeats the same words in reverse order (A-B → B-A). Chiasmus reverses the grammatical or logical structure without necessarily repeating the same words (A-B → B'-A'). 'Ask not what your country can do for you — ask what you can do for your country' is antimetabole (same words reversed). 'She went in hope, in despair she returned' is chiasmus (structure reversed, words different)." },
+      { question: "Why is antimetabole so memorable?", answer: "The human brain responds strongly to pattern and then reversal. Antimetabole sets up an expectation with its first clause and then satisfies it in a surprising way with the second, creating a small cognitive pleasure and fixing the phrase in memory. This is why politicians and speechwriters love it — 'Ask not what your country can do for you' (JFK) has remained memorable for decades precisely because of its reversed structure." },
+      { question: "What is the most famous example of antimetabole?", answer: "JFK's 'Ask not what your country can do for you — ask what you can do for your country' is probably the most famous modern example. In Shakespeare, 'Fair is foul, and foul is fair' (Macbeth, Act 1) uses it to establish the inverted moral world of the play from the very first scene. 'I wasted time, and now doth time waste me' (Richard II) is perhaps the most perfectly balanced Shakespearean example." },
+      { question: "How do you analyse antimetabole in an essay?", answer: "Identify the two words or phrases being reversed and explain what truth or paradox the reversal reveals. Antimetabole creates a sense of logical inevitability — the reversal makes the statement feel not just true but necessarily true. In Richard II, the reversal of 'I' and 'time' performs the king's loss of agency: he was once the subject who acted; now he is the object of time's action." }
     ]
   },
   {
@@ -691,6 +705,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is antirrhesis?", answer: "Antirrhesis (from Greek: a speaking against) is the outright rejection of an argument, opinion, or claim as absurd, foolish, or beneath contempt. Rather than engaging with the opposing view on its merits, the speaker dismisses it entirely. Peacham placed it among figures of refutation, noting it is used 'when we cast away the adversary's argument with contempt, denying it outright as unworthy of serious consideration.'" },
+      { question: "How is antirrhesis different from simple refutation?", answer: "Ordinary refutation engages with the opposing argument — it analyses, challenges, and dismantles it point by point. Antirrhesis refuses to engage at all. The contemptuous dismissal ('Thou speak'st like a fool: peace!') is itself a rhetorical act, implying that the argument is so obviously wrong that engaging with it would dignify it. This can be highly effective in debate, though it risks appearing evasive or arrogant." },
+      { question: "How is antirrhesis used in Shakespeare?", answer: "Shakespeare gives antirrhesis most often to characters in authority who have been challenged by those they consider beneath them. 'Away, you mouldy rogue, away!' (Henry IV Part 2) is Falstaff's contemptuous dismissal. Lear uses it repeatedly as his authority crumbles — the vehemence of the rejection reveals how much the challenge threatens him. The figure tends to reveal character as much as it deflects argument." },
+      { question: "Why is antirrhesis effective in rhetoric?", answer: "By refusing to engage with an argument, antirrhesis implicitly frames the speaker as too experienced or wise to bother with it. This can shift the audience's perception: if a confident, authoritative speaker dismisses a claim without explanation, the audience may accept the dismissal. It works best when the audience already has doubts about the opposing argument — the dismissal validates those doubts." },
+      { question: "What is the risk of using antirrhesis in debate?", answer: "The main risk is that it looks like evasion rather than refutation. If the audience thinks the dismissed argument deserved a genuine response, antirrhesis can backfire — making the speaker look arrogant, weak, or simply unable to answer. Used against a powerful argument, it often fails. Used against an obviously weak or embarrassing claim, it can be devastating." }
     ]
   },
   {
@@ -748,6 +769,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is antisthecon?", answer: "Antisthecon (from Greek: corresponding position) is the substitution of one sound or letter for another within a word — a form of metaplasmus affecting a word's internal composition. Peacham discussed it among figures of word-form change, noting that poets use such alterations for metre, rhyme, or to give an archaic or dialectal flavour. In Dickens, Sam Weller's 'wery' for 'very' is antisthecon used to characterise a Cockney accent." },
+      { question: "How is antisthecon different from other metaplasmus figures?", answer: "The metaplasmus family includes several sound-change figures. Apocope cuts from the end of a word; prosthesis adds to the beginning; syncope cuts from the middle. Antisthecon is distinctive in that it substitutes one sound or letter for another at an internal position — a consonant or vowel is swapped rather than added or removed. 'Brid' for 'bird' (Old English to Middle English) is a historical antisthecon." },
+      { question: "Does antisthecon still happen in modern English?", answer: "Yes — many common mispronunciations are antisthecon in practice. 'Asteriks' for 'asterisk', 'calvary' for 'cavalry', 'perscription' for 'prescription', and 'eckcetera' for 'et cetera' all swap sounds at internal positions. Some of these eventually become accepted variants; others remain markers of informal or uneducated speech. The line between error and figure depends on whether the change is deliberate." },
+      { question: "Why do writers use antisthecon in character dialogue?", answer: "Antisthecon in dialogue is a powerful characterisation tool. Dickens uses it systematically for working-class London speech ('wery', 'wale' for 'vale'), signalling social class, education, and regional identity through spelling. The substitution makes the reader hear the character's voice rather than a standardised pronunciation. It tells us who the character is without direct description." },
+      { question: "How do you identify antisthecon in a text?", answer: "Look for unusual spellings of ordinary words — particularly in dialogue — where one letter or sound has clearly been substituted for another. Ask whether the substitution is deliberate (and therefore a figure) or accidental. In literary texts, deliberately misspelled dialogue or archaic variants are almost always antisthecon — the writer is representing speech phonetically rather than orthographically." }
     ]
   },
   {
@@ -908,6 +936,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is apocope in rhetoric?", answer: "Apocope (from Greek: cutting off) is the loss or deliberate omission of a sound or syllable from the end of a word. Peacham listed it among the figures of metaplasmus — changes to the form of words. In poetry, apocope allows words to fit the metre: 'oft' for 'often', 'mov'd' for 'moved', 'lov'd' for 'loved'. The word is physically shortened, but the meaning is unchanged." },
+      { question: "How is apocope used in Elizabethan and Shakespeare's poetry?", answer: "Elizabethan verse relied heavily on apocope to manage syllable counts. Where 'moved' has two syllables and would disrupt the iambic pentameter, 'mov'd' has one and fits neatly. Shakespeare and his contemporaries routinely wrote contractions like 'lov'd', 'receiv'd', 'th'expense' (for 'the expense'), allowing them to maintain the rhythmic regularity of blank verse without distorting the language." },
+      { question: "What is the difference between apocope and elision?", answer: "Both reduce words by cutting sounds. Apocope specifically cuts from the end of a word: 'often' becomes 'oft'. Elision cuts sounds at word boundaries when adjacent vowels meet: 'the apple' becomes 'th'apple' or 'the' loses its vowel before 'expense' giving 'th'expense'. In practice, Elizabethan poets used both techniques interchangeably to manage metre, and the boundary between them can blur." },
+      { question: "Is apocope still used in modern English?", answer: "Yes, constantly — though we rarely recognise it as a rhetorical figure. 'Pic' for 'picture', 'info' for 'information', 'fridge' for 'refrigerator', 'lab' for 'laboratory' are all apocope in everyday speech. Text messaging and social media have accelerated this tendency, with clipped forms like 'convo' (conversation) and 'inspo' (inspiration) becoming standard in informal registers." },
+      { question: "What is apocope's effect in poetry analysis?", answer: "When you notice contracted forms in verse — 'lov'd' rather than 'loved', 'o'er' rather than 'over' — this is apocope serving the metre. In analysis, you can note that the poet has shaped language to fit the formal requirements of the poem, showing craft and control. Occasionally, the contraction also creates a harder, more urgent sound — 'mov'd' has a sharper finality than the two-syllable 'moved'." }
     ]
   },
   {
@@ -1036,6 +1071,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ],
+    faqs: [
+      { question: "What is aposiopesis?", answer: "Aposiopesis (from Greek: to fall silent) is a sudden breaking off in the middle of a sentence, as though the speaker cannot or will not continue. Peacham described it as the speaker 'breaketh off his speech ere it be fully ended, leaving the sentence imperfect but the passion perfectly understood.' It is the figure of the unfinished thought — the blank at the end of the sentence is charged with meaning." },
+      { question: "How do you identify aposiopesis in a text?", answer: "Look for sentences that are grammatically incomplete — they begin a thought and then stop, typically marked by a dash or trailing ellipsis. The test is whether what is left unsaid is emotionally significant. 'I will have such revenges on you both — what they are, yet I know not' (King Lear) breaks off because rage has outrun language. The incompleteness is the point." },
+      { question: "What is the difference between aposiopesis and ellipsis?", answer: "Ellipsis omits words that are grammatically recoverable — the meaning is complete even without the omitted words. Aposiopesis breaks off because the speaker is unwilling or unable to continue — the sentence is genuinely unfinished and the unspoken words are important. Ellipsis creates efficiency; aposiopesis creates emotional intensity, suspense, or menace through deliberate incompletion." },
+      { question: "How is aposiopesis used in Shakespeare?", answer: "Shakespeare uses aposiopesis at moments of extreme emotion — grief, rage, or horror — when language fails the character. Hamlet's dying speech fragments into broken clauses: 'Had I but time — as this fell sergeant, death, is strict in his arrest — O, I could tell you —'. The dashes perform the collapse of speech under the pressure of death. The unsaid content is felt more powerfully for being withheld." },
+      { question: "How do you analyse aposiopesis for A-Level English?", answer: "Focus on what the break reveals about the speaker's state of mind. What was about to be said, and why couldn't it be? Is the break caused by overwhelming emotion, deliberate menace (withholding the threat), or a moment of self-censorship? The gap in the sentence invites the reader to complete it — which itself is an act of imagination that draws them deeper into the drama." }
     ]
   },
   {
@@ -1128,6 +1170,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is articulus?", answer: "Articulus (from Latin: joint or small part, also called asyndeton by some rhetoricians) is the use of short, sharp clauses without conjunctions, creating a rapid, staccato effect. Peacham described it as 'a cutting of the period into small members, omitting conjunctions to give swiftness and force to speech.' 'I came. I saw. I conquered.' is its definitive example: three blows, no connective tissue." },
+      { question: "How is articulus different from asyndeton?", answer: "Articulus and asyndeton overlap significantly — both omit conjunctions. The distinction is one of emphasis: asyndeton focuses on the omission of connectives (and, but, or) creating pace; articulus focuses on the brevity and separateness of the clauses themselves, which are typically very short and of roughly equal length. 'Blood. Toil. Tears. Sweat.' (Churchill) is articulus — each item is a separate blow, hammered home individually." },
+      { question: "Why is articulus so effective in speeches and persuasion?", answer: "The absence of connectives removes the softening, qualifying effect of 'and' and 'but'. Each clause stands alone, complete, final. This gives articulus a decisive, authoritative quality — the speaker is not arguing, they are stating facts. Churchill's 'Blood. Toil. Tears. Sweat.' does not ask permission or offer qualifications: the nation's sacrifice is simply announced, clause by blunt clause." },
+      { question: "What are famous modern examples of articulus?", answer: "Marketing slogans often use articulus: 'Just do it' (Nike), 'Stay hungry. Stay foolish' (Steve Jobs), 'Reduce. Reuse. Recycle.' Each uses the staccato brevity of articulus to create memorability and authority. Political speeches use it to convey decisiveness. The pattern 'noun. noun. noun.' or 'verb. verb. verb.' cuts through complexity and projects confidence." },
+      { question: "How do you analyse articulus in an essay?", answer: "Note the absence of conjunctions and the resulting rhythmic effect — each clause hits like a separate percussion beat. Ask what the brevity communicates about the speaker's tone or attitude. Does the lack of connectives create urgency, decisiveness, or contempt? 'Mad world. Mad kings. Mad composition.' (King John) uses articulus to convey overwhelm: the speaker cannot even form full sentences, only react to each new outrage in turn." }
     ]
   },
   {
@@ -1217,6 +1266,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is asphalia?", answer: "Asphalia (from Greek: asphaleia, security or safety) is the figure of offering oneself as surety for the truth of one's words — a solemn pledge of personal responsibility. Peacham noted it 'serveth when the speaker pledgeth himself as guarantee, inviting punishment upon his own head if his words prove false, thereby adding great weight and credibility to his speech.' It is the rhetorical equivalent of swearing an oath." },
+      { question: "How does asphalia work as a persuasive technique?", answer: "By staking one's own reputation, honour, or wellbeing on the truth of a claim, the speaker signals absolute confidence and invites the audience's trust. The personal risk functions as evidence: a speaker who offers themselves as guarantee has no motive to lie, since the consequences of deception would fall on them. Asphalia is most powerful when the audience already respects or fears the speaker." },
+      { question: "What is the difference between asphalia and simple assertion?", answer: "A plain assertion makes a claim: 'I speak the truth.' Asphalia adds a self-binding element: 'If I prove false, let me be punished accordingly.' The difference is the speaker's skin in the game. This transforms the assertion from a statement into a pledge — and pledges, in cultures that take personal honour seriously, carry far more weight than statements." },
+      { question: "How is asphalia related to ethos in classical rhetoric?", answer: "Asphalia is a figure of ethos — it works by building the speaker's credibility and personal integrity. When a speaker offers themselves as surety, they are putting their character at stake. If the audience trusts the speaker's character, the pledge is persuasive. If they distrust the speaker, the pledge is worthless or even suspicious. Asphalia is therefore only as powerful as the speaker's existing reputation." },
+      { question: "Can asphalia be used manipulatively?", answer: "Yes — a dishonest speaker can use asphalia to create a false impression of sincerity. If the audience cannot verify the claim, and if the promised consequences for lying are vague or unenforceable, asphalia becomes an empty rhetorical gesture. 'You have my word' is only as good as the speaker's word. In dramatic writing, characters who make elaborate pledges of sincerity are often the most likely to be lying." }
     ]
   },
   {
@@ -1478,6 +1534,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is cacemphaton?", answer: "Cacemphaton (from Greek: kakos, bad + emphasis, diction) is an expression that is deliberately foul or ill-sounding — an insult, a contemptuous outburst, or words chosen for their ugly, abrasive quality. Peacham placed it among the vices of speech, but like many 'vices' in rhetoric, it can be deployed deliberately for effect. Macbeth's 'Thou cream-faced loon!' is a fine example: the insult is ugly in both meaning and sound." },
+      { question: "What is the difference between cacemphaton and cacophony?", answer: "Cacophony refers to harsh, discordant sounds used for atmospheric effect — the clash and grind of consonants evoking violence, chaos, or ugliness. Cacemphaton is specifically about offensive, degrading, or contemptible diction — words chosen for their foul meaning or repellent associations as much as their sound. A passage can have cacophony without offensive content; cacemphaton is about the vulgarity or ugliness of the words themselves." },
+      { question: "Can cacemphaton be used deliberately for effect?", answer: "Yes — it is regularly used for comic effect, to characterise speakers, or to convey extreme contempt. Falstaff's torrents of abuse ('you starvelling, you elf-skin, you dried neat's-tongue!') are deliberately excessive and comic. Macbeth uses cacemphaton to vent his terror and fury. The ugliness of the language is expressive — it tells us about the emotional state and social manner of the speaker." },
+      { question: "How is cacemphaton used in Shakespeare's histories and tragedies?", answer: "In the histories, cacemphaton often marks moments of social disorder or contempt across class lines. In the tragedies, it signals emotional disintegration — characters who spoke with elevated rhetoric earlier resort to ugly, degrading language under pressure. Macbeth's 'cream-faced loon' in Act 5 is symptomatic of his unravelling: the king who spoke in images of kingship now flings insults like a tavern brawler." },
+      { question: "How do you identify cacemphaton in a text?", answer: "Look for language that is deliberately ugly, insulting, or contemptible — words chosen for their degrading quality, foul associations, or sheer verbal violence. Ask: is the speaker using language that sounds or feels repellent? Is the ugliness of the diction itself part of the meaning? If the passage's power comes significantly from its offensive or abrasive word choices, cacemphaton is at work." }
     ]
   },
   {
@@ -1572,6 +1635,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is catacosmesis?", answer: "Catacosmesis (from Greek: kata, down + kosmesis, ordering) is the arrangement of items in descending order — from the greatest to the least, from the most important to the least significant. Peacham placed it among figures of order, noting 'it serveth when the speaker arrangeth his matter descending from the highest to the lowest degree, as from king to subject, from heaven to earth.'" },
+      { question: "How is catacosmesis different from climax?", answer: "Climax (or gradatio) arranges items in ascending order — building from the least to the greatest. Catacosmesis does the reverse: it descends from the greatest to the least. Both are figures of ordered arrangement, but the direction and emotional effect differ. Climax builds anticipation and leads to a peak; catacosmesis establishes hierarchy from the top down, conveying authority, comprehensiveness, or the natural order of rank." },
+      { question: "When would a writer choose descending order?", answer: "A descending order signals hierarchy and comprehensiveness — it says 'I have considered everything from the highest to the lowest.' It also creates a sense of completeness: by beginning at the top and working down, the speaker implies that nothing has been omitted. Royal proclamations, biblical inventories, and official decrees often use catacosmesis to establish the scope of authority — 'the Emperor, the King, the Duke, the Count.'" },
+      { question: "What is the most famous example of catacosmesis in Shakespeare?", answer: "'Although the last, not least' (King Lear, Act 1, Scene 1) is a neat self-referential use of catacosmesis — Lear acknowledges he has been proceeding in descending order and addresses his youngest daughter last, but reassures her she is not least in affection. The entire opening scene, with its division of the kingdom among three daughters in order of precedence, employs catacosmesis as a structural principle." },
+      { question: "How do you identify catacosmesis in a text?", answer: "Look for a sequence of items that runs from the highest rank, importance, or size to the lowest — the reverse of climax. The sequence should feel like a deliberate descent rather than a random list. Ask: is there an implied hierarchy being observed? Does the arrangement proceed from the most important or exalted to the least? If so, and if the order feels purposeful rather than accidental, catacosmesis is at work." }
     ]
   },
   {
@@ -1724,6 +1794,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is chorographia?", answer: "Chorographia (from Greek: chora, land + graphein, to write) is the rhetorical description of a nation, region, or people — their character, customs, and qualities as a collective. Peacham placed it alongside topographia among the figures of description, noting it 'serveth to describe the nature, customs, and character of a people or country, moving the hearer to admiration or contempt.'" },
+      { question: "What is the most famous example of chorographia in Shakespeare?", answer: "John of Gaunt's speech in Richard II ('This blessed plot, this earth, this realm, this England...') is chorographia at its most celebrated. Shakespeare does not just describe England geographically — he describes the English national character, the island's history, and its moral stature. The speech is a lament as much as a celebration: the description of what England is serves as an accusation of what Richard II has made it." },
+      { question: "What is the difference between chorographia and topographia?", answer: "Topographia describes a specific place — a landscape, a city, a room — in vivid physical detail. Chorographia describes a nation or people, focusing on collective character, customs, and identity rather than physical geography alone. John of Gaunt's speech includes physical imagery ('sceptr'd isle', 'silver sea') but is primarily chorographia because its central subject is the English people and their national character." },
+      { question: "How is chorographia used in political rhetoric?", answer: "Chorographia is one of the most powerful tools in nationalist and political rhetoric. Describing a people's character — their resilience, their ingenuity, their honour or degradation — both reflects and shapes how they understand themselves. Churchill's wartime speeches used chorographia extensively to define 'the British character' under pressure. The figure works by inviting the audience to identify with the portrait being painted." },
+      { question: "How do you identify chorographia in a text?", answer: "Look for passages that describe a nation or people as a collective entity with characteristic qualities — courage, cruelty, hospitality, pride. The description typically goes beyond physical geography to address habits, values, and national identity. Ask: is the writer characterising a group as much as a place? Is national or ethnic character being attributed? If the description is of collective human qualities rather than physical landscape, it is chorographia." }
     ]
   },
   {
@@ -1822,6 +1899,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ],
+    faqs: [
+      { question: "What is climax as a rhetorical figure?", answer: "Climax (also called Gradatio by Peacham) is the arrangement of words, phrases, or arguments in ascending order of importance — each step building on the previous one until the sequence reaches its highest, most powerful point. Think of it as a rhetorical ladder: 'Tribulation worketh patience; and patience, experience; and experience, hope' (Romans 5:3-4). Each element is greater than the last." },
+      { question: "What is the difference between climax and a simple list?", answer: "A list enumerates items without implying a hierarchy. Climax arranges its items deliberately in ascending order so that each one is more important, intense, or dramatic than the one before. 'Blood, toil, tears and sweat' (Churchill) is not merely a list — each item escalates the sacrifice being demanded. Removing or reordering any element would weaken the cumulative effect." },
+      { question: "What is the difference between climax and anticlimax?", answer: "Climax builds to a powerful conclusion. Anticlimax (or bathos) deliberately descends from the elevated to the trivial, often for comic or ironic effect — 'For God, for country, and for Coca-Cola.' In GCSE analysis, it is worth asking whether a seeming climax actually undermines itself at the final step, which would suggest the writer is using irony." },
+      { question: "How do you identify climax in a text?", answer: "Look for a sequence of three or more items, phrases, or clauses where each one feels more intense, important, or extreme than the previous. The sequence should have a clear direction of travel — upward in power, scale, or emotional weight. If the items are roughly equal in weight, it is more likely asyndeton or a list. If each item genuinely exceeds the last, it is climax." },
+      { question: "How is climax used in Macbeth?", answer: "In Richard III, 'My conscience hath a thousand several tongues, / And every tongue brings in a several tale, / And every tale condemns me for a villain' builds relentlessly: many tongues — many tales — the final word 'villain' arrives as an inevitable verdict. The structure enacts the character's psychological collapse, each level of guilt feeding the next until there is no escape." }
     ]
   },
   {
@@ -1849,6 +1933,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is commoratio?", answer: "Commoratio (from Latin: to linger) is the rhetorical figure of dwelling on a single point by repeating it in different words, returning to the same idea from multiple angles. Peacham noted it 'serveth when the orator lingereth upon a single point of great weight, expressing it again and again in diverse terms to fix it firmly in the hearer's mind.' It is the figure of insistence — the speaker will not move on until the point has landed." },
+      { question: "What is the difference between commoratio and repetition?", answer: "Simple repetition returns to the same words. Commoratio returns to the same idea but expresses it differently each time — varying the vocabulary and phrasing while keeping the underlying point constant. This gives it greater force than bare repetition: the idea is not just stated again, it is approached from multiple angles, each time reinforcing the central point more deeply." },
+      { question: "What is the most famous example of commoratio in Shakespeare?", answer: "'Tomorrow, and tomorrow, and tomorrow, creeps in this petty pace from day to day, to the last syllable of recorded time' (Macbeth, Act 5) is commoratio at its most devastating. The single idea — time is meaningless and endless — is returned to again and again in different formulations. Macbeth is trapped in the figure itself: he cannot move forward, just as time cannot stop." },
+      { question: "Why do speakers use commoratio?", answer: "Commoratio is used when a point is so important — or so difficult for the audience to absorb — that it cannot be stated once and abandoned. By returning to it in different words, the speaker gives the audience multiple opportunities to grasp and feel the weight of the idea. In persuasion, it also creates the impression that the idea is inexhaustible: there is always more to say about it, reinforcing its importance." },
+      { question: "How do you identify commoratio in a text?", answer: "Look for a passage that keeps returning to the same central idea without advancing beyond it. The content does not develop or build as in climax — it circles. Each sentence says roughly the same thing in different words. The effect should feel like insistence or dwelling rather than progression. If the passage would lose its force by halving its length, that is often a sign that commoratio's repetition is doing significant emotional work." }
     ]
   },
   {
@@ -1904,6 +1995,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ],
+    faqs: [
+      { question: "What is conduplicatio?", answer: "Conduplicatio (from Latin: to double) is the repetition of a key word at the start of successive phrases or clauses to create emphasis and amplification. Peacham noted it 'serveth to express vehemence of affection when the speaker repeateth the same word in divers places.' It resembles anaphora but is more narrowly focused on doubling a specific emotive word rather than any opening phrase." },
+      { question: "What is the difference between conduplicatio and anaphora?", answer: "Anaphora repeats any word or phrase at the beginning of successive clauses — the repetition creates rhythm and structure. Conduplicatio specifically doubles a key emotive or thematic word — often a word from the previous clause — to create intensification. In 'To die, to sleep; to sleep, perchance to dream' (Hamlet), 'sleep' is carried forward and doubled, making it the pivot of the thought, not merely a structural anchor." },
+      { question: "How is conduplicatio used in Hamlet?", answer: "'To die, to sleep; to sleep, perchance to dream' is the clearest example. 'Sleep' is introduced then immediately doubled — the second instance shifts its meaning from the innocent sleep of death to the troubling possibility of dreams. The repetition performs the thought process: Hamlet catches the word mid-flight and examines it more closely. It is conduplicatio used to enact philosophical uncertainty." },
+      { question: "Why does conduplicatio create such intensity?", answer: "Repetition of a charged word forces the listener to dwell on it rather than moving past it. The first instance introduces the word; the second says: this word matters, stay with it. When Shakespeare writes 'O villain, villain, smiling damned villain!' (Hamlet), the triple doubling of 'villain' creates almost physical revulsion — each repetition adds another layer of condemnation." },
+      { question: "How do you identify conduplicatio in a text?", answer: "Look for a key word that appears at or near the end of one clause and then again at or near the start of the next — as if the speaker has seized on it and amplified it. The distinguishing feature is that the doubled word carries emotional weight: it is being emphasised, not merely repeated for rhythm. If the repeated word feels like the emotional centre of the passage, it is conduplicatio." }
     ]
   },
   {
@@ -1981,6 +2079,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is dendrographia?", answer: "Dendrographia (from Greek: dendron, tree + graphein, to write) is the vivid description of a tree — its appearance, character, atmosphere, or symbolic presence. Peacham placed it among the figures of description, noting how 'particular descriptions of natural things serve to paint a lively picture in the mind's eye of the hearer.' More than a botanical catalogue, dendrographia uses the tree as a vehicle for mood, symbol, and feeling." },
+      { question: "What is the most famous example of dendrographia in English literature?", answer: "'There is a willow grows aslant a brook, / That shows his hoar leaves in the glassy stream' (Hamlet, Act 4, Scene 7) is one of Shakespeare's finest examples. The tree is described with sensory precision — its slant, its hoary leaves, their reflection — but it also carries symbolic weight: this is the tree from which Ophelia falls to her drowning. The description is beautiful and sinister simultaneously." },
+      { question: "Why would a writer describe a tree in such detail?", answer: "Trees carry enormous symbolic and atmospheric weight in literature — they embody age, rootedness, seasons, death and renewal, solitude, the relationship between humanity and nature. A detailed tree description is rarely just about the tree: the weeping willow signals grief, the ancient oak signals endurance, the blasted thorn signals desolation. Dendrographia uses the specific character of a tree to set mood and communicate theme without direct statement." },
+      { question: "How is dendrographia related to topographia?", answer: "Topographia is vivid description of a place; dendrographia is a specialised form focusing specifically on trees. Just as topographia uses landscape to evoke atmosphere and meaning, dendrographia uses the individual tree. The two figures are close relations — both use precise sensory description of the natural world to create an emotional or symbolic effect. In many passages, a tree description is simultaneously dendrographia and topographia." },
+      { question: "How do you identify and analyse dendrographia?", answer: "Look for passages where a tree is described with unusual precision and sensory richness — where the writer lingers on the tree's appearance, texture, sound, or atmosphere. Then ask: what does this particular tree represent in the context of the work? The description is rarely neutral. Ask what the tree's qualities (ancient, twisted, bare, flowering, weeping) communicate about the surrounding scene or theme." }
     ]
   },
   {
@@ -2372,6 +2477,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is ellipsis as a rhetorical figure?", answer: "In classical rhetoric, ellipsis is the deliberate omission of a word or words that the reader or listener can easily supply from context. Peacham described it as leaving out what 'may easily be supplied by the hearer's understanding, giving speed and force to speech.' Shakespeare uses it constantly: 'I must to Coventry' (omitting 'go') gives a breathless urgency that 'I must go to Coventry' does not." },
+      { question: "Is rhetorical ellipsis just the three dots (...)?", answer: "No — the punctuation mark (…) is a modern editorial convention that borrows the same Greek word. Rhetorical ellipsis is a grammatical figure: the omission of understood words from a sentence. 'He to England shall along with you' (Hamlet) omits 'go' — the meaning is complete without it, but the compression gives the line drive. The punctuation mark signals omitted text in a quote; the rhetorical figure signals omitted grammar in a construction." },
+      { question: "What is the difference between ellipsis and aposiopesis?", answer: "Both involve something missing from a sentence, but the reasons differ. Ellipsis omits words that are grammatically recoverable — the meaning is fully clear, and the omission creates speed and efficiency. Aposiopesis breaks off mid-sentence due to strong emotion or deliberate withholding — the meaning is left genuinely incomplete. 'I must to Coventry' is ellipsis. 'I will have such revenges on you — what they are, yet I know not' is aposiopesis." },
+      { question: "Why do writers use ellipsis?", answer: "Ellipsis compresses speech, removing filler words and creating pace. It can imply urgency ('Come!'), shared understanding between characters, or a speaker who is too agitated or rushed to complete their grammar. In dramatic writing, it can also suggest breathlessness, fear, or haste — the characters' minds are running faster than their words." },
+      { question: "How do you analyse ellipsis in A-Level English?", answer: "In analysis, note that ellipsis speeds up the rhythm of a passage and can create a sense of urgency, efficiency, or intimacy. When two characters use elliptical speech with each other, it often signals a close relationship — they finish each other's sentences, or leave things unsaid because they are mutually understood. In persuasive writing, ellipsis can create a brisk, confident tone — the speaker does not need to spell everything out." }
     ]
   },
   {
@@ -2750,6 +2862,13 @@ export const figures: Figure[] = [
     ],
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is an epithet in literature?", answer: "An epithet is an adjective or descriptive phrase expressing a quality so characteristic of a person or thing that it becomes attached to them. Peacham described it as 'an adjunct that describeth the nature or quality of a thing.' Homer's 'rosy-fingered dawn' and 'wine-dark sea' are classic epithets — the description has bonded so completely with the subject that they are inseparable." },
+      { question: "What is a Homeric epithet?", answer: "A Homeric epithet is a fixed, repeated phrase used alongside a character's name in Greek epic poetry: 'swift-footed Achilles', 'grey-eyed Athena', 'wily Odysseus'. These formulaic epithets served a mnemonic function in oral tradition, helping bards fill metrical requirements while keeping characters distinct. They also function rhetorically — each repetition reinforces the character's defining quality." },
+      { question: "What is the difference between an epithet and a simple adjective?", answer: "An adjective describes. An epithet defines — it attaches so firmly to the noun that together they form a single concept. 'A cold morning' uses an adjective. 'Star-crossed lovers' (Romeo and Juliet) is an epithet: 'star-crossed' has become inseparable from this particular type of lover. An epithet condenses a whole history or quality into a hyphenated tag." },
+      { question: "How are epithets used in GCSE set texts?", answer: "Shakespeare uses epithets to fix characters in the audience's imagination: 'star-crossed lovers' (Romeo and Juliet), 'the Moor of Venice' (Othello). Dickens uses them to characterise quickly: Scrooge is described through a series of epithet-like compounds ('hard and sharp as flint', 'solitary as an oyster'). In analysis, ask what quality the epithet freezes in time and why the writer chose that particular defining characteristic." },
+      { question: "Can epithets be negative or ironic?", answer: "Yes. When the epithet contradicts the truth, the effect is ironic. Antony repeatedly calling Brutus 'an honourable man' in Julius Caesar turns an epithet into a weapon — the repeated phrase gradually drains of honour and fills with accusation. This technique is related to antonomasia, where a person is renamed by their defining quality, whether flattering or damning." }
     ]
   },
   {
@@ -2810,6 +2929,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)"
+    ],
+    faqs: [
+      { question: "What is erotema?", answer: "Erotema is the classical term for a rhetorical question — a question posed not to receive an answer but to make a point more powerfully than direct statement. Peacham called it 'an interrogation not expecting an answer, for the answer is implied and evident.' 'If you prick us, do we not bleed?' (The Merchant of Venice) asserts shared humanity far more forcefully than a plain declaration would." },
+      { question: "Is erotema just another word for rhetorical question?", answer: "Yes — erotema is the technical classical term for what we now commonly call a rhetorical question. The Greek word refers specifically to the question form used as an assertion or challenge rather than a genuine inquiry. Modern GCSE mark schemes use 'rhetorical question'; A-Level and university-level analysis may use 'erotema' to signal awareness of the classical rhetorical tradition." },
+      { question: "Why do writers and speakers use rhetorical questions?", answer: "A question forces the listener to engage mentally, even if only to formulate the obvious answer. This creates active participation — the audience thinks alongside the speaker rather than being passive recipients. 'Shall I compare thee to a summer's day?' (Sonnet 18) draws the reader immediately into the poem's central comparison. In argument, 'Who here would be a slave?' demands not an answer but an identification." },
+      { question: "How do you analyse a rhetorical question in GCSE English?", answer: "Identify what answer the question implies, then explain why the writer asks rather than states. The gap between question and implied answer is where the rhetorical work happens. 'Is this a dagger which I see before me?' is technically a question, but Macbeth knows the answer — the question form reveals his horrified disbelief. In analysis, ask: why couldn't this be a statement? What would be lost?" },
+      { question: "What are the most famous examples of erotema in Shakespeare?", answer: "'Shall I compare thee to a summer's day?' (Sonnet 18) opens the poem with an engaged, almost conversational question. 'What's in a name?' (Romeo and Juliet) proposes that names are arbitrary. 'If you prick us, do we not bleed?' (The Merchant of Venice) argues for shared humanity through a series of increasingly unavoidable questions. Each works by making the implied answer feel logically inescapable." }
     ]
   },
   {
@@ -3428,6 +3554,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Bullinger, E.W. Figures of Speech Used in the Bible (1898)"
+    ],
+    faqs: [
+      { question: "What is inclusio?", answer: "Inclusio (from Latin: enclosure) is the repetition of a word or phrase at both the beginning and the end of a passage, enclosing the text like a ring or a frame. Peacham noted how this return to the opening words 'giveth unity and completeness' to the speech. The most famous Biblical example is Psalm 8, which opens and closes with the identical line: 'O Lord our Lord, how excellent is thy name in all the earth!'" },
+      { question: "How is inclusio different from epanalepsis?", answer: "Epanalepsis repeats a word within a single clause or sentence: 'Rejoice in the Lord always: and again I say, Rejoice' (Philippians 4:4). Inclusio operates at a larger structural scale — it frames an entire passage, section, or even a whole work by returning to its opening at the close. Think of it as epanalepsis scaled up: one is a figure of a sentence, the other is a figure of a whole passage." },
+      { question: "What is the effect of inclusio on a reader or listener?", answer: "Inclusio creates a sense of completeness, circularity, and inevitability. When the end echoes the beginning, the reader feels that the passage has arrived somewhere — that the journey was purposeful and the destination always implied. In the Psalms, this circularity reinforces the theme of returning to God. In narrative, it can suggest that a character has come full circle, or that a theme has been fully resolved." },
+      { question: "Can inclusio span an entire novel or play?", answer: "Yes — large-scale inclusio appears throughout literature. A Christmas Carol begins with the declaration that Marley is dead and ends with Scrooge's transformation, but the motif of death and renewal frames the entire novella. Some critics read King Lear as an inclusio of suffering — the play opens with a family breaking apart and closes with the same broken family, though transformed by what they have endured." },
+      { question: "How do you identify inclusio in a text?", answer: "Read the opening and closing of the passage and look for repeated words, phrases, or images. The key is that the repetition is structural — it acts as a frame rather than merely being close together. Ask: does the end feel like a return to the beginning? Does the repetition create a sense of completion or circular closure? If so, it is likely inclusio." }
     ]
   },
   {
@@ -3537,6 +3670,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Brodeur, Arthur. The Art of Beowulf (1959)"
+    ],
+    faqs: [
+      { question: "What is a kenning?", answer: "A kenning is a metaphorical compound word or phrase used as a synonym for a common noun in Old English and Old Norse poetry. Instead of saying 'sea', an Anglo-Saxon poet might write 'whale-road'; instead of 'sword', 'battle-light'; instead of 'body', 'bone-house'. The kenning describes the thing through one of its characteristic relationships or functions, creating a compressed metaphor that rewards the reader's imagination." },
+      { question: "Where do kennings come from?", answer: "Kennings are a defining feature of Old Norse and Old English (Anglo-Saxon) verse. The word comes from Old Norse 'kenna' meaning to know or perceive. They were used extensively in Beowulf, the Eddas, and the Skaldic poetry of medieval Scandinavia. They served both as ornamental figures and as practical tools for bards, helping them fill alliterative requirements while maintaining the dignity of elevated poetic diction." },
+      { question: "What are the most famous kennings from Beowulf?", answer: "Beowulf is the richest source of kennings in English literature. 'Whale-road' (hronrād) means the sea; 'ring-giver' (beaga brytta) means a king or lord; 'bone-house' (bānhūs) means the human body; 'sky-candle' (heofoncandel) means the sun; 'battle-sweat' (heaþoswāt) means blood. Each kenning compresses a small metaphor into a compound that describes the thing through one of its essential relationships." },
+      { question: "How is a kenning different from a metaphor?", answer: "A metaphor makes a direct comparison or identification: 'Juliet is the sun.' A kenning is a compound word or hyphenated phrase that replaces the noun entirely: 'sky-candle' — the noun 'sun' is not mentioned. The kenning is also typically formulaic and drawn from a conventional stock of compounds, whereas literary metaphors tend to be original. Kennings are embedded in the language of a tradition; metaphors are created by individual writers." },
+      { question: "Are kennings still used in modern English?", answer: "Many familiar compound words began as kennings or kenning-like formations: 'bookworm', 'landlord', 'heartbreak', 'daydream', 'roadkill'. Modern coinages like 'smartphone', 'eyebrow', and 'doorstep' follow the same compound logic. Hip-hop culture revives the kenning tradition in elaborate compound epithets. The kenning's underlying impulse — naming things through their essential relationships — is deeply embedded in the English language." }
     ]
   },
   // L
@@ -3813,6 +3953,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Lakoff & Johnson. Metaphors We Live By (1980)"
+    ],
+    faqs: [
+      { question: "What is a metaphor?", answer: "A metaphor is a direct identification of one thing with another, without using 'like' or 'as'. Where a simile says 'life is like a stage', a metaphor declares 'All the world's a stage' (As You Like It). Peacham called it 'the artificial translation of one word from its proper signification to another' — the word is transplanted into new territory to illuminate the subject." },
+      { question: "What is the difference between a metaphor and a simile?", answer: "A simile signals its comparison with 'like' or 'as': 'She is like a rose.' A metaphor makes the equation absolute: 'She is a rose.' The metaphor is bolder because it asserts identity rather than resemblance. In GCSE analysis, metaphors tend to carry more analytical weight because they show a writer making a definitive claim about the nature of something." },
+      { question: "What is an extended metaphor?", answer: "An extended metaphor (or sustained metaphor) develops a single comparison across multiple lines, stanzas, or even an entire poem. Shakespeare's 'All the world's a stage' extends across seven ages of man, each stage of life becoming a theatrical role. When analysing extended metaphors, show how successive details build the central comparison and what cumulative effect this creates." },
+      { question: "How do you analyse a metaphor in Macbeth?", answer: "Macbeth is rich in metaphors. 'Life's but a walking shadow, a poor player' compares life to a hollow theatrical performance — temporary, insignificant, and ultimately silenced. 'The cold within him froze his old features' (A Christmas Carol) shows Dickens using metaphor to literalise a moral quality. For any metaphor, identify what quality is being transferred and what this reveals about the writer's attitude to the subject." },
+      { question: "What is a dead metaphor?", answer: "A dead metaphor is one so familiar it no longer registers as a comparison — 'the leg of a table', 'the head of the company', 'the mouth of a river'. These were once vivid metaphors but have become frozen into the language. Writers sometimes deliberately revive dead metaphors by extending them or placing them in unexpected contexts, forcing the reader to feel the original strangeness again." }
     ]
   },
   {
@@ -3894,6 +4041,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Lakoff & Johnson. Metaphors We Live By (1980)"
+    ],
+    faqs: [
+      { question: "What is metonymy?", answer: "Metonymy is a figure of substitution in which one word stands for another based on close association — cause for effect, container for contents, symbol for thing symbolised. 'The pen is mightier than the sword' substitutes 'pen' for writing/ideas and 'sword' for military force. Peacham placed it among the principal tropes, noting it 'nameth one thing by another that is near unto it.'" },
+      { question: "What is the difference between metonymy and synecdoche?", answer: "Synecdoche uses a part to represent the whole (or whole for part): 'hands' for sailors. Metonymy uses an associated attribute or concept: 'the crown decided' uses the crown (symbol) for the monarch (the person). The distinction is one of logical relation — physical part-whole for synecdoche, conceptual association for metonymy. The boundary is genuinely fuzzy, and classical rhetoricians often treated them as overlapping categories." },
+      { question: "What are common everyday examples of metonymy?", answer: "Modern English is saturated with metonymy: 'the White House announced' (building for administration), 'Hollywood produces blockbusters' (place for industry), 'Wall Street reacted' (location for financial markets), 'the press reported' (tool for journalists). These are so routine that we rarely notice them as figures. In literature, the effect is more deliberate and noticeable." },
+      { question: "How is metonymy used in political rhetoric?", answer: "Politicians use metonymy to make abstract concepts tangible and emotionally resonant. 'The Crown must decide' makes power feel both ancient and impersonal. 'The sword of justice' makes legal authority feel forceful. During wartime, 'blood and toil' and 'iron and fire' use the physical materials of war to stand for the whole experience of it, making the argument visceral rather than abstract." },
+      { question: "How do you analyse metonymy in A-Level English?", answer: "Identify what the literal word represents and then explore the connotations of the substitution. The choice of vehicle matters: why 'the pen' rather than 'writing'? The pen implies individual craft, intimacy, the physical act. 'The sword' implies violence, male power, directness. The metonymy is not neutral — the specific substitution shapes the reader's understanding of the claim being made." }
     ]
   },
   {
@@ -4751,6 +4905,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Corbett, Edward P.J. Classical Rhetoric for the Modern Student (4th ed., 1999)",
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)"
+    ],
+    faqs: [
+      { question: "What is personification?", answer: "Personification (from the classical term prosopopoeia) is the attribution of human qualities, emotions, or actions to non-human things — animals, objects, abstract ideas, or natural forces. When Donne writes 'Death, be not proud', he addresses Death as if it were a person capable of arrogance and capable of being humbled. Peacham noted it 'giveth life and presence to absent or abstract things'." },
+      { question: "What is the difference between personification and metaphor?", answer: "All personification is a type of metaphor, but not all metaphors are personification. Personification specifically attributes human characteristics — emotions, speech, intentions, physical actions — to non-human things. A metaphor might say 'the storm is a monster'; personification goes further: 'the storm raged and wept and finally surrendered'. The key marker is human qualities or behaviours applied to the non-human." },
+      { question: "Why do writers use personification?", answer: "Personification makes the abstract tangible and the impersonal emotional. It guides the reader's response by framing forces of nature, death, time, or society as characters with intentions and feelings. Saying 'Time steals' implies something more sinister and urgent than 'time passes'. Peacham emphasised that it makes the imagination 'far more affected' than plain description." },
+      { question: "How do you analyse personification in GCSE English set texts?", answer: "In Macbeth, 'sleep' is personified as something that 'knits up the ravell'd sleeve of care' — sleep becomes a caring, skilled craftsperson, which makes Macbeth's inability to sleep feel like a profound loss. In A Christmas Carol, cold and darkness behave with almost malevolent purpose. For each example, explain what human quality is applied and what this makes the reader feel about the abstract thing or force in question." },
+      { question: "How is personification different from apostrophe?", answer: "Personification assigns human qualities to non-human things. Apostrophe is the act of addressing them directly. The two often appear together — 'O Death, be not proud' is both personification (Death has pride) and apostrophe (Death is directly addressed). But you can have personification without apostrophe ('death crept closer') and apostrophe without personification ('O moon, shine down on me')." }
     ]
   },
   {
@@ -4881,6 +5042,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Sister Miriam Joseph. Shakespeare's Use of the Arts of Language (1947)"
+    ],
+    faqs: [
+      { question: "What is ploce?", answer: "Ploce (from Greek: weaving) is the repetition of a word with a new or specified sense — the same word returns, but with intensified or shifted meaning. Peacham described it as a form of doubling in which the repeated term is 'woven more tightly into the fabric of discourse.' 'Put out the light, and then put out the light' (Othello, Act 5) repeats 'light' — first the candle's physical flame, then the metaphorical light of Desdemona's life." },
+      { question: "How is ploce different from simple repetition?", answer: "Simple repetition emphasises through recurrence. Ploce requires the second use of the word to carry a distinct or deepened meaning — the repetition is also a semantic shift. In 'Put out the light, and then put out the light', the first 'light' is literal (the candle) and the second is metaphorical (Desdemona's life). If both uses meant exactly the same thing, it would be epizeuxis or another figure, not ploce." },
+      { question: "What is the most famous example of ploce in Shakespeare?", answer: "'Put out the light, and then put out the light' (Othello, Act 5, Scene 2) is the definitive example. Othello speaks it as he prepares to kill Desdemona — the repetition enacts his terrible pause, his horror at what he is about to do. The first 'light' is the candle he can relight; the second is the life he cannot restore. The gap between the two meanings is Othello's understanding of the irreversibility of murder." },
+      { question: "How do you identify ploce in a text?", answer: "Look for the same word appearing twice in close succession, and then test whether the two uses mean exactly the same thing. If the second occurrence carries a new shade of meaning, extension, or metaphorical depth that the first did not have, it is ploce. The key question is: has the word changed in transit? If yes, that is ploce. If the word means the same both times, look to other repetition figures." },
+      { question: "How do you analyse ploce in an essay?", answer: "Identify the two meanings of the repeated word and explain what the gap between them reveals. The shift in meaning often enacts a shift in understanding — the character hears their own word and discovers something in it they had not fully faced. In Othello's case, ploce is a figure of self-knowledge: the repetition forces him to confront the difference between extinguishing a candle and extinguishing a life." }
     ]
   },
   {
@@ -5451,6 +5619,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Ortony, Andrew. Metaphor and Thought (2nd ed., 1993)"
+    ],
+    faqs: [
+      { question: "What is a simile?", answer: "A simile is an explicit comparison between two different things using 'like' or 'as'. It is one of the most frequently tested figures in GCSE English. Whenever a comparison is signalled by 'like' or 'as', that is a simile — for example, 'Hard and sharp as flint' (Dickens, A Christmas Carol) or 'As flies to wanton boys are we to the gods' (King Lear)." },
+      { question: "What is the difference between a simile and a metaphor?", answer: "A simile uses 'like' or 'as' to signal the comparison: 'Juliet is like the sun.' A metaphor makes the identification directly, without those words: 'Juliet is the sun.' Both link two unlike things, but a metaphor is more absolute and typically carries greater force. In analysis, note that metaphors assert an identity; similes propose a resemblance." },
+      { question: "How do you identify a simile in a text?", answer: "Look for 'like' or 'as' introducing a comparison between two fundamentally different things. Not every use of 'like' or 'as' is a simile — 'She ran as fast as yesterday' is a simple comparison of degree. A simile imports the qualities of one thing onto another: 'Death lies on her like an untimely frost' brings the coldness and finality of frost onto death itself." },
+      { question: "How do you analyse a simile in a GCSE English essay?", answer: "Identify the two things being compared, then explain which qualities are transferred. Ask: what does the chosen image reveal about the subject? For 'Hard and sharp as flint' (A Christmas Carol), Dickens compares Scrooge's character to flint — cold, unyielding, but also capable of producing sparks — suggesting both cruelty and a hidden potential for warmth. Always explain the effect on the reader, not just the technique." },
+      { question: "Why do writers use similes rather than plain description?", answer: "Henry Peacham noted that a simile 'maketh plain a thing obscure' — it clarifies through comparison. Similes also guide the reader's emotional response by linking the subject to something with known associations. A plain description of grief tells you about grief; 'Grief fills the room up of my absent child' (King John) makes you feel it through the image of physical presence." }
     ]
   },
   {
@@ -5695,6 +5870,13 @@ export const figures: Figure[] = [
     modernReferences: [
       "Lanham, Richard. A Handlist of Rhetorical Terms (2nd ed., 1991)",
       "Burke, Kenneth. A Grammar of Motives (1945)"
+    ],
+    faqs: [
+      { question: "What is synecdoche?", answer: "Synecdoche (in Latin called Intellectio, meaning 'an understanding') is a figure where a part stands for the whole, or the whole for a part. 'Lend me your ears' (Julius Caesar) uses 'ears' (part of the audience) to mean the audience's full attention. 'All hands on deck' uses 'hands' (part of the sailors) to mean the sailors themselves. The listener understands the full meaning from the abbreviated reference." },
+      { question: "What is the difference between synecdoche and metonymy?", answer: "Both substitute one word for another, but by different logic. Synecdoche uses a part to mean the whole (or whole for part): 'England expects every man' uses 'England' to mean the English people. Metonymy substitutes an associated idea or attribute: 'the pen is mightier than the sword' uses 'pen' for writing and 'sword' for military force — not part for whole, but associated concept for concept. The overlap is large, and rhetoricians have debated the boundary for centuries." },
+      { question: "What are the two main types of synecdoche?", answer: "The most common type is part for whole: 'hands' for sailors, 'ears' for attention, 'grey hairs' for the elderly. The second is whole for part: 'England' for the English national cricket team, 'the law' for police officers. A third variant uses a species for a genus or vice versa: 'bread' for all food, 'creature' for a person. Peacham catalogued several subtypes in The Garden of Eloquence." },
+      { question: "How do you identify synecdoche in a text?", answer: "Ask whether the word used represents something larger or smaller than its literal meaning — is a part being used to mean the whole, or vice versa? 'The eyes of Doctor T.J. Eckleburg' in The Great Gatsby uses eyes (part of a face, part of a billboard image) to represent moral oversight and divine judgment across the whole novel. The key test: can you substitute 'the whole thing' for the part used, and does the meaning expand correctly?" },
+      { question: "Why did Peacham warn that synecdoche is unfit among ignorant hearers?", answer: "Peacham noted that synecdoche requires the listener to perform an act of inference — to understand that 'lend me your ears' means attention, not literal ears. Among listeners unfamiliar with the figure, this could cause confusion or even absurd literal interpretations. Today, most common synecdoches are so embedded in everyday speech that this concern rarely applies, but obscure or unusual synecdoches still risk being misread." }
     ]
   },
   {

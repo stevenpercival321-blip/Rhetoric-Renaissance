@@ -1,0 +1,50 @@
+
+
+witandword.co.uk
+
+PrivacyTerms
+Page indexing
+
+Crawled - currently not indexed
+
+Validation details
+
+Validation Failed
+Started: 5/14/26
+Failed: 5/16/26
+Sitemap: All known pages
+Examples
+
+URL	Last crawled
+https://www.witandword.co.uk/figure/aposiopesis	May 19, 2026
+https://www.witandword.co.uk/blog/5-rhetorical-devices-gcse-english	May 19, 2026
+https://www.witandword.co.uk/blog/language-techniques-macbeth-gcse	May 19, 2026
+https://www.witandword.co.uk/figure/synecdoche	May 19, 2026
+https://www.witandword.co.uk/figure/simile	May 19, 2026
+https://www.witandword.co.uk/figure/metonymy	May 19, 2026
+https://www.witandword.co.uk/figure/icon	May 19, 2026
+https://www.witandword.co.uk/who-benefits	May 19, 2026
+https://www.witandword.co.uk/figure/catacosmesis	May 19, 2026
+https://www.witandword.co.uk/figure/metaphor	May 19, 2026
+https://www.witandword.co.uk/figure/personification	May 19, 2026
+https://www.witandword.co.uk/figure/erotema	May 18, 2026
+https://www.witandword.co.uk/figure/inclusio	May 18, 2026
+https://www.witandword.co.uk/figure/ploce	May 18, 2026
+https://www.witandword.co.uk/figure/apocope	May 18, 2026
+https://www.witandword.co.uk/figure/ellipsis	May 18, 2026
+https://www.witandword.co.uk/figure/antimetabole	May 17, 2026
+https://www.witandword.co.uk/figure/cacemphaton	May 16, 2026
+https://www.witandword.co.uk/figure/antirrhesis	May 16, 2026
+https://www.witandword.co.uk/figure/dendrographia	May 16, 2026
+https://www.witandword.co.uk/figure/chorographia	May 16, 2026
+https://www.witandword.co.uk/figure/articulus	May 16, 2026
+https://www.witandword.co.uk/figure/commoratio	May 16, 2026
+https://www.witandword.co.uk/figure/antisthecon	May 16, 2026
+https://www.witandword.co.uk/figure/aetiologia	May 16, 2026
+https://www.witandword.co.uk/figure/conduplicatio	May 15, 2026
+https://www.witandword.co.uk/figure/climax	May 15, 2026
+https://www.witandword.co.uk/figure/asphalia	May 15, 2026
+https://www.witandword.co.uk/figure/kenning	May 14, 2026
+https://www.witandword.co.uk/figure/epithet	May 14, 2026
+Rows per page:
+1-30 of 30
