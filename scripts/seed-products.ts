@@ -1,63 +1,85 @@
-import { getUncachableStripeClient } from '../server/stripeClient';
+import { getUncachableStripeClient } from './stripeClient';
 
-async function createProducts() {
+async function seedProducts() {
+  console.log('Creating products in Stripe...');
   const stripe = await getUncachableStripeClient();
 
   // Check if product already exists
-  const existingProducts = await stripe.products.search({ query: "name:'Scholar\\'s License'" });
-  if (existingProducts.data.length > 0) {
-    console.log('Scholar\'s License product already exists:', existingProducts.data[0].id);
+  const existingProducts = await stripe.products.list({ limit: 100 });
+  const scholarLicense = existingProducts.data.find(p => p.name === "Scholar's License");
+  
+  if (scholarLicense) {
+    console.log("Scholar's License already exists:", scholarLicense.id);
+    
+    // Check existing prices
+    const existingPrices = await stripe.prices.list({ product: scholarLicense.id, limit: 100 });
+    console.log('Existing prices:');
+    existingPrices.data.forEach(p => {
+      const recurring = p.recurring ? `/${p.recurring.interval}` : ' (one-time)';
+      console.log(`  - ${p.id}: $${(p.unit_amount || 0) / 100}${recurring} (active: ${p.active})`);
+    });
+    
+    // Check if we need to create missing prices
+    const hasLifetime = existingPrices.data.some(p => p.unit_amount === 1299 && !p.recurring && p.active);
+    const hasMonthly = existingPrices.data.some(p => p.unit_amount === 499 && p.recurring?.interval === 'month' && p.active);
+    
+    if (!hasLifetime) {
+      console.log('Creating $12.99 lifetime price...');
+      const lifetimePrice = await stripe.prices.create({
+        product: scholarLicense.id,
+        unit_amount: 1299,
+        currency: 'usd',
+      });
+      console.log('Created lifetime price:', lifetimePrice.id);
+    }
+    
+    if (!hasMonthly) {
+      console.log('Creating $4.99/month price...');
+      const monthlyPrice = await stripe.prices.create({
+        product: scholarLicense.id,
+        unit_amount: 499,
+        currency: 'usd',
+        recurring: { interval: 'month' },
+      });
+      console.log('Created monthly price:', monthlyPrice.id);
+    }
+    
     return;
   }
 
-  // Create the Scholar's License product
+  // Create new product
+  console.log("Creating Scholar's License product...");
   const product = await stripe.products.create({
     name: "Scholar's License",
     description: "Unlock the full Garden of Eloquence: 200+ rhetorical figures, unlimited quiz questions, battle mode against friends, and exclusive Shakespearean examples.",
     metadata: {
+      app: 'garden-of-eloquence',
       tier: 'premium',
-      app: 'garden-of-eloquence'
-    }
+    },
   });
-
   console.log('Created product:', product.id);
 
-  // Create one-time payment price ($6.99)
-  const oneTimePrice = await stripe.prices.create({
+  // Create lifetime price ($12.99 one-time)
+  console.log('Creating $12.99 lifetime price...');
+  const lifetimePrice = await stripe.prices.create({
     product: product.id,
-    unit_amount: 699,
+    unit_amount: 1299,
     currency: 'usd',
-    metadata: {
-      type: 'one_time',
-      display: 'Lifetime Access'
-    }
   });
+  console.log('Created lifetime price:', lifetimePrice.id);
 
-  console.log('Created one-time price:', oneTimePrice.id, '- $6.99');
-
-  // Create monthly subscription price ($2.99/month)
+  // Create monthly price ($4.99/month)
+  console.log('Creating $4.99/month price...');
   const monthlyPrice = await stripe.prices.create({
     product: product.id,
-    unit_amount: 299,
+    unit_amount: 499,
     currency: 'usd',
     recurring: { interval: 'month' },
-    metadata: {
-      type: 'subscription',
-      display: 'Monthly'
-    }
   });
+  console.log('Created monthly price:', monthlyPrice.id);
 
-  console.log('Created monthly price:', monthlyPrice.id, '- $2.99/month');
-
-  console.log('\n✅ Products created successfully!');
-  console.log('Product ID:', product.id);
-  console.log('One-time Price ID:', oneTimePrice.id);
-  console.log('Monthly Price ID:', monthlyPrice.id);
+  console.log('\nDone! Products created in Stripe. They will sync automatically.');
+  console.log('Restart the app to sync the new prices.');
 }
 
-createProducts()
-  .then(() => process.exit(0))
-  .catch((error) => {
-    console.error('Error creating products:', error);
-    process.exit(1);
-  });
+seedProducts().catch(console.error);

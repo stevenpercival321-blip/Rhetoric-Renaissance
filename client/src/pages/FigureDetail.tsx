@@ -138,14 +138,16 @@ export default function FigureDetail() {
   const prevFigure = currentIndex > 0 ? figures[currentIndex - 1] : null;
   const nextFigure = currentIndex < figures.length - 1 ? figures[currentIndex + 1] : null;
 
-  const seoTitle = figure 
-    ? figure.alsoKnownAs 
-      ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique`
-      : `${figure.name}: GCSE Examples & Exam Technique`
+  const seoTitle = figure
+    ? figure.seoTitle
+      ?? (figure.alsoKnownAs
+        ? `${figure.name} (${figure.alsoKnownAs}): GCSE Examples & Exam Technique`
+        : `${figure.name}: GCSE Examples & Exam Technique`)
     : "Figure Not Found";
-  
-  const seoDescription = figure 
-    ? `${figure.name}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : ''} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`
+
+  const seoDescription = figure
+    ? figure.seoDescription
+      ?? `${figure.name}${figure.alsoKnownAs ? ` (${figure.alsoKnownAs})` : ''} — definition, worked literary examples, and a model WHAT–HOW–WHY exam paragraph for GCSE and A-Level English. Learn how to identify it and write about it for top marks.`
     : "The requested rhetorical figure was not found.";
 
   useSEO({

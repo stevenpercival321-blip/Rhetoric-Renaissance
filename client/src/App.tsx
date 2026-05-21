@@ -35,6 +35,7 @@ import AboutResearch from "@/pages/AboutResearch";
 import Friends from "@/pages/Friends";
 import Admin from "@/pages/Admin";
 import Students from "@/pages/Students";
+import Educators from "@/pages/Educators";
 import CancelSubscription from "@/pages/CancelSubscription";
 import Blog, { BlogPostPage } from "@/pages/Blog";
 import QuizResult from "@/pages/QuizResult";
@@ -77,6 +78,7 @@ function Router() {
         <Route path="/about-research" component={AboutResearch} />
         <Route path="/friends" component={Friends} />
         <Route path="/students" component={Students} />
+        <Route path="/educators" component={Educators} />
         <Route path="/blog/:slug" component={BlogPostPage} />
         <Route path="/quiz/result" component={QuizResult} />
         <Route path="/blog" component={Blog} />
