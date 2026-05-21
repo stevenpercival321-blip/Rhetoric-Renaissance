@@ -9,6 +9,7 @@ import { getStripePublishableKey } from "./stripeClient";
 import { sendMagicLinkEmail, verifyUnsubscribeToken } from "./emailService";
 import crypto from "crypto";
 import { figures } from "../client/src/lib/data";
+import { blogBodyContent, markdownToHtml } from "./blogContent";
 import { db } from "./db";
 import { magicLinkTokens, users } from "@shared/schema";
 import { eq, and, gt, isNull, or } from "drizzle-orm";
@@ -420,6 +421,9 @@ function generateBlogPostHtml(post: typeof blogPostMetadata[0]): string {
     ]
   });
 
+  const bodyMarkdown = blogBodyContent[post.slug] || '';
+  const articleBody = bodyMarkdown ? markdownToHtml(bodyMarkdown) : `<p>${escapeHtml(post.excerpt)}</p>`;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -440,17 +444,24 @@ function generateBlogPostHtml(post: typeof blogPostMetadata[0]): string {
   <meta name="twitter:image" content="${imageUrl}" />
   <script type="application/ld+json">${structuredData}</script>
   <style>
-    body { font-family: Georgia, serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #1c1917; }
+    body { font-family: Georgia, serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #1c1917; line-height: 1.7; }
     header { margin-bottom: 40px; }
     nav { margin-bottom: 16px; font-size: 14px; }
     nav a { color: #78350f; text-decoration: none; }
     .category { background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 12px; font-size: 14px; display: inline-block; margin-bottom: 12px; }
     h1 { color: #78350f; font-size: 2em; margin: 12px 0; line-height: 1.3; }
+    h2 { color: #78350f; font-size: 1.5em; margin: 36px 0 16px; border-bottom: 1px solid #e7e5e4; padding-bottom: 8px; }
+    h3 { color: #1c1917; font-size: 1.2em; margin: 24px 0 10px; }
     .meta { color: #78716c; font-size: 14px; margin-bottom: 32px; }
     p { line-height: 1.8; margin-bottom: 16px; }
-    ul { padding-left: 24px; }
-    li { margin-bottom: 8px; }
+    ul { padding-left: 24px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; line-height: 1.7; }
+    blockquote { border-left: 3px solid #d97706; margin: 20px 0; padding: 8px 16px; background: #fffbeb; color: #44403c; font-style: italic; }
+    hr { border: none; border-top: 1px solid #e7e5e4; margin: 32px 0; }
     a { color: #78350f; }
+    strong { color: #1c1917; }
+    code { background: #f5f5f4; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; font-family: monospace; }
+    .cta { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 20px 24px; margin-top: 40px; }
     footer { margin-top: 60px; border-top: 1px solid #e7e5e4; padding-top: 20px; font-size: 14px; color: #78716c; }
   </style>
 </head>
@@ -459,17 +470,21 @@ function generateBlogPostHtml(post: typeof blogPostMetadata[0]): string {
     <nav><a href="${baseUrl}">Wit and Word</a> › <a href="${baseUrl}/blog">The Eloquence Blog</a> › ${escapeHtml(post.title)}</nav>
     <span class="category">${escapeHtml(post.category)}</span>
     <h1>${escapeHtml(post.title)}</h1>
-    <div class="meta">By ${escapeHtml(post.author)} · ${dateFormatted}</div>
+    <div class="meta">By ${escapeHtml(post.author)} · ${dateFormatted} · <a href="${baseUrl}/blog/${post.slug}">Read interactive version</a></div>
+    <p><strong>${escapeHtml(post.excerpt)}</strong></p>
   </header>
   <main>
-    <p>${escapeHtml(post.excerpt)}</p>
-    <p>Wit and Word is a free revision tool covering 210 rhetorical devices from Henry Peacham's Garden of Eloquence — with interactive quizzes and spaced repetition flashcards for GCSE and A-Level English.</p>
-    <ul>
-      <li><a href="${baseUrl}/figures">Browse all 210 language techniques</a></li>
-      <li><a href="${baseUrl}/blog">More exam tips and revision strategies</a></li>
-      <li><a href="${baseUrl}/students">GCSE &amp; A-Level revision guide</a></li>
-      <li><a href="${baseUrl}/glossary">Rhetorical devices glossary</a></li>
-    </ul>
+    <article>
+      ${articleBody}
+    </article>
+    <div class="cta">
+      <p><strong>Explore further:</strong> <a href="${baseUrl}/figures">Browse all 210 rhetorical devices</a> — or <a href="${baseUrl}/login">sign up free</a> to practise with interactive quizzes and spaced-repetition flashcards.</p>
+      <ul>
+        <li><a href="${baseUrl}/blog">More exam tips and revision strategies</a></li>
+        <li><a href="${baseUrl}/students">GCSE &amp; A-Level revision guide</a></li>
+        <li><a href="${baseUrl}/glossary">Rhetorical devices glossary</a></li>
+      </ul>
+    </div>
   </main>
   <footer>
     <nav>

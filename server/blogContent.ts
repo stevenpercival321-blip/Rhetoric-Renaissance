@@ -1,0 +1,867 @@
+const BASE_URL = 'https://www.witandword.co.uk';
+
+export function markdownToHtml(md: string): string {
+  const lines = md.replace(/\]\(\//g, `](${BASE_URL}/`).split('\n');
+  const out: string[] = [];
+  let inUl = false;
+
+  const inline = (s: string) =>
+    s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+     .replace(/\*(.*?)\*/g, '<em>$1</em>')
+     .replace(/`(.*?)`/g, '<code>$1</code>')
+     .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>');
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (/^### /.test(line)) { if (inUl) { out.push('</ul>'); inUl = false; } out.push(`<h3>${inline(line.slice(4))}</h3>`); continue; }
+    if (/^## /.test(line))  { if (inUl) { out.push('</ul>'); inUl = false; } out.push(`<h2>${inline(line.slice(3))}</h2>`); continue; }
+    if (/^---+$/.test(line)) { if (inUl) { out.push('</ul>'); inUl = false; } out.push('<hr>'); continue; }
+    if (/^> /.test(line))   { if (inUl) { out.push('</ul>'); inUl = false; } out.push(`<blockquote>${inline(line.slice(2))}</blockquote>`); continue; }
+    if (/^[-*] /.test(line)) { if (!inUl) { out.push('<ul>'); inUl = true; } out.push(`<li>${inline(line.slice(2))}</li>`); continue; }
+    if (/^\d+\. /.test(line)) { if (!inUl) { out.push('<ul>'); inUl = true; } out.push(`<li>${inline(line.replace(/^\d+\. /, ''))}</li>`); continue; }
+    if (inUl) { out.push('</ul>'); inUl = false; }
+    out.push(line);
+  }
+  if (inUl) out.push('</ul>');
+
+  return out.join('\n')
+    .split(/\n{2,}/)
+    .map(block => {
+      const t = block.trim();
+      if (!t) return '';
+      if (/^<(h[23]|hr|ul|blockquote|p)/.test(t)) return t;
+      return `<p>${t.replace(/\n/g, ' ')}</p>`;
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
+export const blogBodyContent: Record<string, string> = {
+  'what-is-a-semantic-field-definition-examples-gcse': `
+## Is Semantic Field a Language Technique?
+
+Yes. A semantic field is a recognised language technique, and one of the most rewarding to identify and analyse in your GCSE English exams. It appears in non-fiction writing, poetry, prose, and speeches — and examiners consistently reward students who can name it precisely and explain its effect.
+
+---
+
+## Is Semantic Field Language or Structure?
+
+**Semantic field is a language technique, not a structural technique.**
+
+In GCSE English, examiners divide analytical frameworks into two broad categories:
+
+- **Language techniques** — choices about *words*: imagery, tone, diction, figurative language, and patterns of vocabulary
+- **Structural techniques** — choices about *organisation*: how a text begins and ends, how paragraphs are sequenced, shifts in perspective or tense, repetition of whole sections
+
+Semantic field belongs firmly in the **language** category. It describes a pattern of *word choices* — the way a writer clusters related vocabulary to build atmosphere or reinforce meaning. Because it operates at the level of individual words and their shared meanings (their *semantics*), it is a language technique, not a structural one.
+
+**The one exception to know:** If an examiner asks you to discuss *structure*, you might note that a semantic field *shifts* at a key moment in the text — for example, Owen's move from a field of exhaustion to a field of panic in *Dulce et Decorum Est*. That shift is both a language pattern and a structural turning point. But the semantic field itself remains a language technique; the shift is what gives it structural significance.
+
+**Bottom line for your exam:** When a question asks "how does the writer use language?", semantic field is a strong answer. When a question asks "how is the text structured?", focus on organisation — but you can briefly note how a semantic field evolves or changes across the text.
+
+---
+
+## What is a Semantic Field? Definition
+
+A semantic field is a group of words in a text that share a common theme, topic, or area of meaning.
+
+When a writer uses multiple words from the same category — words about darkness, or war, or money, or nature — those words form a semantic field. The pattern is deliberate: by clustering related vocabulary, the writer creates atmosphere, reinforces a theme, or steers the reader's emotions in a particular direction.
+
+**Simple definition:** A semantic field is a set of words in a text that all relate to the same concept or topic.
+
+**The key insight:** It's not about individual word choices — it's about the *pattern* of word choices across a whole text or passage.
+
+---
+
+## Semantic Field Examples in Literature
+
+### Example 1: Semantic Field of Darkness in Macbeth
+
+In Macbeth, Shakespeare builds a semantic field of darkness and evil that runs throughout the entire play:
+
+> "Come, thick night... the dunnest smoke of hell... black and deep desires... Stars, hide your fires."
+
+Words in the field: "thick night," "dunnest smoke of hell," "black," "deep," "hide," "fires" (suppressed).
+
+These words don't just describe darkness — they map the moral corruption of the play. The semantic field begins with the witches in Act 1 and darkens progressively as Macbeth's crimes accumulate.
+
+### Example 2: Semantic Field of Commerce in The Merchant of Venice
+
+> "I will buy with you, sell with you, talk with you..." — Shylock, Act 1, Scene 3
+
+Words in the field: "buy," "sell," "bond," "ducats," "forfeit," "worth," "value," "rate," "interest." The commercial semantic field shows that Shylock's world is governed by transaction.
+
+### Example 3: Semantic Field of Disease in Hamlet
+
+> "Something is rotten in the state of Denmark." — Marcellus, Act 1, Scene 4
+
+Hamlet is saturated with a semantic field of disease and corruption: "rank," "unweeded garden," "ulcerous," "blastments," "corrupt," "rotten," "canker." The disease imagery suggests Denmark's political corruption has spread like an infection.
+
+### Example 4: Semantic Field of Poverty in A Christmas Carol
+
+> "Ragged," "bare," "patched," "threadbare," "want," "need," "cold," "hunger."
+
+By clustering these words around the same family, Dickens makes poverty feel systemic rather than individual.
+
+---
+
+## Semantic Field of War: War Poetry Examples
+
+### Wilfred Owen — Dulce et Decorum Est
+
+Owen constructs a semantic field of physical suffering and bodily damage:
+
+> "Guttering, choking, drowning... writhing, flound'ring... white eyes writhing... blood-shod... froth-corrupted lungs... vile, incurable sores."
+
+The effect is visceral and cumulative. Each word adds to the horror. By the time Owen addresses the reader in the final stanza — "you" — the semantic field has made you a witness to an unbearable scene.
+
+### The Semantic Field Shift
+
+Writers sometimes *shift* semantic fields to create contrast. Owen begins Dulce et Decorum Est with a semantic field of exhaustion and then ruptures it with a semantic field of panic and gas attack. The shift is as disorienting as the attack itself.
+
+---
+
+## What is the Effect of a Semantic Field?
+
+This is what examiners actually want you to explain. Identifying a semantic field is only step one — the marks come from explaining *why* it matters.
+
+Common effects of semantic fields:
+
+- **Creates atmosphere** — A semantic field of cold, darkness, and silence makes a setting feel threatening before anything frightening actually happens.
+- **Reinforces theme** — A semantic field of commerce in a play about justice suggests the two concepts are in conflict throughout.
+- **Reveals character** — A character who consistently uses a semantic field of war in everyday conversation reveals how they see the world.
+- **Accumulates emotional pressure** — The more words from the same field pile up, the stronger the reader's emotional response.
+- **Creates dramatic contrast** — A sudden shift away from an established semantic field signals a turning point.
+
+---
+
+## How to Use "Semantic Field" in a Sentence
+
+**Basic identification:**
+> "Dickens uses a semantic field of poverty — 'ragged,' 'threadbare,' 'want' — to describe the Cratchit family."
+
+**With effect:**
+> "Dickens creates a semantic field of poverty through words such as 'ragged,' 'threadbare,' and 'want.' The accumulation of these related terms suggests that the Cratchits' hardship is not one problem but a condition that touches every aspect of their lives."
+
+**Advanced:**
+> "Shakespeare constructs a semantic field of disease — 'rotten,' 'ulcerous,' 'canker,' 'corrupt' — that spreads through Hamlet like the political corruption it describes."
+
+---
+
+## Semantic Field Meaning GCSE: What You Need to Know for Your Exam
+
+### AQA English Language Paper 2
+
+A semantic field is most likely to appear in the reading questions (Q3 and Q4). If a writer is trying to argue a position, they will often use words from the same semantic field to build a consistent emotional or logical case.
+
+**What to do:** When you spot several words relating to the same idea — war, danger, childhood, nature, money — name the semantic field, list two or three examples, and then explain what the pattern *achieves* overall.
+
+### AQA English Literature
+
+In set text analysis, the semantic field approach is particularly powerful for tracking how a writer develops a theme across a whole text. In Macbeth, the semantic field of darkness is not just a mood choice in Act 1 — it is the backbone of the entire play's moral argument.
+
+### The Examiner's Expectation
+
+Students who say "the writer uses lots of words related to war" are describing a semantic field without naming it. Students who say "the writer constructs a semantic field of war through words such as..." are demonstrating precise technical knowledge. The second student scores higher.
+
+---
+
+## Model Exam Paragraph
+
+**Question:** How does Owen present the suffering of soldiers in Dulce et Decorum Est?
+
+> "Owen builds a semantic field of physical deterioration from the poem's opening lines — 'blood-shod,' 'limped,' 'bent double,' 'guttering' — that accumulates across the poem until it reaches its most extreme expression in the gas attack stanza. The effect is one of relentless, inescapable suffering: each new word added to the field increases the pressure on the reader, so that by the time Owen uses the direct address 'you' in the final stanza, the semantic field has made the reader feel personally implicated."
+
+---
+
+## Quick Summary: Semantic Field
+
+- **What it is:** A group of words in a text that share a common theme or area of meaning
+- **Yes, it is a language technique** — and a high-value one in GCSE analysis
+- **How to spot it:** Look for clusters of related vocabulary (darkness words, war words, money words, nature words)
+- **What to say about the effect:** It creates atmosphere, reinforces theme, reveals character, or builds emotional pressure
+- **In a sentence:** "The writer constructs a semantic field of [theme] through words such as '...', '...', and '...' — this suggests that..."
+`,
+
+  'language-techniques-commonly-confused-gcse': `
+## Why These Mix-Ups Matter
+
+Calling a metaphor a simile, or saying "exaggeration" when you mean hyperbole, costs you marks in two ways: you lose the credit for correct terminology, and you signal to the examiner that you're not quite sure what you're analysing.
+
+The good news is that these confusions are extremely common — and once you understand the actual distinction, they're easy to get right. Here are the six pairs that trip students up most often.
+
+---
+
+## 1. Hyperbole vs Exaggeration
+
+**The confusion:** Many students write "the writer uses exaggeration" when they mean hyperbole.
+
+[Hyperbole](/figure/hyperbole) is the *rhetorical technique* — the deliberate, formal use of extreme overstatement for effect. Exaggeration is an *everyday word* for saying something more than it is. In an exam, always use "hyperbole."
+
+**Exam-ready example:**
+
+> "I have told you a million times." — Common expression
+
+"The writer uses *hyperbole* ('a million times') to express frustration. The extreme exaggeration makes the repetition feel endless, conveying the speaker's exhaustion far more forcefully than a literal count would."
+
+---
+
+## 2. Anaphora vs Repetition
+
+**The confusion:** "The writer uses repetition of 'tomorrow'" — correct, but vague. "The writer uses anaphora" — precise, and worth more marks.
+
+[Anaphora](/figure/anaphora) is a *specific type* of repetition: the repetition of words at the **start** of successive clauses or sentences. All anaphora is repetition. Not all repetition is anaphora.
+
+**The spectrum of repetition types:**
+
+- **Anaphora** — repeated at the *start*: "We shall fight... we shall fight... we shall fight"
+- **Epistrophe (Epiphora)** — repeated at the *end*: "government of the people, by the people, for the people"
+- **[Epizeuxis](/figure/epizeuxis)** — immediate repetition with nothing in between: "Never, never, never, never, never"
+- **[Anadiplosis](/figure/anadiplosis)** — last word of one clause becomes first of next: "Fear leads to anger, anger leads to hate"
+
+**Exam-ready example:**
+
+> "Tomorrow, and tomorrow, and tomorrow" — Macbeth, Act 5
+
+"Shakespeare uses *anaphora* — the repetition of 'tomorrow' at the start of each clause — to strip the word of its hopeful connotation."
+
+---
+
+## 3. Metaphor vs Simile
+
+A [simile](/figure/simile) makes a comparison using **"like" or "as"** — the comparison is *explicit*. A [metaphor](/figure/metaphor) makes a comparison **without** "like" or "as" — the two things are *equated directly*.
+
+**The quick test:**
+
+- "Life is *like* a journey" — simile (the word "like" is there)
+- "Life is a journey" — metaphor (direct equation, no "like" or "as")
+
+**Why it matters:** The choice between simile and metaphor is itself meaningful. Metaphors are more absolute — they state that something *is* something else. When Shakespeare says "Juliet is the sun," he doesn't say she is *like* the sun.
+
+---
+
+## 4. Antithesis vs Oxymoron
+
+An [oxymoron](/figure/oxymoron) places contradictory terms **next to each other** — usually in a two-word phrase: "bitter-sweet," "deafening silence." [Antithesis](/figure/antithesis) places contrasting **ideas** in **parallel grammatical structures** — it operates at the level of clauses.
+
+**The size test:**
+
+- Two words side by side with contradictory meanings → **oxymoron**
+- Two clauses or sentences contrasting ideas in parallel → **antithesis**
+
+Oxymoron: "Parting is such sweet sorrow." — "sweet" and "sorrow" are contradictory terms pressed together.
+
+Antithesis: "It was the best of times, it was the worst of times." — two full clauses, each making an opposing claim in identical structure.
+
+---
+
+## 5. Alliteration vs Assonance
+
+[Alliteration](/figure/alliteration) is the repetition of **consonant sounds** at the **start** of words. [Assonance](/figure/assonance) is the repetition of **vowel sounds** within words.
+
+- **A**lliteration → consonants at the start
+- **A**ssonance → vowel sounds within words
+
+Alliteration: "Double, double toil and trouble" — repeated "d" and "t" sounds.
+
+Assonance: "Out, damned spot!" — the short, clipped vowel sounds echo across the phrase.
+
+**An important note:** Alliteration is about sound, not spelling. "Knife" and "knight" alliterate because both start with a K-sound.
+
+---
+
+## 6. Anaphora vs Epistrophe (Epiphora)
+
+Anaphora repeats at the **beginning** of clauses. Epistrophe repeats at the **end** of clauses.
+
+Anaphora: "We shall fight on the beaches, we shall fight on the landing grounds..." — "we shall fight" repeated at the *start*.
+
+Epistrophe: "...government of the people, by the people, for the people." — "the people" repeated at the *end*.
+
+**Why it matters:** Anaphora creates a drumbeat of launching energy — the audience anticipates each new clause. Epistrophe creates a landing — each clause builds to the same conclusion.
+
+---
+
+## Quick Reference: The Six Pairs
+
+- **Hyperbole** = the named technique / **Exaggeration** = the everyday description of what it does
+- **Anaphora** = repetition at the *start* / **Repetition** = any repeated word (use the specific term when you can)
+- **Metaphor** = direct equation without "like/as" / **Simile** = comparison using "like" or "as"
+- **Oxymoron** = two contradictory *words* together / **Antithesis** = two contrasting *clauses* in parallel
+- **Alliteration** = repeated *consonant* sounds at the start / **Assonance** = repeated *vowel* sounds within words
+- **Anaphora** = repetition at the *start* / **Epistrophe** = repetition at the *end*
+`,
+
+  'language-techniques-macbeth-gcse': `
+## Why Macbeth is Perfect for Language Analysis
+
+Macbeth (c.1606) is arguably Shakespeare's most linguistically rich play. Its themes — ambition, guilt, corruption, and the supernatural — are woven into every layer of its language. This guide covers 20 key language techniques with exact quotes, analysis, and model exam paragraphs.
+
+---
+
+## Act 1: Corruption Begins
+
+### 1. Antithesis — "Fair is foul, and foul is fair"
+
+**Quote (Act 1, Scene 1):** "Fair is foul, and foul is fair."
+
+[Antithesis](/figure/antithesis) places directly contrasting ideas in parallel structure. The witches open the play by turning moral order upside down. By pairing opposites in a perfectly balanced structure, Shakespeare signals that nothing in this world will be as it seems.
+
+**Exam tip:** This also works as [chiasmus](/figure/chiasmus) — an ABBA pattern where the second half reverses the first. The inverted structure *enacts* the theme of inversion.
+
+---
+
+### 2. Oxymoron — "So foul and fair a day"
+
+**Quote (Act 1, Scene 3):** "So foul and fair a day I have not seen."
+
+An [oxymoron](/figure/oxymoron) combines contradictory terms. Macbeth's very first words echo the witches almost exactly — whether he knows it or not, his language already mirrors theirs. He is being drawn into their moral world before he has even met them.
+
+---
+
+### 3. Apostrophe — "Stars, hide your fires"
+
+**Quote (Act 1, Scene 4):** "Stars, hide your fires! Let not light see my black and deep desires."
+
+[Apostrophe](/figure/apostrophe) is the direct address of something absent or inanimate. Macbeth addresses the stars — heavenly bodies associated with God's watchful eye — literally asking the divine to look away while he commits his crime.
+
+---
+
+### 4. Paradox — "Lesser than Macbeth, and greater"
+
+**Quote (Act 1, Scene 3):** "Lesser than Macbeth, and greater. Not so happy, yet much happier."
+
+A [paradox](/figure/paradox) is a statement that seems self-contradictory but contains a deeper truth. The witches use paradox to describe Banquo's fate — they do not lie outright, they twist truth.
+
+---
+
+### 5. Prosopopoeia — "Come, thick night"
+
+**Quote (Act 1, Scene 5):** "Come, thick night, and pall thee in the dunnest smoke of hell."
+
+[Prosopopoeia](/figure/prosopopoeia) gives voice and agency to an abstract concept. Lady Macbeth commands night as if it can obey her. She is not just describing darkness — she is trying to become it.
+
+---
+
+## Act 2: The Murder and Its Aftermath
+
+### 6. Rhetorical Question — "Is this a dagger which I see before me?"
+
+**Quote (Act 2, Scene 1):** "Is this a dagger which I see before me, the handle toward my hand?"
+
+A rhetorical question is asked for effect, not expecting an answer. Macbeth's question reveals a mind fracturing under guilt before the murder has even taken place.
+
+---
+
+### 7. Hyperbole — "Will all great Neptune's ocean wash this blood clean?"
+
+**Quote (Act 2, Scene 2):** "Will all great Neptune's ocean wash this blood clean from my hand? No, this my hand will rather the multitudinous seas incarnadine, making the green one red."
+
+[Hyperbole](/figure/hyperbole) is deliberate exaggeration. Macbeth does not imagine rinsing his hands; he imagines the entire ocean being insufficient. The scale of the hyperbole measures the scale of his guilt.
+
+**Model exam paragraph:** "Shakespeare uses hyperbole when Macbeth asks 'Will all great Neptune's ocean wash this blood clean from my hand?' The extreme exaggeration — invoking every ocean on earth to clean a single pair of hands — conveys that Macbeth regards his crime as literally unforgivable."
+
+---
+
+### 8. Asyndeton — clipped commands after the murder
+
+**Quote (Act 2, Scene 2):** "Infirm of purpose! Give me the daggers."
+
+[Asyndeton](/figure/asyndeton) is the deliberate omission of conjunctions. Lady Macbeth's short, disconnected commands throughout Act 2 create urgency and control. The absence of conjunctions mirrors the severing of moral connection.
+
+---
+
+## Act 3: Tyranny and Paranoia
+
+### 9. Anadiplosis — "Blood will have blood"
+
+**Quote (Act 3, Scene 4):** "It will have blood, they say; blood will have blood."
+
+[Anadiplosis](/figure/anadiplosis) repeats the last word of one clause at the very beginning of the next. The word "blood" is passed between the two halves like a chain Macbeth cannot escape. The structure *enacts* the meaning: violence breeds violence.
+
+---
+
+### 10. Semantic Field of Darkness
+
+**Examples throughout the play:** "black," "night," "darkness," "shadow," "smoke," "fog," "filthy air," "blood."
+
+A [semantic field](/figure/semantic-field) is a group of words that cluster around a shared theme. From the witches' "fog and filthy air" in Scene 1 to Macbeth's "Out, brief candle" in Act 5, the language of darkness maps the moral descent of the play.
+
+---
+
+## Act 4: The Witches Return
+
+### 11. Alliteration — "Double, double toil and trouble"
+
+**Quote (Act 4, Scene 1):** "Double, double toil and trouble; Fire burn and cauldron bubble."
+
+[Alliteration](/figure/alliteration) creates a drumbeat that imitates the witches' chant. The incantatory rhythm makes the language feel ritualistic and hypnotic.
+
+---
+
+### 12. Epizeuxis — "Double, double"
+
+[Epizeuxis](/figure/epizeuxis) is the immediate repetition of a word for intense emphasis. "Double, double" is both an instruction to the witches' spell and a reference to the doubling of Macbeth's crimes.
+
+---
+
+### 13. Ominasio — "Something wicked this way comes"
+
+**Quote (Act 4, Scene 1):** "By the pricking of my thumbs, something wicked this way comes."
+
+The Second Witch's words announce Macbeth's arrival — but "wicked" is a devastating character judgement. Earlier he was "brave" and "valiant." Now the supernatural world greets him as one of its own.
+
+---
+
+## Act 5: The Consequences
+
+### 14. Epizeuxis — "Out, damned spot! Out, I say!"
+
+**Quote (Act 5, Scene 1):** "Out, damned spot! Out, I say!"
+
+Lady Macbeth's sleepwalking speech shows her mind broken by guilt. The woman who told Macbeth "a little water clears us of this deed" cannot wash her own hands clean even in her sleep.
+
+---
+
+### 15. Assonance — "Out, damned spot"
+
+[Assonance](/figure/assonance) is the repetition of vowel sounds. The hard, clipped vowel sounds in "Out, damned spot" create a staccato, urgent rhythm that mirrors Lady Macbeth's mental fragmentation.
+
+---
+
+### 16. Anaphora — "Tomorrow, and tomorrow, and tomorrow"
+
+**Quote (Act 5, Scene 5):** "Tomorrow, and tomorrow, and tomorrow, creeps in this petty pace from day to day."
+
+[Anaphora](/figure/anaphora) is repetition at the start of successive clauses. Macbeth repeats "tomorrow" three times not to express hope but to drain it of meaning. Each repetition makes the future seem more hollow and pointless.
+
+---
+
+### 17. Metaphor — "Life's but a walking shadow"
+
+**Quote (Act 5, Scene 5):** "Life's but a walking shadow, a poor player that struts and frets his hour upon the stage and then is heard no more."
+
+[Metaphor](/figure/metaphor) makes a direct comparison without using "like" or "as." Life is first compared to a shadow, then extended: life is also an actor who performs briefly and vanishes. That Macbeth reaches this conclusion — that all life is meaningless — shows how completely his ambition has destroyed his capacity for joy.
+
+---
+
+### 18. Climax — "full of sound and fury, signifying nothing"
+
+**Quote (Act 5, Scene 5):** "...a tale told by an idiot, full of sound and fury, signifying nothing."
+
+[Climax](/figure/climax) builds through a sequence of intensifying phrases. The sentence builds through "sound," "fury," and then the crushing word "nothing." After all the noise and violence, there is nothing. The structure *enacts* the meaning.
+
+---
+
+### 19. Accumulation — Lady Macbeth's summoning speech
+
+**Quote (Act 1, Scene 5):** "Come, you spirits that tend on mortal thoughts, unsex me here, and fill me from the crown to the toe top-full of direst cruelty."
+
+[Accumulation](/figure/accumulation) heaps up words and phrases to build overwhelming force. Lady Macbeth's commands pile up — each one more extreme than the last.
+
+---
+
+### 20. Chiasmus — "Fair is foul and foul is fair" (revisited)
+
+[Chiasmus](/figure/chiasmus) is an ABBA reversal pattern. Returning to this line at the end: Macbeth begins and ends in chiasmus. The inverted structure perfectly mirrors the play's moral world, where every value is reversed and every appearance deceives.
+
+---
+
+## Quick Reference: All 20 Techniques
+
+- [Antithesis](/figure/antithesis) — "Fair is foul, and foul is fair" (Act 1.1)
+- [Oxymoron](/figure/oxymoron) — "So foul and fair a day" (Act 1.3)
+- [Apostrophe](/figure/apostrophe) — "Stars, hide your fires!" (Act 1.4)
+- [Paradox](/figure/paradox) — "Lesser than Macbeth, and greater" (Act 1.3)
+- [Hyperbole](/figure/hyperbole) — "Will all great Neptune's ocean..." (Act 2.2)
+- [Asyndeton](/figure/asyndeton) — clipped commands throughout Act 2
+- [Anadiplosis](/figure/anadiplosis) — "Blood will have blood" (Act 3.4)
+- [Semantic Field](/figure/semantic-field) — darkness and corruption throughout
+- [Alliteration](/figure/alliteration) — "Double, double toil and trouble" (Act 4.1)
+- [Epizeuxis](/figure/epizeuxis) — "Double, double" and "Out, damned spot!"
+- [Anaphora](/figure/anaphora) — "Tomorrow, and tomorrow, and tomorrow" (Act 5.5)
+- [Metaphor](/figure/metaphor) — "Life's but a walking shadow" (Act 5.5)
+- [Climax](/figure/climax) — "full of sound and fury, signifying nothing" (Act 5.5)
+- [Accumulation](/figure/accumulation) — Lady Macbeth's summoning speech (Act 1.5)
+- [Chiasmus](/figure/chiasmus) — "Fair is foul and foul is fair" (ABBA structure)
+`,
+
+  'rhetorical-devices-in-speeches': `
+## Why Speeches Are Perfect for Learning Rhetoric
+
+Speeches are rhetoric in its purest form. Unlike novels or poems, speeches are designed to persuade an audience in real time. That's why studying famous speeches is one of the best ways to learn rhetorical devices — and it's directly relevant to your GCSE English Paper 2, which often includes speech extracts.
+
+---
+
+## Winston Churchill: "We Shall Fight on the Beaches" (1940)
+
+Churchill's wartime speeches are a masterclass in rhetoric. Delivered to Parliament on 4th June 1940, this speech rallied Britain during its darkest hour.
+
+### Anaphora (Repetition at the Start)
+
+> "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender."
+
+[Anaphora](/figure/anaphora) is the repetition of words at the beginning of successive clauses. The repeated "we shall fight" creates a drumbeat of defiance. Each repetition builds intensity, making the message impossible to ignore.
+
+### Tricolon (Rule of Three)
+
+> "Never in the field of human conflict was so much owed by so many to so few."
+
+[Tricolon](/figure/tricolon) is grouping three parallel elements together for rhythmic effect. The three "so" phrases create a memorable rhythm. The contrast between "many" and "few" makes the pilots' sacrifice feel both vast and personal.
+
+---
+
+## Martin Luther King Jr.: "I Have a Dream" (1963)
+
+King's speech at the March on Washington demonstrates how rhetorical devices can inspire social change.
+
+### Anaphora
+
+> "I have a dream that one day this nation will rise up... I have a dream that one day on the red hills of Georgia... I have a dream that my four little children..."
+
+King repeats "I have a dream" eight times in the speech's climax. Each repetition paints a different vision of racial equality. The repetition makes the dream feel not just possible but inevitable.
+
+**GCSE analysis:** "King's use of anaphora creates a visionary quality. Each 'I have a dream' introduces a specific, concrete image of equality, transforming an abstract concept into something the audience can visualise."
+
+### Allusion (Reference to Shared Knowledge)
+
+> "Five score years ago, a great American... signed the Emancipation Proclamation."
+
+[Allusion](/figure/allusion) is a reference to something the audience already knows — here, Lincoln's Gettysburg Address ("Four score and seven years ago"). By echoing Lincoln's famous opening, King connects his civil rights cause to the abolition of slavery.
+
+---
+
+## Greta Thunberg: "How Dare You" (2019)
+
+Thunberg's speech to the UN Climate Action Summit shows that rhetorical devices aren't relics of the past — they're used by activists today.
+
+### Rhetorical Questions
+
+> "How dare you? You have stolen my dreams and my childhood with your empty words."
+
+[Rhetorical questions](/figure/erotema) are asked for effect, not expecting an answer. "How dare you?" isn't really a question — it's an accusation. The rhetorical question forces the audience to confront their actions without giving them room to defend themselves.
+
+### Emotive Language
+
+> "People are suffering. People are dying. Entire ecosystems are collapsing."
+
+[Emotive language](/figure/pathopoeia) uses words deliberately chosen to provoke an emotional response. Thunberg's word choices — "suffering," "dying," "collapsing" — are visceral and urgent. Short, stark sentences (asyndeton) create a sense of crisis.
+
+---
+
+## Barack Obama: "Yes We Can" (2008)
+
+### Epistrophe (Repetition at the End)
+
+> "It was a creed written into the founding documents... Yes, we can. It was whispered by slaves and abolitionists... Yes, we can."
+
+Epistrophe is the repetition of words at the *end* of successive clauses — the opposite of anaphora. Each historical moment builds to the same conclusion: "Yes, we can." The repeated ending creates a refrain the audience can join.
+
+### Antithesis (Contrasting Ideas)
+
+> "There is not a liberal America and a conservative America — there is the United States of America."
+
+[Antithesis](/figure/antithesis) places contrasting ideas in parallel structure. By first stating the division and then denying it, Obama emphasises unity.
+
+---
+
+## What These Speeches Have in Common
+
+Despite spanning nearly 80 years, these speeches share the same core techniques:
+
+- **Anaphora** — Used by Churchill, King, and Thunberg
+- **Tricolon** — Used by all four speakers
+- **Rhetorical Questions** — Used by Thunberg
+- **Emotive Language** — Used by all four speakers
+- **Epistrophe** — Used by Obama
+- **Antithesis** — Used by King and Obama
+
+Great speakers don't reinvent the wheel. They use the same proven devices that have worked for thousands of years. Learning these techniques helps you both analyse speeches in your exams and write more persuasively yourself.
+
+---
+
+## Using This in Your GCSE Exam
+
+### For Paper 2 Reading (Analysing Non-Fiction)
+
+If you get a speech extract, look for:
+
+1. **Repetition patterns** (anaphora, epistrophe, tricolon)
+2. **Questions** (rhetorical questions engage the audience)
+3. **Emotive word choices** (identify specific words and explain their effect)
+4. **Contrasts** (antithesis creates memorable phrases)
+
+**Model paragraph:** "Thunberg's use of the rhetorical question 'How dare you?' immediately establishes an accusatory tone. Rather than stating that world leaders have failed, she forces them to confront their inaction through a question that implies they already know the answer."
+
+### For Paper 2 Writing (Persuasive Writing)
+
+Use at least 2-3 devices consciously:
+
+- Open with a rhetorical question: *"Do we really want to be the generation that looked away?"*
+- Use the rule of three: *"This affects our health, our economy, and our children's future."*
+- Build to a climax with anaphora: *"We must act now. We must act together. We must act decisively."*
+`,
+
+  '5-rhetorical-devices-gcse-english': `
+## The Essential Five
+
+Whether you're sitting AQA, Edexcel, OCR, or WJEC, certain rhetorical devices appear so frequently in GCSE English papers that learning them is practically guaranteed to pay off. These are the bread and butter of language analysis.
+
+Here are the five devices you absolutely must know, with examples from real texts and tips for using them in your own writing.
+
+---
+
+### 1. Metaphor
+
+**What it is:** Describing something as if it literally *is* something else, without using "like" or "as."
+
+**Why examiners love it:** Metaphor appears in almost every literary text and most non-fiction extracts. Being able to identify and analyse metaphors shows sophisticated understanding of how writers create meaning.
+
+**Examples from set texts:**
+
+- *"Life's but a walking shadow"* — Macbeth
+- *"The world is a stage"* — As You Like It
+
+**How to analyse it:** Don't just identify the metaphor — explain *why* the writer chose that comparison. Ask yourself: What qualities does the metaphor emphasise? What feelings does it create?
+
+> **Example analysis:** "Shakespeare's metaphor comparing life to a 'walking shadow' suggests life is insubstantial and fleeting. The word 'shadow' implies something without real form or permanence, reflecting Macbeth's nihilistic state of mind."
+
+**In your own writing:** Use metaphors to make abstract ideas concrete. Instead of "I felt nervous," try "My stomach was a washing machine."
+
+---
+
+### 2. Repetition
+
+**What it is:** Deliberately repeating words, phrases, or structures for emphasis.
+
+**Key types to know:**
+
+- **Anaphora** — repetition at the start of sentences: *"We shall fight on the beaches, we shall fight on the landing grounds..."*
+- **Tricolon** — three items in a row (rule of three): *"Blood, sweat, and tears"*
+- **Epizeuxis** — immediate repetition: *"Never, never, never give up"*
+
+**Examples from GCSE texts:**
+
+- *"Tomorrow, and tomorrow, and tomorrow"* — Macbeth (the repetition suggests endless, meaningless time)
+
+**How to analyse it:** Ask: What effect does the repetition create? Does it build to a climax? Create a sense of urgency? Hammer home a point?
+
+> **Example analysis:** "Shakespeare's repetition of 'tomorrow' three times creates a sense of futility. Rather than expressing hope, each repetition makes the future feel more hollow and pointless."
+
+---
+
+### 3. Rhetorical Questions
+
+**What it is:** A question asked for effect, not expecting an answer.
+
+**Why examiners love it:** Rhetorical questions appear constantly in persuasive texts (Paper 2) and in dramatic speeches. They're easy to spot but require thoughtful analysis.
+
+**Examples:**
+
+- *"Who is here so vile that will not love his country?"* — Julius Caesar
+- *"Do we really want our children growing up in a world where...?"* — Common in opinion articles
+
+**How to analyse it:** Consider: What answer is the reader supposed to think? How does the question manipulate the audience?
+
+> **Example analysis:** "The rhetorical question 'Do we really want...' assumes the reader will answer 'no.' By framing the argument as a question rather than a statement, the writer makes the reader feel they've reached the conclusion themselves, making the persuasion more effective."
+
+---
+
+### 4. Emotive Language
+
+**What it is:** Words deliberately chosen to provoke an emotional response.
+
+**Why examiners love it:** Every persuasive text uses emotive language. Analysing word choice is central to AQA Paper 2 Question 3 ("How does the writer use language...?").
+
+**Examples:**
+
+- *"Innocent children are suffering"* — "innocent" and "suffering" trigger sympathy
+- *"Brutal, senseless violence"* — "brutal" and "senseless" trigger outrage
+
+**How to analyse it:** Identify the emotion being triggered and explain *how* the word creates it.
+
+> **Example analysis:** "The writer's use of 'innocent' before 'children' is deliberately emotive. While all children are technically innocent, the explicit adjective reminds readers of their vulnerability, increasing sympathy."
+
+---
+
+### 5. Contrast / Antithesis
+
+**What it is:** Placing opposing ideas side by side for emphasis.
+
+**Why examiners love it:** Contrast is fundamental to literature (good vs evil, light vs dark) and persuasive writing (before vs after, us vs them). It appears everywhere.
+
+**Examples from set texts:**
+
+- *"Fair is foul, and foul is fair"* — Macbeth (antithesis showing moral confusion)
+- *"It was the best of times, it was the worst of times"* — A Tale of Two Cities
+
+**How to analyse it:** Explain what the contrast highlights and why it matters.
+
+> **Example analysis:** "The antithesis 'fair is foul, and foul is fair' immediately establishes the play's theme of moral inversion. By placing opposites together, Shakespeare suggests that in Macbeth's Scotland, traditional values will be overturned."
+
+---
+
+## How to Use This in Your Exam
+
+**For reading questions:**
+
+1. Identify the device
+2. Quote the example (keep it short)
+3. Explain the effect on the reader
+4. Link to the writer's purpose or the text's themes
+
+**For writing questions:**
+
+- Use at least 2-3 of these devices consciously
+- The rule of three plus a rhetorical question in your conclusion = strong finish
+
+---
+
+## Quick Reference
+
+- **Metaphor** — Compares directly (X *is* Y) — Find it in poetry, prose, speeches
+- **Repetition** — Emphasises through patterns — Find it in speeches, persuasive articles
+- **Rhetorical Question** — Engages reader, implies answer — Find it in opinion pieces, drama
+- **Emotive Language** — Triggers emotional response — Find it in charity appeals, news articles
+- **Contrast/Antithesis** — Highlights difference — Find it in literature themes, arguments
+`,
+
+  'cognitive-benefits-rhetorical-devices': `
+## Your Brain on Rhetoric
+
+When you learn to recognise antithesis in Shakespeare or identify anaphora in a political speech, something remarkable happens in your brain. You're not just memorising terms — you're building new cognitive pathways that enhance memory, critical thinking, and language processing.
+
+---
+
+### Pattern Recognition: The Foundation of Learning
+
+At its core, learning rhetorical devices is an exercise in **pattern recognition** — one of the most fundamental cognitive skills. Research by cognitive scientist Fernand Gobet at Brunel University demonstrates that pattern recognition is central to expertise in any field, from chess to medical diagnosis (Gobet & Simon, 1996).
+
+When you learn that **epistrophe** is the repetition of words at the end of successive clauses ("...of the people, by the people, for the people"), you're training your brain to detect linguistic patterns. This skill transfers broadly: students who practise pattern recognition in one domain show improved performance in others (Seger, 1994).
+
+---
+
+### Dual Coding: Words and Meaning Together
+
+Rhetorical devices engage what psychologist Allan Paivio called **dual coding theory**. When you learn a figure like **onomatopoeia** (words that imitate sounds: buzz, hiss, crack), you're encoding both the verbal label and a sensory-auditory representation (Paivio, 1986).
+
+This dual encoding creates stronger, more retrievable memories. Research published in the *Journal of Educational Psychology* found that information encoded through multiple channels is recalled 65% more accurately than single-channel encoding (Mayer & Anderson, 1991).
+
+---
+
+### Metalinguistic Awareness: Thinking About Thinking
+
+Learning rhetorical devices develops **metalinguistic awareness** — the ability to think consciously about language as an object of study. A landmark study by Bialystok (2001) found that metalinguistic awareness predicts reading comprehension, writing ability, and even performance in a second language.
+
+When students can identify that a writer is using **hyperbole** for effect rather than stating literal truth, they're engaging in sophisticated cognitive analysis. The National Literacy Trust reports that students with strong metalinguistic awareness outperform peers in standardised English assessments by an average of one grade boundary.
+
+---
+
+### Working Memory and Chunking
+
+Rhetorical terminology helps with **chunking** — the cognitive strategy of grouping information into meaningful units. George Miller's classic research established that working memory holds about 7 items (Miller, 1956). By learning categories of devices (figures of repetition, figures of contrast, figures of omission), you can process more linguistic information efficiently.
+
+When you recognise that both **anaphora** and **epistrophe** belong to the category of "repetition figures," you've created a mental filing system. This reduces cognitive load during reading and analysis, freeing up working memory for deeper interpretation.
+
+---
+
+### Critical Thinking and Persuasion Resistance
+
+Perhaps most importantly, learning rhetorical devices develops **critical thinking** and resistance to manipulation. Research by O'Keefe (2016) demonstrates that understanding persuasive techniques makes individuals less susceptible to advertising, political rhetoric, and misinformation.
+
+When you can identify that a speaker is using **appeal to emotion** (pathos) rather than evidence, you're better equipped to evaluate claims rationally. A 2020 study in *Thinking Skills and Creativity* found that students taught to identify rhetorical strategies showed 23% improvement in detecting logical fallacies compared to a control group (Kowalski & Taylor, 2020).
+
+---
+
+### The Expertise Effect
+
+Cognitive research on expertise shows that experts don't just know more — they *see* differently. Chess masters perceive board positions as meaningful patterns, not individual pieces (Chase & Simon, 1973). Similarly, students trained in rhetoric perceive texts differently.
+
+A proficient reader doesn't just see "Ask not what your country can do for you — ask what you can do for your country." They immediately recognise **antimetabole** (reversing the order of repeated words), understand its emphatic effect, and appreciate Kennedy's deliberate craft.
+
+---
+
+### Implications for Learning
+
+What does this mean for students?
+
+1. **Active practice matters**: Simply reading definitions isn't enough. Testing yourself with flashcards and quizzes strengthens neural pathways through retrieval practice.
+2. **Categories help memory**: Learn figures in related groups (figures of repetition, figures of comparison) rather than as isolated terms.
+3. **Application cements learning**: Try to spot rhetorical devices in everyday texts — news articles, advertisements, song lyrics.
+4. **Understanding beats memorisation**: Know *why* a device works, not just its definition.
+
+---
+
+### Conclusion
+
+Learning rhetorical devices isn't just exam preparation — it's cognitive training. You're developing pattern recognition, metalinguistic awareness, working memory efficiency, and critical thinking. These skills transfer far beyond the English classroom into every domain that requires clear thinking and effective communication.
+
+---
+
+**References:** Bialystok (2001). Chase & Simon (1973). Gobet & Simon (1996). Kowalski & Taylor (2020). Mayer & Anderson (1991). Miller (1956). National Literacy Trust (2019). O'Keefe (2016). Paivio (1986). Seger (1994).
+`,
+
+  'why-rhetoric-matters-gcse-english': `
+## What the Exam Boards Actually Test
+
+When Shakespeare wrote "To be, or not to be," he wasn't just pondering existence — he was using **antithesis**, one of the most powerful rhetorical devices in the English language. And here's the important part: **identifying and using these devices is explicitly tested in your GCSE English exams**.
+
+---
+
+### The Evidence: What Mark Schemes Say
+
+The exam boards are clear about what they're looking for.
+
+**AQA English Language Mark Scheme** explicitly states that for **Upper Level 4 marks (22-24 out of 24)** in the writing questions, examiners look for "extensive and ambitious vocabulary with sustained crafting of linguistic devices." This is the highest tier of assessment for vocabulary and language use.
+
+**AQA's Paper 2, Question 5** specifically tests persuasive writing where rhetorical devices earn marks. Students should use techniques including rhetorical questions, emotive language, and the rule of three.
+
+**For analysis tasks**, students must explain *how and why* rhetorical devices persuade audiences — not just identify them. Higher grades require explaining the effect of devices on readers.
+
+---
+
+### Three Devices Worth Learning
+
+**1. Anaphora (Repetition at the Start)**
+
+This is when you repeat the same word or phrase at the beginning of successive sentences or clauses. Martin Luther King Jr. used it famously: "I have a dream... I have a dream... I have a dream."
+
+Try it in your essays: "The character shows courage. The character shows resilience. The character shows, ultimately, the strength to overcome."
+
+**2. Tricolon (The Rule of Three)**
+
+Things that come in threes are inherently satisfying. "Veni, vidi, vici" (I came, I saw, I conquered) is perhaps the most famous example.
+
+In your analysis: "Dickens uses this technique to create tension, build sympathy, and ultimately challenge Victorian attitudes."
+
+**3. Antithesis (Contrasting Ideas)**
+
+Placing opposing ideas side by side creates emphasis and clarity. "It was the best of times, it was the worst of times."
+
+In your essays: "While the protagonist seeks freedom, the antagonist represents constraint."
+
+---
+
+### How This Helps Your Grades
+
+The exam boards reward students who can:
+
+- **Identify** rhetorical devices in texts (reading analysis)
+- **Explain their effects** on readers (not just name them)
+- **Use them effectively** in their own writing (persuasive/creative writing)
+
+This isn't about learning fancy terms to impress examiners. It's about understanding *how* effective writing works — skills that are directly assessed in your exams.
+
+---
+
+### Start Practising
+
+The Garden of Eloquence is designed to help you recognise and use these devices through:
+
+- **Flashcards** for learning the terminology
+- **Quizzes** with real examples from literature
+- **210 figures** from Henry Peacham's 1577 rhetorical handbook
+
+Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you both analyse texts more deeply and write more persuasively.
+`
+};
