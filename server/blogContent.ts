@@ -863,5 +863,65 @@ The Garden of Eloquence is designed to help you recognise and use these devices 
 - **210 figures** from Henry Peacham's 1577 rhetorical handbook
 
 Whether you're preparing for GCSE or A-Level, understanding rhetoric helps you both analyse texts more deeply and write more persuasively.
+`,
+
+  'why-learning-quotes-is-good-for-you': `
+We all love a quote, right?
+
+There's something deeply satisfying about the right line at the right moment. The friend who can drop a Wilde epigram into conversation. The colleague who ends a difficult meeting with something from Stoic philosophy that reframes the whole thing. The person at the dinner table who can quote Shakespeare without it sounding like showing off. We admire them, laugh with them, and — let's be honest — we're slightly envious.
+
+But is this just social performance? A party trick for the bookish? Or is there something genuinely worth doing here?
+
+Churchill thought so. In his autobiography *My Early Life* (1930), he wrote:
+
+> "It is a good thing for an uneducated man to read books of quotations. The quotations, when engraved upon the memory, give you good thoughts. They also make you anxious to read the authors and look for more."
+
+This from a man who went on to produce some of the most quoted prose in the English language — which suggests he knew what he was talking about.
+
+---
+
+## What the Science Says
+
+Memory researchers have known for decades that retrieval practice — the act of pulling something back out of memory rather than simply re-reading it — is one of the most effective learning strategies we have. Roediger and Karpicke's landmark 2006 study showed that testing yourself on material dramatically outperformed re-studying it, even when the re-studying group spent more time. Memorising a quotation is retrieval practice in its purest form: you are repeatedly reconstructing a piece of language from scratch until it becomes automatic.
+
+But the benefits don't stop at memory. Psychologists who study verbal fluency — the ability to deploy appropriate language quickly and accurately — have found that people with richer stores of retrievable language are better at making themselves understood under pressure: in job interviews, in arguments, in public speaking, in difficult conversations. Crystallised intelligence, the kind that accumulates over a lifetime, is built largely from stored verbal material. Quotations are compressed, retrievable units of that kind of intelligence.
+
+There's also a social dimension that neuroscientists have started to take seriously. Robin Dunbar, whose research on social bonding is widely cited, has shown that shared cultural references are one of the mechanisms through which humans build and maintain group cohesion. When two people recognise the same quotation, the reaction is almost chemical: a flash of recognition, a small hit of pleasure, a sense of being on the same team. This is why film quotes function as a kind of social currency — the well-timed Monty Python line, the Godfather reference, the Succession callback. They're not just jokes. They're signals of shared experience.
+
+---
+
+## The Social Case for Knowing Your Quotes
+
+A well-placed quotation does several things at once. It says something about your taste and reading. It shows timing — knowing *when* to deploy it is a form of intelligence in itself. And it does the job of expressing something you might have fumbled in your own words.
+
+Oscar Wilde understood this better than anyone. His epigrams — *"The truth is rarely pure and never simple"*, *"To lose one parent may be regarded as a misfortune; to lose both looks like carelessness"* — are not just witty. They're complete arguments compressed into single sentences. Having a few of these in your memory is like carrying a Swiss Army knife: you're rarely in a situation where one of them isn't useful.
+
+Shakespeare is the richest seam of all, not because his language sounds impressive, but because his observations are genuinely accurate. *"To thine own self be true."* *"All that glitters is not gold."* *"The lady doth protest too much, methinks."* These have survived four centuries because they compress something real about human experience. The person who can deploy one of these naturally — not performing, just noticing that it applies — is a more interesting presence in any room.
+
+And then there are film quotes, which are the folk sayings of the modern era. *"I'm going to make him an offer he can't refuse."* *"Life is like a box of chocolates."* *"You can't handle the truth."* These work because everyone knows them, and everyone knowing them is precisely the point. They're a shared language, and speaking it fluently signals that you're paying attention to the world.
+
+---
+
+## You Don't Need Many
+
+The good news is that you don't need hundreds. Five or six lines from different registers — one witty, one philosophical, one literary, one from film — is enough to make a genuine difference. The act of choosing which ones to learn is itself a form of education: it forces you to ask what you actually find true, funny, or beautiful, which is a harder question than it sounds.
+
+The trick is to learn them slowly and use them honestly. A quotation landed at exactly the right moment, by someone who clearly means it, is one of the small pleasures of human conversation. The same line forced into an irrelevant situation is excruciating. The difference is taste — and taste, like memory, improves with practice.
+
+---
+
+## The Unexpected Bonus for Students
+
+Here's something that students learning rhetoric often don't realise until after the fact: studying rhetorical figures means absorbing great quotations almost by accident. You can't learn anaphora without spending time with *"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields"* — and once you've heard it three times in the context of understanding *why* it works, you have it. You can't learn chiasmus without sitting with *"Ask not what your country can do for you — ask what you can do for your country."* The figure is the lesson; the quote is the side effect.
+
+This is why learning rhetoric is genuinely different from rote memorisation. You're not just storing lines — you're understanding the architecture that makes them work. That understanding is what lets you use them well, rather than just recite them. The [210 rhetorical figures in the Garden of Eloquence](/figures) were chosen precisely because they appear in the greatest writing and speeches in the English language. Learning the techniques and collecting the quotations turn out to be the same journey.
+
+---
+
+## The Last Word
+
+Churchill, again: *"The quotations, when engraved upon the memory, give you good thoughts."* He was right — though he perhaps undersold it. Good quotations don't just give you good thoughts. They give you good language for bad moments, a sense of being part of a long conversation, and the occasional ability to make someone laugh, think, or feel a little less alone.
+
+That's not nothing. That's quite a lot, actually.
 `
 };

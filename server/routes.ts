@@ -384,6 +384,14 @@ const blogPostMetadata = [
     date: "2026-01-05",
     author: "The Wit & Word Team",
     category: "Study Tips"
+  },
+  {
+    slug: "why-learning-quotes-is-good-for-you",
+    title: "Why Learning Quotes is Good for You",
+    excerpt: "Churchill called it 'a good thing.' Science backs him up. From social bonding to verbal fluency, there are surprisingly solid reasons why memorising a few great lines is worth your time.",
+    date: "2026-05-21",
+    author: "The Wit & Word Team",
+    category: "Language & Learning"
   }
 ];
 
