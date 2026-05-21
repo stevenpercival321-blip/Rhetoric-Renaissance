@@ -1317,7 +1317,7 @@ export default function Blog() {
       </div>
 
       <div className="grid gap-6">
-        {blogPosts.map((post) => (
+        {[...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).map((post) => (
           <Link key={post.id} href={`/blog/${post.slug}`} data-testid={`blog-post-${post.slug}`}>
             <Card className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:border-primary/30">
               <CardHeader>
