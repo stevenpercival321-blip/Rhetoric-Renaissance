@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GraduationCap, BookOpen, CheckCircle, Users, Award, ArrowLeft, School, FileText, Target, Shield, Mail } from "lucide-react";
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -109,6 +110,19 @@ export default function Educators() {
     canonicalUrl: "https://www.witandword.co.uk/educators",
     structuredData: educatorStructuredData,
   });
+
+  useEffect(() => {
+    let tag = document.querySelector('meta[name="robots"]');
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", "robots");
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute("content", "noindex, nofollow");
+    return () => {
+      tag?.setAttribute("content", "index, follow");
+    };
+  }, []);
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 px-4 py-8">
