@@ -131,6 +131,37 @@ async function initStripe() {
   );
   app.use(express.urlencoded({ extended: false }));
 
+  // CSRF protection: enforce Origin header validation for state-changing requests.
+  // The session cookie uses SameSite=None so it is sent cross-origin, meaning
+  // without this check any website could silently trigger authenticated actions.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const method = req.method.toUpperCase();
+    if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') {
+      return next();
+    }
+    // Stripe webhook is verified by its own cryptographic signature.
+    if (req.path.startsWith('/api/stripe/webhook')) {
+      return next();
+    }
+
+    const origin = req.get('Origin');
+    const referer = req.get('Referer');
+    const source = origin || referer;
+
+    if (process.env.NODE_ENV === 'production') {
+      const allowed = ['https://www.witandword.co.uk', 'https://witandword.co.uk'];
+      if (!source) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      const valid = allowed.some(a => source === a || source.startsWith(a + '/'));
+      if (!valid) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+    }
+    // In development/staging any origin is permitted.
+    next();
+  });
+
   // Logging middleware
   app.use((req, res, next) => {
     const start = Date.now();

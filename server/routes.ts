@@ -1489,6 +1489,11 @@ ${figureXml}
     }
   });
   
+  // Step 1: Validate token and show a confirmation page.
+  // Using a GET here only validates the token and stores it in the session as a
+  // pending intent; it does NOT log the user in. This prevents a cross-site
+  // navigation from silently switching the visitor's identity, which would
+  // otherwise be exploitable as a login CSRF / account-hijack vector.
   app.get('/api/auth/verify/:token', async (req: Request, res: Response) => {
     try {
       const { token } = req.params;
@@ -1506,7 +1511,7 @@ ${figureXml}
             gt(magicLinkTokens.expiresAt, new Date()),
             or(
               isNull(magicLinkTokens.usedAt),
-              gt(magicLinkTokens.usedAt, sixtySecondsAgo) // Allow reuse within 60 seconds
+              gt(magicLinkTokens.usedAt, sixtySecondsAgo)
             )
           )
         )
@@ -1515,40 +1520,121 @@ ${figureXml}
       if (!tokenRecord) {
         return res.redirect('/login?error=invalid');
       }
-      
-      // Mark token as used
+
+      // Store the pending login token in the session so the POST step can
+      // retrieve it. The token itself is not written to the page to avoid
+      // leaking it via referrer headers on any outbound links.
+      (req.session as any).pendingMagicToken = token;
+      await new Promise<void>((resolve, reject) =>
+        req.session.save((err) => (err ? reject(err) : resolve()))
+      );
+
+      const email = escapeHtml(tokenRecord.email);
+      res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Wit and Word</title>
+  <style>
+    body { font-family: Georgia, serif; line-height: 1.6; color: #1c1917; background-color: #faf5e6; margin: 0; padding: 40px 20px; }
+    .container { max-width: 480px; margin: 0 auto; text-align: center; }
+    .card { background: #fffbeb; border: 1px solid #d4c5a9; border-radius: 8px; padding: 40px; }
+    h1 { color: #78350f; margin-bottom: 8px; font-size: 1.5rem; }
+    .email { font-weight: bold; color: #1c1917; word-break: break-all; }
+    .btn { display: inline-block; margin-top: 24px; padding: 12px 32px; background: #78350f; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; cursor: pointer; }
+    .btn:hover { background: #92400e; }
+    .cancel { display: block; margin-top: 16px; color: #78350f; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Sign In to Wit and Word</h1>
+      <p>You are about to sign in as:</p>
+      <p class="email">${email}</p>
+      <p style="color:#57534e;font-size:0.9rem;">If this is not your email address, do not continue.</p>
+      <form method="POST" action="/api/auth/confirm-login">
+        <button type="submit" class="btn">Confirm Sign In</button>
+      </form>
+      <a class="cancel" href="/">Cancel</a>
+    </div>
+  </div>
+</body>
+</html>`);
+    } catch (error) {
+      console.error("Error verifying magic link:", error);
+      res.redirect('/login?error=server');
+    }
+  });
+
+  // Step 2: Complete the login.
+  // Reads the pending token stored by the GET step, re-validates it, then
+  // regenerates the session before writing the new identity to prevent
+  // session fixation attacks.
+  app.post('/api/auth/confirm-login', async (req: Request, res: Response) => {
+    try {
+      const pendingToken = (req.session as any).pendingMagicToken as string | undefined;
+      if (!pendingToken) {
+        return res.redirect('/login?error=invalid');
+      }
+
+      const sixtySecondsAgo = new Date(Date.now() - 60 * 1000);
+
+      const [tokenRecord] = await db
+        .select()
+        .from(magicLinkTokens)
+        .where(
+          and(
+            eq(magicLinkTokens.token, pendingToken),
+            gt(magicLinkTokens.expiresAt, new Date()),
+            or(
+              isNull(magicLinkTokens.usedAt),
+              gt(magicLinkTokens.usedAt, sixtySecondsAgo)
+            )
+          )
+        )
+        .limit(1);
+
+      if (!tokenRecord) {
+        delete (req.session as any).pendingMagicToken;
+        return res.redirect('/login?error=invalid');
+      }
+
+      // Mark token as used immediately to prevent replay.
       await db
         .update(magicLinkTokens)
         .set({ usedAt: new Date() })
         .where(eq(magicLinkTokens.id, tokenRecord.id));
-      
-      // Find or create user
+
+      // Find or create user.
       let [user] = await db
         .select()
         .from(users)
         .where(eq(users.email, tokenRecord.email))
         .limit(1);
-      
+
       if (!user) {
-        // Create new user
         const [newUser] = await db
           .insert(users)
-          .values({
-            email: tokenRecord.email,
-          })
+          .values({ email: tokenRecord.email })
           .returning();
         user = newUser;
       }
-      
-      // Create session by setting req.user (we need to manually handle this)
-      // Store user ID in session
+
+      // Regenerate the session to prevent session fixation: the old session
+      // ID is replaced so an attacker who observed a pre-login session cookie
+      // cannot reuse it after the identity change.
+      await new Promise<void>((resolve, reject) =>
+        req.session.regenerate((err) => (err ? reject(err) : resolve()))
+      );
+
       (req.session as any).userId = user.id;
       (req.session as any).userEmail = user.email;
-      
-      // Redirect to home
+
       res.redirect('/?loggedIn=true');
     } catch (error) {
-      console.error("Error verifying magic link:", error);
+      console.error("Error completing magic link login:", error);
       res.redirect('/login?error=server');
     }
   });
