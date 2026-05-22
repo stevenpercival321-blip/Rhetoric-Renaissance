@@ -2874,6 +2874,8 @@ export const figures: Figure[] = [
   {
     id: "epimone",
     name: "Epimone",
+    seoTitle: "Epimone: Definition & Meaning — Persistent Repetition | Wit & Word",
+    seoDescription: "Epimone is the rhetorical figure of dwelling on a point — returning again and again to the same idea for emphasis. Used by Shakespeare, MLK, and the King James Bible. Definition and examples.",
     alsoKnownAs: "Persistent Repetition",
     pronunciation: "eh-pim-oh-nee",
     definition: "Persistent repetition of the same point or phrase for emphasis; dwelling on a point. Peacham notes this figure serveth when the orator returneth again and again to the same thought, repeating it for the sake of emphasis and to fix it firmly in the hearer's memory.",
@@ -2929,6 +2931,8 @@ export const figures: Figure[] = [
   {
     id: "epiplexis",
     name: "Epiplexis",
+    seoTitle: "Epiplexis: Definition & Meaning — The Question That Rebukes | Wit & Word",
+    seoDescription: "Epiplexis is asking a question not to get an answer, but to shame or rebuke — 'Have you no eyes? Have you no shame?' Definition, examples from Shakespeare and Cicero, and how to use it.",
     pronunciation: "ep-i-plek-sis",
     definition: "Asking questions to reproach or grieve rather than to elicit information. Peacham places this among figures of exclamation, noting it serveth when we ask not to learn but to rebuke, chide, or upbraid, expressing indignation through the form of questioning.",
     etymology: "Greek: epiplexis (rebuke)",
@@ -4514,6 +4518,8 @@ export const figures: Figure[] = [
   {
     id: "oxymoron",
     name: "Oxymoron",
+    seoTitle: "Oxymoron: Definition, Meaning & Examples (Shakespeare & GCSE) | Wit & Word",
+    seoDescription: "An oxymoron joins two contradictory words to create a striking paradox — 'sweet sorrow', 'cold fire', 'cruel to be kind'. Clear definition, origin, and examples from Shakespeare for GCSE English.",
     pronunciation: "ok-si-mawr-on",
     definition: "A figure of speech in which apparently contradictory terms appear in conjunction. Peacham notes this figure yokes together words of contrary signification, creating a witty and paradoxical expression that arrests the hearer's attention.",
     etymology: "Greek: oxus (sharp) + moros (foolish)",
