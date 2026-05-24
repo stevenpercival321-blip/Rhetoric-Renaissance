@@ -22,15 +22,15 @@ export const blogPosts: BlogPost[] = [
     title: "What is a Semantic Field? Definition, Examples & GCSE Exam Tips",
     excerpt: "A semantic field is one of the most powerful — and most underused — language techniques in GCSE English analysis. Here's what it is, how to spot it, and exactly how to write about it for top marks.",
     content: `
-## Is Semantic Field a Language Technique?
+## Is a Semantic Field a Language Technique?
 
 Yes. A semantic field is a recognised language technique, and one of the most rewarding to identify and analyse in your GCSE English exams. It appears in non-fiction writing, poetry, prose, and speeches — and examiners consistently reward students who can name it precisely and explain its effect.
 
 ---
 
-## Is Semantic Field Language or Structure?
+## Is a Semantic Field Language or Structure?
 
-**Semantic field is a language technique, not a structural technique.**
+**A semantic field is a language technique, not a structural technique.**
 
 In GCSE English, examiners divide analytical frameworks into two broad categories:
 
