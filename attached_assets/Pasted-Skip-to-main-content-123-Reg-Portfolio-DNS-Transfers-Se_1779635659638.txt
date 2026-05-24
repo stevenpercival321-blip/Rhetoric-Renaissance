@@ -1,0 +1,116 @@
+Skip to main content
+
+123 Reg
+Portfolio
+DNS
+Transfers
+
+Services
+Settings
+Activity Log
+Help Center
+
+
+
+DNS Management
+witandword.co.uk
+
+Domain Settings
+
+Select a different domain
+DNS Records
+Forwarding
+Nameservers
+Hostnames
+DNSSEC
+Crypto Wallet
+Add a new record
+DNS records
+ define how your domain behaves, like showing your website content and delivering your email.
+
+
+Add New Record
+Easily verify domain ownership
+Need to verify ownership of your domain to connect to an external service? We've made it easier than ever.
+
+
+Verify Domain Ownership
+Create MX records
+Quickly create MX records to connect your domain with email services.
+
+
+Create Now
+
+Filters
+
+Actions
+Type
+
+Name
+
+Data
+
+TTL
+
+Delete
+Edit
+
+a	@	34.111.179.208	600 seconds		
+
+ns	@	ns45.domaincontrol.com.	1 Hour	
+Can't delete
+Can't edit
+
+ns	@	ns46.domaincontrol.com.	1 Hour	
+Can't delete
+Can't edit
+
+cname	email	email.secureserver.net.	1 Hour		
+
+cname	secureserver1._domainkey	s1.dkim.witandword_co_uk.570.onsecureserver.net.	1 Hour	
+Can't delete
+Can't edit
+
+cname	secureserver2._domainkey	s2.dkim.witandword_co_uk.570.onsecureserver.net.	1 Hour	
+Can't delete
+Can't edit
+
+cname	www	witandword.co.uk.	1 Hour		
+
+cname	_domainconnect	_domainconnect.ss.domaincontrol.com.	1 Hour		
+
+soa	@	Primary nameserver: ns45.domaincontrol.com.	1 Hour		
+
+mx	@	smtp.secureserver.net. (Priority: 0)	1 Hour		
+
+
+
+1
+
+2
+
+
+10
+Set up your free social media subdomain!
+Your domain comes with free, customizable subdomains  such as facebook.witandword.co.uk to link to your social media page.
+Improved SEO
+Social subdomains can help your website rank higher in search engines.
+Promote your social page
+Anybody visiting your social subdomain such as facebook.witandword.co.uk will see your social media page.
+Add to your main domain
+Creating a social subdomain won't affect anything currently connected to witandword.co.uk.
+Choose a platform to start:
+
+Instagram
+
+Facebook
+
+Yelp
+
+Google
+
+Other
+DNS ManagementNeed help? Chat with us!
+
+Success
+The DNS record was deleted successfully
