@@ -28,6 +28,48 @@ function isAdminUser(email: string | null | undefined): boolean {
   return email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
+// Synchronous premium entitlement check using only cached DB state.
+// Fail-closed: subscription users with no stored period end are denied access
+// until resolveEntitlement() has synced from Stripe.
+function isEntitledToPremium(user: { isPremium: number | null; premiumProductType: string | null; subscriptionCurrentPeriodEnd: Date | null } | null | undefined): boolean {
+  if (!user || !user.isPremium) return false;
+  if (user.premiumProductType === 'subscription') {
+    // Require a non-null, future period end — fail-closed for legacy/null rows
+    if (!user.subscriptionCurrentPeriodEnd) return false;
+    return user.subscriptionCurrentPeriodEnd > new Date();
+  }
+  // Lifetime purchase or unknown product type
+  return true;
+}
+
+// Async entitlement resolver: for subscription users with null period end, performs a
+// live Stripe lookup and syncs the result before returning the decision.
+// Use this on every premium-gated API request.
+async function resolveEntitlement(user: { id: string; isPremium: number | null; premiumProductType: string | null; subscriptionCurrentPeriodEnd: Date | null; stripeCustomerId: string | null } | null | undefined): Promise<boolean> {
+  if (!user || !user.isPremium) return false;
+  if (user.premiumProductType === 'subscription' && !user.subscriptionCurrentPeriodEnd) {
+    // Legacy row: no cached period end — sync from Stripe now
+    if (!user.stripeCustomerId) {
+      await storage.revokePremium(user.id);
+      return false;
+    }
+    try {
+      const sub = await stripeService.getActiveSubscription(user.stripeCustomerId) as any;
+      if (!sub) {
+        await storage.revokePremium(user.id);
+        return false;
+      }
+      const periodEnd = new Date(sub.current_period_end * 1000);
+      await storage.updateSubscriptionPeriodEnd(user.id, periodEnd);
+      return periodEnd > new Date();
+    } catch (err) {
+      console.error('resolveEntitlement Stripe sync error:', err);
+      return false; // Fail-closed on Stripe API errors
+    }
+  }
+  return isEntitledToPremium(user);
+}
+
 // Helper to get user ID from either magic link session or Replit Auth
 function getUserId(req: any): string | null {
   // Magic link session
@@ -1698,7 +1740,7 @@ ${figureXml}
       
       // Check daily question limit for free users
       const user = await storage.getUser(userId);
-      const isPremium = user?.isPremium === 1;
+      const isPremium = await resolveEntitlement(user);
       
       if (!isPremium) {
         const todayQuestionCount = await storage.getTodayQuestionCount(userId);
@@ -1759,7 +1801,7 @@ ${figureXml}
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      const isPremium = user?.isPremium === 1;
+      const isPremium = await resolveEntitlement(user);
       
       // Premium users have unlimited quizzes
       if (isPremium) {
@@ -1891,6 +1933,10 @@ ${figureXml}
         isSubscription
       );
 
+      // Bind the session to this user so verify-payment can't accept
+      // sessions created for another user or from historical purchases
+      await storage.createPendingCheckoutSession(session.id, userId);
+
       res.json({ url: session.url });
     } catch (error: any) {
       console.error("Error creating checkout session:", error);
@@ -1915,6 +1961,22 @@ ${figureXml}
         return res.status(400).json({ message: "Session ID required" });
       }
 
+      // Reject already-consumed session IDs (replay defense layer 1)
+      const alreadyUsed = await storage.isStripeSessionUsed(sessionId);
+      if (alreadyUsed) {
+        console.log(`Replay attempt blocked: session ${sessionId} already consumed`);
+        return res.status(400).json({ success: false, isPremium: false, reason: 'session_already_used' });
+      }
+
+      // Require a server-created pending record for this user (replay defense layer 2).
+      // Old sessions from before this deploy, other users' sessions, and replayed sessions
+      // after a refund are rejected here because they were never stored as pending for this user.
+      const pendingConsumed = await storage.consumePendingCheckoutSession(sessionId, userId);
+      if (!pendingConsumed) {
+        console.log(`Verification rejected: no pending checkout record for session ${sessionId} and user ${userId}`);
+        return res.status(400).json({ success: false, isPremium: false, reason: 'no_pending_session' });
+      }
+
       const user = await storage.getUser(userId);
       if (!user || !user.stripeCustomerId) {
         return res.status(400).json({ message: "No Stripe customer found for user" });
@@ -1926,8 +1988,11 @@ ${figureXml}
         // Determine product type from session mode (subscription vs payment)
         const productType = result.mode === 'subscription' ? 'subscription' : 'lifetime';
         
-        // Record premium purchase with product type (for refund eligibility tracking)
-        await storage.recordPremiumPurchase(userId, productType);
+        // Mark this session as consumed in the used-sessions table as well
+        await storage.markStripeSessionUsed(sessionId, userId);
+        
+        // Record premium purchase with product type and subscription period end
+        await storage.recordPremiumPurchase(userId, productType, result.subscriptionPeriodEnd ?? undefined);
         res.json({ success: true, isPremium: true });
       } else {
         console.log(`Payment verification failed: ${result.reason}`);
@@ -1978,6 +2043,21 @@ ${figureXml}
       }
 
       const subscription = await stripeService.getActiveSubscription(user.stripeCustomerId) as any;
+
+      // Sync stored subscription state against live Stripe data on every call
+      if (user.premiumProductType === 'subscription') {
+        if (!subscription) {
+          // No active subscription → revoke if they still appear premium
+          if (user.isPremium) {
+            console.log(`Revoking stale premium for subscription user ${userId} — no active Stripe subscription found`);
+            await storage.revokePremium(userId);
+          }
+        } else {
+          // Active subscription → keep period end in sync so the local check stays accurate
+          const periodEnd = new Date(subscription.current_period_end * 1000);
+          await storage.updateSubscriptionPeriodEnd(userId, periodEnd);
+        }
+      }
       
       res.json({ 
         hasSubscription: !!subscription,
@@ -2128,7 +2208,7 @@ ${figureXml}
 
       // Check if user is premium
       const user = await storage.getUser(userId);
-      if (!user || !user.isPremium) {
+      if (!user || !await resolveEntitlement(user)) {
         return res.status(403).json({ message: "Premium subscription required to set username" });
       }
 
@@ -2156,7 +2236,7 @@ ${figureXml}
 
       // Check if user is premium
       const user = await storage.getUser(userId);
-      if (!user || !user.isPremium) {
+      if (!user || !await resolveEntitlement(user)) {
         return res.status(403).json({ message: "Premium subscription required to create challenges" });
       }
 

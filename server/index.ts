@@ -113,6 +113,10 @@ async function initStripe() {
         const { uuid } = req.params;
         await WebhookHandlers.processWebhook(req.body as Buffer, sig, uuid);
 
+        // Process entitlement changes synchronously so that if this throws,
+        // the webhook returns 400 and Stripe will retry — preventing silent loss.
+        await WebhookHandlers.processEntitlementEvent(req.body as Buffer);
+
         res.status(200).json({ received: true });
       } catch (error: any) {
         console.error('Webhook error:', error.message);

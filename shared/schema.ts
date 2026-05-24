@@ -40,6 +40,8 @@ export const users = pgTable("users", {
   // Premium purchase tracking for refund eligibility
   premiumPurchasedAt: timestamp("premium_purchased_at"),
   premiumProductType: varchar("premium_product_type"), // "lifetime" or "subscription"
+  // Subscription expiry — set from Stripe current_period_end; null for lifetime
+  subscriptionCurrentPeriodEnd: timestamp("subscription_current_period_end"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -332,3 +334,19 @@ export const userDailyActivity = pgTable("user_daily_activity", {
 
 export type UserDailyActivity = typeof userDailyActivity.$inferSelect;
 export type InsertUserDailyActivity = typeof userDailyActivity.$inferInsert;
+
+// Consumed Stripe checkout session IDs - prevents replay attacks on /api/verify-payment
+export const usedStripeSessionIds = pgTable("used_stripe_session_ids", {
+  sessionId: varchar("session_id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  usedAt: timestamp("used_at").defaultNow(),
+});
+
+// Server-created pending checkout records - binds a Stripe session to the user who initiated it.
+// Verify-payment rejects any session ID not present here for this user, preventing replay of
+// historical paid sessions from other browsers, refunded purchases, etc.
+export const pendingCheckoutSessions = pgTable("pending_checkout_sessions", {
+  stripeSessionId: varchar("stripe_session_id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at").defaultNow(),
+});

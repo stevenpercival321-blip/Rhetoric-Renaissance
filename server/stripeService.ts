@@ -27,18 +27,29 @@ export class StripeService {
 
   async verifyCheckoutSession(sessionId: string, expectedCustomerId: string) {
     const stripe = await getUncachableStripeClient();
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ['subscription'],
+    });
     
     // Verify the session belongs to the requesting user
     if (session.customer !== expectedCustomerId) {
-      return { valid: false, reason: 'customer_mismatch', mode: null };
+      return { valid: false, reason: 'customer_mismatch', mode: null, subscriptionPeriodEnd: null };
     }
     
     if (session.payment_status !== 'paid') {
-      return { valid: false, reason: 'not_paid', mode: null };
+      return { valid: false, reason: 'not_paid', mode: null, subscriptionPeriodEnd: null };
+    }
+
+    // For subscription mode, extract the current period end so it can be stored
+    let subscriptionPeriodEnd: Date | null = null;
+    if (session.mode === 'subscription' && session.subscription && typeof session.subscription === 'object') {
+      const sub = session.subscription as any;
+      if (sub.current_period_end) {
+        subscriptionPeriodEnd = new Date(sub.current_period_end * 1000);
+      }
     }
     
-    return { valid: true, reason: null, mode: session.mode };
+    return { valid: true, reason: null, mode: session.mode, subscriptionPeriodEnd };
   }
 
   async getProduct(productId: string) {

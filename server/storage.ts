@@ -120,8 +120,14 @@ export interface IStorage {
   getPendingRefundRequests(): Promise<RefundRequest[]>;
   updateRefundRequestStatus(id: string, status: string, stripeRefundId?: string): Promise<RefundRequest | undefined>;
   isEligibleForRefund(userId: string): Promise<{ eligible: boolean; reason?: string; daysRemaining?: number }>;
-  recordPremiumPurchase(userId: string, productType: string): Promise<void>;
+  recordPremiumPurchase(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void>;
   revokePremium(userId: string): Promise<void>;
+  updateSubscriptionPeriodEnd(userId: string, periodEnd: Date | null): Promise<void>;
+  getUserByStripeCustomerId(customerId: string): Promise<User | undefined>;
+  isStripeSessionUsed(sessionId: string): Promise<boolean>;
+  markStripeSessionUsed(sessionId: string, userId: string): Promise<void>;
+  createPendingCheckoutSession(stripeSessionId: string, userId: string): Promise<void>;
+  consumePendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1054,13 +1060,14 @@ export class DatabaseStorage implements IStorage {
     };
   }
 
-  async recordPremiumPurchase(userId: string, productType: string): Promise<void> {
+  async recordPremiumPurchase(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void> {
     await db
       .update(users)
       .set({
         isPremium: 1,
         premiumPurchasedAt: new Date(),
         premiumProductType: productType,
+        subscriptionCurrentPeriodEnd: subscriptionPeriodEnd ?? null,
         updatedAt: new Date(),
       })
       .where(eq(users.id, userId));
@@ -1071,9 +1078,56 @@ export class DatabaseStorage implements IStorage {
       .update(users)
       .set({
         isPremium: 0,
+        subscriptionCurrentPeriodEnd: null,
         updatedAt: new Date(),
       })
       .where(eq(users.id, userId));
+  }
+
+  async updateSubscriptionPeriodEnd(userId: string, periodEnd: Date | null): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        subscriptionCurrentPeriodEnd: periodEnd,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
+  }
+
+  async getUserByStripeCustomerId(customerId: string): Promise<User | undefined> {
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.stripeCustomerId, customerId))
+      .limit(1);
+    return user;
+  }
+
+  async isStripeSessionUsed(sessionId: string): Promise<boolean> {
+    const result = await db.execute(
+      sql`SELECT 1 FROM used_stripe_session_ids WHERE session_id = ${sessionId} LIMIT 1`
+    );
+    return result.rows.length > 0;
+  }
+
+  async markStripeSessionUsed(sessionId: string, userId: string): Promise<void> {
+    await db.execute(
+      sql`INSERT INTO used_stripe_session_ids (session_id, user_id, used_at) VALUES (${sessionId}, ${userId}, NOW()) ON CONFLICT (session_id) DO NOTHING`
+    );
+  }
+
+  async createPendingCheckoutSession(stripeSessionId: string, userId: string): Promise<void> {
+    await db.execute(
+      sql`INSERT INTO pending_checkout_sessions (stripe_session_id, user_id, created_at) VALUES (${stripeSessionId}, ${userId}, NOW()) ON CONFLICT (stripe_session_id) DO NOTHING`
+    );
+  }
+
+  // Atomically consume the pending record. Returns true if the record existed for this user.
+  async consumePendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean> {
+    const result = await db.execute(
+      sql`DELETE FROM pending_checkout_sessions WHERE stripe_session_id = ${stripeSessionId} AND user_id = ${userId} RETURNING stripe_session_id`
+    );
+    return result.rows.length > 0;
   }
 }
 
