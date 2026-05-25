@@ -110,7 +110,7 @@ Dickens opens A Christmas Carol with two similes that immediately establish Scro
 - **"Hard and sharp as flint"** — establishes his emotional coldness and cruelty. Flint is hard, unyielding, and cold to the touch. But Dickens adds "from which no steel had ever struck out generous fire" — acknowledging that flint *can* produce warmth. This hints that reform is possible even in the opening paragraph.
 - **"Solitary as an oyster"** — captures his isolation. An oyster seals itself completely, offers nothing, and keeps everything out. The comparison is also slightly absurd — an oyster is not threatening, merely shut. Dickens quietly mocks Scrooge even as he describes him.
 
-**For exam analysis:** When two similes appear together like this, Dickens is building a composite picture. The first tells you *how* Scrooge treats others; the second tells you *how he lives*. Together they show a man who both inflicts and experiences isolation.
+**For exam analysis:** When two similes appear together like this, Dickens is building a composite picture. The first tells you *how* Scrooge treats others; the second tells you *how he lives*. Together they show a man whose coldness drives others away — and who suffers the same distance in return.
 
 ---
 
@@ -194,7 +194,7 @@ In set text analysis, look for patterns of simile. Does a character consistently
 
 **Answer:**
 
-"Dickens presents Scrooge's cruelty as something elemental through the simile 'Hard and sharp as flint.' The comparison transfers flint's qualities — cold, unyielding, capable of cutting — onto Scrooge's character before we have witnessed a single action. Dickens reinforces this with a second simile, 'solitary as an oyster,' which shifts from Scrooge's effect on others to his own condition: sealed shut, offering nothing. Together the two similes present a man who both inflicts and experiences isolation. Yet Dickens's qualifier — 'from which no steel had ever struck out generous fire' — withholds final judgment. Flint *can* produce warmth; Scrooge simply hasn't. The simile plants the seed of his redemption in the very sentence that establishes his vice."
+"Dickens presents Scrooge's cruelty as something elemental through the simile 'Hard and sharp as flint.' The comparison transfers flint's qualities — cold, unyielding, capable of cutting — onto Scrooge's character before we have witnessed a single action. Dickens reinforces this with a second simile, 'solitary as an oyster,' which shifts from Scrooge's effect on others to his own condition: sealed shut, offering nothing. Together the two similes present a man whose coldness keeps others away — and who is left utterly alone as a result. Yet Dickens's qualifier — 'from which no steel had ever struck out generous fire' — withholds final judgment. Flint *can* produce warmth; Scrooge simply hasn't. The simile plants the seed of his redemption in the very sentence that establishes his vice."
 
 ---
 
