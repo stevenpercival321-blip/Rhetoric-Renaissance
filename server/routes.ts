@@ -16,6 +16,23 @@ import { eq, and, gt, isNull, or } from "drizzle-orm";
 
 const SOCIAL_BOT_UA = /Googlebot|Google-InspectionTool|Google-Safety|bingbot|facebookexternalhit|FacebookBot|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|WhatsApp|TelegramBot/i;
 
+// Simple in-memory rate limiter for abuse-prone public endpoints
+const reportRateLimiter = new Map<string, { count: number; windowStart: number }>();
+const REPORT_RATE_LIMIT = 5;
+const REPORT_RATE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+function checkReportRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = reportRateLimiter.get(ip);
+  if (!entry || now - entry.windowStart > REPORT_RATE_WINDOW_MS) {
+    reportRateLimiter.set(ip, { count: 1, windowStart: now });
+    return true;
+  }
+  if (entry.count >= REPORT_RATE_LIMIT) return false;
+  entry.count++;
+  return true;
+}
+
 function isSocialBot(userAgent: string | undefined): boolean {
   return userAgent ? SOCIAL_BOT_UA.test(userAgent) : false;
 }
@@ -2381,8 +2398,23 @@ ${figureXml}
   // Figure report routes
   app.post('/api/figure-reports', async (req: any, res) => {
     try {
+      // Rate limit by IP to prevent inbox flooding
+      const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
+      if (!checkReportRateLimit(ip)) {
+        return res.status(429).json({ message: "Too many reports submitted. Please try again later." });
+      }
+
       const validatedData = submitFigureReportSchema.parse(req.body);
-      
+
+      // Validate figureId against the known figures list and use the canonical name
+      // This prevents spurious alerts for non-existent figures and removes the
+      // user-supplied figureName as an injection vector into admin emails
+      const knownFigure = figures.find(f => f.id === validatedData.figureId);
+      if (!knownFigure) {
+        return res.status(400).json({ message: "Unknown figure." });
+      }
+      const canonicalFigureName = knownFigure.name;
+
       // Get user info if logged in
       const userId = getUserId(req);
       let userEmail: string | undefined;
@@ -2394,7 +2426,7 @@ ${figureXml}
       
       const report = await storage.createFigureReport({
         figureId: validatedData.figureId,
-        figureName: validatedData.figureName,
+        figureName: canonicalFigureName,
         reportType: validatedData.reportType,
         comment: validatedData.comment || null,
         userEmail: userEmail || null,
@@ -2402,7 +2434,7 @@ ${figureXml}
       });
       
       // Trigger analysis in background (don't await to keep response fast)
-      processNewReport(validatedData.figureId, validatedData.figureName).catch(err => {
+      processNewReport(validatedData.figureId, canonicalFigureName).catch(err => {
         console.error("Error processing report analysis:", err);
       });
       

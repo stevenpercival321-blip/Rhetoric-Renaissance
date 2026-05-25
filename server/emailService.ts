@@ -4,6 +4,15 @@
 import { Resend } from 'resend';
 import crypto from 'crypto';
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 async function getCredentials() {
   // Use RESEND_API_KEY environment variable
   const apiKey = process.env.RESEND_API_KEY;
@@ -241,7 +250,7 @@ export async function sendReportAlertEmail({ to, figureName, figureId, totalRepo
         <div style="margin: 20px 0; padding: 15px; background: #fef3c7; border-radius: 6px;">
           <p style="margin: 0 0 10px 0; font-weight: bold; color: #92400e;">Recent user comments:</p>
           <ul style="margin: 0; padding-left: 20px; color: #78350f;">
-            ${sampleComments.map(c => `<li style="margin: 4px 0; font-style: italic;">"${c}"</li>`).join('')}
+            ${sampleComments.map(c => `<li style="margin: 4px 0; font-style: italic;">"${escapeHtml(c)}"</li>`).join('')}
           </ul>
         </div>
       `
@@ -250,7 +259,7 @@ export async function sendReportAlertEmail({ to, figureName, figureId, totalRepo
     const { error } = await client.emails.send({
       from: fromEmail || 'Garden of Eloquence <noreply@witandword.co.uk>',
       to: [to],
-      subject: `Content Review Needed: ${figureName} (${totalReports} reports)`,
+      subject: `Content Review Needed: ${escapeHtml(figureName)} (${totalReports} reports)`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -276,9 +285,9 @@ export async function sendReportAlertEmail({ to, figureName, figureId, totalRepo
             <div class="content">
               <p class="highlight">${totalReports}</p>
               <p style="text-align: center; margin: 0; color: #78716c;">reports received</p>
-              <p class="figure-name">${figureName}</p>
+              <p class="figure-name">${escapeHtml(figureName)}</p>
               <div class="issue">
-                <strong>Primary concern:</strong> ${dominantIssue}
+                <strong>Primary concern:</strong> ${escapeHtml(dominantIssue)}
               </div>
               ${commentsHtml}
               <p style="text-align: center;">
