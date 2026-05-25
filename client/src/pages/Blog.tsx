@@ -17,6 +17,190 @@ interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "8",
+    slug: "what-is-a-simile-definition-examples-gcse",
+    title: "What is a Simile? Definition, Examples & GCSE Exam Tips",
+    excerpt: "A simile is one of the most tested language techniques in GCSE English — but identifying it is only half the mark. Here's what it is, how it differs from a metaphor, and exactly how to write about it for top marks.",
+    content: `
+## Is a Simile a Language Technique?
+
+Yes. A simile is one of the most fundamental language techniques in GCSE English — and one of the most rewarding to analyse correctly. It appears in poetry, prose, drama, and non-fiction, and examiners consistently reward students who can not only identify a simile but explain precisely what effect the chosen comparison creates.
+
+---
+
+## Is a Simile Language or Structure?
+
+**A simile is a language technique, not a structural technique.**
+
+In GCSE English, examiners separate analytical approaches into two broad categories:
+
+- **Language techniques** — choices about *words*: imagery, figurative language, tone, diction, and patterns of vocabulary
+- **Structural techniques** — choices about *organisation*: how a text begins and ends, shifts in perspective, changes in pace, the sequencing of ideas
+
+A simile belongs firmly in the **language** category. It operates at the level of individual word choices — the decision to compare one thing to another using "like" or "as." Because the technique works through the connotations and associations of specific words, it is always a language choice.
+
+**What to do in your exam:** When a question asks "how does the writer use language?", a simile is always a valid and strong answer. When a question asks about structure, focus on organisation — though you might note that a series of similes accumulates across a text to create a sustained tonal effect.
+
+---
+
+## What is a Simile? Definition
+
+A [simile](/figure/simile) is an explicit comparison between two fundamentally different things, signalled by the words "like" or "as."
+
+The comparison imports qualities from one thing onto another. When Dickens writes that Scrooge is "Hard and sharp as flint," he is not merely saying Scrooge resembles flint — he is transferring flint's coldness, rigidity, and unyielding hardness onto Scrooge's character. The simile does in a phrase what a paragraph of plain description could not.
+
+**Simple definition:** A simile compares two different things using "like" or "as" to illuminate one through the qualities of the other.
+
+**The key insight:** Every simile makes an argument. When a writer chooses the comparison, they are deciding which qualities they want the reader to associate with their subject.
+
+---
+
+## Simile Examples in Literature
+
+### Example 1: Simile in Romeo and Juliet
+
+Shakespeare uses simile to capture the overwhelming scale and power of Romeo and Juliet's love:
+
+> "My bounty is as boundless as the sea, / My love as deep; the more I give to thee, / The more I have, for both are infinite." — Juliet, Act 2, Scene 2
+
+**The comparison:** Juliet's love is compared to the sea — boundless, deep, and infinite.
+
+The sea simile is carefully chosen. The sea is ungovernable, beyond human scale, and gives back more than it receives. By comparing her love to the sea, Juliet is not just saying her love is large; she is saying it operates by different rules than ordinary human emotion. It cannot be measured, diminished, or contained.
+
+**For exam analysis:** Note that Juliet uses two separate similes in quick succession ("as boundless as the sea," "as deep"). The accumulation suggests she is searching for words adequate to her feeling and finding none — the sea comparison is not enough, so she extends it further.
+
+---
+
+### Example 2: Simile in Macbeth
+
+Shakespeare's use of simile in Macbeth often works to reveal hidden intent beneath a surface of innocence:
+
+> "Look like the innocent flower, / But be the serpent under't." — Lady Macbeth, Act 1, Scene 5
+
+**The comparison:** Macbeth is instructed to appear like an innocent flower while concealing a serpent underneath.
+
+The simile draws on deeply familiar symbolism — the flower (beauty, innocence, fragility) and the serpent (deception, danger, the Biblical Fall). Lady Macbeth is not describing Macbeth's appearance; she is prescribing a strategy of deception. The simile makes moral corruption feel almost natural — serpents live in flowers; evil hides in innocence.
+
+---
+
+### Example 3: Simile in A Christmas Carol
+
+Dickens opens A Christmas Carol with two similes that immediately establish Scrooge's character:
+
+> "Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster." — Stave 1
+
+**Two similes, two dimensions of Scrooge's character:**
+
+- **"Hard and sharp as flint"** — establishes his emotional coldness and cruelty. Flint is hard, unyielding, and cold to the touch. But Dickens adds "from which no steel had ever struck out generous fire" — acknowledging that flint *can* produce warmth. This hints that reform is possible even in the opening paragraph.
+- **"Solitary as an oyster"** — captures his isolation. An oyster seals itself completely, offers nothing, and keeps everything out. The comparison is also slightly absurd — an oyster is not threatening, merely shut. Dickens quietly mocks Scrooge even as he describes him.
+
+**For exam analysis:** When two similes appear together like this, Dickens is building a composite picture. The first tells you *how* Scrooge treats others; the second tells you *how he lives*. Together they show a man who both inflicts and experiences isolation.
+
+---
+
+### Example 4: Simile in War Poetry
+
+Wilfred Owen uses simile in Dulce et Decorum Est to make the reader witness rather than merely read:
+
+> "His hanging face, like a devil's sick of sin." — Dulce et Decorum Est
+
+**The comparison:** A dying soldier's face is compared to a devil who has grown weary of sin.
+
+This is one of the most disturbing similes in the GCSE anthology. The face is not compared to something human — it is compared to a devil, a figure of absolute evil, who is nonetheless "sick of sin" — exhausted, broken, beyond horror. Owen's argument is that what the speaker witnesses is beyond anything even evil itself could contemplate. The simile attacks the idea that war is heroic by showing something worse than hell.
+
+---
+
+## Simile vs Metaphor: What's the Difference?
+
+This is the most common confusion in GCSE English analysis — and it costs marks.
+
+- **Simile:** uses "like" or "as" — *proposes* a resemblance — "Juliet is *like* the sun"
+- **Metaphor:** no signal word — *asserts* an identity — "Juliet *is* the sun"
+
+**The key difference in analysis:** A simile says "this is *like* that." A metaphor says "this *is* that." Metaphors are generally more forceful because they collapse the distance between the two things entirely. A simile maintains a gap — it signals the comparison is striking but not literal.
+
+**In your exam:** If you can see "like" or "as" introducing a comparison, it is a simile. If the comparison is made directly without those signal words, it is a metaphor. Examiners notice the distinction and it affects your marks.
+
+---
+
+## What is the Effect of a Simile?
+
+Identifying a simile earns nothing without explaining its effect. Here are the most common effects:
+
+- **Clarifies something abstract** — Peacham noted that a simile "maketh plain a thing obscure." Grief, love, despair become concrete when compared to something tangible.
+- **Transfers connotations** — The comparison imports all the associations of the chosen image. "Solitary as an oyster" brings everything readers know about oysters — sealed, cold, slightly absurd.
+- **Controls emotional response** — By choosing the comparison, the writer steers how the reader feels. Owen's "devil's sick of sin" creates horror; Brooke's gentle England similes create nostalgic warmth.
+- **Reveals character** — The simile a character uses reveals their worldview. Lady Macbeth thinks in terms of flowers and serpents — the natural world as a stage for deception.
+- **Creates vividness** — A well-chosen simile makes writing memorable in a way that plain description cannot.
+
+---
+
+## How to Write About a Simile in Your GCSE Exam
+
+"The writer uses a simile here" scores nothing on its own. Here is the full method:
+
+**Step 1 — Name the technique and quote:**
+> "Dickens uses a simile, describing Scrooge as 'Hard and sharp as flint'..."
+
+**Step 2 — Identify the comparison:**
+> "...comparing Scrooge's character to a piece of flint..."
+
+**Step 3 — Explain the connotations transferred:**
+> "...flint is cold, unyielding, and cuts when it strikes. These qualities are transferred onto Scrooge: he is emotionally cold, resistant to change, and harmful to those around him."
+
+**Step 4 — Explain the effect on the reader:**
+> "The simile establishes Scrooge's cruelty immediately, before we have seen him act. The reader forms a judgment about his character in the opening paragraph."
+
+**Step 5 (for higher marks) — Note what the comparison implies beyond the obvious:**
+> "Crucially, Dickens adds 'from which no steel had ever struck out generous fire' — acknowledging that flint *can* produce warmth. This subtly signals that Scrooge's reformation is possible, even in the moment of his harshest characterisation."
+
+---
+
+## Simile in GCSE Exams: What You Need to Know
+
+### AQA English Language
+
+In the reading questions (Q2, Q3, Q4), similes are most likely to appear in descriptive or narrative writing, and in non-fiction when writers make abstract arguments concrete. When you spot a simile, don't just label it — ask what quality the comparison imports and what emotional effect that creates.
+
+### AQA English Literature
+
+In set text analysis, look for patterns of simile. Does a character consistently compare things in a particular way? Does the type of comparison shift across the text? In Macbeth, similes drawn from nature (flowers, serpents, stars) dominate the early acts; tracking whether that changes is sophisticated analysis.
+
+### The Examiner's Expectation
+
+"The writer uses a simile here" scores nothing. "The writer uses the simile '...' to compare [subject] to [image], transferring the connotations of [quality] onto the subject, which suggests to the reader that..." scores well. The technique is just the door — what the examiner wants is what's in the room behind it.
+
+---
+
+## Model Exam Paragraph
+
+**Question:** How does Dickens present Scrooge's character in the opening stave of A Christmas Carol?
+
+**Answer:**
+
+"Dickens presents Scrooge's cruelty as something elemental through the simile 'Hard and sharp as flint.' The comparison transfers flint's qualities — cold, unyielding, capable of cutting — onto Scrooge's character before we have witnessed a single action. Dickens reinforces this with a second simile, 'solitary as an oyster,' which shifts from Scrooge's effect on others to his own condition: sealed shut, offering nothing. Together the two similes present a man who both inflicts and experiences isolation. Yet Dickens's qualifier — 'from which no steel had ever struck out generous fire' — withholds final judgment. Flint *can* produce warmth; Scrooge simply hasn't. The simile plants the seed of his redemption in the very sentence that establishes his vice."
+
+---
+
+## Quick Summary: Simile
+
+- **What it is:** An explicit comparison using "like" or "as"
+- **Yes, it is a language technique** — one of the most tested in GCSE English
+- **How to spot it:** Look for "like" or "as" introducing a comparison between two fundamentally different things
+- **Simile vs metaphor:** Simile proposes a resemblance ("like"/"as"); metaphor asserts an identity (no signal word)
+- **What to say about the effect:** Explain which qualities the comparison transfers, and what that makes the reader feel or understand
+- **In a sentence:** "The writer uses the simile '...' to compare [subject] to [image], suggesting that..."
+
+---
+
+*Explore the full definition of simile — and all 210 rhetorical devices — in the [Garden of Eloquence](/figures), or [sign up free](/login) to practise identifying them with interactive quizzes and flashcards.*
+    `,
+    author: "The Wit & Word Team",
+    date: "2026-05-25",
+    readTime: "11 min read",
+    category: "Language Techniques"
+  },
+  {
     id: "7",
     slug: "what-is-a-semantic-field-definition-examples-gcse",
     title: "What is a Semantic Field? Definition, Examples & GCSE Exam Tips",
