@@ -1,0 +1,1 @@
+- [Agent-directed site decisions](agent-directed-site-decisions.md) — audit prior design, SEO, sitemap, content, and DNS advice as agent-owned rather than user-originated.
