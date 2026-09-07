@@ -109,6 +109,25 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
+function notFoundHtml(): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page Not Found | Wit and Word</title>
+</head>
+<body>
+  <main>
+    <h1>Page Not Found</h1>
+    <p>The page you requested does not exist.</p>
+    <p><a href="https://www.witandword.co.uk/">Return to Wit and Word</a></p>
+  </main>
+</body>
+</html>`;
+}
+
 function unsubscribeHtml(success: boolean, message: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1229,10 +1248,9 @@ function generateSocialBotHtml(figure: typeof figures[0]): string {
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
 
-  // Dynamic sitemap — always reflects current figure data and lastmod dates
+  // Dynamic sitemap. Only publish lastmod values backed by known content dates.
   app.get('/sitemap.xml', (_req: Request, res: Response) => {
     const baseUrl = 'https://www.witandword.co.uk';
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
     const corePages = [
       { path: '/',               priority: '1.0', changefreq: 'weekly' },
@@ -1251,7 +1269,6 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
     const coreXml = corePages.map(p => `  <url>
     <loc>${baseUrl}${p.path}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`).join('\n');
@@ -1269,7 +1286,6 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
     const figureXml = figures.map(f => `  <url>
     <loc>${baseUrl}/figure/${f.id}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${getFigureChangefreq(f)}</changefreq>
     <priority>${getFigurePriority(f)}</priority>
   </url>`).join('\n');
@@ -1294,20 +1310,18 @@ ${figureXml}
   // Auth middleware
   await setupAuth(app);
 
-  // SEO handler for key public pages - serves unique meta tags to Googlebot
+  // SEO handler for key public pages.
   const seoPages = ['/', '/figures', '/students', '/educators', '/blog', '/glossary', '/learning', '/why-rhetoric', '/who-benefits', '/about-research'];
   
   seoPages.forEach(pagePath => {
     app.get(pagePath, (req: Request, res: Response, next: NextFunction) => {
-      const userAgent = req.get('User-Agent');
-      
-      if (!isSocialBot(userAgent)) {
+      if (!isSocialBot(req.get('User-Agent'))) {
         return next();
       }
 
       const seo = pageSEOData[pagePath];
       if (!seo) {
-        return next();
+        return res.status(404).set({ 'Content-Type': 'text/html' }).send(notFoundHtml());
       }
 
       const html = generatePageHtml(seo);
@@ -1315,7 +1329,6 @@ ${figureXml}
     });
   });
 
-  // Bot handler for individual blog post pages
   // Social bot handler for shared quiz results — generates score-specific OG tags
   app.get('/quiz/result', (req: Request, res: Response, next: NextFunction) => {
     const userAgent = req.get('User-Agent');
@@ -1368,12 +1381,11 @@ ${figureXml}
   });
 
   app.get('/blog/:slug', (req: Request, res: Response, next: NextFunction) => {
-    const userAgent = req.get('User-Agent');
-    if (!isSocialBot(userAgent)) {
-      return next();
-    }
     const post = blogPostMetadata.find(p => p.slug === req.params.slug);
     if (!post) {
+      return res.status(404).set({ 'Content-Type': 'text/html' }).send(notFoundHtml());
+    }
+    if (!isSocialBot(req.get('User-Agent'))) {
       return next();
     }
     const html = generateBlogPostHtml(post);
@@ -1403,18 +1415,14 @@ ${figureXml}
     next();
   });
 
-  // Social media bot handler for figure pages - serves dynamic OG tags
   app.get('/figure/:id', (req: Request, res: Response, next: NextFunction) => {
-    const userAgent = req.get('User-Agent');
-    
-    if (!isSocialBot(userAgent)) {
-      return next();
-    }
-
     const figureId = req.params.id;
     const figure = figures.find(f => f.id === figureId);
 
     if (!figure) {
+      return res.status(404).set({ 'Content-Type': 'text/html' }).send(notFoundHtml());
+    }
+    if (!isSocialBot(req.get('User-Agent'))) {
       return next();
     }
 
