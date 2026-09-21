@@ -38,10 +38,10 @@ async function initStripe() {
 
   try {
     console.log('Initializing Stripe schema...');
-    await runMigrations({ 
+    await runMigrations({
       databaseUrl,
       schema: 'stripe'
-    });
+    } as any);
     console.log('Stripe schema ready');
 
     const stripeSync = await getStripeSync();
@@ -193,6 +193,8 @@ async function initStripe() {
     next();
   });
 
+  // Payment event ordering must be available before checkout or webhooks can arrive.
+  await storage.ensureStripeEntitlementEventTable();
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

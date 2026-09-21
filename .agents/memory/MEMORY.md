@@ -1,2 +1,3 @@
 - [Agent-directed site decisions](agent-directed-site-decisions.md) — audit prior design, SEO, sitemap, content, and DNS advice as agent-owned rather than user-originated.
 - [SEO rendering constraint](seo-rendering-constraint.md) — crawler-equivalent initial HTML must preserve the existing interactive React experience.
+- [Stripe entitlement ordering](stripe-entitlement-ordering.md) — entitlement writes must be monotonic; retired approved plans remain valid for past purchases.

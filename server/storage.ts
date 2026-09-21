@@ -35,7 +35,7 @@ import {
   type RefundRequest,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, lte, or, gte, count, sum } from "drizzle-orm";
+import { eq, and, desc, lte, or, gte, count, sum, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -121,13 +121,34 @@ export interface IStorage {
   updateRefundRequestStatus(id: string, status: string, stripeRefundId?: string): Promise<RefundRequest | undefined>;
   isEligibleForRefund(userId: string): Promise<{ eligible: boolean; reason?: string; daysRemaining?: number }>;
   recordPremiumPurchase(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void>;
+  setPremiumEntitlement(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void>;
   revokePremium(userId: string): Promise<void>;
   updateSubscriptionPeriodEnd(userId: string, periodEnd: Date | null): Promise<void>;
   getUserByStripeCustomerId(customerId: string): Promise<User | undefined>;
   isStripeSessionUsed(sessionId: string): Promise<boolean>;
   markStripeSessionUsed(sessionId: string, userId: string): Promise<void>;
   createPendingCheckoutSession(stripeSessionId: string, userId: string): Promise<void>;
+  hasPendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean>;
   consumePendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean>;
+  ensureStripeEntitlementEventTable(): Promise<void>;
+  applyStripeEntitlementEvent(
+    userId: string,
+    customerId: string,
+    eventId: string,
+    eventCreated: number,
+    priority: number,
+    productType: string | null,
+    subscriptionPeriodEnd?: Date,
+    purchasedAt?: Date,
+  ): Promise<boolean>;
+  finalizePremiumPurchase(
+    stripeSessionId: string,
+    userId: string,
+    customerId: string,
+    productType: string,
+    purchasedAt: Date,
+    subscriptionPeriodEnd?: Date,
+  ): Promise<{ finalized: boolean; entitlementApplied: boolean }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1060,12 +1081,24 @@ export class DatabaseStorage implements IStorage {
     };
   }
 
-  async recordPremiumPurchase(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void> {
+  async recordPremiumPurchase(userId: string, productType: string, subscriptionPeriodEnd?: Date, purchasedAt: Date = new Date()): Promise<void> {
     await db
       .update(users)
       .set({
         isPremium: 1,
-        premiumPurchasedAt: new Date(),
+        premiumPurchasedAt: purchasedAt,
+        premiumProductType: productType,
+        subscriptionCurrentPeriodEnd: subscriptionPeriodEnd ?? null,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
+  }
+
+  async setPremiumEntitlement(userId: string, productType: string, subscriptionPeriodEnd?: Date): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        isPremium: 1,
         premiumProductType: productType,
         subscriptionCurrentPeriodEnd: subscriptionPeriodEnd ?? null,
         updatedAt: new Date(),
@@ -1122,12 +1155,142 @@ export class DatabaseStorage implements IStorage {
     );
   }
 
+  async hasPendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean> {
+    const result = await db.execute(
+      sql`SELECT 1 FROM pending_checkout_sessions WHERE stripe_session_id = ${stripeSessionId} AND user_id = ${userId} LIMIT 1`
+    );
+    return result.rows.length > 0;
+  }
+
   // Atomically consume the pending record. Returns true if the record existed for this user.
   async consumePendingCheckoutSession(stripeSessionId: string, userId: string): Promise<boolean> {
     const result = await db.execute(
       sql`DELETE FROM pending_checkout_sessions WHERE stripe_session_id = ${stripeSessionId} AND user_id = ${userId} RETURNING stripe_session_id`
     );
     return result.rows.length > 0;
+  }
+
+  async ensureStripeEntitlementEventTable(): Promise<void> {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS stripe_entitlement_events (
+        customer_id varchar PRIMARY KEY,
+        event_id varchar NOT NULL,
+        event_created bigint NOT NULL,
+        event_priority integer NOT NULL,
+        event_type varchar NOT NULL,
+        updated_at timestamp DEFAULT NOW()
+      )
+    `);
+  }
+
+  private async applyStripeEntitlementEventInTransaction(
+    tx: any,
+    userId: string,
+    customerId: string,
+    eventId: string,
+    eventCreated: number,
+    priority: number,
+    productType: string | null,
+    subscriptionPeriodEnd?: Date,
+    purchasedAt?: Date,
+  ): Promise<boolean> {
+    const accepted = await tx.execute(sql`
+      INSERT INTO stripe_entitlement_events
+        (customer_id, event_id, event_created, event_priority, event_type, updated_at)
+      VALUES
+        (${customerId}, ${eventId}, ${eventCreated}, ${priority}, ${productType ?? 'revoked'}, NOW())
+      ON CONFLICT (customer_id) DO UPDATE SET
+        event_id = EXCLUDED.event_id,
+        event_created = EXCLUDED.event_created,
+        event_priority = EXCLUDED.event_priority,
+        event_type = EXCLUDED.event_type,
+        updated_at = NOW()
+      WHERE
+        EXCLUDED.event_created > stripe_entitlement_events.event_created
+        OR (
+          EXCLUDED.event_created = stripe_entitlement_events.event_created
+          AND EXCLUDED.event_priority > stripe_entitlement_events.event_priority
+        )
+      RETURNING customer_id
+    `);
+    if (accepted.rows.length === 0) return false;
+
+    if (productType) {
+      const update: Record<string, unknown> = {
+        isPremium: 1,
+        premiumProductType: productType,
+        subscriptionCurrentPeriodEnd: subscriptionPeriodEnd ?? null,
+        updatedAt: new Date(),
+      };
+      if (purchasedAt) update.premiumPurchasedAt = purchasedAt;
+      await tx.update(users).set(update).where(eq(users.id, userId));
+    } else {
+      await tx
+        .update(users)
+        .set({
+          isPremium: 0,
+          subscriptionCurrentPeriodEnd: null,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, userId));
+    }
+    return true;
+  }
+
+  async applyStripeEntitlementEvent(
+    userId: string,
+    customerId: string,
+    eventId: string,
+    eventCreated: number,
+    priority: number,
+    productType: string | null,
+    subscriptionPeriodEnd?: Date,
+    purchasedAt?: Date,
+  ): Promise<boolean> {
+    return db.transaction(tx => this.applyStripeEntitlementEventInTransaction(
+      tx,
+      userId,
+      customerId,
+      eventId,
+      eventCreated,
+      priority,
+      productType,
+      subscriptionPeriodEnd,
+      purchasedAt,
+    ));
+  }
+
+  async finalizePremiumPurchase(
+    stripeSessionId: string,
+    userId: string,
+    customerId: string,
+    productType: string,
+    purchasedAt: Date,
+    subscriptionPeriodEnd?: Date,
+  ): Promise<{ finalized: boolean; entitlementApplied: boolean }> {
+    return db.transaction(async (tx) => {
+      const pending = await tx.execute(
+        sql`DELETE FROM pending_checkout_sessions WHERE stripe_session_id = ${stripeSessionId} AND user_id = ${userId} RETURNING stripe_session_id`
+      );
+      if (pending.rows.length === 0) return { finalized: false, entitlementApplied: false };
+
+      await tx.execute(
+        sql`INSERT INTO used_stripe_session_ids (session_id, user_id, used_at) VALUES (${stripeSessionId}, ${userId}, NOW()) ON CONFLICT (session_id) DO NOTHING`
+      );
+
+      const entitlementApplied = await this.applyStripeEntitlementEventInTransaction(
+        tx,
+        userId,
+        customerId,
+        `checkout:${stripeSessionId}`,
+        Math.floor(purchasedAt.getTime() / 1000),
+        1,
+        productType,
+        subscriptionPeriodEnd,
+        purchasedAt,
+      );
+      return { finalized: true, entitlementApplied };
+    });
   }
 }
 

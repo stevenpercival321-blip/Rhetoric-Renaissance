@@ -1,4 +1,5 @@
 import { getStripeSync } from './stripeClient';
+import { stripeService } from './stripeService';
 import { storage } from './storage';
 
 export class WebhookHandlers {
@@ -22,19 +23,75 @@ export class WebhookHandlers {
   static async processEntitlementEvent(payload: Buffer): Promise<void> {
     const event = JSON.parse(payload.toString('utf8'));
     const type: string = event.type;
+    const eventId: string = event.id;
+    const eventCreated: number = event.created;
     const data = event.data?.object as any;
 
     if (!data) return;
 
     switch (type) {
+      case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded': {
+        const customerId: string | undefined =
+          typeof data.customer === 'string' ? data.customer : data.customer?.id;
+        if (!customerId) break;
+
+        const user = await storage.getUserByStripeCustomerId(customerId);
+        if (!user) break;
+
+        // Retrieve current Stripe state instead of trusting an older event payload.
+        // This rejects unrelated plans, inactive subscriptions, and refunded payments.
+        const result = await stripeService.verifyCheckoutSession(data.id, customerId);
+        if (!result.valid) break;
+
+        if (result.mode === 'subscription') {
+          await storage.applyStripeEntitlementEvent(
+            user.id,
+            customerId,
+            eventId,
+            eventCreated,
+            1,
+            'subscription',
+            result.subscriptionPeriodEnd ?? undefined,
+            result.purchasedAt ?? new Date(),
+          );
+        } else if (result.mode === 'payment') {
+          await storage.applyStripeEntitlementEvent(
+            user.id,
+            customerId,
+            eventId,
+            eventCreated,
+            1,
+            'lifetime',
+            undefined,
+            result.purchasedAt ?? new Date(),
+          );
+        }
+        break;
+      }
+
       case 'customer.subscription.deleted': {
-        // Subscription fully canceled — revoke premium immediately
         const customerId: string = data.customer;
         if (customerId) {
           const user = await storage.getUserByStripeCustomerId(customerId);
-          if (user && user.isPremium && user.premiumProductType === 'subscription') {
-            console.log(`[Webhook] Revoking premium for user ${user.id} — subscription deleted`);
-            await storage.revokePremium(user.id);
+          if (user && user.premiumProductType !== 'lifetime') {
+            const entitlement = await stripeService.getCustomerEntitlement(customerId);
+            if (entitlement.type !== 'none') {
+              await storage.applyStripeEntitlementEvent(
+                user.id,
+                customerId,
+                eventId,
+                eventCreated,
+                2,
+                entitlement.type,
+                entitlement.subscriptionPeriodEnd ?? undefined,
+              );
+            } else {
+              console.log(`[Webhook] Revoking premium for user ${user.id} — subscription deleted`);
+              await storage.applyStripeEntitlementEvent(
+                user.id, customerId, eventId, eventCreated, 2, null
+              );
+            }
           }
         }
         break;
@@ -43,35 +100,65 @@ export class WebhookHandlers {
       case 'customer.subscription.updated': {
         const customerId: string = data.customer;
         const status: string = data.status;
-        const periodEnd: number = data.current_period_end;
 
         if (!customerId) break;
         const user = await storage.getUserByStripeCustomerId(customerId);
         if (!user) break;
 
         if (status === 'canceled' || status === 'unpaid') {
-          // Subscription is no longer usable — revoke premium
-          if (user.isPremium && user.premiumProductType === 'subscription') {
-            console.log(`[Webhook] Revoking premium for user ${user.id} — subscription status: ${status}`);
-            await storage.revokePremium(user.id);
+          if (user.premiumProductType !== 'lifetime') {
+            const entitlement = await stripeService.getCustomerEntitlement(customerId);
+            if (entitlement.type !== 'none') {
+              await storage.applyStripeEntitlementEvent(
+                user.id,
+                customerId,
+                eventId,
+                eventCreated,
+                2,
+                entitlement.type,
+                entitlement.subscriptionPeriodEnd ?? undefined,
+              );
+            } else {
+              console.log(`[Webhook] Revoking premium for user ${user.id} — subscription status: ${status}`);
+              await storage.applyStripeEntitlementEvent(
+                user.id, customerId, eventId, eventCreated, 2, null
+              );
+            }
           }
         } else if (status === 'active' || status === 'trialing') {
-          // Subscription renewed or updated — keep period end in sync
-          if (periodEnd) {
-            await storage.updateSubscriptionPeriodEnd(user.id, new Date(periodEnd * 1000));
+          const subscription = await stripeService.getActiveSubscription(customerId);
+          const currentPeriodEnd = stripeService.getSubscriptionPeriodEnd(subscription);
+          if (subscription && currentPeriodEnd && user.premiumProductType !== 'lifetime') {
+            await storage.applyStripeEntitlementEvent(
+              user.id, customerId, eventId, eventCreated, 1, 'subscription', currentPeriodEnd
+            );
           }
         }
         break;
       }
 
       case 'charge.refunded': {
-        // A charge was refunded — revoke premium for this customer (covers both lifetime and subscription)
         const customerId: string = data.customer;
         if (customerId) {
           const user = await storage.getUserByStripeCustomerId(customerId);
-          if (user && user.isPremium) {
-            console.log(`[Webhook] Revoking premium for user ${user.id} — charge refunded`);
-            await storage.revokePremium(user.id);
+          if (user) {
+            const entitlement = await stripeService.getCustomerEntitlement(customerId);
+            if (entitlement.type === 'none') {
+              console.log(`[Webhook] Revoking premium for user ${user.id} — charge refunded`);
+              await storage.applyStripeEntitlementEvent(
+                user.id, customerId, eventId, eventCreated, 2, null
+              );
+            } else {
+              await storage.applyStripeEntitlementEvent(
+                user.id,
+                customerId,
+                eventId,
+                eventCreated,
+                2,
+                entitlement.type,
+                entitlement.subscriptionPeriodEnd ?? undefined,
+              );
+            }
           }
         }
         break;

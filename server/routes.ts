@@ -64,6 +64,29 @@ function isEntitledToPremium(user: { isPremium: number | null; premiumProductTyp
 // Use this on every premium-gated API request.
 async function resolveEntitlement(user: { id: string; isPremium: number | null; premiumProductType: string | null; subscriptionCurrentPeriodEnd: Date | null; stripeCustomerId: string | null } | null | undefined): Promise<boolean> {
   if (!user || !user.isPremium) return false;
+  if (!user.premiumProductType) {
+    if (!user.stripeCustomerId) {
+      await storage.revokePremium(user.id);
+      return false;
+    }
+    try {
+      const entitlement = await stripeService.getCustomerEntitlement(user.stripeCustomerId);
+      if (entitlement.type === 'none') {
+        await storage.revokePremium(user.id);
+        return false;
+      }
+      await storage.setPremiumEntitlement(
+        user.id,
+        entitlement.type,
+        entitlement.subscriptionPeriodEnd ?? undefined,
+      );
+      return entitlement.type === 'lifetime' ||
+        (!!entitlement.subscriptionPeriodEnd && entitlement.subscriptionPeriodEnd > new Date());
+    } catch (err) {
+      console.error('resolveEntitlement legacy Stripe sync error:', err);
+      return false;
+    }
+  }
   if (user.premiumProductType === 'subscription' && !user.subscriptionCurrentPeriodEnd) {
     // Legacy row: no cached period end — sync from Stripe now
     if (!user.stripeCustomerId) {
@@ -76,7 +99,11 @@ async function resolveEntitlement(user: { id: string; isPremium: number | null; 
         await storage.revokePremium(user.id);
         return false;
       }
-      const periodEnd = new Date(sub.current_period_end * 1000);
+      const periodEnd = stripeService.getSubscriptionPeriodEnd(sub);
+      if (!periodEnd) {
+        await storage.revokePremium(user.id);
+        return false;
+      }
       await storage.updateSubscriptionPeriodEnd(user.id, periodEnd);
       return periodEnd > new Date();
     } catch (err) {
@@ -1937,10 +1964,18 @@ ${figureXml}
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
       
       const user = await storage.getUser(userId);
-      const { priceId, isSubscription } = req.body;
+      const { priceId } = req.body;
 
       if (!user) {
         return res.status(404).json({ message: "User not found" });
+      }
+      if (!priceId || typeof priceId !== 'string') {
+        return res.status(400).json({ message: "Valid price ID required" });
+      }
+
+      const plan = await stripeService.getCheckoutPlan(priceId);
+      if (!plan) {
+        return res.status(400).json({ message: "Invalid or inactive purchase plan" });
       }
 
       let customerId = user.stripeCustomerId;
@@ -1952,10 +1987,11 @@ ${figureXml}
 
       const session = await stripeService.createCheckoutSession(
         customerId,
-        priceId,
+        userId,
+        plan.priceId,
         `${req.protocol}://${req.get('host')}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
         `${req.protocol}://${req.get('host')}/checkout/cancel`,
-        isSubscription
+        plan.isSubscription
       );
 
       // Bind the session to this user so verify-payment can't accept
@@ -1993,11 +2029,10 @@ ${figureXml}
         return res.status(400).json({ success: false, isPremium: false, reason: 'session_already_used' });
       }
 
-      // Require a server-created pending record for this user (replay defense layer 2).
-      // Old sessions from before this deploy, other users' sessions, and replayed sessions
-      // after a refund are rejected here because they were never stored as pending for this user.
-      const pendingConsumed = await storage.consumePendingCheckoutSession(sessionId, userId);
-      if (!pendingConsumed) {
+      // Require a server-created pending record for this user (replay defense layer 2),
+      // but do not consume it until Stripe verification succeeds so transient failures are retryable.
+      const hasPending = await storage.hasPendingCheckoutSession(sessionId, userId);
+      if (!hasPending) {
         console.log(`Verification rejected: no pending checkout record for session ${sessionId} and user ${userId}`);
         return res.status(400).json({ success: false, isPremium: false, reason: 'no_pending_session' });
       }
@@ -2013,12 +2048,23 @@ ${figureXml}
         // Determine product type from session mode (subscription vs payment)
         const productType = result.mode === 'subscription' ? 'subscription' : 'lifetime';
         
-        // Mark this session as consumed in the used-sessions table as well
-        await storage.markStripeSessionUsed(sessionId, userId);
-        
-        // Record premium purchase with product type and subscription period end
-        await storage.recordPremiumPurchase(userId, productType, result.subscriptionPeriodEnd ?? undefined);
-        res.json({ success: true, isPremium: true });
+        const finalization = await storage.finalizePremiumPurchase(
+          sessionId,
+          userId,
+          user.stripeCustomerId,
+          productType,
+          result.purchasedAt ?? new Date(),
+          result.subscriptionPeriodEnd ?? undefined,
+        );
+        if (!finalization.finalized) {
+          return res.status(400).json({ success: false, isPremium: false, reason: 'session_already_used' });
+        }
+        const currentUser = await storage.getUser(userId);
+        res.json({
+          success: !!currentUser?.isPremium,
+          isPremium: !!currentUser?.isPremium,
+          reason: currentUser?.isPremium ? undefined : 'newer_entitlement_event',
+        });
       } else {
         console.log(`Payment verification failed: ${result.reason}`);
         res.json({ success: false, isPremium: false, reason: result.reason });
@@ -2079,8 +2125,10 @@ ${figureXml}
           }
         } else {
           // Active subscription → keep period end in sync so the local check stays accurate
-          const periodEnd = new Date(subscription.current_period_end * 1000);
-          await storage.updateSubscriptionPeriodEnd(userId, periodEnd);
+          const periodEnd = stripeService.getSubscriptionPeriodEnd(subscription);
+          if (periodEnd) {
+            await storage.updateSubscriptionPeriodEnd(userId, periodEnd);
+          }
         }
       }
       
@@ -2088,7 +2136,7 @@ ${figureXml}
         hasSubscription: !!subscription,
         subscription: subscription ? {
           status: subscription.status,
-          currentPeriodEnd: subscription.current_period_end,
+          currentPeriodEnd: Math.floor((stripeService.getSubscriptionPeriodEnd(subscription)?.getTime() ?? 0) / 1000) || null,
           cancelAtPeriodEnd: subscription.cancel_at_period_end,
         } : null
       });
