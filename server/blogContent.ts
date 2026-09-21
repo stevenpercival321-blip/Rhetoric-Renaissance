@@ -212,6 +212,16 @@ In set text analysis, look for patterns of simile. Does a character consistently
 *Explore the full definition of simile — and all 210 rhetorical devices — in the [Garden of Eloquence](/figures), or [sign up free](/login) to practise identifying them with interactive quizzes and flashcards.*
 `,
   'what-is-a-semantic-field-definition-examples-gcse': `
+A semantic field is a group of words in a text that share a common theme, topic, or area of meaning.
+
+When a writer uses several words connected with darkness, war, money, nature, or another shared idea, those words form a semantic field. Together, they can create atmosphere, reinforce a theme, or shape the reader's response.
+
+**Simple definition:** A semantic field is a set of words in a text that all relate to the same concept or topic.
+
+**The key insight:** It is not about one word in isolation — it is about the pattern created by related words across a text or passage.
+
+---
+
 ## Is a Semantic Field a Language Technique?
 
 Yes. A semantic field is a recognised language technique, and one of the most rewarding to identify and analyse in your GCSE English exams. It appears in non-fiction writing, poetry, prose, and speeches — and examiners consistently reward students who can name it precisely and explain its effect.
@@ -232,18 +242,6 @@ Semantic field belongs firmly in the **language** category. It describes a patte
 **The one exception to know:** If an examiner asks you to discuss *structure*, you might note that a semantic field *shifts* at a key moment in the text — for example, Owen's move from a field of exhaustion to a field of panic in *Dulce et Decorum Est*. That shift is both a language pattern and a structural turning point. But the semantic field itself remains a language technique; the shift is what gives it structural significance.
 
 **Bottom line for your exam:** When a question asks "how does the writer use language?", semantic field is a strong answer. When a question asks "how is the text structured?", focus on organisation — but you can briefly note how a semantic field evolves or changes across the text.
-
----
-
-## What is a Semantic Field? Definition
-
-A semantic field is a group of words in a text that share a common theme, topic, or area of meaning.
-
-When a writer uses multiple words from the same category — words about darkness, or war, or money, or nature — those words form a semantic field. The pattern is deliberate: by clustering related vocabulary, the writer creates atmosphere, reinforces a theme, or steers the reader's emotions in a particular direction.
-
-**Simple definition:** A semantic field is a set of words in a text that all relate to the same concept or topic.
-
-**The key insight:** It's not about individual word choices — it's about the *pattern* of word choices across a whole text or passage.
 
 ---
 
@@ -355,6 +353,14 @@ Students who say "the writer uses lots of words related to war" are describing a
 - **How to spot it:** Look for clusters of related vocabulary (darkness words, war words, money words, nature words)
 - **What to say about the effect:** It creates atmosphere, reinforces theme, reveals character, or builds emotional pressure
 - **In a sentence:** "The writer constructs a semantic field of [theme] through words such as '...', '...', and '...' — this suggests that..."
+
+---
+
+## Related Language Techniques
+
+- Compare semantic fields with [metaphor](/figure/metaphor) and [simile](/figure/simile), which create meaning through individual comparisons.
+- Explore how [personification](/figure/personification), [symbolism](/figure/symbolism), and [emotive language](/figure/pathopoeia) shape tone and reader response.
+- See more examples in [Language Techniques in Macbeth](/blog/language-techniques-macbeth-gcse), or browse the complete [list of 211 rhetorical devices](/figures).
 `,
 
   'language-techniques-commonly-confused-gcse': `

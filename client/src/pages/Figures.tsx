@@ -16,14 +16,14 @@ export default function Figures() {
   const { isAuthenticated, isGuest, isPremium } = useAuth();
   
   useSEO({
-    title: "Complete Guide to Rhetorical Figures",
-    description: `Explore over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577). Learn figures of speech used by Shakespeare and Renaissance writers with definitions, examples, and etymology.`,
+    title: `List of ${figures.length} Rhetorical Devices with Examples - GCSE English Revision`,
+    description: "Complete list of rhetorical devices and language techniques for GCSE and A-Level English. Definitions, examples, and how to identify them in unseen texts.",
     canonicalUrl: "https://www.witandword.co.uk/figures",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "DefinedTermSet",
-      "name": "Complete Guide to Rhetorical Figures",
-      "description": `Over ${figures.length} rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577)`,
+      "name": `${figures.length} Rhetorical Devices and Language Techniques with Examples`,
+      "description": `${figures.length} rhetorical devices and language techniques with definitions and literary examples for GCSE and A-Level English`,
       "url": "https://www.witandword.co.uk/figures",
       "hasDefinedTerm": figures.slice(0, 50).map(f => ({
         "@type": "DefinedTerm",
@@ -43,17 +43,35 @@ export default function Figures() {
     <div className="max-w-5xl mx-auto space-y-12">
       <header className="readable-box text-center space-y-4">
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary">
-          Complete Guide to Rhetorical Figures
+          {figures.length} Rhetorical Devices and Language Techniques with Examples
         </h1>
         <p className="text-lg text-stone-700 font-serif max-w-3xl mx-auto">
-          Explore over 200 rhetorical devices from Henry Peacham's "Garden of Eloquence" (1577), 
-          the definitive Renaissance guide to the art of persuasion used by Shakespeare, 
-          Marlowe, and the greatest writers of the Tudor era.
+          Browse clear definitions and literary examples for the rhetorical devices, figures of
+          speech, and persuasive language techniques used in GCSE and A-Level English.
+        </p>
+        <p className="text-base text-stone-600 font-serif max-w-3xl mx-auto">
+          The collection is based on Henry Peacham's <em>Garden of Eloquence</em> (1577), a
+          Renaissance guide to techniques used by Shakespeare, Marlowe, and other major writers.
         </p>
         <p className="text-sm text-stone-600 font-serif">
           {figures.length} figures of speech • 5 categories • Examples from Shakespeare & Classical Literature
         </p>
       </header>
+
+      <section className="readable-box space-y-4" aria-labelledby="popular-techniques">
+        <h2 id="popular-techniques" className="text-xl font-serif font-bold text-primary">
+          Popular GCSE Language Techniques
+        </h2>
+        <div className="flex flex-wrap gap-3 font-serif">
+          <Link href="/blog/what-is-a-semantic-field-definition-examples-gcse" className="text-primary underline underline-offset-4">
+            Semantic fields
+          </Link>
+          <Link href="/figure/metaphor" className="text-primary underline underline-offset-4">Metaphor</Link>
+          <Link href="/figure/simile" className="text-primary underline underline-offset-4">Simile</Link>
+          <Link href="/figure/anaphora" className="text-primary underline underline-offset-4">Anaphora</Link>
+          <Link href="/figure/antithesis" className="text-primary underline underline-offset-4">Antithesis</Link>
+        </div>
+      </section>
 
       <nav className="readable-box">
         <h2 className="text-xl font-serif font-bold text-primary mb-4">Categories</h2>

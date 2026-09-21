@@ -174,11 +174,11 @@ const pageSEOData: Record<string, PageSEO> = {
     content: 'The complete guide to language techniques for your English exams. Learn metaphors, similes, alliteration, hyperbole, and 200+ more persuasive devices with definitions and examples from Shakespeare and set texts.'
   },
   '/figures': {
-    title: 'List of 210 Rhetorical Devices with Examples - GCSE English Revision',
+    title: 'List of 211 Rhetorical Devices with Examples - GCSE English Revision',
     description: 'Complete list of rhetorical devices and language techniques for GCSE and A-Level English. Definitions, examples, and how to identify them in unseen texts. AQA Paper 2, Edexcel Language Analysis.',
     path: '/figures',
-    h1: 'Complete List of Rhetorical Devices and Language Techniques',
-    content: 'Browse 210 persuasive techniques used in GCSE English Language Paper 1 and Paper 2. Each device includes a clear definition, example from literature, and tips for identifying it in exam texts.'
+    h1: '211 Rhetorical Devices and Language Techniques with Examples',
+    content: 'Browse 211 rhetorical devices and language techniques used in GCSE and A-Level English. Each entry includes a clear definition, literary example, and guidance for identifying the technique in exam texts.'
   },
   '/students': {
     title: 'GCSE English Language Revision - Rhetorical Devices & Language Techniques',
@@ -409,8 +409,8 @@ function generateStructuredData(seo: PageSEO): string {
 const blogPostMetadata = [
   {
     slug: "what-is-a-semantic-field-definition-examples-gcse",
-    title: "What is a Semantic Field? Definition, Examples & GCSE Exam Tips",
-    excerpt: "A semantic field is one of the most powerful — and most underused — language techniques in GCSE English analysis. Here's what it is, how to spot it, and exactly how to write about it for top marks.",
+    title: "Semantic Field: Definition, Examples & GCSE Analysis",
+    excerpt: "Learn what a semantic field is, see clear GCSE examples, and use semantic-field analysis confidently in English Language and Literature exams.",
     date: "2026-05-16",
     author: "The Wit & Word Team",
     category: "Language Techniques"
@@ -690,7 +690,7 @@ function generatePageHtml(seo: PageSEO): string {
         <li><a href="${baseUrl}/blog/rhetorical-devices-in-speeches">Rhetorical Devices in Speeches: From Churchill to Greta Thunberg</a></li>
         <li><a href="${baseUrl}/blog/cognitive-benefits-rhetorical-devices">The Cognitive Benefits of Learning Rhetorical Devices</a></li>
         <li><a href="${baseUrl}/blog/why-rhetoric-matters-gcse-english">Why Rhetoric Matters: How Rhetorical Devices Are Tested in GCSE English</a></li>
-        <li><a href="${baseUrl}/blog/what-is-a-semantic-field-definition-examples-gcse">What is a Semantic Field? Definition, Examples &amp; GCSE Exam Tips</a></li>
+        <li><a href="${baseUrl}/blog/what-is-a-semantic-field-definition-examples-gcse">Semantic Field: Definition, Examples &amp; GCSE Analysis</a></li>
         <li><a href="${baseUrl}/blog/language-techniques-commonly-confused-gcse">Metaphor or Simile? Hyperbole or Exaggeration? 6 Language Technique Mix-Ups Explained</a></li>
       </ul>
     </section>`;
