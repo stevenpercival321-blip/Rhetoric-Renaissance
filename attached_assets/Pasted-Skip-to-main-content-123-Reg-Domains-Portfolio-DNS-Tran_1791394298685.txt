@@ -1,0 +1,255 @@
+Skip to main content
+
+123 Reg
+Domains
+Portfolio
+DNS
+Transfers
+
+Services
+Settings
+Activity Log
+Help Center
+
+1
+
+
+DNS Management
+witandword.co.uk
+
+Domain Settings
+
+Select a different domain
+DNS Records
+Forwarding
+Nameservers
+Hostnames
+DNSSEC
+Crypto Wallet
+Easily verify domain ownership
+Need to verify ownership of your domain to connect to an external service? We've made it easier than ever.
+
+
+Verify Domain Ownership
+Create MX records
+Quickly create MX records to connect your domain with email services.
+
+
+Create Now
+
+Add New Record
+
+Filters
+
+Actions
+20 records
+Type
+
+Name
+
+Data
+
+TTL
+
+Propagation
+Copy
+Delete
+Edit
+
+a
+@
+Parked
+600 seconds
+
+
+
+
+
+a
+www
+34.111.179.208
+1 Hour
+
+
+
+
+
+ns
+@
+ns45.domaincontrol.com.
+1 Hour
+
+
+
+
+
+
+
+ns
+@
+ns46.domaincontrol.com.
+1 Hour
+
+
+
+
+
+
+
+cname
+email
+email.secureserver.net.
+1 Hour
+
+
+
+
+
+cname
+secureserver1._domainkey
+s1.dkim.witandword_co_uk.570.onsecureserver.net.
+1 Hour
+
+
+
+
+
+
+
+cname
+secureserver2._domainkey
+s2.dkim.witandword_co_uk.570.onsecureserver.net.
+1 Hour
+
+
+
+
+
+
+
+cname
+_domainconnect
+_domainconnect.ss.domaincontrol.com.
+1 Hour
+
+
+
+
+
+soa
+@
+Primary nameserver: ns45.domaincontrol.com.
+1 Hour
+
+
+
+
+
+
+
+mx
+@
+smtp.secureserver.net. (Priority: 0)
+1 Hour
+
+
+
+
+
+mx
+@
+mailstore1.secureserver.net. (Priority: 10)
+1 Hour
+
+
+
+
+
+mx
+send
+feedback-smtp.eu-west-1.amazonses.com. (Priority: 10)
+1 Hour
+
+
+
+
+
+txt
+@
+google-site-verification=kP2ZSAelIWmyS1KZ_6eNF_uQmwK8vL66QLetKGZ3PRs
+1 Hour
+
+
+
+
+
+txt
+@
+replit-verify=5a604936-dba9-4c1a-b92f-8aaeafd65790
+1 Hour
+
+
+
+
+
+txt
+@
+v=spf1 include:secureserver.net -all
+1 Hour
+
+
+
+
+
+txt
+resend._domainkey
+p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDCsZFdP085cYl1MkDMHQ75IEjnHW/zyyxYamZO225gWPwpkCsPM70q7/dDmJbmW5yKqRpXTSiUIQoRyz4Qv7V2/B8r2SAjaBctBKmi9TgCZZbkW/mxT8Bp9otIwq6DCo6uP2/QJBY4qvyjPZYgkv9YcwygW3ru18cqNjQ4b4497wIDAQAB
+1 Hour
+
+
+
+
+
+txt
+send
+v=spf1 include:amazonses.com ~all
+1 Hour
+
+
+
+
+
+txt
+www
+replit-verify=5a604936-dba9-4c1a-b92f-8aaeafd65790
+1 Hour
+
+
+
+
+
+txt
+_dmarc
+v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;
+1 Hour
+
+
+
+
+
+srv
+_autodiscover._tcp.@
+0 0 443 autodiscover.secureserver.net.
+1 Hour
+
+
+
+
+
+
+
+1
+
+
+50
+Need help? Chat with us!
